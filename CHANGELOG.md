@@ -2,7 +2,8 @@
 
 ## 2026-12-03 · Sjónarhorn garðsins
 
-- Snúningur leiksvæðisins er fastur í 170°. Gangan hefst með 70° halla og 150% aðdrætti. Hægt er að vista annan halla fyrir þessa sýn.
+- Eftir gönguprófun var sjálfgefnum halla breytt úr 70° í 40°. Vistaður halli í vafranum gildir áfram.
+- Snúningur leiksvæðisins er fastur í 170° og upphafsaðdráttur er 150%.
 
 ## 2026-12-03 · Stillanlegt sjónarhorn
 

@@ -13,7 +13,7 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 | Stýring | Aðgerð |
 | --- | --- |
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
-| Myndavélarhorn | Kortið byrjar með föstum 170° snúningi, 70° halla og 150% aðdrætti. Færðu sleðann til að fínstilla hallann á meðan þú spilar. |
+| Myndavélarhorn | Kortið byrjar með föstum 170° snúningi, 40° halla og 150% aðdrætti. Færðu sleðann til að fínstilla hallann á meðan þú spilar. |
 | Vista | Geyma valið myndavélarhorn fyrir næstu heimsókn í sama vafra á sama tæki. |
 | V | Skipta milli tveggja forstilltra halla, 38° og 67°. |
 | M | Skoða kort með staðsetningu Gully og öllum 16 stöðunum. |
