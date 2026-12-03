@@ -20,3 +20,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Inngangur README leiðréttur svo fyrirhuguð tíu mínútna vakt sé skýrt aðgreind frá núverandi gönguprófun.
 - Engin villa í talblöðrum fannst í þessum prófunum. Leikjakóða og birtingargrein þurfti ekki að breyta.
 - Ólokið: ritstjórnarlegt mat á húmor, raunveruleg símatæki/aðrir vafrar og tenging atvikasetninga við væntanleg atvik. Næsti leikjaáfangi er útikamarinn samkvæmt verklista; hann var ekki hafinn í þessari yfirferð.
+
+## 3. desember 2026 — áfangi 3: fyrsta erindið, kóði vistaður fyrir spilaprófun
+
+- Nýjasta staða lesin af GitHub áður en vinna hófst: `main` á `d4c02a2`, `gh-pages` á `2ab80e9`.
+- Eitt afmarkað erindi innleitt fyrir Gully: ábending → dyr kamars → símtal → Raven með kerru → fötuvinna → sýnileg verklok og endurtekning.
+- Símtal stöðvar göngu tímabundið; Gully er frjáls eftir símtalið. Stöðustýring leyfir aðeins eitt símtal og einn aðstoðarmann. Kort/stillingar stöðva framvindu.
+- 32 fyrirliggjandi myndrammar færðir í lítið, endurgeranlegt myndblað. Engir upprunalegir rammar breyttir.
+- Setningafræði, myndblaðssamræmi, byggingarsamræmi og stutt upphafsprófun staðist. Ný ítarleg vafraprófun er í gangi; niðurstöður ekki enn staðfestar í þessari færslu.
+- Kóði og staða vistuð áður en lengri prófun/birting lýkur. GitHub Pages er enn á fyrri talblöðruútgáfu.

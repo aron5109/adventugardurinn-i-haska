@@ -71,7 +71,7 @@ function loadImage(url) {
 }
 async function loadArt() {
   try {
-    [images.ground,images.sprites]=await Promise.all([loadImage('../assets/park/walk/grunnur.webp'),loadImage('../assets/park/walk/sprites.webp')]);
+    [images.ground,images.sprites,images.incident]=await Promise.all([loadImage('../assets/park/walk/grunnur.webp'),loadImage('../assets/park/walk/sprites.webp'),loadImage('../assets/park/walk/incident.webp')]);
     confirmChoice.disabled = false;
     $('#load-status').textContent = '';
     if (legacyGully && !characterScreen.hidden) start('gully');
@@ -97,6 +97,50 @@ function inside(x,y,polygon) {
 function canWalk(x,y) {
   if(!inside(x,y,PARK_BOUNDARY)||inside(x,y,RINK)||BUILDINGS.some(poly=>inside(x,y,poly))) return false;
   return !blocked.some(p=>((x-p.x)/(p.foot[0]+1.4))**2+((y-p.y+1)/(p.foot[1]+1.4))**2<1);
+}
+const toiletIncident = createToiletIncident({canWalk});
+const incidentCard = $('#incident-card'), incidentAction = $('#incident-action');
+let incidentUIKey = '';
+
+function renderIncidentUI() {
+  const phase = toiletIncident.phase;
+  const near = phase === 'reported' && toiletIncident.near(player);
+  const key = phase + ':' + near;
+  if (key === incidentUIKey) return;
+  incidentUIKey = key;
+  incidentCard.hidden = phase === 'inactive';
+  incidentCard.dataset.phase = phase;
+  if (phase === 'inactive') return;
+  const copy = {
+    reported: ['Erindi · staður 10', 'Kamarinn við svellið', near
+      ? 'Þú ert við dyrnar. Hringdu í Raven eftir aðstoð.'
+      : 'Skautagestur: „Kamarinn er að fyllast!“ Farðu að stað 10 á kortinu.', near ? 'Hringja í Raven · E' : 'Finna á korti'],
+    calling: ['Símtal', 'Hringt í Raven', 'Raven: „' + dialogue.raven.events[2] + '“ Ég sæki kerruna.', 'Símtal í gangi …'],
+    enroute: ['Aðstoð á leiðinni', 'Raven er á leiðinni', 'Raven: „' + dialogue.raven.events[0] + '“ Þú getur gengið áfram.', 'Sjá á korti'],
+    working: ['Verk í vinnslu', 'Raven tæmir kamarinn', 'Fatan er á lofti. Þú getur sinnt garðinum á meðan.', 'Sjá á korti'],
+    complete: ['Erindi lokið', 'Kamarinn er klár!', 'Raven: „' + dialogue.raven.events[4] + '“ Gestirnir geta notað kamarinn aftur.', 'Endurtaka erindið']
+  }[phase];
+  $('#incident-stage').textContent = copy[0];
+  $('#incident-title').textContent = copy[1];
+  $('#incident-description').textContent = copy[2];
+  incidentAction.textContent = copy[3];
+  incidentAction.disabled = phase === 'calling';
+  if (near) incidentAction.setAttribute('aria-keyshortcuts', 'E');
+  else incidentAction.removeAttribute('aria-keyshortcuts');
+}
+function openPhone() {
+  if (!active || document.querySelector('dialog[open]') || toiletIncident.phase !== 'reported' || !toiletIncident.near(player)) return;
+  openPanel($('#phone-dialog'));
+  $('#call-raven').focus();
+}
+function updateIncident(dt) {
+  for (const event of toiletIncident.update(dt)) {
+    if (event.type === 'dispatched') {
+      clearMovement();
+      sayLine(dialogue.gully.events[6]);
+    } else if (event.type === 'complete') sayLine(dialogue.gully.events[7]);
+  }
+  renderIncidentUI();
 }
 function clearMovement(){keys.clear();touches.clear();player.moving=false;}
 function walkingPace() {
@@ -130,7 +174,7 @@ function randomSpeech(){
  recentSpeech.push(line);if(recentSpeech.length>5)recentSpeech.shift();sayLine(line);
 }
 function drawSpeech(){
- if(clock>=nextSpeech)randomSpeech();
+ if(clock>=nextSpeech&&toiletIncident.phase!=='calling')randomSpeech();
  if(!speech||clock>=speechUntil)return;
  const [px,py]=project(player.x,player.y);
  const h=27*camera.scale*(.8+.2*camera.elevation);
@@ -138,7 +182,14 @@ function drawSpeech(){
  const maxWidth=Math.min(220,scene.width-28), lines=[];let line='';
  for(const word of speech.split(' ')){const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>maxWidth-20){lines.push(line);line=word;}else line=candidate;}if(line)lines.push(line);
  const w=Math.min(maxWidth,Math.max(110,...lines.map(t=>ctx.measureText(t).width+20)));
- const bh=lines.length*19+29,x=Math.max(5,Math.min(scene.width-w-5,px-w/2)),y=Math.max(5,py-h-16-bh);
+ const bh=lines.length*19+29,x=Math.max(5,Math.min(scene.width-w-5,px-w/2));
+ let y=Math.max(5,py-h-16-bh);
+ // Keep narrow-screen speech clear of the persistent mission panel.
+ if(!incidentCard.hidden){
+   const box=scene.getBoundingClientRect(),card=incidentCard.getBoundingClientRect(),unit=scene.width/box.width;
+   const left=(card.left-box.left)*unit,right=(card.right-box.left)*unit,bottom=(card.bottom-box.top)*unit;
+   if(x<right&&x+w>left&&y<bottom+6&&bottom+6+bh+9<py)y=bottom+6;
+ }
  ctx.fillStyle='#fff6e3';ctx.strokeStyle='#42372c';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x+w-5,y);ctx.lineTo(x+w-5,y+5);ctx.lineTo(x+w,y+5);ctx.lineTo(x+w,y+bh-5);ctx.lineTo(x+w-5,y+bh-5);ctx.lineTo(x+w-5,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))+7,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px)),y+bh+9);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))-7,y+bh);ctx.lineTo(x+5,y+bh);ctx.lineTo(x+5,y+bh-5);ctx.lineTo(x,y+bh-5);ctx.lineTo(x,y+5);ctx.lineTo(x+5,y+5);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.fillStyle=player.character==='gully'?'#8a5b12':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(characters[player.character].name,x+10,y+15);
@@ -147,10 +198,11 @@ function drawSpeech(){
 
 function resetPosition() {
   resetSpeech();
+  toiletIncident.reset(player.character);
   player.energy = characters[player.character].maxEnergy;
   updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
-  camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();
+  camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();renderIncidentUI();
 }
 function updateSelection() {
   const key = selection.elements.character.value;
@@ -194,6 +246,7 @@ function project(x,y,z=0) {
   ];
 }
 function updateMotion(dt) {
+  if (toiletIncident.phase === 'calling') { clearMovement(); return; }
   const dirs=new Set([...Array.from(keys, key=>directions[key]), ...touches.values()]);
   const dx=Number(dirs.has('right'))-Number(dirs.has('left')),dy=Number(dirs.has('down'))-Number(dirs.has('up'));
   const length=Math.hypot(dx,dy), beforeX=player.x,beforeY=player.y;
@@ -243,11 +296,40 @@ function drawObject(o) {
   ctx.restore();
 }
 function drawPlayer() {
+  const phone = toiletIncident.phoneFrame();
+  if (phone) { drawWorkPose('gully', phone.animation, phone.frame, player.x, player.y); return; }
   const [x,y]=project(player.x,player.y),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
   const pose=player.moving?Math.floor(player.step/3.2)%4:1;
   const frame=player.facing==='down'&&!player.moving?'idle0':'walk_'+player.facing+pose;
   shadow(x,y,w*.25,Math.max(1,w*.065),.28);
   drawSprite(player.character+'_'+frame,x-w/2,y-h*352/384,w,h);
+}
+function drawWorkPose(character, animation, frame, worldX, worldY, flip=false) {
+  const [x,y]=project(worldX,worldY),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
+  const [sx,sy,sw,sh]=INCIDENT_SPRITES[character+'_'+animation+frame];
+  shadow(x,y,w*.25,Math.max(1,w*.065),.28);
+  ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);
+  ctx.drawImage(images.incident,sx,sy,sw,sh,Math.round(-w/2),Math.round(-h*352/384),Math.round(w),Math.round(h));
+  ctx.restore();
+}
+function drawHelper() {
+  const npc=toiletIncident.npc;
+  const flip=npc.animation==='cart_pull'&&(npc.dx*rotationCos-npc.dy*rotationSin)<0;
+  drawWorkPose('raven',npc.animation,npc.frame,npc.x,npc.y,flip);
+  if(toiletIncident.phase==='working'){
+    const [x,y]=project(npc.x,npc.y);
+    ctx.fillStyle='#14273c';ctx.fillRect(x-13,y+4,26,4);
+    ctx.fillStyle='#a9e8b9';ctx.fillRect(x-12,y+5,24*Math.min(1,toiletIncident.elapsed/TOILET_TASK.workDuration),2);
+  }
+}
+function drawIncidentMarker() {
+  if(toiletIncident.phase==='inactive')return;
+  const [x,y]=project(1437,1493,48);
+  if(x<12||x>scene.width-12||y<12||y>scene.height-12)return;
+  ctx.save();ctx.fillStyle=toiletIncident.phase==='complete'?'#a9e8b9':'#ffe2a0';
+  ctx.strokeStyle='#263952';ctx.lineWidth=2;ctx.fillRect(x-12,y-9,24,18);ctx.strokeRect(x-12,y-9,24,18);
+  ctx.fillStyle='#14273c';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+  ctx.fillText(toiletIncident.phase==='complete'?'✓':'10',x,y+5);ctx.restore();
 }
 function drawArch(o) {
   const c=camera.scale,groundY=project(o.x,o.y)[1];
@@ -293,8 +375,9 @@ function draw() {
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
   drawRink();
-  const front=[...scenery,player].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
-  for(const o of front){if(o===player)drawPlayer();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
+  const front=[...scenery,player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
+  for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
+  drawIncidentMarker();
   if(motionOK){
     ctx.fillStyle='rgba(248,249,248,.68)';
     for(let i=0;i<27;i++) {
@@ -309,7 +392,7 @@ function tick(time){
     music.currentTime = loopStart + (music.currentTime - loopEnd) % (loopEnd - loopStart);
   }
   const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
-  if(!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateLocation();}
+  if(!document.hidden&&!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateIncident(dt);updateLocation();}
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
   camera.scale+=(targetScale-camera.scale)*ease;
@@ -324,11 +407,22 @@ function drawMap(){
   const offsets={1:[1,-13],2:[-17,-14],3:[-26,0],4:[-23,11],5:[-13,21],8:[13,10],9:[12,-8],15:[2,24]};
   for(const p of PLACES){
     const [x,y]=pos(p.x,p.y),[dx,dy]=offsets[p.id]||[0,0];
+    if(p.id===10&&toiletIncident.phase!=='inactive'){
+      m.strokeStyle=toiletIncident.phase==='complete'?'#a9e8b9':'#ffe2a0';m.lineWidth=3;
+      m.beginPath();m.arc(x,y,13,0,Math.PI*2);m.stroke();m.lineWidth=1;
+    }
     m.strokeStyle='#32465e';m.beginPath();m.moveTo(x,y);m.lineTo(x+dx,y+dy);m.stroke();
     m.fillStyle='#192e43';m.beginPath();m.arc(x+dx,y+dy,8,0,Math.PI*2);m.fill();
     m.fillStyle='#ffdb93';m.font='bold 10px sans-serif';m.textAlign='center';m.fillText(p.id,x+dx,y+dy+3.5);
   }
+  if(toiletIncident.npc){
+    const [rx,ry]=pos(toiletIncident.npc.x,toiletIncident.npc.y);
+    m.fillStyle='#6ce4df';m.strokeStyle='#14273c';m.lineWidth=2;m.beginPath();m.arc(rx,ry,5,0,Math.PI*2);m.fill();m.stroke();
+  }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
+  $('#map-task').hidden=toiletIncident.phase==='inactive';
+  $('#map-task').textContent='Gylltur hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrunum sunnan við kamarinn.'+(toiletIncident.npc?' Blágrænn punktur: Raven.':'');
+  $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
 }
 function openPanel(panel){clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}
 $('#begin').addEventListener('click', showPicker);
@@ -357,6 +451,18 @@ characterScreen.addEventListener('keydown', event => {
 });
 $('#open-map').addEventListener('click',()=>openPanel($('#map-dialog')));
 $('#open-settings').addEventListener('click',()=>openPanel($('#settings')));
+incidentAction.addEventListener('click',()=>{
+  if(!active||document.querySelector('dialog[open]'))return;
+  if(toiletIncident.phase==='complete'){
+    toiletIncident.reset(player.character);resetSpeech();renderIncidentUI();scene.focus();
+  } else if(toiletIncident.phase==='reported'&&toiletIncident.near(player))openPhone();
+  else if(toiletIncident.phase!=='calling')openPanel($('#map-dialog'));
+});
+$('#call-raven').addEventListener('click',()=>{
+  if(!active||!$('#phone-dialog').open||!toiletIncident.beginCall(player))return;
+  $('#phone-dialog').close();clearMovement();speech='';speechUntil=clock;
+  renderIncidentUI();scene.focus();
+});
 for(const dialog of document.querySelectorAll('dialog')){
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{clearMovement();if(active)scene.focus();});
@@ -389,6 +495,7 @@ window.addEventListener('keydown',e=>{
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat)return;
+  if(key==='e'){e.preventDefault();openPhone();}
   if(key==='t'){e.preventDefault();const d=dialogue[player.character];const lines=[...d.idle,...d.events];sayLine(lines[testIndex++%lines.length]);}
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });
