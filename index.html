@@ -2,31 +2,105 @@
 <html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska · Gönguprófun</title><style>
 :root{color-scheme:dark;--ink:#101e32;--night:#152940;--light:#f9f3e0;--gold:#efcf85;--line:#52677a;--body:"Trebuchet MS",system-ui,sans-serif;--display:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);font-family:var(--body);color:var(--light)}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;color:var(--light);background:var(--night);border:1px solid var(--line);border-radius:5px;padding:.63em .95em;font-weight:700}button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:3px solid #ffe8ac;outline-offset:3px}button:disabled{opacity:.65}button:active{transform:translateY(1px)}[hidden]{display:none!important}
-main{position:relative;width:100%;height:100svh;min-height:260px;overflow:hidden;background:#172840}#scene{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;outline:none}.eyebrow,.location span{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0}
+main{position:relative;width:100%;height:100svh;min-height:260px;overflow:hidden;background:#172840}#scene{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;outline:none}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0}
 dialog h2{font:normal 2rem/1.1 var(--display);margin:0}
-#hud{position:absolute;inset:0;pointer-events:none}#hud button,.camera,.pad{pointer-events:auto}.rail,.bottom-tools{position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:8px}.rail{top:max(12px,env(safe-area-inset-top));align-items:flex-start}.bottom-tools{bottom:max(12px,env(safe-area-inset-bottom));align-items:flex-end}.location,.camera,.keys{background:#122337ed;border:1px solid #688097;box-shadow:0 2px 8px #07172a36;border-radius:6px}.location{padding:.6em .88em;display:grid;gap:2px;min-width:118px}.location strong{font:600 1.12rem var(--display)}.actions{display:flex;gap:.45em}.keys{font-size:.78rem;color:#e6e9e9;padding:.6em .8em}.keys i{padding:0 .45em;color:var(--gold)}kbd{font:600 .75rem var(--body);opacity:.8}.pad{display:none;position:absolute;bottom:75px;right:13px;grid-template-columns:repeat(3,44px);grid-template-areas:". up ." "left down right";gap:3px;user-select:none;touch-action:none}.pad button{padding:0;min-height:43px;background:#162b40cc;touch-action:none;-webkit-user-select:none}.pad [data-dir=up]{grid-area:up}.pad [data-dir=left]{grid-area:left}.pad [data-dir=down]{grid-area:down}.pad [data-dir=right]{grid-area:right}
+#hud{position:absolute;inset:0;pointer-events:none}#hud button,.pad{pointer-events:auto}.rail,.bottom-tools{position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));display:flex;align-items:center;justify-content:space-between;gap:8px}.rail{top:max(12px,env(safe-area-inset-top));align-items:flex-start}.bottom-tools{bottom:max(12px,env(safe-area-inset-bottom));align-items:flex-end}.location,.keys{background:#122337ed;border:1px solid #688097;box-shadow:0 2px 8px #07172a36;border-radius:6px}.location{padding:.6em .88em;display:grid;gap:2px;min-width:118px}.location strong{font:600 1.12rem var(--display)}.actions{display:flex;gap:.45em}.keys{font-size:.78rem;color:#e6e9e9;padding:.6em .8em}kbd{font:600 .75rem var(--body);opacity:.8}.pad{display:none;position:absolute;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));grid-template-columns:repeat(3,44px);grid-template-areas:". up ." "left down right";gap:3px;user-select:none;touch-action:none}.pad button{padding:0;min-height:43px;background:#162b40cc;touch-action:none;-webkit-user-select:none}.pad [data-dir=up]{grid-area:up}.pad [data-dir=left]{grid-area:left}.pad [data-dir=down]{grid-area:down}.pad [data-dir=right]{grid-area:right}
 dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;color:var(--light);border:1px solid #75869a;border-radius:9px;padding:clamp(15px,3vw,28px);box-shadow:0 12px 50px #07111ab0}dialog::backdrop{background:#081528ab}dialog header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}dialog .eyebrow{font-size:.6em;margin:0 0 5px}.map-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}#mini{width:100%;height:auto;background:#7997ae;border-radius:3px}.map-layout ol{padding-left:1.8rem;margin:0;color:#e4e8e8;font-size:.83rem;line-height:1.48}.map-layout li::marker{color:var(--gold);font-weight:700}.map-key{display:flex;align-items:center;gap:8px;margin:.8rem 0 0;font-size:.85rem}.map-key b{background:#b92d32;border:2px solid white;width:12px;height:12px;border-radius:50%}#settings{width:min(430px,94vw)}#settings label{display:flex;justify-content:space-between}#zoom{width:100%;margin:16px 0;accent-color:var(--gold)}#settings p{line-height:1.5;color:#d0dce3}#settings>button{margin:4px 6px 4px 0}
-@media(pointer:coarse),(max-width:700px){.pad{display:grid}.keys{display:none}.rail{gap:5px}.actions button{font-size:.78rem}.actions kbd{display:none}.map-layout{grid-template-columns:1fr}.map-layout ol{columns:2;font-size:.8rem}.map-layout canvas{max-height:40svh;object-fit:contain}.bottom-tools{bottom:12px}}
-@media(max-height:420px){.pad{bottom:14px}}
+@media(pointer:coarse),(max-width:700px){.pad{display:grid}.keys{display:none}.rail{gap:5px}.actions button{font-size:.78rem}.actions kbd{display:none}.map-layout{grid-template-columns:1fr}.map-layout ol{columns:2;font-size:.8rem}.map-layout canvas{max-height:40svh;object-fit:contain}}
 
-.camera {
+.profile {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 6px 12px;
   align-items: center;
-  column-gap: .7rem;
-  width: min(250px, 100%);
-  padding: .65rem .8rem;
+  width: 258px;
+  padding: 8px 12px 8px 8px;
+  color: #fff0cf;
+  background: #102c30f7;
+  border: 1px solid #d2b57e;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px #183a3b, 0 2px 8px #07172a55;
 }
-.camera label { font: 600 1.05rem var(--display); }
-.camera output { color: var(--gold); text-align: right; font-variant-numeric: tabular-nums; }
-#camera-angle { grid-column: 1 / -1; width: 100%; height: 24px; margin: .2rem 0 0; accent-color: var(--gold); }
-.angle-limits { grid-column: 1 / -1; display: flex; justify-content: space-between; color: #d4dde6; font-size: .7rem; }
-#save-angle { justify-self: start; margin-top: .5rem; padding: .35rem .9rem; font-size: .85rem; }
-#angle-status { align-self: end; padding-bottom: .35rem; font-size: .75rem; text-align: right; color: #e2e9ee; }
-@media (max-width: 700px) and (orientation: portrait) {
-  .bottom-tools { top: 72px; bottom: auto; align-items: flex-start; }
-  .camera { width: min(220px, 100%); }
-  .pad { bottom: max(14px, env(safe-area-inset-bottom)); }
+.profile-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-self: stretch;
+  justify-items: center;
+  margin: 0;
+  padding: 3px 2px;
+  background: #17393c;
+  border: 1px solid #42615b;
+}
+#profile-art {
+  width: 100%;
+  height: 87px;
+  align-self: center;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#player-name { font: bold 1rem/1.1 var(--display); }
+.vitals { display: grid; gap: 5px; }
+.pace {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid #41605d;
+  padding-top: 5px;
+  font-size: .76rem;
+}
+.pace strong { color: #f3d592; font-variant-numeric: tabular-nums; }
+.vital {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 4px;
+  font: 600 .78rem/1.1 var(--body);
+}
+.vital > span { color: #dfebe6; font-size: .7rem; font-variant-numeric: tabular-nums; }
+.energy { --fill: #96d6a1; }
+.hunger { --fill: #efba73; }
+.thirst { --fill: #8dc9df; }
+.stress { --fill: #ed9c9c; }
+.vital label::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  vertical-align: .12em;
+  background: var(--fill);
+  content: "";
+}
+.vital meter {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 0;
+  background: #3c5559;
+}
+.vital meter::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: #3c5559; }
+.vital meter::-webkit-meter-optimum-value { background: var(--fill); }
+.vital meter::-moz-meter-bar { background: var(--fill); }
+
+@media (pointer: coarse), (max-width: 700px) {
+  .bottom-tools {
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+  .profile {
+    /* Reserve room for the three 44 px direction buttons and their gaps. */
+    width: min(234px, calc(100% - 150px));
+    grid-template-columns: clamp(38px, 10vw, 58px) minmax(0, 1fr);
+    gap: 6px;
+    padding: 6px;
+  }
+  #profile-art { height: 77px; }
+  #player-name { font-size: .8rem; }
+  .vitals { gap: 4px; }
+  .vital { font-size: .75rem; }
 }
 
 </style><style>
@@ -229,27 +303,46 @@ input:checked+.frame .marker:after{content:"";width:11px;height:6px;border:solid
 </section>
   </div>
   <div id="hud" hidden>
-    <header class="rail"><div class="location"><span id="player-name"></span><strong id="location-name">Ljósbogarnir</strong></div>
+    <header class="rail"><div class="location"><strong id="location-name">Ljósbogarnir</strong></div>
       <div class="actions"><button id="open-map" aria-haspopup="dialog" aria-keyshortcuts="M">Kort <kbd>M</kbd></button><button id="open-settings" aria-haspopup="dialog" aria-label="Stillingar og stýring">Stillingar</button></div>
     </header>
     <div class="bottom-tools">
-      <section class="camera" aria-labelledby="angle-label">
-        <label id="angle-label" for="camera-angle">Myndavélarhorn</label>
-        <output for="camera-angle" aria-live="off">40°</output>
-        <input type="range" id="camera-angle" min="20" max="90" step="1" value="40">
-        <div class="angle-limits" aria-hidden="true"><span>Skáhallt</span><span>Beint ofan frá</span></div>
-        <button id="save-angle" aria-label="Vista myndavélarhorn">Vista</button><span id="angle-status" role="status"></span>
+      <section class="profile" aria-label="Staða persónu">
+        <figure class="profile-figure">
+          <img id="profile-art" alt="" width="270" height="480">
+          <figcaption id="player-name"></figcaption>
+        </figure>
+        <div class="vitals">
+          <div class="vital energy">
+            <label for="energy">Orka</label><span id="energy-readout" aria-hidden="true"></span>
+            <meter id="energy" min="0" max="100" value="100"></meter>
+          </div>
+          <div class="vital hunger">
+            <label for="hunger">Hungur</label><span aria-hidden="true">0%</span>
+            <meter id="hunger" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+          <div class="vital thirst">
+            <label for="thirst">Þorsti</label><span aria-hidden="true">0%</span>
+            <meter id="thirst" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+          <div class="vital stress">
+            <label for="stress">Stress</label><span aria-hidden="true">0%</span>
+            <meter id="stress" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+        </div>
+        <div class="pace"><span>Gönguhraði</span><strong id="speed-readout"></strong></div>
       </section>
-      <div class="keys">Örvar eða WASD til að ganga <i>·</i> <kbd>V</kbd> skipta um sýn</div></div>
+      <div class="keys">Örvar eða WASD til að ganga</div>
+    </div>
     <div class="pad" role="group" aria-label="Göngustýring"><button data-dir="up" aria-label="Ganga upp">▲</button><button data-dir="left" aria-label="Ganga til vinstri">◀</button><button data-dir="down" aria-label="Ganga niður">▼</button><button data-dir="right" aria-label="Ganga til hægri">▶</button></div>
   </div>
   <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með staðsetningu persónunnar og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> <span id="map-marker"></span></p></dialog>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">
-    <p>Snúningur kortsins er fastur í <b id="map-rotation"></b>.</p>
     <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
     <p id="music-status" role="status" hidden></p>
-    <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á V til að skipta milli 38° og 67° og M til að sjá kortið.</p>
+    <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á M til að sjá kortið.</p>
+    <p>Orka minnkar á göngu og eykst þegar þú stendur kyrr. Þegar minna en helmingur orkunnar er eftir hægist smám saman á göngunni.</p>
     <button id="restart">Byrja aftur við ljósbogana</button><button id="quit">Aftur í persónuval</button>
   </dialog>
 </main>
@@ -363,61 +456,27 @@ const SPRITES = {
 </script><script>
 'use strict';
 
-const angleInput = document.querySelector('#camera-angle');
-const angleOutput = document.querySelector('output[for="camera-angle"]');
-const angleStatus = document.querySelector('#angle-status');
 const mapRotationDegrees = 170;
 const rotationRadians = mapRotationDegrees * Math.PI / 180;
 const rotationCos = Math.cos(rotationRadians), rotationSin = Math.sin(rotationRadians);
-document.querySelector('#map-rotation').textContent = mapRotationDegrees + '°';
-// Saved tilts belong to the map orientation in which they were selected.
-const angleStorageKey = 'adventugardurinn-i-haska.walk-camera.rotation-' + mapRotationDegrees;
-const angleProjection = {};
-
-function readCameraAngle() {
-  try {
-    const angle = JSON.parse(localStorage.getItem(angleStorageKey))?.tilt;
-    if (Number.isInteger(angle) && angle >= Number(angleInput.min) && angle <= Number(angleInput.max)) return angle;
-  } catch {
-    // The game can also run with storage disabled.
-  }
-  return null;
-}
-
-let savedAngle = readCameraAngle();
-function setCameraAngle(degrees) {
-  angleInput.value = degrees;
-  const angle = angleInput.valueAsNumber;
-  angleOutput.value = angle + '°';
-  angleInput.setAttribute('aria-valuetext', angleOutput.value);
-  angleStatus.textContent = angle === savedAngle ? 'Vistað' : 'Óvistað';
-  angleProjection.pitch = Math.sin(angle * Math.PI / 180);
-  // Keep the original sprite proportions at the two reference angles, 38° and 67°.
-  angleProjection.elevation = 1 - (angle - 38) * .01;
-}
-angleInput.addEventListener('input', () => setCameraAngle(angleInput.valueAsNumber));
-angleInput.addEventListener('pointerup', () => document.querySelector('#scene').focus({preventScroll: true}));
-document.querySelector('#save-angle').addEventListener('click', () => {
-  const angle = angleInput.valueAsNumber;
-  try {
-    localStorage.setItem(angleStorageKey, JSON.stringify({tilt: angle}));
-    savedAngle = angle;
-    angleStatus.textContent = 'Vistað';
-  } catch {
-    angleStatus.textContent = 'Vistun tókst ekki í þessum vafra.';
-  }
-});
-setCameraAngle(savedAngle ?? angleInput.defaultValue);
+const cameraTiltDegrees = 40;
+const groundPitch = Math.sin(cameraTiltDegrees * Math.PI / 180);
+// Preserve the sprite proportions chosen during the camera trials.
+const spriteElevation = 1 - (cameraTiltDegrees - 38) * .01;
 
 </script><script>
 'use strict';
 const $ = selector => document.querySelector(selector);
 const scene = $('#scene'), ctx = scene.getContext('2d', {alpha:false});
 const characters = {
-  gully: {name: 'Gully', speed: 67},
-  raven: {name: 'Raven', speed: 67 * 4 / 3}
+  gully: {name: 'Gully', pace: 3, maxEnergy: 60},
+  raven: {name: 'Raven', pace: 4, maxEnergy: 80}
 };
-const player = {...WORLD.spawn, character:'gully', facing:'up', moving:false, step:0};
+const speedPerPoint = 67 / 3; // Keep Gully's rested speed in map units per second.
+const walkingEnergyPerSecond = .5;
+const restingEnergyPerSecond = 1;
+const energyMeter = $('#energy'), energyReadout = $('#energy-readout'), paceReadout = $('#speed-readout');
+const player = {...WORLD.spawn, character:'gully', energy:characters.gully.maxEnergy, facing:'up', moving:false, step:0};
 const titleScreen = $('#title-screen');
 const characterScreen = $('#character-screen');
 const selection = $('#selection');
@@ -426,7 +485,7 @@ const pickerOptions = Array.from(selection.elements.character);
 const zoomInput = $('#zoom');
 const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
-const camera = {x:player.x, y:player.y, pitch:angleProjection.pitch, scale:targetScale, elevation:angleProjection.elevation};
+const camera = {x:player.x, y:player.y, pitch:groundPitch, scale:targetScale, elevation:spriteElevation};
 const keys = new Set(), touches = new Map(), prints = [];
 const scenery = [...PLACES.filter(place=>place.art), ...SCENERY, ...ARCHES];
 const blocked = PLACES.filter(place=>place.foot);
@@ -507,7 +566,28 @@ function canWalk(x,y) {
   return !blocked.some(p=>((x-p.x)/(p.foot[0]+1.4))**2+((y-p.y+1)/(p.foot[1]+1.4))**2<1);
 }
 function clearMovement(){keys.clear();touches.clear();player.moving=false;}
+function walkingPace() {
+  const {pace, maxEnergy} = characters[player.character];
+  const halfEnergy = maxEnergy / 2;
+  const fatigue = Math.max(0, (halfEnergy - player.energy) / halfEnergy);
+  return pace * (1 - .2 * fatigue);
+}
+function updateVitals() {
+  const {maxEnergy} = characters[player.character];
+  const energy = Math.round(player.energy);
+  if (energyMeter.max !== maxEnergy || energyMeter.value !== energy) {
+    energyMeter.max = maxEnergy;
+    energyMeter.value = energy;
+    energyMeter.setAttribute('aria-valuetext', energy + ' af ' + maxEnergy);
+    energyReadout.textContent = energy + '/' + maxEnergy;
+  }
+  const roundedPace = Math.round(walkingPace() * 10) / 10;
+  const pace = String(roundedPace).replace('.', ',') + '/5';
+  if (paceReadout.textContent !== pace) paceReadout.textContent = pace;
+}
 function resetPosition() {
+  player.energy = characters[player.character].maxEnergy;
+  updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
   camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();
 }
@@ -524,8 +604,9 @@ function showPicker() {
 function start(key) {
   if (active || !images.ground || !characters[key]) return;
   player.character = key;
-  const name = characters[key].name;
+  const {name} = characters[key];
   $('#player-name').textContent = name;
+  $('#profile-art').src = document.getElementById('art-' + name).src;
   $('#map-marker').textContent = name + ' er hér';
   $('#mini').setAttribute('aria-label', 'Kort með stöðu ' + name + ' og númerum staðanna');
   scene.setAttribute('aria-label', 'Göngusvæði ' + name + '. Notaðu örvar, WASD eða snertistýringuna.');
@@ -557,7 +638,7 @@ function updateMotion(dt) {
   const length=Math.hypot(dx,dy), beforeX=player.x,beforeY=player.y;
   if(length) {
     player.facing=dx!==0&&dy===0?(dx<0?'left':'right'):(dy<0?'up':'down');
-    const delta=dt*characters[player.character].speed/length;
+    const delta=dt*speedPerPoint*walkingPace()/length;
     const walkX=(dx*rotationCos+dy*rotationSin)*delta;
     const walkY=(-dx*rotationSin+dy*rotationCos)*delta;
     if(canWalk(player.x+walkX,player.y))player.x+=walkX;
@@ -565,6 +646,13 @@ function updateMotion(dt) {
   }
   const distance=Math.hypot(player.x-beforeX,player.y-beforeY);
   player.moving=distance>.001;player.step+=distance;printDistance+=distance;
+  const beforeEnergy = player.energy;
+  if (player.moving) {
+    player.energy = Math.max(0, player.energy - dt * walkingEnergyPerSecond);
+  } else if (!dirs.size) {
+    player.energy = Math.min(characters[player.character].maxEnergy, player.energy + dt * restingEnergyPerSecond);
+  }
+  if (player.energy !== beforeEnergy) updateVitals();
   if(printDistance>=6) {
     prints.push({x:player.x+(prints.length%2?1.1:-1.1),y:player.y,at:clock});
     if(prints.length>45) prints.shift();
@@ -621,7 +709,7 @@ function drawArch(o) {
   ctx.restore();
 }
 function drawRink() {
-  // Rink stays on the ground plane so its angle changes along with the camera.
+  // Project the lights above the rink on the same ground plane as the paths.
   const corners=RINK.map(p=>project(...p));
   if(Math.max(...corners.map(p=>p[0]))<0||Math.min(...corners.map(p=>p[0]))>scene.width)return;
   for(let i=0;i<8;i++){
@@ -663,7 +751,7 @@ function tick(time){
   if(!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateLocation();}
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
-  camera.pitch+=(angleProjection.pitch-camera.pitch)*ease;camera.scale+=(targetScale-camera.scale)*ease;camera.elevation+=(angleProjection.elevation-camera.elevation)*ease;
+  camera.scale+=(targetScale-camera.scale)*ease;
   draw();animationId=requestAnimationFrame(tick);
 }
 function drawMap(){
@@ -738,10 +826,8 @@ window.addEventListener('keydown',e=>{
   if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=normalize(e.key),panel=document.querySelector('dialog[open]');
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
-  if(e.target === angleInput && key.startsWith('Arrow'))return;
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat)return;
-  if(key==='v')setCameraAngle(angleInput.valueAsNumber===38?67:38);
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
