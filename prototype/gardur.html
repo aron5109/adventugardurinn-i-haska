@@ -2,6 +2,7 @@
 <html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska · Gönguprófun</title><link rel="stylesheet" href="park/gardur.css"></head>
 <body>
 <main id="play">
+  <audio id="walk-music" src="../assets/audio/music/icelandic-christmas-park.mp3" preload="none"></audio>
   <canvas id="scene" tabindex="-1" aria-label="Göngusvæði Gully. Notaðu örvar, WASD eða snertistýringuna.">Vafrinn þarf stuðning við Canvas til að sýna leikinn.</canvas>
   <section id="welcome" aria-labelledby="game-name">
     <img id="backdrop" src="../assets/park/walk/inngangur.webp" alt="">
@@ -24,6 +25,8 @@
   <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með stöðu Gully og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> Gully er hér</p></dialog>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">100%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="100">
+    <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
+    <p id="music-status" role="status" hidden></p>
     <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á V til að skipta um sjónarhorn og M til að sjá kortið.</p>
     <button id="restart">Byrja aftur við ljósbogana</button><button id="quit">Aftur í persónuval</button>
   </dialog>

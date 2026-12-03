@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 2026-12-03 · Göngustef Gully
+
+- „Icelandic Christmas Park“ spilar þegar gangan hefst. Í prufunni endurtekur leikurinn kaflann frá 0:45,38 til 1:07,68. Hægt er að slökkva á tónlistinni í stillingum.
+- Upprunalegu hljóðskrárnar eru í `assets/audio/music/`. MP3-skráin fylgir sjálfstæðu gönguprófuninni.
+
 ## 2026-12-03 · Gönguprófun og vetrarkort
 
 - Gully gengur um allt leiksvæðið. Skipt er milli tveggja sjónarhorna í miðri göngu. Stýring er fyrir lyklaborð og snertiskjá.

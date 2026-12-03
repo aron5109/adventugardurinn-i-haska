@@ -15,7 +15,7 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
 | V | Skipta milli skáhallrar sýnar og sýnar hærra ofan frá á sama stað. |
 | M | Skoða kort með staðsetningu Gully og öllum 16 stöðunum. |
-| Stillingar | Breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
+| Stillingar | Kveikja eða slökkva á tónlist, breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
 
 [Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. Eldra [persónuvalið](prototype/personuval.html) sýnir báðar fígúrur og þar er hægt að hefja göngu með Gully. Tíu mínútna vaktin, Raven á göngu og atvikin eru á [verklistanum](ROADMAP.md).
 
@@ -23,6 +23,7 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 
 | Ég vil … | Opna |
 | --- | --- |
+| Hlusta á göngustef Gully, „Icelandic Christmas Park“ | [MP3](assets/audio/music/icelandic-christmas-park.mp3) · [WAV (XZ-þjappað)](assets/audio/music/icelandic-christmas-park.wav.xz) · [M4A](assets/audio/music/icelandic-christmas-park.m4a) |
 | Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
 | Sjá hvað gerist við svellið, skúrana, tréð og póstkassann | [Atvik og lausnir](docs/ATVIK.md) |

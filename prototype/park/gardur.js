@@ -11,6 +11,35 @@ const directions = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'r
 let animationId;
 let active=false, lastTime=0, printDistance=0, clock=0, zoom=1, locationText='';
 const images = {};
+const music = $('#walk-music');
+const musicEnabled = $('#music-enabled');
+const loopStart = 45.38, loopEnd = 67.68;
+let waitingForGesture = false;
+music.volume = .4;
+
+function syncMusic() {
+  waitingForGesture = false;
+  if (!active || document.hidden || !musicEnabled.checked) {
+    music.pause();
+    return;
+  }
+  music.play().catch(error => {
+    if (error.name === 'NotAllowedError') waitingForGesture = true;
+  });
+}
+function unlockMusic() {
+  if (waitingForGesture) syncMusic();
+}
+document.addEventListener('pointerup', unlockMusic);
+document.addEventListener('keydown', unlockMusic);
+musicEnabled.addEventListener('change', syncMusic);
+music.addEventListener('error', () => {
+  musicEnabled.checked = false;
+  musicEnabled.disabled = true;
+  const status = $('#music-status');
+  status.textContent = 'Ekki tókst að hlaða tónlistinni.';
+  status.hidden = false;
+});
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loadImage(url) {
   return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(url));im.src=url;});
@@ -51,6 +80,7 @@ function resetPosition() {
 function start() {
   if(!images.ground||active)return;
   active=true;$('#welcome').hidden=true;$('#hud').hidden=false;resetPosition();resize();scene.focus();lastTime=0;animationId=requestAnimationFrame(tick);
+  syncMusic();
 }
 function switchCamera(mode) {
   camera.mode=mode;
@@ -158,6 +188,9 @@ function draw() {
 }
 function tick(time){
   if(!active)return;
+  if (!music.paused && !music.seeking && music.currentTime >= loopEnd) {
+    music.currentTime = loopStart + (music.currentTime - loopEnd) % (loopEnd - loopStart);
+  }
   const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
   if(!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateLocation();}
   const ease=motionOK?1-Math.exp(-dt*15):1,target=modes[camera.mode];
@@ -192,7 +225,7 @@ for(const place of PLACES){const li=document.createElement('li');li.textContent=
 for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>switchCamera(b.dataset.camera));
 $('#zoom').addEventListener('input',e=>{zoom=Number(e.target.value)/100;$('#zoom-value').value=e.target.value+'%';});
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
-$('#quit').addEventListener('click',()=>{active=false;cancelAnimationFrame(animationId);clearMovement();$('#settings').close();$('#hud').hidden=true;$('#welcome').hidden=false;$('#start').focus();});
+$('#quit').addEventListener('click',()=>{active=false;syncMusic();music.currentTime=0;cancelAnimationFrame(animationId);clearMovement();$('#settings').close();$('#hud').hidden=true;$('#welcome').hidden=false;$('#start').focus();});
 for(const button of document.querySelectorAll('[data-dir]')){
   button.addEventListener('pointerdown',e=>{if(!active)return;e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,button.dataset.dir);});
   for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,e=>touches.delete(e.pointerId));
@@ -209,5 +242,5 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
 window.addEventListener('blur',clearMovement);
-document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;});
+document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;syncMusic();});
 loadArt();
