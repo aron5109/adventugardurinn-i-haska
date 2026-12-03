@@ -31,3 +31,7 @@ Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramm
 Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringunni eða myndavélinni. Staðir og árekstrasvæði eru í `prototype/park/world.js`. Í `prototype/park/gardur.js` geymir `modes` hallann, stærðina og hæð fígúra í hvoru sjónarhorni.
 
 Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.
+
+## Birta gönguprófun á GitHub Pages
+
+GitHub Pages birtir rót greinarinnar `gh-pages`. Við nýja útgáfu skaltu endurbyggja og prófa `demo/gonguprofun.html` á `main`, afrita hana sem `index.html` á `gh-pages` og ýta breytingunni á þá grein. Skráin `.nojekyll` fylgir svo GitHub þjóni leiknum sem kyrrstæðri vefsíðu. Framvinda birtist undir **Actions → pages build and deployment**.

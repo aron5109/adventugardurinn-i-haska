@@ -6,7 +6,9 @@ Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirr
 
 ## Hvað er hægt að prófa?
 
-Sæktu [gönguprófun Gully](demo/gonguprofun.html) með **Download raw file** á GitHub og opnaðu HTML-skrána í vafra. Myndir og stýring fylgja í sömu skrá. Veldu Gully til að byrja við ljósbogana. Þaðan getur þú gengið að öllum 16 stöðum garðsins á eigin hraða.
+**[Spila gönguprófun Gully í vafra](https://aron5109.github.io/adventugardurinn-i-haska/)**
+
+Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að öllum 16 stöðum garðsins á eigin hraða. Til að spila án nets skaltu [sækja HTML-skrána](demo/gonguprofun.html) með **Download raw file** á GitHub og opna hana í vafra.
 
 | Stýring | Aðgerð |
 | --- | --- |
