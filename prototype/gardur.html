@@ -46,27 +46,46 @@
 </section>
   </div>
   <div id="hud" hidden>
-    <header class="rail"><div class="location"><span id="player-name"></span><strong id="location-name">Ljósbogarnir</strong></div>
+    <header class="rail"><div class="location"><strong id="location-name">Ljósbogarnir</strong></div>
       <div class="actions"><button id="open-map" aria-haspopup="dialog" aria-keyshortcuts="M">Kort <kbd>M</kbd></button><button id="open-settings" aria-haspopup="dialog" aria-label="Stillingar og stýring">Stillingar</button></div>
     </header>
     <div class="bottom-tools">
-      <section class="camera" aria-labelledby="angle-label">
-        <label id="angle-label" for="camera-angle">Myndavélarhorn</label>
-        <output for="camera-angle" aria-live="off">40°</output>
-        <input type="range" id="camera-angle" min="20" max="90" step="1" value="40">
-        <div class="angle-limits" aria-hidden="true"><span>Skáhallt</span><span>Beint ofan frá</span></div>
-        <button id="save-angle" aria-label="Vista myndavélarhorn">Vista</button><span id="angle-status" role="status"></span>
+      <section class="profile" aria-label="Staða persónu">
+        <figure class="profile-figure">
+          <img id="profile-art" alt="" width="270" height="480">
+          <figcaption id="player-name"></figcaption>
+        </figure>
+        <div class="vitals">
+          <div class="vital energy">
+            <label for="energy">Orka</label><span id="energy-readout" aria-hidden="true"></span>
+            <meter id="energy" min="0" max="100" value="100"></meter>
+          </div>
+          <div class="vital hunger">
+            <label for="hunger">Hungur</label><span aria-hidden="true">0%</span>
+            <meter id="hunger" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+          <div class="vital thirst">
+            <label for="thirst">Þorsti</label><span aria-hidden="true">0%</span>
+            <meter id="thirst" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+          <div class="vital stress">
+            <label for="stress">Stress</label><span aria-hidden="true">0%</span>
+            <meter id="stress" min="0" max="100" value="0" aria-valuetext="0%"></meter>
+          </div>
+        </div>
+        <div class="pace"><span>Gönguhraði</span><strong id="speed-readout"></strong></div>
       </section>
-      <div class="keys">Örvar eða WASD til að ganga <i>·</i> <kbd>V</kbd> skipta um sýn</div></div>
+      <div class="keys">Örvar eða WASD til að ganga</div>
+    </div>
     <div class="pad" role="group" aria-label="Göngustýring"><button data-dir="up" aria-label="Ganga upp">▲</button><button data-dir="left" aria-label="Ganga til vinstri">◀</button><button data-dir="down" aria-label="Ganga niður">▼</button><button data-dir="right" aria-label="Ganga til hægri">▶</button></div>
   </div>
   <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með staðsetningu persónunnar og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> <span id="map-marker"></span></p></dialog>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">
-    <p>Snúningur kortsins er fastur í <b id="map-rotation"></b>.</p>
     <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
     <p id="music-status" role="status" hidden></p>
-    <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á V til að skipta milli 38° og 67° og M til að sjá kortið.</p>
+    <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á M til að sjá kortið.</p>
+    <p>Orka minnkar á göngu og eykst þegar þú stendur kyrr. Þegar minna en helmingur orkunnar er eftir hægist smám saman á göngunni.</p>
     <button id="restart">Byrja aftur við ljósbogana</button><button id="quit">Aftur í persónuval</button>
   </dialog>
 </main>

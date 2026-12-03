@@ -28,7 +28,7 @@ Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramm
 
 ## Uppfæra gönguprófunina
 
-Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringunni eða myndavélinni. Staðir og árekstrasvæði eru í `prototype/park/world.js`. Í `prototype/park/camera.js` eru stillingar myndavélarinnar og vistun þeirra. Vörpun kortsins og göngustýringin eru í `prototype/park/gardur.js`.
+Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringunni eða myndavélinni. Staðir og árekstrasvæði eru í `prototype/park/world.js`. Í `prototype/park/camera.js` eru fastur snúningur og halli kortsins. Vörpun kortsins og göngustýringin eru í `prototype/park/gardur.js`.
 
 Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.
 

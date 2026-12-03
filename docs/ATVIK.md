@@ -45,7 +45,7 @@ Prófum símtal Gully við kamarinn fyrst. Þegar hún getur gengið frá verkin
 
 ## Þrjár uppákomur af vetrarkortinu
 
-Númer staða fylgja [kortinu](LEIKSVAEDI.md). Atvikin hér fyrir neðan eru fyrirhuguð verkefni í tíu mínútna vaktinni. Gönguprófunin snýst eingöngu um hreyfingu og sjónarhorn.
+Númer staða fylgja [kortinu](LEIKSVAEDI.md). Atvikin hér fyrir neðan eru fyrirhuguð verkefni í tíu mínútna vaktinni. Í gönguprófuninni er hægt að ganga um svæðið og reyna á úthald persónanna.
 
 | Staður og auðkenni | Hvað gerist? | Aðgerð og lok |
 | --- | --- | --- |

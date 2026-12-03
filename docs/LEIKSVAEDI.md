@@ -31,11 +31,9 @@ Hnitin eru miðjur númeranna á 1805 × 1836 px loftmyndinni, mæld frá efra v
 
 Sölufólkið er fjórar ólíkar aukapersónur. Vörurnar og röð sölufólksins eru hönnunartillaga. Gert er ráð fyrir að hreyfingar hvers sölumanns og lýsing hvers kofa geti síðar spilast óháð hvor annarri. Á kofablaðinu er sölumaðurinn teiknaður inn í lúguna.
 
-## Prófun á sjónarhorni
+## Sjónarhorn í gönguprófuninni
 
-Sleðinn **Myndavélarhorn** stillir hallann frá 20° (skáhallt) upp í 90° (beint ofan frá). Smelltu á **Vista** til að byrja með sama horn næst í þessum vafra. Þú getur haldið áfram að gera tilraunir og endurhlaðið síðuna til að sækja síðasta vistaða hornið.
-
-Veldu Gully eða Raven í [gönguprófuninni](../demo/gonguprofun.html). Gakktu fyrst undir bogana að trénu og svo frá torginu niður að svelli. Ýttu á V á hvorum stað til að bera saman sýnirnar með persónuna á sama bletti. Í skáhöllu sýninni sjást framhliðar kofanna betur. Sýn hærra ofan frá sýnir lengri kafla af gönguleiðinni. Hvort tveggja notar sama kort, gönguhraða og árekstramörk. Fígúrur og byggingar eru tvívíðar leikmyndir sem standa á kortinu.
+Kortið snýr um 170° og hallar um 40°. Aðdráttur er 150% í upphafi og má breyta honum í stillingum. Fígúrur og byggingar standa uppréttar á tvívíðu kortinu. Myndin hér fyrir neðan er úr fyrri samanburði tveggja sjónarhorna við torgið.
 
 ![Gully á sama bletti við torgið, fyrst í skáhallri sýn og síðan ofan frá.](../assets/screens/gongusjonarhorn.webp)
 

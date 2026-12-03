@@ -9,7 +9,8 @@
 | Til í dag | Hvernig það nýtist í næstu útgáfu |
 | --- | --- |
 | Spilarinn velur Gully eða Raven á eftir byrjunarskjánum. Bæði ganga frá ljósbogunum um garð með 16 merktum stöðum. Kortið sýnir staðsetningu persónunnar og stýringin virkar á lyklaborði og snertiskjá. | Notum sömu leiðir og árekstrasvæði. Látum Gully geta hringt frá göngustígnum við dyr kamarsins (10). |
-| Kortið byrjar með 170° snúningi, 40° halla og 150% aðdrætti. Hallinn er stillanlegur og **Vista** geymir hann í vafranum. | Prófum hvort gesturinn, dyrnar og kerran þekkist í þessari sýn á tölvu og síma. |
+| Kortið er með föstum 170° snúningi og 40° halla. Aðdráttur byrjar í 150%. | Prófum hvort gesturinn, dyrnar og kerran þekkist í þessari sýn á tölvu og síma. |
+| Persónuspjaldið sýnir orku, hungur, þorsta, stress og gönguhraða. Ganga eyðir orku og hvíld skilar henni aftur. | Tengja hungur og þorsta við pylsur og heitt kaffi fyrir Raven, sykurpúða og kakó fyrir Gully. [Matarpása á vaktinni, verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1). |
 | Gully á 48 fullgerða ramma. Gönguprófunin notar minna myndblað með göngu og kyrrstöðu. | Færum símarammana yfir í leikinn og notum við hringinguna. |
 | Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md) fyrir göngu, kerru, fötu og viðbrögð. Raven notar eigin gönguramma og gengur hraðar en Gully. | Tengjum kerru og fötu við vinnu Raven, bæði þegar Gully hringir og þegar spilarinn stýrir honum. |
 | Göngustefið „Icelandic Christmas Park“ er komið í prufuna. Sölukofar, börn og hreindýr sjást þegar í garðinum. | Gefum atvikum sjáanlegt upphaf og lok, líka þegar slökkt er á tónlist. Hreyfingar og viðbrögð þessara aukapersóna eru enn fram undan. |

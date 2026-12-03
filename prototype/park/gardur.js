@@ -2,10 +2,14 @@
 const $ = selector => document.querySelector(selector);
 const scene = $('#scene'), ctx = scene.getContext('2d', {alpha:false});
 const characters = {
-  gully: {name: 'Gully', speed: 67},
-  raven: {name: 'Raven', speed: 67 * 4 / 3}
+  gully: {name: 'Gully', pace: 3, maxEnergy: 60},
+  raven: {name: 'Raven', pace: 4, maxEnergy: 80}
 };
-const player = {...WORLD.spawn, character:'gully', facing:'up', moving:false, step:0};
+const speedPerPoint = 67 / 3; // Keep Gully's rested speed in map units per second.
+const walkingEnergyPerSecond = .5;
+const restingEnergyPerSecond = 1;
+const energyMeter = $('#energy'), energyReadout = $('#energy-readout'), paceReadout = $('#speed-readout');
+const player = {...WORLD.spawn, character:'gully', energy:characters.gully.maxEnergy, facing:'up', moving:false, step:0};
 const titleScreen = $('#title-screen');
 const characterScreen = $('#character-screen');
 const selection = $('#selection');
@@ -14,7 +18,7 @@ const pickerOptions = Array.from(selection.elements.character);
 const zoomInput = $('#zoom');
 const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
-const camera = {x:player.x, y:player.y, pitch:angleProjection.pitch, scale:targetScale, elevation:angleProjection.elevation};
+const camera = {x:player.x, y:player.y, pitch:groundPitch, scale:targetScale, elevation:spriteElevation};
 const keys = new Set(), touches = new Map(), prints = [];
 const scenery = [...PLACES.filter(place=>place.art), ...SCENERY, ...ARCHES];
 const blocked = PLACES.filter(place=>place.foot);
@@ -95,7 +99,28 @@ function canWalk(x,y) {
   return !blocked.some(p=>((x-p.x)/(p.foot[0]+1.4))**2+((y-p.y+1)/(p.foot[1]+1.4))**2<1);
 }
 function clearMovement(){keys.clear();touches.clear();player.moving=false;}
+function walkingPace() {
+  const {pace, maxEnergy} = characters[player.character];
+  const halfEnergy = maxEnergy / 2;
+  const fatigue = Math.max(0, (halfEnergy - player.energy) / halfEnergy);
+  return pace * (1 - .2 * fatigue);
+}
+function updateVitals() {
+  const {maxEnergy} = characters[player.character];
+  const energy = Math.round(player.energy);
+  if (energyMeter.max !== maxEnergy || energyMeter.value !== energy) {
+    energyMeter.max = maxEnergy;
+    energyMeter.value = energy;
+    energyMeter.setAttribute('aria-valuetext', energy + ' af ' + maxEnergy);
+    energyReadout.textContent = energy + '/' + maxEnergy;
+  }
+  const roundedPace = Math.round(walkingPace() * 10) / 10;
+  const pace = String(roundedPace).replace('.', ',') + '/5';
+  if (paceReadout.textContent !== pace) paceReadout.textContent = pace;
+}
 function resetPosition() {
+  player.energy = characters[player.character].maxEnergy;
+  updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
   camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();
 }
@@ -112,8 +137,9 @@ function showPicker() {
 function start(key) {
   if (active || !images.ground || !characters[key]) return;
   player.character = key;
-  const name = characters[key].name;
+  const {name} = characters[key];
   $('#player-name').textContent = name;
+  $('#profile-art').src = document.getElementById('art-' + name).src;
   $('#map-marker').textContent = name + ' er hér';
   $('#mini').setAttribute('aria-label', 'Kort með stöðu ' + name + ' og númerum staðanna');
   scene.setAttribute('aria-label', 'Göngusvæði ' + name + '. Notaðu örvar, WASD eða snertistýringuna.');
@@ -145,7 +171,7 @@ function updateMotion(dt) {
   const length=Math.hypot(dx,dy), beforeX=player.x,beforeY=player.y;
   if(length) {
     player.facing=dx!==0&&dy===0?(dx<0?'left':'right'):(dy<0?'up':'down');
-    const delta=dt*characters[player.character].speed/length;
+    const delta=dt*speedPerPoint*walkingPace()/length;
     const walkX=(dx*rotationCos+dy*rotationSin)*delta;
     const walkY=(-dx*rotationSin+dy*rotationCos)*delta;
     if(canWalk(player.x+walkX,player.y))player.x+=walkX;
@@ -153,6 +179,13 @@ function updateMotion(dt) {
   }
   const distance=Math.hypot(player.x-beforeX,player.y-beforeY);
   player.moving=distance>.001;player.step+=distance;printDistance+=distance;
+  const beforeEnergy = player.energy;
+  if (player.moving) {
+    player.energy = Math.max(0, player.energy - dt * walkingEnergyPerSecond);
+  } else if (!dirs.size) {
+    player.energy = Math.min(characters[player.character].maxEnergy, player.energy + dt * restingEnergyPerSecond);
+  }
+  if (player.energy !== beforeEnergy) updateVitals();
   if(printDistance>=6) {
     prints.push({x:player.x+(prints.length%2?1.1:-1.1),y:player.y,at:clock});
     if(prints.length>45) prints.shift();
@@ -209,7 +242,7 @@ function drawArch(o) {
   ctx.restore();
 }
 function drawRink() {
-  // Rink stays on the ground plane so its angle changes along with the camera.
+  // Project the lights above the rink on the same ground plane as the paths.
   const corners=RINK.map(p=>project(...p));
   if(Math.max(...corners.map(p=>p[0]))<0||Math.min(...corners.map(p=>p[0]))>scene.width)return;
   for(let i=0;i<8;i++){
@@ -251,7 +284,7 @@ function tick(time){
   if(!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateLocation();}
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
-  camera.pitch+=(angleProjection.pitch-camera.pitch)*ease;camera.scale+=(targetScale-camera.scale)*ease;camera.elevation+=(angleProjection.elevation-camera.elevation)*ease;
+  camera.scale+=(targetScale-camera.scale)*ease;
   draw();animationId=requestAnimationFrame(tick);
 }
 function drawMap(){
@@ -326,10 +359,8 @@ window.addEventListener('keydown',e=>{
   if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=normalize(e.key),panel=document.querySelector('dialog[open]');
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
-  if(e.target === angleInput && key.startsWith('Arrow'))return;
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat)return;
-  if(key==='v')setCameraAngle(angleInput.valueAsNumber===38?67:38);
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));

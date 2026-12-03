@@ -8,16 +8,15 @@ Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirr
 
 **[Spila gönguprófunina í vafra](https://aron5109.github.io/adventugardurinn-i-haska/)**
 
-Ýttu á **Hefja vakt** og veldu **Gully** eða **Raven**. Bæði byrja við ljósbogana og geta gengið að öllum 16 stöðum garðsins. Raven gengur þriðjungi hraðar en Gully. Til að spila án nets skaltu [sækja HTML-skrána](demo/gonguprofun.html) með **Download raw file** á GitHub og opna hana í vafra.
+Ýttu á **Hefja vakt** og veldu **Gully** eða **Raven**. Bæði byrja við ljósbogana og geta gengið að öllum 16 stöðum garðsins. Úthvíldur gengur Raven þriðjungi hraðar en Gully. Til að spila án nets skaltu [sækja HTML-skrána](demo/gonguprofun.html) með **Download raw file** á GitHub og opna hana í vafra.
 
 | Stýring | Aðgerð |
 | --- | --- |
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
-| Myndavélarhorn | Kortið byrjar með föstum 170° snúningi, 40° halla og 150% aðdrætti. Færðu sleðann til að fínstilla hallann á meðan þú spilar. |
-| Vista | Geyma valið myndavélarhorn fyrir næstu heimsókn í sama vafra á sama tæki. |
-| V | Skipta milli tveggja forstilltra halla, 38° og 67°. |
 | M | Skoða staðsetningu persónunnar og alla 16 staðina. |
 | Stillingar | Kveikja eða slökkva á tónlist, breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
+
+Neðst til vinstri sést sama fígúra og í persónuvalinu ásamt mælum fyrir orku, hungur, þorsta og stress. Gönguhraðinn undir mælunum lækkar þegar orkan fer undir helming. Stattu kyrr til að hvílast. Matarpásur eru á [verklistanum](https://github.com/aron5109/adventugardurinn-i-haska/issues/1).
 
 [Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. [Persónuvalið](prototype/personuval.html) opnar sömu prófun beint á valskjánum. Tíu mínútna vaktin og atvikin eru á [verklistanum](ROADMAP.md).
 

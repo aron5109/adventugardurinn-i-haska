@@ -1,5 +1,11 @@
 # Breytingaskrá
 
+## 2026-12-03 · Persónuspjald og þreyta á göngu
+
+- Neðst til vinstri birtast myndin úr persónuvalinu, orka af heildarorku, hungur, þorsti, stress og núverandi gönguhraði. Myndavélin notar fastan 40° halla.
+- Gully byrjar með 60 orkustig og Raven með 80. Ganga kostar orku, hvíld skilar henni aftur og undir hálfri orku minnkar hraðinn jafnt um allt að 20%.
+- Matarpásur beggja persóna eru skráðar í [verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1).
+
 ## 2026-12-03 · Frá byrjunarskjá í garðinn
 
 - „Hefja vakt“ á byrjunarskjánum opnar persónuvalið. Bæði Gully og Raven geta gengið frá ljósbogunum.
