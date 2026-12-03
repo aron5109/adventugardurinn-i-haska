@@ -4,6 +4,7 @@
 
 - Neðst til vinstri birtast myndin úr persónuvalinu, orka af heildarorku, hungur, þorsti, stress og núverandi gönguhraði. Myndavélin notar fastan 40° halla.
 - Gully byrjar með 60 orkustig og Raven með 80. Ganga kostar orku, hvíld skilar henni aftur og undir hálfri orku minnkar hraðinn jafnt um allt að 20%.
+- Í persónuvalinu sést að Gully elskar heitt kakó og sykurpúða og Raven elskar pylsur og kaffi.
 - Matarpásur beggja persóna eru skráðar í [verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1).
 
 ## 2026-12-03 · Frá byrjunarskjá í garðinn
