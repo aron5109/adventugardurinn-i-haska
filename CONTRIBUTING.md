@@ -4,16 +4,16 @@
 
 Opnaðu `prototype/personuval.html` úr staðbundnu afriti af allri geymslunni. Veldu Gully, staðfestu, farðu til baka og veldu Raven. Prófaðu líka örvatakka og Enter og athugaðu að báðar fígúrur sjáist frá toppi til táar á mjóum skjá.
 
-## Breyta ramma Gully
+## Breyta ramma Gully eða Raven
 
-1. Finndu hreyfinguna í [rammaskránni](docs/GULLY-SPRITES.md). Breyttu samsvarandi PNG í `assets/characters/gully/frames/`. Haltu 256 × 384 px myndfleti, gagnsæjum bakgrunni og festipunkti (128, 352).
-2. Ef stellingin breytist skaltu uppfæra rammalýsinguna í [animations.json](assets/characters/gully/animations.json). Fyrir nýja fjögurra ramma röð bætirðu við auðkenni, næsta raðnúmeri, skráarslóðum og lýsingum. Skráðu spilaröðina sem 01, 02, 03 og 04.
-3. Settu upp Pillow og endurbyggðu atlasinn og Markdown-skrána með skipununum hér að neðan. Skipta má um `python` og `python3` eftir því hvað Python heitir á tölvunni.
+1. Finndu hreyfinguna í rammaskrá [Gully](docs/GULLY-SPRITES.md) eða [Raven](docs/RAVEN-SPRITES.md). Breyttu samsvarandi PNG-skrá í `frames/` undir nafni persónunnar í `assets/characters/`. Haltu 256 × 384 px myndfleti, gagnsæjum bakgrunni og festipunkti (128, 352).
+2. Ef stellingin breytist skaltu uppfæra rammalýsinguna í `animations.json` í möppu sömu persónu. Fyrir nýja fjögurra ramma röð bætirðu við auðkenni, næsta raðnúmeri, skráarslóðum og lýsingum. Skráðu spilaröðina sem 01, 02, 03 og 04.
+3. Settu upp Pillow og endurbyggðu atlasinn og Markdown-skrána með skipununum hér að neðan. Dæmið sýnir Raven. Fyrir Gully seturðu `gully` á eftir `--character`.
 4. Berðu útlitið saman við persónublaðið og spilaðu hreyfinguna. Ef yfirlitsmyndin eða GIF-sýnishornið sýnir eldri stellingu skaltu uppfæra það með breytingunni.
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python tools/sprites.py --refresh
+python tools/sprites.py --character raven --refresh
 python tools/sprites.py
 ```
 

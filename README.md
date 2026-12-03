@@ -33,10 +33,12 @@ Gully fær ábendingu um útikamarinn við svellið. Hún hringir í Raven og ge
 | Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
 | Skoða 15 fyrirhugaðar uppákomur og lausnir | [Atvik og lausnir](docs/ATVIK.md) |
-| Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [Skrá yfir alla 48 ramma Gully](docs/GULLY-SPRITES.md) |
-| Sækja tölvulesnar upplýsingar um sömu ramma | [animations.json](assets/characters/gully/animations.json) |
+| Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [48 rammar Gully](docs/GULLY-SPRITES.md) · [48 rammar Raven](docs/RAVEN-SPRITES.md) |
+| Sækja tölvulesnar upplýsingar um sömu ramma | [Gully](assets/characters/gully/animations.json) · [Raven](assets/characters/raven/animations.json) |
 | Finna persónuval, fyrirmynd Raven, bakgrunna eða hluti sem vantar | [Myndefni og skráaskipan](docs/MYNDEFNI.md) |
 | Sjá hvað er næst eða hvað hefur breyst | [Verklisti](ROADMAP.md) · [Breytingaskrá](CHANGELOG.md) |
 | Bæta við ramma eða gera breytingu á leiknum | [Leiðbeiningar um breytingar](CONTRIBUTING.md) |
 
 ![Dæmi um göngu Gully, símtal og viðbrögð.](assets/characters/gully/preview.gif)
+
+![Raven gengur, dregur kerru, vinnur með fötuna og bregst við.](assets/characters/raven/preview.gif)

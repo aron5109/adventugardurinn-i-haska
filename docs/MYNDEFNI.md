@@ -22,11 +22,17 @@ Uppruni hvers ramma í atlasnum er `x = dálkur × 256`, `y = röð × 384`. Ra�
 
 | Stelling | Lýsing | Hvernig hún nýtist |
 | --- | --- | --- |
-| Kyrrstaða | Raven snýr fram með hendur við mjaðmir. Höfuðband, sólgleraugu og Hellfire Club-merkið þurfa að sjást. | Viðmiðun fyrir framtíðarhreyfingu í kyrrstöðu. |
+| Kyrrstaða | Raven snýr fram með hendur við mjaðmir. Höfuðband, sólgleraugu og Hellfire Club-merkið þurfa að sjást. | Viðmiðun fyrir stellingu, fatnað og hlutföll. |
 | Gönguskref | Hliðarsýn til hægri, fætur í sundur og handleggur sveiflast fram. | Viðmiðun fyrir lengd skrefs og líkamsstöðu. |
 | Með fötu | Raven snýr lítillega til hliðar og heldur á grárri fötu. | Sérstaða hans í persónuvalinu og fyrirmynd fyrir klósettatvikið. |
 
-Þessar þrjár stellingar eru fyrirmyndir. Enn þarf að útbúa og prófa raðir fyrir göngu í fjórar áttir, að sækja og draga kerru, lyfta fötu, hella, hugsa og fagna.
+[Rammasafn Raven](RAVEN-SPRITES.md) lýsir öllum 48 leikjarömmunum. Þeir hafa sömu stærð og festipunkt og rammar Gully. Kerran og fatan fylgja Raven í vinnuröðunum. Á kortinu þarf sérmynd af hvorum hlut á meðan hann stendur á jörðinni.
+
+| Skrá | Innihald |
+| --- | --- |
+| [frames](../assets/characters/raven/frames) | Fjórar gönguáttir, kerra, þrjár fötuhreyfingar, kyrrstaða, áhyggjur, umhugsun og fögnuður. Ein mappa á röð. |
+| [sheet.png](../assets/characters/raven/sheet.png) og [animations.json](../assets/characters/raven/animations.json) | 1024 × 4608 px myndblað og hnit, heiti, lýsing og spilaröð fyrir hvern ramma. |
+| [overview.png](../assets/characters/raven/overview.png) og [preview.gif](../assets/characters/raven/preview.gif) | Allir rammar merktir á einu blaði og stutt sýnishorn af hreyfingunum. |
 
 ## Allar myndir í viðmótinu
 
@@ -51,7 +57,7 @@ Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissun
 | --- | --- |
 | Skautagestur, starfsmaður skúrs og hópur gesta | Segja frá klósettinu, benda á ljósin og ganga í kringum tréð. |
 | Hundur, snúra og jólaskúr með kveiktum og slökktum ljósum | Atvikið við jólaskúrinn. |
-| Klósett, kerra og fata sem leikmunur | Raven getur sótt kerruna og tæmt klósettið. Fatan á kyrrmynd hans er þegar til. |
+| Klósett, kerra og fata sem leikmunur | Myndir á kortinu fyrir og eftir að Raven tekur munina. Kerra og fata sjást þegar í vinnurömmum hans. |
 | Hljóðnemi, hljóðborð og Gully að syngja | Jólalagið festist og gestir þurfa hjálp við að klára það. |
 | Póstkassi með loki, þrjú bréf, bekkur og tré | Viðvörun, vindhviða og leit að bréfunum. |
 | Aðgerðarhnappur og vinnustellingar | Leyfa persónunni að nota muni og leysa atvik á göngusvæðinu. |

@@ -1,4 +1,4 @@
-"""Check Gully's frame files, atlas and Markdown catalogue. Use --refresh after edits."""
+"""Check character frame files, atlases and Markdown catalogues. Use --refresh after edits."""
 import argparse
 import json
 from pathlib import Path
@@ -6,26 +6,28 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "assets/characters/gully"
-DOC = ROOT / "docs/GULLY-SPRITES.md"
+CHARACTERS = ("gully", "raven")
 
 
 def catalogue(manifest):
+    character = manifest["character"]
+    name = character.capitalize()
+    asset_dir = f"../assets/characters/{character}"
     width = manifest["frameSize"]["width"]
     height = manifest["frameSize"]["height"]
     pivot = manifest["pivot"]
     count = sum(len(action["frames"]) for action in manifest["animations"])
     lines = [
-        "# Gully · skrá yfir alla hreyfiramma",
+        f"# {name} · skrá yfir alla hreyfiramma",
         "",
         f"{count} gagnsæir PNG-rammar í {len(manifest['animations'])} röðum. Hver rammi er {width} × {height} px. "
         f"Festipunkturinn ({pivot['x']}, {pivot['y']}) er mældur frá efra vinstra horni.",
         "Vinstri og hægri í myndlýsingum miðast við skjáinn.",
         "",
-        "![Gully í öllum stellingum](../assets/characters/gully/overview.png)",
+        f"![{name} í öllum stellingum]({asset_dir}/overview.png)",
         "",
-        "Í [atlasnum](../assets/characters/gully/sheet.png) liggja rammarnir frá vinstri til hægri. "
-        "Raðir og dálkar í [hreyfiskránni](../assets/characters/gully/animations.json) byrja á núlli. "
+        f"Í [atlasnum]({asset_dir}/sheet.png) liggja rammarnir frá vinstri til hægri. "
+        f"Raðir og dálkar í [hreyfiskránni]({asset_dir}/animations.json) byrja á núlli. "
         "Skrárnar enda á 01–04 í spilunarröð.",
         "",
         "Spilunarmátinn er tillaga fyrir leikinn. Hraði hreyfinganna verður stilltur í spilaprófun.",
@@ -38,12 +40,16 @@ def catalogue(manifest):
                       "", "| PNG-skrá | Stelling eða breyting í þessum ramma |", "| --- | --- |"])
         for frame in action["frames"]:
             file = frame["file"]
-            lines.append(f"| [{Path(file).name}](../assets/characters/gully/{file}) | {frame['description']} |")
+            lines.append(f"| [{Path(file).name}]({asset_dir}/{file}) | {frame['description']} |")
     return "\n".join(lines) + "\n"
 
 
-def check(refresh):
-    data = json.loads((ART / "animations.json").read_text(encoding="utf-8"))
+def check(character, refresh):
+    art = ROOT / "assets/characters" / character
+    doc = ROOT / "docs" / f"{character.upper()}-SPRITES.md"
+    data = json.loads((art / "animations.json").read_text(encoding="utf-8"))
+    if data["character"] != character:
+        raise ValueError(f"Character mismatch in {art}")
     width, height = data["frameSize"]["width"], data["frameSize"]["height"]
     pivot = data["pivot"]
     if pivot["origin"] != "top-left" or not (0 <= pivot["x"] <= width and 0 <= pivot["y"] <= height):
@@ -59,34 +65,37 @@ def check(refresh):
             raise ValueError(f"Invalid atlas row for {key}")
         ids.add(key)
         for col, frame in enumerate(action["frames"]):
-            name = f"frames/{key}/gully_{key}_{col + 1:02d}.png"
+            name = f"frames/{key}/{character}_{key}_{col + 1:02d}.png"
             if frame["file"] != name or not frame["description"].strip():
                 raise ValueError(f"Invalid frame entry for {name}")
             files.add(name)
-            with Image.open(ART / name) as image:
+            with Image.open(art / name) as image:
                 if image.mode != "RGBA" or image.size != (width, height):
                     raise ValueError(f"Wrong mode or size: {name}")
                 alpha = image.getchannel("A")
                 if alpha.getextrema() != (0, 255):
                     raise ValueError(f"Invalid transparency: {name}")
                 atlas.paste(image, (col * width, row * height))
-    actual = {path.relative_to(ART).as_posix() for path in (ART / "frames").rglob("*.png")}
+    actual = {path.relative_to(art).as_posix() for path in (art / "frames").rglob("*.png")}
     if actual != files:
         raise ValueError(f"Frame inventory mismatch: {actual ^ files}")
-    sheet = ART / data["sheet"]
+    sheet = art / data["sheet"]
     markdown = catalogue(data)
     if refresh:
         atlas.save(sheet, optimize=True)
-        DOC.write_text(markdown, encoding="utf-8")
+        doc.write_text(markdown, encoding="utf-8")
     with Image.open(sheet) as saved:
         if saved.size != atlas.size or saved.mode != atlas.mode or saved.tobytes() != atlas.tobytes():
             raise ValueError("Atlas differs from the individual frames. Run with --refresh.")
-    if DOC.read_text(encoding="utf-8") != markdown:
+    if doc.read_text(encoding="utf-8") != markdown:
         raise ValueError("Catalogue differs from animations.json. Run with --refresh.")
-    print(f"{len(files)} frames, {len(actions)} animation rows, atlas and catalogue verified.")
+    print(f"{character.capitalize()}: {len(files)} frames, {len(actions)} animation rows, atlas and catalogue verified.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="Rebuild the atlas and catalogue")
-    check(parser.parse_args().refresh)
+    parser.add_argument("--character", choices=CHARACTERS, help="Select one character (default: both)")
+    args = parser.parse_args()
+    for character in ([args.character] if args.character else CHARACTERS):
+        check(character, args.refresh)

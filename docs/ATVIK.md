@@ -16,7 +16,7 @@ Staðanúmer vísa í [leiksvæðið](LEIKSVAEDI.md). Auðkennið við hvert atv
 - **Vísbending.** Skautagestur við svellið (6) segir frá útikamrinum (10). Aðgerðin birtist þegar spilarinn kemst að dyrunum.
 - **Raven.** Sækir kerruna í nágrenninu, kemur að klósettinu með fötuna og tæmir það.
 - **Gully.** Tekur upp símann og velur Raven, eina tengiliðinn. Hann kemur, sækir kerruna og sér um verkið. Gully getur snúið sér að öðru.
-- **Hreyfingar.** Spila `phone_draw`, síðan `phone_talk` og loks `phone_pocket`. Ferð Raven og vinnan við klósettið eru sér atburðir. Símtalið eitt lýkur ekki verkefninu.
+- **Hreyfingar.** Spila `phone_draw`, síðan `phone_talk` og loks `phone_pocket`. Þegar Raven kemur að kerrunni tekur við `cart_pull`. Við kamarinn sækir hann fötuna með `bucket_lift`, ber hana með `bucket_carry` og tæmir hana með `bucket_pour`. [Vinnurammar Raven](RAVEN-SPRITES.md) sýna hverja stellingu. Símtalið eitt lýkur ekki verkefninu.
 - **Prófun.** Klósettið verður aftur nothæft þegar Raven lýkur verkinu. Endurtekið símtal á meðan hann er á leiðinni á ekki að kalla fram annan Raven.
 
 ### Hundurinn og ljósin · `stall_power`

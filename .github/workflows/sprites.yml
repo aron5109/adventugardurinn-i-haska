@@ -3,14 +3,18 @@ on:
   push:
     paths:
       - 'assets/characters/gully/**'
+      - 'assets/characters/raven/**'
       - 'docs/GULLY-SPRITES.md'
+      - 'docs/RAVEN-SPRITES.md'
       - 'tools/sprites.py'
       - 'requirements-dev.txt'
       - '.github/workflows/sprites.yml'
   pull_request:
     paths:
       - 'assets/characters/gully/**'
+      - 'assets/characters/raven/**'
       - 'docs/GULLY-SPRITES.md'
+      - 'docs/RAVEN-SPRITES.md'
       - 'tools/sprites.py'
       - 'requirements-dev.txt'
       - '.github/workflows/sprites.yml'

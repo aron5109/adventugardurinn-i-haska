@@ -1,5 +1,11 @@
 # Breytingaskrá
 
+## 2026-12-03 · Leikjarammar Raven
+
+- Bætt við 48 gagnsæjum römmum fyrir göngu í fjórar áttir, kerru, fötu, kyrrstöðu og viðbrögð.
+- [Rammasafn Raven](docs/RAVEN-SPRITES.md) tengir hverja stellingu við sérmerkta PNG-skrá. Persónublað og hreyfisýnishorn fylgja.
+- Sjálfvirk yfirferð ber nú ramma beggja persóna saman við myndblöðin og lýsingarnar.
+
 ## 2026-12-03 · Áætlun fyrir fyrstu spilanlegu vaktina
 
 - Uppfærð leiklýsing og verklisti miðað við birtu gönguprófunina, 16 staði, sjónarhorn og tónlist.
