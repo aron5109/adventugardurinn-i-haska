@@ -1,0 +1,374 @@
+{
+  "title": "Raven — samræmd myndgæði",
+  "date": "2026-12-03",
+  "sourceCommit": "fbf6993618bfb3b3f8362600f051d3f566f58efa",
+  "publishedCommit": "ac9d1010d201fc88e84b6f932d7be4f003a4432c",
+  "publishedUrl": "https://aron5109.github.io/adventugardurinn-i-haska/",
+  "cause": "All 20 Gully walk/idle frames matched LANCZOS reduction; all 20 Raven walk/idle frames matched NEAREST. Incident frames also used NEAREST.",
+  "fix": "LANCZOS reduction from original 256x384 RGBA frames to 40x60 game slots; existing nearest-neighbor enlargement retained.",
+  "assetVerification": {
+    "baselineCommit": "6b8e59bfaea2e98383fd292bdf3d99f94375224f",
+    "sourceCommit": "fbf6993618bfb3b3f8362600f051d3f566f58efa",
+    "walkFrames": {
+      "gully": {
+        "beforeLanczos": 20,
+        "beforeNearest": 0,
+        "afterLanczos": 20,
+        "unchangedVisibleFrames": 20,
+        "frames": 20
+      },
+      "raven": {
+        "beforeLanczos": 0,
+        "beforeNearest": 20,
+        "afterLanczos": 20,
+        "unchangedVisibleFrames": 0,
+        "frames": 20
+      }
+    },
+    "sceneryRegionsUnchangedRGBA": 17,
+    "changedRGBAPixelsOutsideCharacterSlots": 0,
+    "dimensions": {
+      "walk": [
+        1024,
+        637
+      ],
+      "incident": [
+        160,
+        480
+      ]
+    },
+    "frameSize": [
+      40,
+      60
+    ],
+    "sourceFrameSize": [
+      256,
+      384
+    ],
+    "footAnchor": [
+      20,
+      55
+    ],
+    "assets": {
+      "assets/park/walk/sprites.webp": {
+        "beforeBytes": 493494,
+        "afterBytes": 526674,
+        "beforeSha256": "99fba2addd80d42f73af72bf7e04341fe66c872feeb8b90f7076492468a72ae2",
+        "afterSha256": "766f1ac0984fb963a181c8ec4fe64b13b66eb1731c14706c806b275929122968",
+        "gitBlob": "5cd0a3d3e631503897f3c106ff1396c417f66a04"
+      },
+      "assets/park/walk/incident.webp": {
+        "beforeBytes": 54644,
+        "afterBytes": 79628,
+        "beforeSha256": "789efa99cef2693a8ed4bd36b8b36361c71a863443d45d6315efe2eb36f75f60",
+        "afterSha256": "43d8049e90c1134da50082b16c0eb5720beda3b63e2de6cb8a47a374e906b026",
+        "gitBlob": "8852abf5ac447a354f2e06fa1cb94e0022744f79"
+      },
+      "demo/gonguprofun.html": {
+        "beforeBytes": 4823990,
+        "afterBytes": 4901542,
+        "beforeSha256": "394d98d7c8dfbcfc12917c263da327e82cbe354bfd6e8ed384f937915c109a80",
+        "afterSha256": "f771324ffe8f8dfe2b506e50ef6d960212bb74016e7623b492c80758ae7c65a0",
+        "gitBlob": "af4a47f16971666bc442c0a99a76a934b328d16a"
+      }
+    },
+    "sourceArtworkAndGameplayCodeChanged": false
+  },
+  "checks": {
+    "walkAtlas": "PASS — 40 frames",
+    "incidentAtlas": "PASS — 32 frames and coordinates",
+    "sourceSprites": "PASS — 96 original frames",
+    "bundle": "PASS — generated HTML matches source",
+    "repeatBuild": "PASS — byte-identical atlases on second build",
+    "diffWhitespace": "PASS"
+  },
+  "logicTests": {
+    "passed": 8,
+    "failed": 0,
+    "command": "node tools/check_incident_logic.cjs"
+  },
+  "browserTests": {
+    "prototype": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/prototype/gardur.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:16:19.144Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "178 keyboard-driven position samples; 996.0 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "bundle": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:16:19.366Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "178 keyboard-driven position samples; 993.8 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "published": {
+      "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:19:26.286Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "178 keyboard-driven position samples; 993.8 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "publication": {
+    "httpStatus": 200,
+    "bytes": 4901542,
+    "sha256": "f771324ffe8f8dfe2b506e50ef6d960212bb74016e7623b492c80758ae7c65a0",
+    "matchesTestedBundle": true,
+    "htmlBlob": "af4a47f16971666bc442c0a99a76a934b328d16a",
+    "nojekyllPreserved": true,
+    "sourceWorkflow": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136297628",
+    "sourceWorkflowConclusion": "success",
+    "pagesWorkflow": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136702465",
+    "pagesWorkflowConclusion": "success",
+    "browserTestEnvironment": {
+      "proxyUsed": true,
+      "ignoreHTTPSErrorsForEnvironmentProxy": true,
+      "responseSubstitutionUsed": false
+    }
+  },
+  "visualReview": {
+    "comparison": "raven-2026-12-03/comparison.png",
+    "reviewed": [
+      "Same-position in-game before/after render",
+      "All four frames for each Raven game animation",
+      "Gully idle and phone frames"
+    ],
+    "verdict": "Hair, face, shirt and leg shading are more coherent and consistent with Gully; identity retained; no visible clipping, rectangular background or conspicuous halo. Independent reviewer agreed.",
+    "scope": "Static visual review; animation and gameplay behavior are covered separately by browser checks.",
+    "publishedScreenshotsReviewed": [
+      "arrival-desktop",
+      "complete-small-mobile"
+    ]
+  },
+  "limitations": [
+    "Chromium 158.0.8127.0 on a computer; phone viewports and touch are emulated, not physical iOS/Android devices.",
+    "Safari and Firefox have not been tested.",
+    "Full speech tests were not rerun for this asset-only correction; previous results remain in 2026-12-03-toilet.json.",
+    "Tiny shirt lettering remains too small to read at the current game size."
+  ],
+  "testedAt": "2026-12-03T15:20:53+00:00",
+  "summary": {
+    "passed": 56,
+    "failed": 0,
+    "browserChecks": 48,
+    "logicChecks": 8,
+    "note": "Counts cover this graphics correction only; asset/build checks are listed separately."
+  }
+}

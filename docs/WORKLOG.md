@@ -56,3 +56,13 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Nýr endurgeranlegur göngumyndblaðssmiður með `--check`; báðir smiðir keyrðir tvisvar með nákvæmlega sömu útkomu. Allir 96 frumrammar standast samræmispróf. Byggingarathuganir tengdar GitHub Actions.
 - HTML endurbyggt og sjónrænn fyrir/eftir-samanburður úr leiknum vistaður. Upprunateikning, persónueinkenni, hnit, fótfesta og leikjarök haldast.
 - Vafraprófun og birting bíða við þessa vistun; engin ný birting eða vafraprófun merkt staðfest fyrirfram.
+
+## 3. desember 2026 — áfangi 7: Raven-myndlagfæring birt og staðfest
+
+- [Myndlagfæring og stöðuvistun](https://github.com/aron5109/adventugardurinn-i-haska/commit/fbf6993618bfb3b3f8362600f051d3f566f58efa) kláraðar áður en lengri vafraprófun hófst. GitHub-tengingin vistaði nákvæmlega sama skráartré og staðbundna commit-ið; bein git-push auðkenning var ekki tiltæk.
+- Frumgerð **16/16**, sjálfstæð HTML-skrá **16/16**, birt vefslóð **16/16** og atvikastýring **8/8**: samtals **56/56**, án bilana. Fyrrverandi 119 próf eru varðveitt sem fyrri niðurstöður og ekki talin ný próf í þessum áfanga.
+- Hver vafraprófun gekk að kamrinum með lyklaborði og prófaði símtal, Raven með kerru/fötu, að ganga frá, verklok, endurtekningu, persónuskipti, fjórar skjástærðir og sýndarsnertiskjá. Allir 28 síma-/kerru-/föturammar sáust í Canvas-köllum.
+- Fyrir/eftir-samanburður og fjórir rammar allra Raven-hreyfinga yfirfarnir. Óháð sjónræn yfirferð fann samfelldari skyggingu, varðveitt persónueinkenni og engin sýnileg klippimörk eða áberandi jaðarvandamál. Skjámyndir úr birtum leik skoðaðar.
+- [Pages-commit](https://github.com/aron5109/adventugardurinn-i-haska/commit/ac9d1010d201fc88e84b6f932d7be4f003a4432c) varðveitir `.nojekyll` og notar sama HTML-blob `af4a47f16971666bc442c0a99a76a934b328d16a`. [Bygging](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136297628) og [birting](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136702465) tókst.
+- Canonical HTTPS-slóð skilar HTTP 200 og sömu **4.901.542 bætum** og prófaða skráin, SHA-256 `f771324ffe8f8dfe2b506e50ef6d960212bb74016e7623b492c80758ae7c65a0`. Raunveruleg vefslóð prófuð gegnum netstaðgengil umhverfisins; engin svarskipti.
+- [Niðurstöður, myndmælingar og takmarkanir](qa/2026-12-03-raven.json) vistaðar. **Áfanganum lokið.** Raunverulegir símar, Safari og Firefox bíða; næsta fyrirhugaða leikjatvik er óhafið.
