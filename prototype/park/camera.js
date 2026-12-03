@@ -3,7 +3,12 @@
 const angleInput = document.querySelector('#camera-angle');
 const angleOutput = document.querySelector('output[for="camera-angle"]');
 const angleStatus = document.querySelector('#angle-status');
-const angleStorageKey = 'adventugardurinn-i-haska.walk-camera.v1';
+const mapRotationDegrees = 170;
+const rotationRadians = mapRotationDegrees * Math.PI / 180;
+const rotationCos = Math.cos(rotationRadians), rotationSin = Math.sin(rotationRadians);
+document.querySelector('#map-rotation').textContent = mapRotationDegrees + '°';
+// Saved tilts belong to the map orientation in which they were selected.
+const angleStorageKey = 'adventugardurinn-i-haska.walk-camera.rotation-' + mapRotationDegrees;
 const angleProjection = {};
 
 function readCameraAngle() {

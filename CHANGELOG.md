@@ -1,5 +1,9 @@
 # Breytingaskrá
 
+## 2026-12-03 · Sjónarhorn garðsins
+
+- Snúningur leiksvæðisins er fastur í 170°. Gangan hefst með 70° halla og 150% aðdrætti. Hægt er að vista annan halla fyrir þessa sýn.
+
 ## 2026-12-03 · Stillanlegt sjónarhorn
 
 - Einn sleði á leikskjánum stillir myndavélarhornið frá 20° upp í 90° á meðan Gully gengur. Aðdráttur er undir **Stillingar**.
