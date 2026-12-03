@@ -1,6 +1,6 @@
 # Aðventugarðurinn í háska
 
-Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirra tekur tíu mínútna vakt, fylgist með því sem fer úrskeiðis og heldur garðinum gangandi fram að jólum. Leikurinn er lítill 16 bita hermileikur fyrir Jólahornið.
+Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Fyrirhugaður leikur er lítill 16 bita hermileikur fyrir Jólahornið þar sem spilarinn heldur garðinum gangandi á tíu mínútna vakt. Núverandi útgáfa er gönguprófun með persónuvali, orkukerfi og talblöðrum.
 
 ![Ljósbogarnir við inngang Aðventugarðsins á byrjunarskjá leiksins.](assets/screens/start.png)
 

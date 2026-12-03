@@ -155,26 +155,42 @@ Röðin hér er sama röð og T-prófunin notar. Talan fyrir framan atvikasetnin
 
 ## Prófunarlisti
 
-### Staðfest 3. desember 2026
+### Lokastaðfesting 3. desember 2026
 
-Frumgerðin (`prototype/gardur.html`) og endurbyggða sjálfstæða útgáfan (`demo/gonguprofun.html`) stóðust hvor um sig **21 af 21 vafraprófunum** í Chromium 158. Prófað var með raunverulegum lyklaborðsatburðum og mælingum á teiknuðum Canvas-texta. Skjámyndir af tölvu-, lítilli síma- og láréttri sýn voru einnig skoðaðar.
+Allar þrjár útgáfurnar stóðust prófanir í **Chromium 158.0.8127.0**. Prófaður leikjakóði er [`9c3a176`](https://github.com/aron5109/adventugardurinn-i-haska/commit/9c3a176f3e8657c04e0ec445e27ff054baa1ef4f); birt útgáfa á `gh-pages` er [`2ab80e9`](https://github.com/aron5109/adventugardurinn-i-haska/commit/2ab80e965b160bda0533b17368d00f28a1be1d47). Þessi staðfesting kemur í stað fyrri stöðu þar sem vefprófunin var enn ólokin.
 
-- Allar 61 setningarnar rúmuðust innan talblöðru við 1280 × 720, 390 × 844, 320 × 568 og 844 × 390 skjástærðir.
-- Fyrsta sjálfvirka talblaðran birtist við um 3,02 sekúndur á leikklukkunni í báðum útgáfum, í prófun með raunverulegum biðtíma.
-- 200 sjálfvirkar setningar hjá hvorri persónu voru prófaðar með hraðaðri leikklukku. Allar komu úr almennu listunum, birtust í 3–5 sekúndur og skildu eftir 25–45 sekúndna hlé; engin var meðal síðustu fimm sjálfvirku setninga.
-- Ganga, 70% / 150% / 160% aðdráttur, hlé með kort og stillingar opin, T-endurtekningar, endurræsing og skipti á persónu stóðust prófanir. Engar ómeðhöndlaðar JavaScript-villur komu upp.
-- `python tools/bundle_walk.py --check` staðfesti samræmi frumkóða og sjálfstæðu skrárinnar. Eldri skrá var greind sem úrelt áður en hún var endurbyggð.
+| Útgáfa | Niðurstaða | Fyrsta sjálfvirka talblaðra |
+| --- | --- | --- |
+| `prototype/gardur.html` | **21/21 staðfest** | 3.120 ms rauntími; 3,02 sek. leikklukka. |
+| `demo/gonguprofun.html` | **21/21 staðfest** | 3.052 ms rauntími; 3,02 sek. leikklukka. |
+| [Raunveruleg GitHub Pages-vefslóð](https://aron5109.github.io/adventugardurinn-i-haska/) | **21/21 staðfest** | 3.054 ms rauntími; 3,02 sek. leikklukka. |
 
-Birting á GitHub Pages er staðfest sérstaklega eftir upphleðslu. Tölvuprófun með símahlutföllum staðfestir útlit við þessar stærðir; hún er ekki prófun á raunverulegu iOS- eða Android-tæki. Safari og Firefox hafa ekki verið prófaðir í þessari yfirferð.
+**Samtals 63/63 próf án bilana.** [Skráðar niðurstöður hvers prófs og takmarkanir](qa/2026-12-03-speech.json).
 
-| Nr. | Prófun | Hvað þarf að staðfesta? | Staða |
-| --- | --- | --- | --- |
-| 1 | Allar setningar Gully | T sýnir 20 setningar í réttri röð og byrjar svo aftur. | Staðfest í báðum staðbundnum útgáfum. |
-| 2 | Allar setningar Raven | T sýnir 41 setningu í réttri röð og byrjar svo aftur. | Staðfest í báðum staðbundnum útgáfum. |
-| 3 | Stærð og staðsetning | Blaðran og nafn persónu eru læsileg á tölvu og síma. | Staðfest við fjórar skjástærðir og með sjónrænni yfirferð. |
-| 4 | Lengri setningar | Orðaskipting heldur öllum texta innan talblöðrunnar. | Allar 61 setningarnar mældar við fjórar skjástærðir. |
-| 5 | Talblaðra á göngu | Blaðran fylgir persónunni án þess að stöðva gönguna. | Staðfest með göngu beggja persóna. |
-| 6 | Aðdráttur | Festipunktur fylgir persónu við 70%, 150% og 160% aðdrátt; texti helst læsilegur. | Staðfest fyrir báðar persónur. |
-| 7 | Húmor og orðalag | Gully og Raven hafa ólíka rödd og setningarnar passa við persónurnar. | Ritstjórnarlegt mat í spilaprófun. |
+- Allar 61 setningarnar rúmuðust innan talblöðrunnar við 1280 × 720, 390 × 844, 320 × 568 og 844 × 390 í hverri útgáfu. Prófið mælir raunverulegan teiknaðan Canvas-texta.
+- 200 sjálfvirkar setningar hjá hvorri persónu í hverri útgáfu voru prófaðar með hraðaðri leikklukku. Allar komu úr almennu listunum, birtust í 3–5 sekúndur og skildu eftir 25–45 sekúndna hlé; engin var meðal síðustu fimm sjálfvirku setninga.
+- Ganga, 70% / 150% / 160% aðdráttur, hlé með kort og stillingar opin, T-röð, vörn gegn því að halda T niðri, endurræsing og skipti á persónu stóðust. Engar ómeðhöndlaðar JavaScript-villur komu upp.
+- Skjámyndir úr staðbundnu útgáfunum og birtum leik voru skoðaðar. Í skoðuðum tölvu-, lítilli síma- og láréttri sýn var textinn læsilegur og heill, kantur og oddur talblöðru rétt teiknaður og engin skörun við stöðuspjald.
+- `python tools/bundle_walk.py --check` og JavaScript-setningafræði standast. [GitHub-prófun](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47124106243) staðfestir byggingarsamræmi og [birtingarvinnsla](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47124141956) heppnaðist.
 
-Tímasetningar, síðustu fimm setninga vörn, hlé við opna glugga og endurstillingar voru einnig staðfestar eins og lýst er hér að ofan. Tæknipróf staðfesta ekki hvort húmorinn hitti rétt; það er metið með því að lesa og prófa setningarnar í samhengi leiksins.
+### Staðfesting á birtingu
+
+Raunverulega vefslóðin svaraði **HTTP 200** og skilaði sömu **4.734.126 bætum** og prófaða `demo/gonguprofun.html`. Git-blob-auðkenni skrárinnar á `main` og `gh-pages` er `708fd036e95a8f5a1ea71b08434db9a94efbff44`; SHA-256 af skránni og HTTP-svarinu er `909ec4ab49a9cf066832be3e0c24d6fea210ce7c5646c6f263ec99b489be0b5e`.
+
+Vafraprófið opnaði sjálfa HTTPS-vefslóðina. Engin staðbundin HTML-skrá var sett í stað vefsvarsins. Í prófunarumhverfinu þurfti að nota uppsettan milliþjón (proxy) og samþykkja vottorð hans í einangruðu vafrasamhengi, ásamt 60 sekúndna hámarki á fyrstu síðuhleðslu. Sérstaka HTTPS-sóknin sem bar skrárnar saman notaði venjulega vottorðastaðfestingu kerfisins. Þetta eru stillingar prófunarumhverfisins; leikjakóðanum var ekki breytt. Nákvæmari framkvæmdarupplýsingar eru í [niðurstöðuskránni](qa/2026-12-03-speech.json).
+
+### Yfirlit fyrir spilaprófun
+
+| Nr. | Prófun | Niðurstaða |
+| --- | --- | --- |
+| 1 | Allar setningar Gully | 20 setningar í réttri T-röð og listi byrjar aftur; staðfest í öllum þremur útgáfum. |
+| 2 | Allar setningar Raven | 41 setning í réttri T-röð og listi byrjar aftur; staðfest í öllum þremur útgáfum. |
+| 3 | Stærð og staðsetning | Mæld við fjórar skjástærðir; dæmi einnig yfirfarin sjónrænt. |
+| 4 | Lengri setningar | Allar 61 setningarnar passa við fjórar skjástærðir í öllum útgáfum. |
+| 5 | Talblaðra á göngu | Fylgir göngu beggja persóna í öllum útgáfum. |
+| 6 | Aðdráttur | Festipunktur fylgir persónu við 70%, 150% og 160% í öllum útgáfum. |
+| 7 | Húmor og orðalag | **Bíður ritstjórnarlegs mats í spilaprófun.** Tæknipróf meta ekki hvort húmorinn hitti rétt. |
+
+### Mörk þessarar staðfestingar
+
+Símahlutföllin voru prófuð í Chromium á tölvu, ekki á raunverulegu iOS- eða Android-tæki. Safari og Firefox eru óprófuð. Lengri sjálfvirkar setningarunur nota hraðaðan leiktíma; fyrsta sjálfvirka setningin er prófuð í rauntíma. Atvikasetningar eru enn eingöngu í T-prófun og ekki tengdar raunverulegum leikjatvikum.

@@ -1,5 +1,11 @@
 # Breytingaskrá
 
+## 2026-12-03 · Staðfest birting og afhending milli spjalla
+
+- Talblöðrur staðfestar með 21/21 vafraprófum í hverri af þremur útgáfum: frumgerð, sjálfstæðri HTML-skrá og raunverulegri GitHub Pages-vefslóð. Birt HTML er nákvæmlega sama skrá og prófuð var.
+- [Staða og næsta skref](docs/STATUS.md), [stutt framvinduskrá](docs/WORKLOG.md) og `AGENTS.md` tryggja að næsta spjall hafi skýran upphafspunkt.
+- [Niðurstöður prófa](docs/qa/2026-12-03-speech.json) og talblöðruskjal greina á milli staðfestrar virkni, ritstjórnarlegs mats og óinnleiddra atvikatenginga.
+
 ## 2026-12-03 · Talblöðrur og samræmd gönguprófun
 
 - Talblöðrur og persónubundnar setningar úr frumkóðanum fylgja nú einnig endurbyggðri sjálfstæðri HTML-prófun. Nafnalitir Gully og Raven eru ólíkir og talblöðrurnar fylgja göngu og aðdrætti.

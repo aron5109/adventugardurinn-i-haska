@@ -1,0 +1,382 @@
+{
+  "verified_at": "2026-12-03T14:24:54+00:00",
+  "source_commit": "9c3a176f3e8657c04e0ec445e27ff054baa1ef4f",
+  "deployment_commit": "2ab80e965b160bda0533b17368d00f28a1be1d47",
+  "browser": "Chromium 158.0.8127.0",
+  "test_script": "tools/check_speech.cjs",
+  "html_git_blob": "708fd036e95a8f5a1ea71b08434db9a94efbff44",
+  "content_parity": {
+    "checked_at": "2026-12-03T14:19:24.176711+00:00",
+    "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+    "status": 200,
+    "bytes": 4734126,
+    "published_sha256": "909ec4ab49a9cf066832be3e0c24d6fea210ce7c5646c6f263ec99b489be0b5e",
+    "local_sha256": "909ec4ab49a9cf066832be3e0c24d6fea210ce7c5646c6f263ec99b489be0b5e",
+    "identical": true
+  },
+  "total_passed": 63,
+  "total_failed": 0,
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      320,
+      568
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "runs": [
+    {
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "First automatic bubble appears after three seconds of actual play",
+          "status": "PASS",
+          "detail": "3120 ms wall time; game clock 3.02 s"
+        },
+        {
+          "name": "gully: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "20 lines + wrap checked"
+        },
+        {
+          "name": "gully: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "gully: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "41 lines + wrap checked"
+        },
+        {
+          "name": "raven: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "raven: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "Character name colors are different",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ],
+      "target": "prototype/gardur.html",
+      "completed_at": "2026-12-03T14:19:43+00:00"
+    },
+    {
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "First automatic bubble appears after three seconds of actual play",
+          "status": "PASS",
+          "detail": "3052 ms wall time; game clock 3.02 s"
+        },
+        {
+          "name": "gully: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "20 lines + wrap checked"
+        },
+        {
+          "name": "gully: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "gully: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "41 lines + wrap checked"
+        },
+        {
+          "name": "raven: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "raven: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "Character name colors are different",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ],
+      "target": "demo/gonguprofun.html",
+      "completed_at": "2026-12-03T14:19:44+00:00"
+    },
+    {
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "First automatic bubble appears after three seconds of actual play",
+          "status": "PASS",
+          "detail": "3054 ms wall time; game clock 3.02 s"
+        },
+        {
+          "name": "gully: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "20 lines + wrap checked"
+        },
+        {
+          "name": "gully: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "gully: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "41 lines + wrap checked"
+        },
+        {
+          "name": "raven: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "raven: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "Character name colors are different",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ],
+      "target": "https://aron5109.github.io/adventugardurinn-i-haska/",
+      "completed_at": "2026-12-03T14:23:05+00:00"
+    }
+  ],
+  "visual_review": {
+    "source": [
+      "gully-small-mobile",
+      "raven-desktop"
+    ],
+    "bundle": [
+      "gully-small-mobile",
+      "raven-landscape"
+    ],
+    "live": [
+      "gully-small-mobile",
+      "raven-landscape",
+      "raven-desktop"
+    ],
+    "observation": "Reviewed sampled screenshots: complete readable text, pixel border and attached tail; no clipping or HUD overlap in these samples."
+  },
+  "execution_notes": [
+    "Long random sequences use accelerated game time: 200 automatic lines per character per target. First automatic bubble is checked in real time.",
+    "Local runs use file URLs. Published run navigates directly to the real HTTPS URL; no response interception or local substitution.",
+    "The live run uses the environment-configured HTTPS proxy, an isolated browser context accepting the proxy certificate, and a 60-second navigation timeout. The independent HTTPS parity request uses normal system certificate validation. These runner settings do not change game code.",
+    "Initial live attempts without proxy, without the proxy certificate adjustment, and with the default 8-second navigation timeout could not navigate to the page. The completed live run reported 21 passes and zero failures."
+  ],
+  "limitations": [
+    "Desktop Chromium with simulated viewport sizes; no physical iOS or Android device test.",
+    "Safari and Firefox not tested.",
+    "Editorial suitability of humor remains a human review task.",
+    "Event dialogue is available through T but is not connected to gameplay events."
+  ]
+}
