@@ -1,7 +1,16 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const scene = $('#scene'), ctx = scene.getContext('2d', {alpha:false});
-const player = {...WORLD.spawn, facing:'up', moving:false, step:0};
+const characters = {
+  gully: {name: 'Gully', speed: 67},
+  raven: {name: 'Raven', speed: 67 * 4 / 3}
+};
+const player = {...WORLD.spawn, character:'gully', facing:'up', moving:false, step:0};
+const titleScreen = $('#title-screen');
+const characterScreen = $('#character-screen');
+const selection = $('#selection');
+const confirmChoice = $('#confirm');
+const pickerOptions = Array.from(selection.elements.character);
 const zoomInput = $('#zoom');
 const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
@@ -34,10 +43,20 @@ function unlockMusic() {
 }
 document.addEventListener('pointerup', unlockMusic);
 document.addEventListener('keydown', unlockMusic);
-musicEnabled.addEventListener('change', syncMusic);
+function updateMusicControl() {
+  $('#title-sound').setAttribute('aria-pressed', String(musicEnabled.checked));
+  $('#title-sound').disabled = musicEnabled.disabled;
+  syncMusic();
+}
+musicEnabled.addEventListener('change', updateMusicControl);
+$('#title-sound').addEventListener('click', () => {
+  musicEnabled.checked = !musicEnabled.checked;
+  updateMusicControl();
+});
 music.addEventListener('error', () => {
   musicEnabled.checked = false;
   musicEnabled.disabled = true;
+  updateMusicControl();
   const status = $('#music-status');
   status.textContent = 'Ekki tókst að hlaða tónlistinni.';
   status.hidden = false;
@@ -49,8 +68,9 @@ function loadImage(url) {
 async function loadArt() {
   try {
     [images.ground,images.sprites]=await Promise.all([loadImage('../assets/park/walk/grunnur.webp'),loadImage('../assets/park/walk/sprites.webp')]);
-    $('#start').disabled=false;$('#start').textContent='Velja Gully og byrja';
-    if(new URLSearchParams(location.search).get('gully')==='1') start();
+    confirmChoice.disabled = false;
+    $('#load-status').textContent = '';
+    if (legacyGully && !characterScreen.hidden) start('gully');
   } catch {
     $('#load-status').textContent='Leikmyndirnar hlóðust ekki. Opnaðu sjálfstæðu HTML-skrána eða sæktu alla leikjamöppuna.';
   }
@@ -79,9 +99,34 @@ function resetPosition() {
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
   camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();
 }
-function start() {
-  if(!images.ground||active)return;
-  active=true;$('#welcome').hidden=true;$('#hud').hidden=false;resetPosition();resize();scene.focus();lastTime=0;animationId=requestAnimationFrame(tick);
+function updateSelection() {
+  const key = selection.elements.character.value;
+  confirmChoice.textContent = 'Velja ' + characters[key].name;
+}
+function showPicker() {
+  titleScreen.hidden = true;
+  characterScreen.hidden = false;
+  updateSelection();
+  pickerOptions.find(option => option.checked).focus({preventScroll:true});
+}
+function start(key) {
+  if (active || !images.ground || !characters[key]) return;
+  player.character = key;
+  const name = characters[key].name;
+  $('#player-name').textContent = name;
+  $('#map-marker').textContent = name + ' er hér';
+  $('#mini').setAttribute('aria-label', 'Kort með stöðu ' + name + ' og númerum staðanna');
+  scene.setAttribute('aria-label', 'Göngusvæði ' + name + '. Notaðu örvar, WASD eða snertistýringuna.');
+  active = true;
+  titleScreen.hidden = true;
+  characterScreen.hidden = true;
+  scene.hidden = false;
+  $('#hud').hidden = false;
+  resetPosition();
+  resize();
+  scene.focus();
+  lastTime = 0;
+  animationId = requestAnimationFrame(tick);
   syncMusic();
 }
 function depth(dx,dy) {
@@ -100,7 +145,7 @@ function updateMotion(dt) {
   const length=Math.hypot(dx,dy), beforeX=player.x,beforeY=player.y;
   if(length) {
     player.facing=dx!==0&&dy===0?(dx<0?'left':'right'):(dy<0?'up':'down');
-    const delta=dt*67/length;
+    const delta=dt*characters[player.character].speed/length;
     const walkX=(dx*rotationCos+dy*rotationSin)*delta;
     const walkY=(-dx*rotationSin+dy*rotationCos)*delta;
     if(canWalk(player.x+walkX,player.y))player.x+=walkX;
@@ -136,12 +181,12 @@ function drawObject(o) {
   drawSprite(o.art,x-width/2,y-height,width,height);
   ctx.restore();
 }
-function drawGully() {
+function drawPlayer() {
   const [x,y]=project(player.x,player.y),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
   const pose=player.moving?Math.floor(player.step/3.2)%4:1;
   const frame=player.facing==='down'&&!player.moving?'idle0':'walk_'+player.facing+pose;
   shadow(x,y,w*.25,Math.max(1,w*.065),.28);
-  drawSprite(frame,x-w/2,y-h*352/384,w,h);
+  drawSprite(player.character+'_'+frame,x-w/2,y-h*352/384,w,h);
 }
 function drawArch(o) {
   const c=camera.scale,groundY=project(o.x,o.y)[1];
@@ -188,7 +233,7 @@ function draw() {
   }
   drawRink();
   const front=[...scenery,player].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
-  for(const o of front){if(o===player)drawGully();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
+  for(const o of front){if(o===player)drawPlayer();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
   if(motionOK){
     ctx.fillStyle='rgba(248,249,248,.68)';
     for(let i=0;i<27;i++) {
@@ -225,7 +270,30 @@ function drawMap(){
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
 }
 function openPanel(panel){clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}
-$('#start').addEventListener('click',start);
+$('#begin').addEventListener('click', showPicker);
+$('#back-to-title').addEventListener('click', () => {
+  characterScreen.hidden = true;
+  titleScreen.hidden = false;
+  $('#begin').focus();
+});
+selection.addEventListener('change', updateSelection);
+selection.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!confirmChoice.disabled) start(selection.elements.character.value);
+});
+characterScreen.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    const next = pickerOptions.find(option => !option.checked);
+    next.checked = true;
+    next.focus();
+    updateSelection();
+  } else if (event.key === 'Enter' && event.target.matches('input[type=radio]')) {
+    event.preventDefault();
+    if (!confirmChoice.disabled) selection.requestSubmit();
+  }
+});
 $('#open-map').addEventListener('click',()=>openPanel($('#map-dialog')));
 $('#open-settings').addEventListener('click',()=>openPanel($('#settings')));
 for(const dialog of document.querySelectorAll('dialog')){
@@ -238,7 +306,17 @@ zoomInput.addEventListener('input',()=>{
   $('#zoom-value').value=zoomInput.value+'%';
 });
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
-$('#quit').addEventListener('click',()=>{active=false;syncMusic();music.currentTime=0;cancelAnimationFrame(animationId);clearMovement();$('#settings').close();$('#hud').hidden=true;$('#welcome').hidden=false;$('#start').focus();});
+$('#quit').addEventListener('click', () => {
+  active = false;
+  cancelAnimationFrame(animationId);
+  clearMovement();
+  syncMusic();
+  music.currentTime = 0;
+  $('#settings').close();
+  $('#hud').hidden = true;
+  scene.hidden = true;
+  showPicker();
+});
 for(const button of document.querySelectorAll('[data-dir]')){
   button.addEventListener('pointerdown',e=>{if(!active)return;e.preventDefault();button.setPointerCapture(e.pointerId);touches.set(e.pointerId,button.dataset.dir);});
   for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,e=>touches.delete(e.pointerId));
@@ -257,4 +335,8 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
 window.addEventListener('blur',clearMovement);
 document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;syncMusic();});
+const params = new URLSearchParams(location.search);
+const legacyGully = params.get('gully') === '1';
+if (legacyGully || params.get('screen') === 'selection') showPicker();
+else $('#begin').focus({preventScroll:true});
 loadArt();

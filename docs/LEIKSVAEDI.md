@@ -35,7 +35,7 @@ Sölufólkið er fjórar ólíkar aukapersónur. Vörurnar og röð sölufólksi
 
 Sleðinn **Myndavélarhorn** stillir hallann frá 20° (skáhallt) upp í 90° (beint ofan frá). Smelltu á **Vista** til að byrja með sama horn næst í þessum vafra. Þú getur haldið áfram að gera tilraunir og endurhlaðið síðuna til að sækja síðasta vistaða hornið.
 
-Veldu Gully í [gönguprófuninni](../demo/gonguprofun.html). Gakktu fyrst undir bogana að trénu og svo frá torginu niður að svelli. Ýttu á V á hvorum stað til að bera saman sýnirnar með Gully á sama bletti. Í skáhöllu sýninni sjást framhliðar kofanna betur. Sýn hærra ofan frá sýnir lengri kafla af gönguleiðinni. Hvort tveggja notar sama kort, gönguhraða og árekstramörk. Fígúrur og byggingar eru tvívíðar leikmyndir sem standa á kortinu.
+Veldu Gully eða Raven í [gönguprófuninni](../demo/gonguprofun.html). Gakktu fyrst undir bogana að trénu og svo frá torginu niður að svelli. Ýttu á V á hvorum stað til að bera saman sýnirnar með persónuna á sama bletti. Í skáhöllu sýninni sjást framhliðar kofanna betur. Sýn hærra ofan frá sýnir lengri kafla af gönguleiðinni. Hvort tveggja notar sama kort, gönguhraða og árekstramörk. Fígúrur og byggingar eru tvívíðar leikmyndir sem standa á kortinu.
 
 ![Gully á sama bletti við torgið, fyrst í skáhallri sýn og síðan ofan frá.](../assets/screens/gongusjonarhorn.webp)
 

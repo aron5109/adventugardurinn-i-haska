@@ -1,21 +1,52 @@
 <!doctype html>
-<html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska · Gönguprófun</title><link rel="stylesheet" href="park/gardur.css"></head>
+<html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska · Gönguprófun</title><link rel="stylesheet" href="park/gardur.css"><link rel="stylesheet" href="menu.css"></head>
 <body>
 <main id="play">
   <audio id="walk-music" src="../assets/audio/music/icelandic-christmas-park.mp3" preload="none"></audio>
-  <canvas id="scene" tabindex="-1" aria-label="Göngusvæði Gully. Notaðu örvar, WASD eða snertistýringuna.">Vafrinn þarf stuðning við Canvas til að sýna leikinn.</canvas>
-  <section id="welcome" aria-labelledby="game-name">
-    <img id="backdrop" src="../assets/park/walk/inngangur.webp" alt="">
-    <div class="splash-content">
-      <p class="eyebrow">Gönguprófun · Reykjanesbær</p>
-      <h1 id="game-name">Aðventugarðurinn<br><em>í háska</em></h1>
-      <div class="selection"><img src="../assets/menu/gully.webp" alt="Gully í ólífugrænu úlpunni"><div><h2>Gully</h2><p>Gakktu um garðinn og finndu þitt sjónarhorn.</p>
-        <button id="start" class="gold" disabled>Hleð leiksvæðinu …</button></div></div>
-      <p id="load-status" role="status"></p>
+  <canvas id="scene" hidden tabindex="-1" aria-label="Göngusvæði. Notaðu örvar, WASD eða snertistýringuna.">Vafrinn þarf stuðning við Canvas til að sýna leikinn.</canvas>
+  <section id="title-screen" aria-labelledby="game-name">
+    <div class="title-art">
+      <h1 id="game-name">Aðventugarðurinn<br>í háska</h1>
+      <button id="begin" type="button"><span>Hefja vakt</span></button>
+      <button id="title-sound" type="button" aria-label="Tónlist" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+          <path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+          <path class="mute" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
     </div>
   </section>
+  <div id="character-screen" hidden>
+<section id="picker" aria-labelledby="heading">
+<header class="title-band"><img class="sprig" alt="" src="../assets/menu/sprig.webp"><h2 id="heading">Hver tekur vaktina?</h2><img class="sprig" alt="" src="../assets/menu/sprig.webp"></header>
+<form id="selection">
+<fieldset>
+<legend class="sr">Veldu Gully eða Raven</legend>
+<div class="cards">
+<div class="choice"><input class="sr" type="radio" id="Gully" name="character" value="gully" aria-labelledby="label-Gully" aria-describedby="abilities-Gully" checked><label class="frame" for="Gully"><span class="face"><span class="card-title"><span class="name" id="label-Gully">Gully</span><span class="marker" aria-hidden="true"></span></span>
+<span class="details"><img alt="" id="art-Gully" class="sprite" width="270" height="480" src="../assets/menu/gully.webp">
+<span class="stats">
+<span class="row"><span>Úthald</span><span class="num">3/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+<span class="row"><span>Viska</span><span class="num">5/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+<span class="row"><span>Gönguhraði</span><span class="num">3/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span></span></span>
+<span class="ability" id="abilities-Gully">Hringir í Raven og sinnir næsta atviki á meðan.</span></span></label></div>
+<div class="choice"><input class="sr" type="radio" id="Raven" name="character" value="raven" aria-labelledby="label-Raven" aria-describedby="abilities-Raven"><label class="frame" for="Raven"><span class="face"><span class="card-title"><span class="name" id="label-Raven">Raven</span><span class="marker" aria-hidden="true"></span></span>
+<span class="details"><img alt="" id="art-Raven" class="sprite" width="270" height="480" src="../assets/menu/raven.webp">
+<span class="stats">
+<span class="row"><span>Úthald</span><span class="num">4/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+<span class="row"><span>Viska</span><span class="num">3/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+<span class="row"><span>Gönguhraði</span><span class="num">4/5</span><span aria-hidden="true" class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span></span></span>
+<span class="ability" id="abilities-Raven">Sækir kerruna og sér sjálfur um að tæma klósettið.</span></span></label></div></div></fieldset>
+<div class="action"><button class="go" type="submit" id="confirm" disabled>Velja Gully</button>
+<p id="load-status" role="status">Hleð leiksvæðinu …</p>
+<p class="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> Velja persónu <span>·</span> <kbd>Enter</kbd> Staðfesta</p></div>
+</form>
+<button class="back" id="back-to-title">Til baka</button>
+</section>
+  </div>
   <div id="hud" hidden>
-    <header class="rail"><div class="location"><span>Gully</span><strong id="location-name">Ljósbogarnir</strong></div>
+    <header class="rail"><div class="location"><span id="player-name"></span><strong id="location-name">Ljósbogarnir</strong></div>
       <div class="actions"><button id="open-map" aria-haspopup="dialog" aria-keyshortcuts="M">Kort <kbd>M</kbd></button><button id="open-settings" aria-haspopup="dialog" aria-label="Stillingar og stýring">Stillingar</button></div>
     </header>
     <div class="bottom-tools">
@@ -29,7 +60,7 @@
       <div class="keys">Örvar eða WASD til að ganga <i>·</i> <kbd>V</kbd> skipta um sýn</div></div>
     <div class="pad" role="group" aria-label="Göngustýring"><button data-dir="up" aria-label="Ganga upp">▲</button><button data-dir="left" aria-label="Ganga til vinstri">◀</button><button data-dir="down" aria-label="Ganga niður">▼</button><button data-dir="right" aria-label="Ganga til hægri">▶</button></div>
   </div>
-  <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með stöðu Gully og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> Gully er hér</p></dialog>
+  <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með staðsetningu persónunnar og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> <span id="map-marker"></span></p></dialog>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">
     <p>Snúningur kortsins er fastur í <b id="map-rotation"></b>.</p>

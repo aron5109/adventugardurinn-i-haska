@@ -38,18 +38,18 @@ Uppruni hvers ramma í atlasnum er `x = dálkur × 256`, `y = röð × 384`. Ra�
 
 | Mynd | Stærð | Hvar hún birtist |
 | --- | --- | --- |
-| [start.png](../assets/screens/start.png) | 1672 × 941 | Heildarmynd byrjunarskjás með titli, „Hefja vakt“ og hljóðtákni. Texti og hnappur eru hlutar myndarinnar. |
+| [start.png](../assets/screens/start.png) | 1672 × 941 | Upprunalegi byrjunarskjárinn. Leikurinn birtir [vefútgáfu myndarinnar](../assets/park/walk/start.webp) með virkum hnöppum og notar [útskurð af ljósbogunum](../assets/park/walk/start-portrait.webp) á lóðréttum skjám. |
 | [selection.png](../assets/screens/selection.png) | 1440 × 810 | Skjáskot af virkri valmynd með Gully valda. Til samanburðar þegar útlitið breytist. |
-| [gully.webp](../assets/menu/gully.webp) | 270 × 480 | Gully með símann við eyrað, á litlum snjóbletti. Notuð á spjaldi Gully og eftir staðfestingu. |
-| [raven.webp](../assets/menu/raven.webp) | 270 × 480 | Raven með fötu á snjóbletti. Notuð á spjaldi Raven og eftir staðfestingu. |
-| [winter-path.webp](../assets/menu/winter-path.webp) | 1672 × 489 | Útskurður af göngustígnum undir ljósbogunum. Bakgrunnur persónuvalsins. |
+| [gully.webp](../assets/menu/gully.webp) | 270 × 480 | Gully með símann við eyrað, á litlum snjóbletti. Birtist á spjaldi Gully í persónuvalinu. |
+| [raven.webp](../assets/menu/raven.webp) | 270 × 480 | Raven með fötu á snjóbletti. Birtist á spjaldi Raven í persónuvalinu. |
+| [winter-path.webp](../assets/menu/winter-path.webp) | 1672 × 489 | Útskurður af göngustígnum undir ljósbogunum. Bakgrunnur úr fyrstu útgáfu persónuvalsins. |
 | [sprig.webp](../assets/menu/sprig.webp) | 103 × 57 | Kvistur við fyrirsögn persónuvalsins. Sama mynd er spegluð hægra megin. |
 
-Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissunum voru teknar úr því. Hakið á valinni persónu, reitirnir fyrir eiginleikana og hnappar eru teiknuð með CSS í [frumgerðinni](../prototype/personuval.html).
+Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissunum voru teknar úr því. Hakið á valinni persónu, reitirnir fyrir eiginleikana og hnappar eru teiknuð með CSS í [persónuvalinu](../prototype/gardur.html).
 
 ## Garðurinn
 
-[Vetrarkortið og staðaskráin](LEIKSVAEDI.md) tengja hverja af 12 skissunum við réttan stað. [Ljósmyndaskráin](../assets/park/references/README.md) sýnir hvaða fyrirmynd tilheyrir hverju númeri. Gönguprófunin notar [snjóþakinn grunn](../assets/park/walk/grunnur.webp), [samsett myndblað](../assets/park/walk/sprites.webp) og [rammahnit](../prototype/park/atlas.js). Fjórar gönguraðir Gully eru smækkaðar útgáfur af römmunum í persónusafninu.
+[Vetrarkortið og staðaskráin](LEIKSVAEDI.md) tengja hverja af 12 skissunum við réttan stað. [Ljósmyndaskráin](../assets/park/references/README.md) sýnir hvaða fyrirmynd tilheyrir hverju númeri. Gönguprófunin notar [snjóþakinn grunn](../assets/park/walk/grunnur.webp), [samsett myndblað](../assets/park/walk/sprites.webp) og [rammahnit](../prototype/park/atlas.js). Báðar persónur nota 40 × 60 px útgáfur af fjórum gönguröðum og kyrrstöðu úr sínum persónusöfnum.
 
 ## Myndefni sem bíður
 

@@ -2,16 +2,16 @@
 
 **Fyrsta spilanlega verkefnið í þessari tillögu er að bjarga útikamrinum við svellið.** Gully tekur við ábendingu, gengur að kamrinum og hringir í Raven. Hún getur farið á meðan hann sækir kerruna. Þegar hann hefur tæmt kamarinn sér spilarinn að verkinu er lokið, jafnvel þótt Gully sé komin aftur að kofunum.
 
-[Spila gönguprófun Gully](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
+[Spila gönguprófunina](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
 
 ## Það sem við byggjum á
 
 | Til í dag | Hvernig það nýtist í næstu útgáfu |
 | --- | --- |
-| Gully gengur frá ljósbogunum um garð með 16 merktum stöðum. Kortið sýnir staðsetningu hennar og stýringin virkar á lyklaborði og snertiskjá. | Notum sömu leiðir og árekstrasvæði. Látum Gully geta hringt frá göngustígnum við dyr kamarsins (10). |
+| Spilarinn velur Gully eða Raven á eftir byrjunarskjánum. Bæði ganga frá ljósbogunum um garð með 16 merktum stöðum. Kortið sýnir staðsetningu persónunnar og stýringin virkar á lyklaborði og snertiskjá. | Notum sömu leiðir og árekstrasvæði. Látum Gully geta hringt frá göngustígnum við dyr kamarsins (10). |
 | Kortið byrjar með 170° snúningi, 40° halla og 150% aðdrætti. Hallinn er stillanlegur og **Vista** geymir hann í vafranum. | Prófum hvort gesturinn, dyrnar og kerran þekkist í þessari sýn á tölvu og síma. |
 | Gully á 48 fullgerða ramma. Gönguprófunin notar minna myndblað með göngu og kyrrstöðu. | Færum símarammana yfir í leikinn og notum við hringinguna. |
-| Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md) fyrir göngu, kerru, fötu og viðbrögð. Í gönguprófuninni stjórnar spilarinn enn Gully. | Tengjum fyrst göngu Raven og vinnuna við kamarinn þegar Gully hringir. Sömu raðir nýtast síðar þegar spilarinn velur hann. |
+| Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md) fyrir göngu, kerru, fötu og viðbrögð. Raven notar eigin gönguramma og gengur hraðar en Gully. | Tengjum kerru og fötu við vinnu Raven, bæði þegar Gully hringir og þegar spilarinn stýrir honum. |
 | Göngustefið „Icelandic Christmas Park“ er komið í prufuna. Sölukofar, börn og hreindýr sjást þegar í garðinum. | Gefum atvikum sjáanlegt upphaf og lok, líka þegar slökkt er á tónlist. Hreyfingar og viðbrögð þessara aukapersóna eru enn fram undan. |
 
 ## Tillaga að þróunarröð
@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | 1. Eitt erindi með Gully | Skautagestur við svell (6), aðgerð við kamar (10), sími með einum tengilið og Raven með kerru og fötu. | Finna kamarinn, hringja, ganga í burtu og fá staðfestingu þegar verkinu lýkur. Tvö símtöl kalla ekki fram tvo Raven. |
 | 2. Tvö verk í einu | Hundurinn nálgast einn af fjórum jólakofum (2–5). Fyrsta tillaga er að nota kakókofann (3). | Á meðan Raven vinnur getur Gully gripið inn í hjá hundinum. Prófa bæði að koma snemma og að koma eftir að ljósin slokkna. Ljósin og kamarinn hafa hvort sína stöðu. |
-| 3. Raven tekur sömu vakt | Gera Raven spilanlegan úr persónuvalinu og tengja stýringu hans við göngu, kerru, fötu og aðgerð við kofa. | Spila sömu tvö atvikin sem Raven. Hann gengur hraðar en Gully og þarf sjálfur að ljúka verkinu við kamarinn. |
+| 3. Raven tekur sömu vakt | Tengja stýringu Raven við kerru, fötu og aðgerð við kofa. | Spila sömu tvö atvikin sem Raven. Hann gengur hraðar en Gully og þarf sjálfur að ljúka verkinu við kamarinn. |
 | 4. Heil tíu mínútna vakt | Klukkan fer af stað þegar spilarinn fær stjórn. Bæta við endurtekningum, uppgjöri og nýrri vakt. | Ljúka vakt með hvorri persónu, sjá hvað tókst og hefja nýja vakt með hreinum upphafsstöðum. Prófa sérstaklega verk sem er í gangi þegar klukkan nær núlli. |
 | 5. Fjölbreyttari vakt og Jólahornið | Bæta við jólalaginu sem festist og óskabréfunum sem fjúka. Prófa síðan valdar uppákomur úr hugmyndabankanum. Tengja fullprófaða vakt við Jólahornið. | Gully getur leyst tónlistarvandann með söng, Raven við hljóðborðið. Bæði geta bjargað bréfunum. Heila vakt má hefja úr Jólahorninu á tölvu og síma. |
 

@@ -2,7 +2,7 @@
 
 ## Prófa persónuvalið
 
-Opnaðu `prototype/personuval.html` úr staðbundnu afriti af allri geymslunni. Veldu Gully, staðfestu, farðu til baka og veldu Raven. Prófaðu líka örvatakka og Enter og athugaðu að báðar fígúrur sjáist frá toppi til táar á mjóum skjá.
+Opnaðu `prototype/gardur.html`, ýttu á **Hefja vakt** og veldu Gully. Gakktu frá ljósbogunum og opnaðu **Stillingar → Aftur í persónuval** til að prófa Raven. Bein slóð á `prototype/personuval.html` opnar valskjáinn. Prófaðu líka örvatakka og Enter og athugaðu að báðar fígúrur sjáist frá toppi til táar á mjóum skjá.
 
 ## Breyta ramma Gully eða Raven
 

@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 2026-12-03 · Frá byrjunarskjá í garðinn
+
+- „Hefja vakt“ á byrjunarskjánum opnar persónuvalið. Bæði Gully og Raven geta gengið frá ljósbogunum.
+- Raven notar eigin gönguramma í fjórar áttir og gengur þriðjungi hraðar en Gully. Kortið sýnir hvor persónan er á ferð. Í stillingum má fara aftur í persónuvalið.
+
 ## 2026-12-03 · Leikjarammar Raven
 
 - Bætt við 48 gagnsæjum römmum fyrir göngu í fjórar áttir, kerru, fötu, kyrrstöðu og viðbrögð.

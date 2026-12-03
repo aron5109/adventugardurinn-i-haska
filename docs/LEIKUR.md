@@ -4,13 +4,13 @@
 
 ## Það sem er spilanlegt núna
 
-Í [gönguprófuninni á GitHub Pages](https://aron5109.github.io/adventugardurinn-i-haska/) velurðu Gully og byrjar við ljósbogana. Þú getur gengið á milli 16 staða, opnað kortið með M, hlustað á göngustefið og vistað myndavélarhornið. Í [persónuvalinu](../prototype/personuval.html) má bera saman báðar fígúrur. Þar opnar val á Gully gönguprófunina, en val á Raven sýnir staðfestingarskjá.
+Í [gönguprófuninni á GitHub Pages](https://aron5109.github.io/adventugardurinn-i-haska/) ýtirðu á **Hefja vakt**, velur Gully eða Raven og byrjar við ljósbogana. Þú getur gengið á milli 16 staða, opnað kortið með M, hlustað á göngustefið og vistað myndavélarhornið. Í [persónuvalinu](../prototype/personuval.html) má bera saman báðar fígúrur. Til að prófa hina persónuna í sömu heimsókn velurðu **Stillingar → Aftur í persónuval**.
 
 ## Hvernig fyrsta vaktin á að spilast
 
 | Skref | Hvað gerir spilarinn? | Hvað á eftir að útfæra? |
 | --- | --- | --- |
-| Byrjar | Velur Gully eða Raven og tekur vaktina. | Sameina byrjunarskjá, val og inngöngu í garðinn fyrir báðar persónur. |
+| Byrjar | Velur Gully eða Raven og tekur vaktina. | Tengja upphaf tímasettrar vaktar við inngönguna í garðinn. |
 | Sér vandamál | Skautagestur segir frá kamrinum við svellið. Spilarinn finnur hann á kortinu og gengur þangað. | Bæta við gesti, vísbendingu og aðgerð við dyrnar. |
 | Bregst við | Gully hringir í Raven og getur haldið áfram. Ef spilarinn velur Raven sækir hann sjálfur kerruna og fötuna. | Tengja persónuhreyfingar við verkið og sýna þegar kamarinn er aftur nothæfur. |
 | Velur hvað liggur á | Hundur birtist við kofa á meðan enn er unnið við kamarinn. | Láta tvö atvik ganga samtímis og gefa skýr skilaboð um bæði. |
@@ -24,7 +24,7 @@ Fyrstu tvö erindin eru prófuð áður en vaktin er tímasett. Í fullri vakt b
 | --- | --- | --- | --- |
 | Úthald | 3/5 | 4/5 | Raven hefur meira úthald. Það á eftir að prófa hvernig það hefur áhrif á verkefnin. |
 | Viska | 5/5 | 3/5 | Gully áttar sig fyrr á hvað er að gerast. Tími þar til vísbending birtist er óákveðinn. |
-| Gönguhraði | 3/5 | 4/5 | Raven kemst hraðar á milli staða. Raunhraði ræðst af stærð leiksvæðisins. |
+| Gönguhraði | 3/5 | 4/5 | Í gönguprófuninni gengur Raven þriðjungi hraðar en Gully. |
 
 **Gully** er eldri og fljót að hugsa. Í símanum hennar er einn tengiliður, Raven. Þegar hún hefur hringt vegna klósettsins getur hún sinnt gestum eða farið að jólaskúrunum meðan Raven kemur á staðinn. Símtalið á þannig að gefa spilaranum tíma til annars.
 
@@ -61,4 +61,4 @@ Fyrsta tillaga að sigri var að ljósin loguðu og klósettið væri í lagi vi
 
 Notum 16 bita leikjafígúrurnar í fullri lengd. Fíngerð andlitstjáning fær stuðning frá líkamsstöðunni. Gully spennir til dæmis greipar þegar hún hefur áhyggjur og lyftir hnefa þegar vel tekst til. Tilkynningar um bilun eiga að sjást líka þegar slökkt er á hljóði.
 
-Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Í gönguprófuninni fylgir myndavélin Gully. Örvar, WASD og snertihnappar stýra göngu, V skiptir um sjónarhorn og M sýnir kortið. Aðgerðarhnappur fyrir verkefni og hljóðmerki fyrir atvik eru næsta viðbót við þessa stýringu.
+Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Í gönguprófuninni fylgir myndavélin þeirri persónu sem þú velur. Örvar, WASD og snertihnappar stýra göngu, V skiptir um sjónarhorn og M sýnir kortið. Aðgerðarhnappur fyrir verkefni og hljóðmerki fyrir atvik eru næsta viðbót við þessa stýringu.
