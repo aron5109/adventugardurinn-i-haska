@@ -10,6 +10,7 @@ on:
       - 'assets/audio/music/**'
       - 'demo/gonguprofun.html'
       - 'tools/bundle_walk.py'
+      - 'tools/check_incident_logic.cjs'
       - '.github/workflows/demo.yml'
   pull_request:
     paths:
@@ -19,6 +20,7 @@ on:
       - 'assets/audio/music/**'
       - 'demo/gonguprofun.html'
       - 'tools/bundle_walk.py'
+      - 'tools/check_incident_logic.cjs'
       - '.github/workflows/demo.yml'
 
 permissions:
@@ -39,3 +41,5 @@ jobs:
           done
       - name: Staðfesta að HTML-prófunin sé uppfærð
         run: python tools/bundle_walk.py --check
+      - name: Staðfesta erindið við útikamarinn
+        run: node tools/check_incident_logic.cjs

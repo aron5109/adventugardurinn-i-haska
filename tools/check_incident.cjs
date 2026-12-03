@@ -145,6 +145,20 @@ async function main() {
   try {
     const page = await browser.newPage({ viewport: viewports[0], ...contextOptions });
     await startGully(page);
+    const target = await page.evaluate(() => ({ ...TOILET_TASK.target }));
+    await page.evaluate(() => {
+      // Observe the real renderer, rather than reconstructing the pose clock.
+      window.__incidentDrawn = new Set();
+      const names = new Map(Object.entries(INCIDENT_SPRITES).map(([name, crop]) => [crop.join(','), name]));
+      const original = ctx.drawImage;
+      ctx.drawImage = function (image, ...args) {
+        if (image === images.incident && args.length === 8) {
+          const name = names.get(args.slice(0, 4).join(','));
+          if (name) window.__incidentDrawn.add(name);
+        }
+        return original.call(this, image, ...args);
+      };
+    });
 
     await check('Gully receives a silent, persistent objective and cannot call from the entrance', async () => {
       assert.ok(await page.locator('#incident-card').isVisible());
@@ -162,11 +176,11 @@ async function main() {
 
     const journeyPassed = await check('Actual keyboard journey reaches the toilet through walkable terrain', async () => {
       const before = await state(page);
-      // Approach on the south side; a straight line to the door clips the toilet.
-      let samples = await walkTo(page, { x: 1407, y: 1516 });
-      samples += await walkTo(page, { x: 1437, y: 1513 });
+      // Approach from the clear path beside the camera-facing toilet door.
+      let samples = await walkTo(page, { x: target.x - 40, y: target.y });
+      samples += await walkTo(page, target);
       const after = await state(page);
-      assert.ok(after.player.step - before.player.step > 950, 'Journey was not traversed on foot');
+      assert.ok(after.player.step - before.player.step > 900, 'Journey was not traversed on foot');
       assert.ok(after.player.energy < before.player.energy, 'Walking should consume energy');
       assert.match(await page.locator('#incident-action').innerText(), /Raven/);
       await screenshot(page, 'arrival-desktop');
@@ -174,7 +188,7 @@ async function main() {
     });
     if (!journeyPassed) {
       // Keep later checks diagnostic even if the independent journey failed.
-      await page.evaluate(() => { Object.assign(player, { x: 1437, y: 1513 }); renderIncidentUI(); });
+      await page.evaluate(() => { Object.assign(player, TOILET_TASK.target); renderIncidentUI(); });
     }
 
     await check('Phone has one contact and cancelling dispatches nobody', async () => {
@@ -231,13 +245,13 @@ async function main() {
       const before = await state(page);
       await page.keyboard.down('ArrowRight');
       try {
-        await page.waitForFunction(() => Math.hypot(player.x - 1437, player.y - 1513) > 170);
+        await page.waitForFunction(() => Math.hypot(player.x - TOILET_TASK.target.x, player.y - TOILET_TASK.target.y) > 170);
       } finally { await page.keyboard.up('ArrowRight'); }
       assert.ok((await state(page)).player.step > before.player.step + 150);
       await page.waitForFunction(() => toiletIncident.phase === 'working', undefined, { timeout: 18000 });
       assert.ok(await page.evaluate(() => toiletIncident.npc === window.__firstRaven));
       const working = await state(page);
-      assert.ok(working.npc && Math.hypot(working.npc.x - 1437, working.npc.y - 1513) < 50);
+      assert.ok(working.npc && Math.hypot(working.npc.x - target.x, working.npc.y - target.y) < 50);
       await frames(page, 16);
       assert.equal((await state(page)).phase, 'working', 'Call or arrival completed the job prematurely');
       await screenshot(page, 'working-away-desktop');
@@ -246,7 +260,7 @@ async function main() {
     await check('Work completes after arrival and remains visible away from the toilet', async () => {
       await page.waitForFunction(() => toiletIncident.phase === 'complete', undefined, { timeout: 12000 });
       const completed = await state(page);
-      assert.ok(Math.hypot(completed.player.x - 1437, completed.player.y - 1513) > 170);
+      assert.ok(Math.hypot(completed.player.x - target.x, completed.player.y - target.y) > 170);
       assert.ok(await page.locator('#incident-card').isVisible());
       assert.match(await page.locator('#incident-action').innerText(), /aftur|endur/i);
       const text = await page.locator('#incident-card').innerText();
@@ -256,12 +270,24 @@ async function main() {
       assert.equal(await page.locator('#incident-card').innerText(), text);
     });
 
+    await check('Phone, cart and bucket animations reach the actual Canvas renderer', async () => {
+      const drawn = await page.evaluate(() => [...window.__incidentDrawn]);
+      const animations = ['gully_phone_draw', 'gully_phone_talk', 'gully_phone_pocket',
+        'raven_cart_pull', 'raven_bucket_lift', 'raven_bucket_carry', 'raven_bucket_pour'];
+      for (const animation of animations) {
+        for (let frame = 0; frame < 4; frame++) {
+          assert.ok(drawn.includes(animation + frame), `Frame never drawn: ${animation}${frame}`);
+        }
+      }
+      return '28 phone/cart/bucket frames observed in real drawImage calls';
+    });
+
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       await frames(page, 3);
       await check(`Mission and controls fit ${viewport.width}×${viewport.height}`, async () => {
-        await assertLayout(page);
         await screenshot(page, `complete-${viewport.name}`);
+        await assertLayout(page);
       });
     }
 
@@ -271,7 +297,7 @@ async function main() {
       assert.equal((await state(page)).phase, 'reported');
       assert.equal((await state(page)).npc, null);
       // Setup for reset edge case only; the journey above used real keyboard input.
-      await page.evaluate(() => { Object.assign(player, { x: 1437, y: 1513 }); renderIncidentUI(); });
+      await page.evaluate(() => { Object.assign(player, TOILET_TASK.target); renderIncidentUI(); });
       await page.keyboard.press('e');
       await page.locator('#call-raven').click();
       await page.locator('#open-settings').click();
@@ -301,7 +327,7 @@ async function main() {
       const touch = await browser.newPage({ viewport: viewports[1], hasTouch: true, isMobile: true, ...contextOptions });
       try {
         await startGully(touch);
-        await touch.evaluate(() => { Object.assign(player, { x: 1437, y: 1513 }); renderIncidentUI(); });
+        await touch.evaluate(() => { Object.assign(player, TOILET_TASK.target); renderIncidentUI(); });
         await touch.locator('#incident-action').tap();
         assert.ok(await touch.locator('#phone-dialog').getAttribute('open') !== null);
         await assertLayout(touch);

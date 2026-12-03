@@ -277,7 +277,7 @@ function updateLocation() {
   let near=null,best=Infinity;
   for(const p of PLACES) {const distance=Math.hypot(player.x-p.x,player.y-p.y);if(distance<best){near=p;best=distance;}}
   const caption=best<84?near.name:'Stígar garðsins';
-  if(caption!==locationText){locationText=caption;$('#location-name').textContent=caption;}
+  if(caption!==locationText){locationText=caption;$('#location-name').textContent=caption;$('#location-name').title=caption;}
 }
 function drawSprite(name,x,y,w,h) {
   const [sx,sy,sw,sh]=SPRITES[name];ctx.drawImage(images.sprites,sx,sy,sw,sh,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -421,7 +421,7 @@ function drawMap(){
   }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
   $('#map-task').hidden=toiletIncident.phase==='inactive';
-  $('#map-task').textContent='Gylltur hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrunum sunnan við kamarinn.'+(toiletIncident.npc?' Blágrænn punktur: Raven.':'');
+  $('#map-task').textContent='Hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrum kamarsins.'+(toiletIncident.npc?' Blágrænn punktur: Raven.':'');
   $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
 }
 function openPanel(panel){clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}

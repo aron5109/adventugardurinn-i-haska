@@ -29,3 +29,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - 32 fyrirliggjandi myndrammar færðir í lítið, endurgeranlegt myndblað. Engir upprunalegir rammar breyttir.
 - Setningafræði, myndblaðssamræmi, byggingarsamræmi og stutt upphafsprófun staðist. Ný ítarleg vafraprófun er í gangi; niðurstöður ekki enn staðfestar í þessari færslu.
 - Kóði og staða vistuð áður en lengri prófun/birting lýkur. GitHub Pages er enn á fyrri talblöðruútgáfu.
+
+## 3. desember 2026 — áfangi 4: fyrsta erindið prófað og undirbúið fyrir birtingu
+
+- [Kóðaáfangi vistaður](https://github.com/aron5109/adventugardurinn-i-haska/commit/f26a57f26529c432dcb4f2b3476d1def29077821). Bein git-push auðkenning var ekki tiltæk; GitHub-tengingin vistaði sömu skráartré með væntu fyrra commit.
+- Full erindispróf: frumgerð 16/16 og sjálfstæð HTML-skrá 16/16. Talblöðrur á sömu lokaútgáfu: 21/21 í hvorri. Stýring og gönguleið: 8/8. Samtals **82/82**, án ómeðhöndlaðra vafravillna.
+- Raunveruleg lyklaborðsganga að kamrinum, símtal, ganga frá og verklok prófuð á venjulegum leiktíma. Allir 28 síma-/kerru-/föturammar sáust í teikningu. Fjórar skjástærðir og sýndarsnertiskjár prófuð.
+- Prófun fann árekstur langs staðarheitis við erindisspjald á 320 px skjá. Sjónræn yfirferð leiddi einnig til færslu aðgerðarpunkts fyrir framan sýnilegar dyr og vinnustaðar Raven til hliðar. Lokapróf staðfesta lagfæringarnar.
+- Leiðbeiningar og stöðulýsingar samræmdar við eina innleidda Gully-atvikið. Rökpróf þess bætt við GitHub Actions.
+- [Niðurstöður og skráarauðkenni](qa/2026-12-03-toilet.json) vistuð fyrir birtingu. GitHub Pages og vafraprófun á raunverulegri slóð bíða enn í þessari færslu.

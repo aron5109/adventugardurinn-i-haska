@@ -19,6 +19,8 @@ python tools/sprites.py
 
 Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramma, gagnsæi og stærð. Síðan setur hún rammana saman í minni og ber útkomuna saman við atlasinn, pixil fyrir pixil. Hún ber einnig rammaskrána saman við JSON-lýsingarnar.
 
+Símahreyfingar Gully og kerru-, fötu- og fagnaðarhreyfingar Raven eru einnig í litla leikjamyndblaðinu `assets/park/walk/incident.webp`. Ef þeim römmum er breytt skaltu endurbyggja það og `prototype/park/incident-atlas.js` með `python tools/build_incident_art.py`. `python tools/build_incident_art.py --check` ber alla 32 rammana og hnitin saman við upprunalegu myndirnar. Endurbyggðu síðan HTML-skrána.
+
 ## Bæta við atviki eða persónu
 
 - Lýstu því fyrst hvað spilarinn sér, hvernig Gully bregst við, hvað Raven gerir og hvernig má sjá að atvikinu sé lokið. [Atvikaskráin](docs/ATVIK.md) sýnir dæmi.
@@ -32,11 +34,27 @@ Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringun
 
 Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.
 
-Keyrðu `python tools/bundle_walk.py --check` áður en breytingar fara inn. Skipunin breytir engum skrám og skilar villu ef sjálfstæða HTML-skráin vantar eða passar ekki við frumkóðann. GitHub Actions keyrir sömu athugun ásamt JavaScript-setningafræðiprófun undir **Staðfesta gönguprófun**. Athugunin birtir ekki leikinn sjálfkrafa.
+Keyrðu `python tools/bundle_walk.py --check` áður en breytingar fara inn. Skipunin breytir engum skrám og skilar villu ef sjálfstæða HTML-skráin vantar eða passar ekki við frumkóðann. GitHub Actions keyrir sömu athugun, JavaScript-setningafræðiprófun og rökpróf kamarerindisins undir **Staðfesta gönguprófun**. Athugunin birtir ekki leikinn sjálfkrafa.
+
+## Prófa fyrsta erindið
+
+Veldu **Gully**, opnaðu kortið og finndu **kamarinn, stað 10**. Framan við dyrnar opnar **E** eða **Hringja í Raven** símann. Prófaðu fyrst **Hætta við** og hringdu síðan í Raven. Símtalið tekur 3,6 sekúndur; þá fær Gully aftur göngustjórn. Raven kemur með kerru á um 10,1 sekúndu og vinnur með fötu í 8 sekúndur. Gakktu í burtu og athugaðu að verklok birtist samt á erindisspjaldinu.
+
+Prófaðu endurtekna staðfestingu símtals, hlé með kort/stillingar opin, endurræsingu meðan erindið er í gangi og **Endurtaka erindið** eftir verklok. Raven sem valin persóna á áfram að vera í gönguprófun án erindis. Skautagesturinn er textaábending; sérfígúra hans og sjálfstæð kerra/fata á jörðinni bíða.
+
+Staða, tímasetningar og leið Raven eru í `prototype/park/incident.js`; viðmót og teikning í `prototype/park/gardur.js`. Leiktími knýr allt erindið. Það stöðvast þegar gluggi er opinn eða vafraflipi er falinn og notar enga óháða tímakalla.
+
+```sh
+node tools/check_incident_logic.cjs
+node tools/check_incident.cjs prototype/gardur.html
+node tools/check_incident.cjs demo/gonguprofun.html
+```
+
+Rökprófið þarf aðeins Node.js og athugar meðal annars leiðina með raunverulegum árekstrakóða. Vafraprófið notar Playwright samkvæmt uppsetningunni hér fyrir neðan. Fyrsta ferðin er gengin með lyklaborði á venjulegum leiktíma; sérpróf fyrir endurræsingu og snertistýringu staðsetja Gully við dyrnar sem prófundirbúning. `INCIDENT_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Skráðu útgáfu, niðurstöður og takmarkanir í [STATUS.md](docs/STATUS.md); keyrsluskipanir einar eru ekki staðfest prófun.
 
 ## Prófa talblöðrur og setningar
 
-Veldu persónu og ýttu á **T** á leikskjánum. Gully á 20 setningar og Raven 41. T sýnir fyrst almennar athugasemdir og síðan atvikasetningar; atvikasetningarnar hafa enn ekki verið tengdar raunverulegum uppákomum. [Virkni, allir setningalistarnir og prófunarlisti](docs/TALBLODRUR.md).
+Veldu persónu og ýttu á **T** á leikskjánum. Gully á 20 setningar og Raven 41. T sýnir fyrst almennar athugasemdir og síðan atvikasetningar. Tvær atvikasetningar Gully og þrjár Raven tengjast nú kamrinum; hinar eru enn eingöngu í T-prófun. [Virkni, nákvæmar tengingar og setningalistar](docs/TALBLODRUR.md).
 
 Vafraprófið notar Node.js og Playwright. Settu upp prófunartólin einu sinni úr rót verkefnisins:
 
@@ -54,7 +72,7 @@ node tools/check_speech.cjs demo/gonguprofun.html
 
 Prófið opnar raunverulegan Chromium-vafra án sýnilegs glugga, velur báðar persónur og prófar T-röðina, teiknaðan texta, göngu, aðdrátt, hlé og endurstillingar. Fyrsta sjálfvirka setningin er prófuð í rauntíma; lengri runur af slembnum setningum nota hraðaðan leiktíma. Prófun á fjórum skjástærðum kemur ekki í stað spilaprófunar á eigin síma eða í öðrum vöfrum.
 
-`CHROMIUM_PATH` má vísa á fyrirliggjandi Chromium-forrit. `SPEECH_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Vafraprófið er keyrt sérstaklega; sjálfvirka GitHub-prófunin athugar aðeins setningafræði og samræmi byggðu skrárinnar.
+`CHROMIUM_PATH` má vísa á fyrirliggjandi Chromium-forrit. `SPEECH_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Vafraprófin eru keyrð sérstaklega; sjálfvirka GitHub-prófunin athugar setningafræði, samræmi byggðu skrárinnar og rök kamarerindisins.
 
 ## Birta gönguprófun á GitHub Pages
 
@@ -63,7 +81,8 @@ GitHub Pages birtir rót greinarinnar `gh-pages`. Við nýja útgáfu skaltu end
 Þegar birting hefur heppnast skaltu prófa sjálfa vefslóðina:
 
 ```sh
+node tools/check_incident.cjs https://aron5109.github.io/adventugardurinn-i-haska/
 node tools/check_speech.cjs https://aron5109.github.io/adventugardurinn-i-haska/
 ```
 
-Staðfestu líka að birt `index.html` sé sama skrá og prófaða `demo/gonguprofun.html`, til dæmis með SHA-256-gildi. Skráðu dagsetningu, hvaða útgáfur voru prófaðar og raunverulegar niðurstöður í [talblöðruskjalið](docs/TALBLODRUR.md#prófunarlisti).
+Staðfestu líka að birt `index.html` sé sama skrá og prófaða `demo/gonguprofun.html`, til dæmis með SHA-256-gildi. Skráðu dagsetningu, hvaða útgáfur voru prófaðar og raunverulegar niðurstöður í [stöðuskrána](docs/STATUS.md) og tengda niðurstöðuskrá. Fyrri talblöðruprófanir eru varðveittar í [talblöðruskjalinu](docs/TALBLODRUR.md#prófunarlisti).

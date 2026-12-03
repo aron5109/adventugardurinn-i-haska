@@ -1,23 +1,26 @@
 # Atvik á vakt
 
-Hér eru 15 uppákomur í hönnun. Gönguprófunin sýnir marga staðina og íbúa þeirra. Verkefnin sjálf bíða útfærslu. [Verklistinn](../ROADMAP.md) lýsir röðinni sem lagt er til að prófa þau í.
+Hér eru 15 uppákomur. Kjarni kamarerindisins (`rink_toilet`) er innleiddur fyrir Gully; hinar 14 bíða útfærslu. [Verklistinn](../ROADMAP.md) lýsir þróunarröðinni og [stöðuskráin](STATUS.md) geymir staðfestar prófanir og birtingarstöðu.
 
 | Fjöldi | Hvað tilheyrir hópnum? |
 | --- | --- |
-| 2 | Kamarinn og hundurinn eru fyrsta parið sem á að verða spilanlegt. |
+| 2 | Kamarinn er fyrsta erindið með Gully. Hundurinn bíður sem annað erindi. |
 | 2 | Jólalagið og óskabréfin bætast við til að gefa vaktinni fjölbreytni. |
 | 3 | Ljósbogarnir, hreindýrin og snjóboltinn tengjast vetrarkortinu. |
 | 8 | Stuttar uppákomur sem hægt er að prófa og velja á milli. |
 
-Staðanúmer vísa í [leiksvæðið](LEIKSVAEDI.md). Auðkennið við hvert atvik tengir saman lýsingu, myndefni og framtíðarkóða.
+Staðanúmer vísa í [leiksvæðið](LEIKSVAEDI.md). Auðkennið við hvert atvik tengir saman lýsingu, myndefni og kóða þess þegar það er innleitt.
 
 ### Klósettið við svellið fyllist · `rink_toilet`
 
-- **Vísbending.** Skautagestur við svellið (6) segir frá útikamrinum (10). Aðgerðin birtist þegar spilarinn kemst að dyrunum.
-- **Raven.** Sækir kerruna í nágrenninu, kemur að klósettinu með fötuna og tæmir það.
-- **Gully.** Tekur upp símann og velur Raven, eina tengiliðinn. Hann kemur, sækir kerruna og sér um verkið. Gully getur snúið sér að öðru.
-- **Hreyfingar.** Spila `phone_draw`, síðan `phone_talk` og loks `phone_pocket`. Þegar Raven kemur að kerrunni tekur við `cart_pull`. Við kamarinn sækir hann fötuna með `bucket_lift`, ber hana með `bucket_carry` og tæmir hana með `bucket_pour`. [Vinnurammar Raven](RAVEN-SPRITES.md) sýna hverja stellingu. Símtalið eitt lýkur ekki verkefninu.
-- **Prófun.** Klósettið verður aftur nothæft þegar Raven lýkur verkinu. Endurtekið símtal á meðan hann er á leiðinni á ekki að kalla fram annan Raven.
+- **Vísbending.** Gully fær texta á erindisspjaldi: „Skautagestur: Kamarinn er að fyllast!“ Kortið merkir útikamarinn (10). Skautagesturinn hefur enn enga eigin fígúru eða hreyfingu.
+- **Símtal.** Framan við dyrnar opnar **E** eða **Hringja í Raven** síma með einum tengilið. **Hætta við** sendir engan af stað. Staðfest símtal læsir göngunni í 3,6 sekúndur meðan `phone_draw`, `phone_talk` og `phone_pocket` spilast; síðan má Gully ganga í burtu.
+- **Raven sem aðstoðarmaður.** Einn Raven birtist með kerruna við þjónustustað nálægt ljósbogunum og fer fasta göngufæra leið að kamrinum á um 10,1 sekúndu. Við hlið dyranna tekur við 8 sekúndna vinna með `bucket_lift`, `bucket_carry` og `bucket_pour`, síðan `happy`. [Vinnurammar Raven](RAVEN-SPRITES.md).
+- **Sýnileg lok.** Erindisspjaldið sýnir símtal, ferð, vinnu og lok. Vinnumælir birtist við Raven; merkið yfir kamrinum verður að haki og kortahringurinn grænn. Verklok sjást á spjaldinu þótt Gully sé komin annað. Símtalið eitt lýkur ekki verkefninu.
+- **Endurtekning og hlé.** Endurtekin staðfesting símtals býr ekki til annan Raven. **Endurtaka erindið** byrjar nýja beiðni eftir verklok. Endurræsing eða nýtt persónuval hreinsar stöðuna. Opnir gluggar og falinn vafraflipi stöðva tímann og vinnuna.
+- **Umfang.** Raven sem valin persóna er enn í gönguprófun og getur ekki sjálfur tekið þetta erindi. Kerra og fata sjást í vinnurömmum hans; sjálfstæðir leikmunir á jörðinni bíða. Erindið hefur enga tíu mínútna vakt eða önnur samtímis verkefni.
+
+Stýringin er í [`prototype/park/incident.js`](../prototype/park/incident.js). Aðgerðarmiðja Gully er `(1437, 1468)`, framan við dyrnar; Raven vinnur til hliðar við hana á `(1414, 1470)`. [Prófunarleiðbeiningar](../CONTRIBUTING.md#prófa-fyrsta-erindið).
 
 ### Hundurinn og ljósin · `stall_power`
 
@@ -41,7 +44,7 @@ Staðanúmer vísa í [leiksvæðið](LEIKSVAEDI.md). Auðkennið við hvert atv
 
 ## Fyrsta spilaprófun
 
-Prófum símtal Gully við kamarinn fyrst. Þegar hún getur gengið frá verkinu og fengið staðfestingu síðar bætist hundurinn við, til að byrja með við einn kofa. Spilarinn á þá að geta yfirgefið svellið, sinnt hundinum og séð hvenær Raven lýkur verkinu. Þegar Raven verður spilanlegur prófum við sömu tvö atvikin frá hans sjónarhorni.
+Prófum nú ferðina að kamrinum, símtalið og hvort Gully taki eftir verklokum eftir að hún gengur frá. Hundurinn við einn kofa er næsta fyrirhugaða viðbót svo hægt verði að sinna tveimur erindum samtímis. Síðar fær Raven sem valin persóna eigin aðgerðir fyrir sömu verkefni.
 
 ## Þrjár uppákomur af vetrarkortinu
 

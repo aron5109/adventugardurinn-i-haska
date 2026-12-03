@@ -1,6 +1,6 @@
 # Aðventugarðurinn í háska
 
-Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Fyrirhugaður leikur er lítill 16 bita hermileikur fyrir Jólahornið þar sem spilarinn heldur garðinum gangandi á tíu mínútna vakt. Núverandi útgáfa er gönguprófun með persónuvali, orkukerfi og talblöðrum.
+Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Fyrirhugaður leikur er lítill 16 bita hermileikur fyrir Jólahornið þar sem spilarinn heldur garðinum gangandi á tíu mínútna vakt. Núverandi útgáfa hefur persónuval, göngu, orkukerfi, talblöðrur og eitt erindi með Gully: að kalla Raven að útikamrinum við svellið. Heil vakt bíður innleiðingar.
 
 ![Ljósbogarnir við inngang Aðventugarðsins á byrjunarskjá leiksins.](assets/screens/start.png)
 
@@ -10,26 +10,34 @@ Byrjaðu á [núverandi stöðu og næsta skrefi](docs/STATUS.md). [Framvinduskr
 
 ## Hvað er hægt að prófa?
 
-**[Spila gönguprófunina í vafra](https://aron5109.github.io/adventugardurinn-i-haska/)**
+**[Spila í vafra](https://aron5109.github.io/adventugardurinn-i-haska/)**
 
 Ýttu á **Hefja vakt** og veldu **Gully** eða **Raven**. Bæði byrja við ljósbogana og geta gengið að öllum 16 stöðum garðsins. Úthvíldur gengur Raven þriðjungi hraðar en Gully. Til að spila án nets skaltu [sækja HTML-skrána](demo/gonguprofun.html) með **Download raw file** á GitHub og opna hana í vafra.
+
+Með **Gully** færðu ábendingu um kamarinn og getur lokið fyrsta erindinu. **Raven sem valin persóna er enn í gönguprófun.** [Staða prófana og birtingar](docs/STATUS.md) tilgreinir hvaða útgáfa hefur verið staðfest.
 
 | Stýring | Aðgerð |
 | --- | --- |
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
 | M | Skoða staðsetningu persónunnar og alla 16 staðina. |
+| E eða Hringja í Raven | Opna símann þegar Gully stendur framan við dyr kamarsins. Veldu Raven til að hringja eða **Hætta við**. |
 | T | Prófa næstu talblöðru: allar 20 setningar Gully eða 41 setningu Raven í röð. |
 | Stillingar | Kveikja eða slökkva á tónlist, breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
 
 Neðst til vinstri sést sama fígúra og í persónuvalinu ásamt mælum fyrir orku, hungur, þorsta og stress. Gönguhraðinn undir mælunum lækkar þegar orkan fer undir helming. Stattu kyrr til að hvílast. Matarpásur eru á [verklistanum](https://github.com/aron5109/adventugardurinn-i-haska/issues/1).
 
-Talblaðra fylgir persónunni þegar hún gengur og þegar aðdráttur breytist. Fyrsta sjálfvirka athugasemdin kemur eftir 3 sekúndur í leiknum. Hún sést í 3–5 sekúndur og síðan líða 25–45 sekúndur þar til næsta birtist. Sjálfvirka spjallið velur úr 12 setningum Gully og 25 setningum Raven og sleppir síðustu fimm. Atvikasetningarnar (8 hjá Gully og 16 hjá Raven) eru enn aðeins prófanlegar með T. [Setningalistar, virkni og prófanir](docs/TALBLODRUR.md).
+Talblaðra fylgir persónunni þegar hún gengur og þegar aðdráttur breytist. Fyrsta sjálfvirka athugasemdin kemur eftir 3 sekúndur í leiknum. Hún sést í 3–5 sekúndur og síðan líða 25–45 sekúndur þar til næsta birtist. Sjálfvirka spjallið velur úr 12 setningum Gully og 25 setningum Raven og sleppir síðustu fimm. Tvær atvikasetningar Gully birtast við framvindu kamarerindisins; þrjár Raven eru merktar honum á erindisspjaldinu. Aðrar atvikasetningar eru enn aðeins prófanlegar með T. [Setningalistar, tengingar og prófanir](docs/TALBLODRUR.md).
 
-[Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. [Persónuvalið](prototype/personuval.html) opnar sömu prófun beint á valskjánum. Tíu mínútna vaktin og atvikin eru á [verklistanum](ROADMAP.md).
+[Frumkóðinn](prototype/gardur.html) sækir myndirnar úr safni leiksins. [Persónuvalið](prototype/personuval.html) opnar sömu prófun beint á valskjánum. Tíu mínútna vaktin og fleiri atvik eru á [verklistanum](ROADMAP.md).
 
-## Næsta spilaprófun
+## Fyrsta erindið: kamarinn við svellið
 
-Gully fær ábendingu um útikamarinn við svellið. Hún hringir í Raven og getur farið aftur að kofunum á meðan hann sækir kerruna. Þetta er næsta fyrirhugaða verkefni ofan á gönguprófunina. Þar á eftir kemur hundurinn við jólakofana, svo hægt sé að prófa tvö erindi í einu. [Sjá þróunarröðina og hvað þarf að virka í hverjum áfanga](ROADMAP.md).
+1. Veldu **Gully**. Erindisspjald sýnir skilaboð skautagests: „Kamarinn er að fyllast!“ Gesturinn sjálfur er ekki teiknaður í þessari útgáfu.
+2. Opnaðu **Kort** og finndu **stað 10**. Gakktu meðfram vinstri bakka svellsins á kortinu að dyrum kamarsins.
+3. Ýttu á **E** eða **Hringja í Raven** og veldu eina tengiliðinn, **Raven**. Gully tekur upp símann, talar og setur hann aftur í vasann á 3,6 sekúndum. Þá geturðu gengið áfram.
+4. Raven kemur með kerruna á um 10,1 sekúndu og vinnur með fötuna í 8 sekúndur. Hann stendur til hliðar við dyrnar. Erindisspjaldið staðfestir verklok þótt þú sért komin annað, og þá má velja **Endurtaka erindið**.
+
+Kort, stillingar og opið tengiliðaval símans stöðva leiktímann; atvikið stöðvast einnig þegar vafraflipi er falinn. Endurræsing eða nýtt persónuval byrjar með hreina stöðu. Hundurinn við kofana og verkefni sem Raven leysir sjálfur bíða næstu áfanga. [Sjá þróunarröðina](ROADMAP.md).
 
 ## Hvar finn ég hvað?
 
@@ -38,7 +46,7 @@ Gully fær ábendingu um útikamarinn við svellið. Hún hringir í Raven og ge
 | Hlusta á göngustef Gully, „Icelandic Christmas Park“ | [MP3](assets/audio/music/icelandic-christmas-park.mp3) · [WAV (XZ-þjappað)](assets/audio/music/icelandic-christmas-park.wav.xz) · [M4A](assets/audio/music/icelandic-christmas-park.m4a) |
 | Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
-| Skoða 15 fyrirhugaðar uppákomur og lausnir | [Atvik og lausnir](docs/ATVIK.md) |
+| Skoða fyrsta erindið og hugmyndir að hinum 14 uppákomunum | [Atvik og lausnir](docs/ATVIK.md) |
 | Prófa talblöðrur, fara yfir allar 61 setningarnar eða breyta orðalagi | [Talblöðrur og setningar](docs/TALBLODRUR.md) |
 | Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [48 rammar Gully](docs/GULLY-SPRITES.md) · [48 rammar Raven](docs/RAVEN-SPRITES.md) |
 | Sækja tölvulesnar upplýsingar um sömu ramma | [Gully](assets/characters/gully/animations.json) · [Raven](assets/characters/raven/animations.json) |

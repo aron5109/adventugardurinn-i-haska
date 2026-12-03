@@ -1,26 +1,26 @@
 # Frá gönguprófun að fyrstu vakt
 
-**Fyrsta spilanlega verkefnið í þessari tillögu er að bjarga útikamrinum við svellið.** Gully tekur við ábendingu, gengur að kamrinum og hringir í Raven. Hún getur farið á meðan hann sækir kerruna. Þegar hann hefur tæmt kamarinn sér spilarinn að verkinu er lokið, jafnvel þótt Gully sé komin aftur að kofunum.
+**Kjarni fyrsta erindisins er kominn í leikinn: að bjarga útikamrinum við svellið.** Gully fær ábendingu í texta, gengur að dyrunum og hringir í Raven. Hún getur gengið áfram þegar símtalinu lýkur. Erindisspjaldið sýnir þegar Raven lýkur verkinu, líka þótt Gully sé komin annað. [Staða prófana og birtingar](docs/STATUS.md).
 
-[Spila gönguprófunina](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
+[Spila leikinn](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
 
 ## Það sem við byggjum á
 
 | Til í dag | Hvernig það nýtist í næstu útgáfu |
 | --- | --- |
-| Spilarinn velur Gully eða Raven á eftir byrjunarskjánum. Bæði ganga frá ljósbogunum um garð með 16 merktum stöðum. Kortið sýnir staðsetningu persónunnar og stýringin virkar á lyklaborði og snertiskjá. | Notum sömu leiðir og árekstrasvæði. Látum Gully geta hringt frá göngustígnum við dyr kamarsins (10). |
+| Spilarinn velur Gully eða Raven og gengur frá ljósbogunum um garð með 16 merktum stöðum. Gully getur hringt við dyr kamarsins (10); kortið sýnir erindið og Raven á leiðinni. | Halda sömu leiðum og árekstrasvæðum þegar fleiri erindi bætast við. |
 | Kortið er með föstum 170° snúningi og 40° halla. Aðdráttur byrjar í 150%. | Prófum hvort gesturinn, dyrnar og kerran þekkist í þessari sýn á tölvu og síma. |
 | Persónuspjaldið sýnir orku, hungur, þorsta, stress og gönguhraða. Ganga eyðir orku og hvíld skilar henni aftur. | Tengja hungur og þorsta við pylsur og heitt kaffi fyrir Raven, sykurpúða og kakó fyrir Gully. [Matarpása á vaktinni, verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1). |
-| Talblöðrur fylgja persónunni. Gully á 20 setningar og Raven 41; T prófar þær allar. Sjálfvirkt spjall notar eingöngu almennu setningarnar. | Tengja 8 atvikasetningar Gully og 16 Raven við raunveruleg atvik, símtöl, þarfir og verklok þegar þau kerfi verða innleidd. [Virkni og setningalistar](docs/TALBLODRUR.md). |
-| Gully á 48 fullgerða ramma. Gönguprófunin notar minna myndblað með göngu og kyrrstöðu. | Færum símarammana yfir í leikinn og notum við hringinguna. |
-| Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md) fyrir göngu, kerru, fötu og viðbrögð. Raven notar eigin gönguramma og gengur hraðar en Gully. | Tengjum kerru og fötu við vinnu Raven, bæði þegar Gully hringir og þegar spilarinn stýrir honum. |
+| Talblöðrur fylgja persónunni. Gully á 20 setningar og Raven 41; T prófar þær allar. Tvær atvikasetningar Gully og þrjár Raven tengjast kamrinum. | Tengja hinar 6 atvikasetningar Gully og 13 Raven þegar viðeigandi atvik og þarfir verða innleidd. [Virkni og setningalistar](docs/TALBLODRUR.md). |
+| Gully á 48 fullgerða ramma. Ganga, kyrrstaða og þrjár símahreyfingar eru notaðar í leiknum. | Bæta við viðbrögðum eftir þörfum næstu erinda. |
+| Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md). Sem aðstoðarmaður Gully dregur hann kerru, vinnur með fötu og fagnar. | Tengja vinnuhreyfingarnar við aðgerðir þegar spilarinn stýrir Raven sjálfur. |
 | Göngustefið „Icelandic Christmas Park“ er komið í prufuna. Sölukofar, börn og hreindýr sjást þegar í garðinum. | Gefum atvikum sjáanlegt upphaf og lok, líka þegar slökkt er á tónlist. Hreyfingar og viðbrögð þessara aukapersóna eru enn fram undan. |
 
 ## Tillaga að þróunarröð
 
 | Röð | Hvað bætist við? | Hvað þarf að vera hægt að gera í spilaprófun? |
 | --- | --- | --- |
-| 1. Eitt erindi með Gully | Skautagestur við svell (6), aðgerð við kamar (10), sími með einum tengilið og Raven með kerru og fötu. | Finna kamarinn, hringja, ganga í burtu og fá staðfestingu þegar verkinu lýkur. Tvö símtöl kalla ekki fram tvo Raven. |
+| 1. Eitt erindi með Gully — kjarni kominn | Ábending skautagests í texta, aðgerð við kamar (10), sími með einum tengilið og Raven með kerru og fötu. | Finna kamarinn, hringja, ganga í burtu, fá staðfestingu og endurtaka. Tvö símtöl kalla ekki fram tvo Raven. Hreyfður skautagestur og sjálfstæðir leikmunir bíða. |
 | 2. Tvö verk í einu | Hundurinn nálgast einn af fjórum jólakofum (2–5). Fyrsta tillaga er að nota kakókofann (3). | Á meðan Raven vinnur getur Gully gripið inn í hjá hundinum. Prófa bæði að koma snemma og að koma eftir að ljósin slokkna. Ljósin og kamarinn hafa hvort sína stöðu. |
 | 3. Raven tekur sömu vakt | Tengja stýringu Raven við kerru, fötu og aðgerð við kofa. | Spila sömu tvö atvikin sem Raven. Hann gengur hraðar en Gully og þarf sjálfur að ljúka verkinu við kamarinn. |
 | 4. Heil tíu mínútna vakt | Klukkan fer af stað þegar spilarinn fær stjórn. Bæta við endurtekningum, uppgjöri og nýrri vakt. | Ljúka vakt með hvorri persónu, sjá hvað tókst og hefja nýja vakt með hreinum upphafsstöðum. Prófa sérstaklega verk sem er í gangi þegar klukkan nær núlli. |
@@ -28,10 +28,12 @@
 
 ### Fyrsta ferðin í gegnum garðinn
 
-1. Gully byrjar við ljósbogana (7). Skautagestur lætur hana vita að kamarinn sé að fyllast. Spilarinn á að skilja hvert á að fara, líka með slökkt á hljóði.
-2. Við dyrnar birtist aðgerðin **Hringja í Raven**. Í símanum er aðeins Raven. Spila má `phone_draw`, `phone_talk` og `phone_pocket` úr [rammasafni Gully](docs/GULLY-SPRITES.md).
-3. Eftir símtalið fær Gully aftur stjórn. Raven kemur með kerruna og sér um verkið. Stutt skilaboð greina á milli þess að hann sé á leiðinni og þess að kamarinn sé aftur tilbúinn.
-4. Í fyrstu prófun má endurtaka erindið strax. Í þeirri næstu birtist hundurinn við kofana á meðan Raven vinnur. Þar kemur í ljós hvort símtalið gefur Gully forskot á hinum enda garðsins.
+1. Gully byrjar við ljósbogana (7). Erindisspjald sýnir ábendingu skautagests og vísar á kamarinn (10). Hringur á kortinu og merki yfir kamrinum hjálpa við leitina.
+2. Framan við dyrnar opnar **E** eða **Hringja í Raven** síma með einum tengilið. **Hætta við** sendir engan af stað. Staðfest símtal spilar `phone_draw`, `phone_talk` og `phone_pocket` á 3,6 sekúndum.
+3. Gully fær aftur göngustjórn. Raven kemur frá þjónustustað við ljósbogana á um 10,1 sekúndu, vinnur í 8 sekúndur til hliðar við dyrnar og fagnar. Erindisspjaldið greinir á milli símtals, ferðar, vinnu og verkloka.
+4. **Endurtaka erindið** byrjar nýja beiðni. Endurræsing við ljósbogana hreinsar allt erindið; nýtt val á Raven fer aftur í gönguprófun án erindis. Opnir gluggar og falinn vafraflipi stöðva framvinduna.
+
+Skautagesturinn er enn aðeins textaábending. Mynd og hreyfing hans, auk kerru og fötu sem sjálfstæðra hluta á jörðinni, bíða. Hundurinn við kofana er einnig fyrirhugaður; hann hefur ekki verið innleiddur í þessum áfanga.
 
 ### Hvaða atvik komast í vaktina?
 
@@ -44,7 +46,7 @@
 
 ## Það sem fyrsta spilaprófunin á að skera úr um
 
-- **Ferðatími.** Á núverandi gönguhraða tæki Gully um 15 sekúndur að ganga í beinni línu frá ljósbogunum að kamrinum. Mælum göngufæra leið fram hjá hindrunum áður en við veljum stað fyrir kerruna og ákveðum hvað Raven er lengi á leiðinni.
+- **Ferðatími.** Raven fer fasta göngufæra leið, um 906 hnitaeiningar á kortinu á 10,1 sekúndu, og vinnur í 8 sekúndur. Meta þarf í spilaprófun hvort þetta gefi Gully hæfilegan tíma áður en annað erindi bætist við. Bein lína að kamrinum er ekki öll göngufær.
 - **Tvö samtímis verkefni.** Tekur spilarinn eftir hundinum og veit hann hvort Raven er enn að vinna? Prófum þetta á litlum skjá með slökkt á hljóði.
 - **Úthald og viska.** Eiginleikarnir sjást í persónuvalinu. Prófa þarf hvenær Gully fær vísbendingu og hvernig úthald hefur áhrif á verk Raven.
 - **Lok vaktar.** Fyrsta tillaga er að ljósin logi og kamarinn sé nothæfur við 00:00. Ákveðum við prófun hvernig hálfkláruð verk, tónlistin og bréfin hafa áhrif á uppgjörið.

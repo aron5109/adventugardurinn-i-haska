@@ -31,6 +31,9 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #map-task { font-size: .85rem; color: var(--gold); line-height: 1.4; }
 #place-list .task-target { color: #ffdb93; font-weight: bold; }
 @media (max-width: 700px) {
+  .location { min-width: 0; }
+  .location strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1rem; }
+  .actions { flex-shrink: 0; }
   .incident { top: max(57px, calc(env(safe-area-inset-top) + 49px)); padding: 8px 10px; }
   .incident .eyebrow { font-size: .59rem; }
   .incident h2 { margin: 3px 0 4px; font-size: .95rem; }

@@ -33,6 +33,9 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #map-task { font-size: .85rem; color: var(--gold); line-height: 1.4; }
 #place-list .task-target { color: #ffdb93; font-weight: bold; }
 @media (max-width: 700px) {
+  .location { min-width: 0; }
+  .location strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1rem; }
+  .actions { flex-shrink: 0; }
   .incident { top: max(57px, calc(env(safe-area-inset-top) + 49px)); padding: 8px 10px; }
   .incident .eyebrow { font-size: .59rem; }
   .incident h2 { margin: 3px 0 4px; font-size: .95rem; }
@@ -724,7 +727,9 @@ const spriteElevation = 1 - (cameraTiltDegrees - 38) * .01;
 // One authored errand. All timing advances with the game's unpaused delta time.
 const TOILET_TASK = Object.freeze({
   id: 'rink_toilet',
-  target: Object.freeze({ x: 1437, y: 1513 }),
+  target: Object.freeze({ x: 1437, y: 1468 }),
+  // Raven works beside the door, leaving Gully's interaction point visible.
+  workPosition: Object.freeze({ x: 1414, y: 1470 }),
   interactionRadius: 34,
   speed: 67 * 4 / 3,
   phoneDrawDuration: .6,
@@ -736,7 +741,7 @@ const TOILET_TASK = Object.freeze({
   // The route is sampled against the actual park collision code in the tests.
   route: Object.freeze([
     [885, 795], [1080, 1175], [1190, 1330],
-    [1280, 1455], [1407, 1516], [1437, 1513]
+    [1280, 1455], [1397, 1468], [1414, 1470]
   ].map(([x, y]) => Object.freeze({ x, y })))
 });
 
@@ -752,7 +757,7 @@ function createToiletIncident({ canWalk }) {
 
   function near(player) {
     if (phase === 'inactive' || player.character !== 'gully') return false;
-    if (player.y < TOILET_TASK.target.y - 8) return false;
+    if (player.y > TOILET_TASK.target.y + 8) return false;
     const dx = TOILET_TASK.target.x - player.x;
     const dy = TOILET_TASK.target.y - player.y;
     const distance = Math.hypot(dx, dy);
@@ -1144,7 +1149,7 @@ function updateLocation() {
   let near=null,best=Infinity;
   for(const p of PLACES) {const distance=Math.hypot(player.x-p.x,player.y-p.y);if(distance<best){near=p;best=distance;}}
   const caption=best<84?near.name:'Stígar garðsins';
-  if(caption!==locationText){locationText=caption;$('#location-name').textContent=caption;}
+  if(caption!==locationText){locationText=caption;$('#location-name').textContent=caption;$('#location-name').title=caption;}
 }
 function drawSprite(name,x,y,w,h) {
   const [sx,sy,sw,sh]=SPRITES[name];ctx.drawImage(images.sprites,sx,sy,sw,sh,Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
@@ -1288,7 +1293,7 @@ function drawMap(){
   }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
   $('#map-task').hidden=toiletIncident.phase==='inactive';
-  $('#map-task').textContent='Gylltur hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrunum sunnan við kamarinn.'+(toiletIncident.npc?' Blágrænn punktur: Raven.':'');
+  $('#map-task').textContent='Hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrum kamarsins.'+(toiletIncident.npc?' Blágrænn punktur: Raven.':'');
   $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
 }
 function openPanel(panel){clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}

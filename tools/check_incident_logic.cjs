@@ -41,6 +41,9 @@ function check(name, task) {
 let routeLength = 0;
 check('Authored route and door are walkable, sampled at no more than one map unit', () => {
   assert.ok(canWalk(config.target.x, config.target.y));
+  assert.ok(canWalk(config.workPosition.x, config.workPosition.y));
+  assert.ok(Math.hypot(config.workPosition.x - config.target.x, config.workPosition.y - config.target.y) >= 20,
+    'Raven works beside the door rather than on Gully\'s interaction point');
   for (let i = 1; i < config.route.length; i++) {
     const a = config.route[i - 1], b = config.route[i];
     const length = Math.hypot(b.x - a.x, b.y - a.y);
@@ -97,8 +100,8 @@ check('Raven walks the whole route with cart, then works once with bucket', () =
   }
   assert.equal(incident.phase, 'working');
   assert.equal(events.map(event => event.type).join(','), 'working');
-  assert.equal(incident.npc.x, config.target.x);
-  assert.equal(incident.npc.y, config.target.y);
+  assert.equal(incident.npc.x, config.workPosition.x);
+  assert.equal(incident.npc.y, config.workPosition.y);
   assert.ok(Math.abs(incident.npc.step - routeLength) < 1e-6);
   assert.equal(incident.npc.animation, 'bucket_lift');
   assert.equal(incident.npc.moving, false);

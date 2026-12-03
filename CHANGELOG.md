@@ -1,5 +1,14 @@
 # Breytingaskrá
 
+## 2026-12-03 · Fyrsta erindið með Gully: kamarinn við svellið
+
+- Gully fær textaábendingu skautagests, finnur stað 10 og opnar síma við dyrnar með E eða aðgerðarhnappi. Einn tengiliður, Raven, og hægt að hætta við áður en hringt er.
+- Símtalið spilar þrjár hreyfingar á 3,6 sekúndum. Gully getur síðan gengið áfram meðan Raven kemur með kerruna á um 10,1 sekúndu og vinnur með fötuna í 8 sekúndur. Raven stendur við hlið dyranna svo fígúrurnar falli ekki sjálfkrafa saman.
+- Erindisspjald, kortamerki, vinnumælir og verklok gera framvinduna sýnilega án hljóðs. Endurtekin símtöl búa ekki til annan Raven. Endurtaka má lokið erindi; endurræsing og nýtt persónuval hreinsa stöðuna. Opnir gluggar og falinn vafraflipi stöðva atvikið.
+- Tvær atvikasetningar Gully birtast í talblöðrum og þrjár Raven á erindisspjaldinu. Setningalistar og T-röð eru óbreytt.
+- 32 fyrirliggjandi síma- og vinnurammar eru settir í lítið myndblað með `tools/build_incident_art.py`. Ný rök- og vafrapróf fylgja; rökprófin eru einnig í GitHub Actions. [Staðfestar niðurstöður og birtingarstaða](docs/STATUS.md).
+- Raven sem valin persóna er áfram í gönguprófun. Sérfígúra skautagests, kerra/fata á jörðinni, önnur atvik og heil tíu mínútna vakt bíða.
+
 ## 2026-12-03 · Staðfest birting og afhending milli spjalla
 
 - Talblöðrur staðfestar með 21/21 vafraprófum í hverri af þremur útgáfum: frumgerð, sjálfstæðri HTML-skrá og raunverulegri GitHub Pages-vefslóð. Birt HTML er nákvæmlega sama skrá og prófuð var.

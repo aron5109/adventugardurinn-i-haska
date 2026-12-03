@@ -3,7 +3,9 @@
 // One authored errand. All timing advances with the game's unpaused delta time.
 const TOILET_TASK = Object.freeze({
   id: 'rink_toilet',
-  target: Object.freeze({ x: 1437, y: 1513 }),
+  target: Object.freeze({ x: 1437, y: 1468 }),
+  // Raven works beside the door, leaving Gully's interaction point visible.
+  workPosition: Object.freeze({ x: 1414, y: 1470 }),
   interactionRadius: 34,
   speed: 67 * 4 / 3,
   phoneDrawDuration: .6,
@@ -15,7 +17,7 @@ const TOILET_TASK = Object.freeze({
   // The route is sampled against the actual park collision code in the tests.
   route: Object.freeze([
     [885, 795], [1080, 1175], [1190, 1330],
-    [1280, 1455], [1407, 1516], [1437, 1513]
+    [1280, 1455], [1397, 1468], [1414, 1470]
   ].map(([x, y]) => Object.freeze({ x, y })))
 });
 
@@ -31,7 +33,7 @@ function createToiletIncident({ canWalk }) {
 
   function near(player) {
     if (phase === 'inactive' || player.character !== 'gully') return false;
-    if (player.y < TOILET_TASK.target.y - 8) return false;
+    if (player.y > TOILET_TASK.target.y + 8) return false;
     const dx = TOILET_TASK.target.x - player.x;
     const dy = TOILET_TASK.target.y - player.y;
     const distance = Math.hypot(dx, dy);

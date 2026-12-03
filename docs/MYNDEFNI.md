@@ -26,7 +26,7 @@ Uppruni hvers ramma í atlasnum er `x = dálkur × 256`, `y = röð × 384`. Ra�
 | Gönguskref | Hliðarsýn til hægri, fætur í sundur og handleggur sveiflast fram. | Viðmiðun fyrir lengd skrefs og líkamsstöðu. |
 | Með fötu | Raven snýr lítillega til hliðar og heldur á grárri fötu. | Sérstaða hans í persónuvalinu og fyrirmynd fyrir klósettatvikið. |
 
-[Rammasafn Raven](RAVEN-SPRITES.md) lýsir öllum 48 leikjarömmunum. Þeir hafa sömu stærð og festipunkt og rammar Gully. Kerran og fatan fylgja Raven í vinnuröðunum. Á kortinu þarf sérmynd af hvorum hlut á meðan hann stendur á jörðinni.
+[Rammasafn Raven](RAVEN-SPRITES.md) lýsir öllum 48 leikjarömmunum. Þeir hafa sömu stærð og festipunkt og rammar Gully. Kerran og fatan fylgja Raven í vinnuröðunum sem kamarerindið notar nú. Sérmyndir af þessum hlutum á jörðinni bíða.
 
 | Skrá | Innihald |
 | --- | --- |
@@ -51,13 +51,27 @@ Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissun
 
 [Vetrarkortið og staðaskráin](LEIKSVAEDI.md) tengja hverja af 12 skissunum við réttan stað. [Ljósmyndaskráin](../assets/park/references/README.md) sýnir hvaða fyrirmynd tilheyrir hverju númeri. Gönguprófunin notar [snjóþakinn grunn](../assets/park/walk/grunnur.webp), [samsett myndblað](../assets/park/walk/sprites.webp) og [rammahnit](../prototype/park/atlas.js). Báðar persónur nota 40 × 60 px útgáfur af fjórum gönguröðum og kyrrstöðu úr sínum persónusöfnum.
 
+### Myndir í fyrsta erindinu
+
+[`incident.webp`](../assets/park/walk/incident.webp) er gagnsætt 160 × 480 px myndblað með **32 fyrirliggjandi römmum**, hverjum í 40 × 60 px stærð. Gully á þrjár raðir fyrir símann; Raven fimm fyrir kerru, fötu og fögnuð. Upprunalegu PNG-skrárnar eru minnkaðar með nearest-neighbor og vistaðar í WebP án frekara upplýsingataps. Engar nýjar persónuteikningar bættust við.
+
+| Eigandi | Hreyfingar | Notkun í `rink_toilet` |
+| --- | --- | --- |
+| Gully | `phone_draw`, `phone_talk`, `phone_pocket` | Tekur upp símann, talar og setur hann aftur í vasann. |
+| Raven | `cart_pull` | Kemur með kerruna eftir staðfest símtal. Hliðarsýnin speglast með göngustefnunni á skjánum. |
+| Raven | `bucket_lift`, `bucket_carry`, `bucket_pour`, `happy` | Vinnur til hliðar við dyr kamarsins og fagnar að verki loknu. |
+
+[`tools/build_incident_art.py`](../tools/build_incident_art.py) býr til myndblaðið og [`incident-atlas.js`](../prototype/park/incident-atlas.js). `--check` ber pixla og rammahnit saman við upprunalegu myndirnar. Fótfestipunkturinn helst í sömu hlutföllum og í göngurömmunum: `(20, 55)` í 40 × 60 px reit.
+
+Erindisspjald og símavalmynd eru HTML/CSS; staðarmerki, kortahringur og vinnumælir eru teiknuð á Canvas. Skautagesturinn kemur aðeins fram í textaábendingu.
+
 ## Myndefni sem bíður
 
 | Fyrirhugað myndefni | Fyrsta notkun |
 | --- | --- |
-| Skautagestur, starfsmaður skúrs og hópur gesta | Segja frá klósettinu, benda á ljósin og ganga í kringum tréð. |
+| Skautagestur, starfsmaður skúrs og hópur gesta | Fígúra og hreyfing skautagests; textaábending hans er komin. Aðrir gestir eiga síðar að benda á ljósin og ganga í kringum tréð. |
 | Hundur, snúra og jólaskúr með kveiktum og slökktum ljósum | Atvikið við jólaskúrinn. |
-| Klósett, kerra og fata sem leikmunur | Myndir á kortinu fyrir og eftir að Raven tekur munina. Kerra og fata sjást þegar í vinnurömmum hans. |
+| Sjálfstæð kerra og fata á jörðinni | Myndir áður en Raven tekur munina og eftir að hann leggur þá frá sér. Kamarinn og vinnurammar með kerru/fötu sjást þegar í leiknum. |
 | Hljóðnemi, hljóðborð og Gully að syngja | Jólalagið festist og gestir þurfa hjálp við að klára það. |
 | Póstkassi með loki, þrjú bréf, bekkur og tré | Viðvörun, vindhviða og leit að bréfunum. |
-| Aðgerðarhnappur og vinnustellingar | Leyfa persónunni að nota muni og leysa atvik á göngusvæðinu. |
+| Aðgerðir og vinnustellingar fyrir fleiri erindi | Símahnappur Gully og vinnuhreyfingar aðstoðarmannsins Raven eru komnar. Bein verkstýring þegar Raven er valinn bíður. |

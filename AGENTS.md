@@ -21,10 +21,12 @@
 - Sjálfstæð útgáfa: `demo/gonguprofun.html`. Byggðu hana með `python tools/bundle_walk.py`; ekki breyta henni handvirkt.
 - Staðfestu samræmi með `python tools/bundle_walk.py --check`.
 - Talblöðrupróf: `node tools/check_speech.cjs <HTML-skrá-eða-vefslóð>`. Uppsetning er í `CONTRIBUTING.md`.
+- Kamaratvikið: `prototype/park/incident.js`; rökpróf með `node tools/check_incident_logic.cjs` og vafrapróf með `node tools/check_incident.cjs <HTML-skrá-eða-vefslóð>`.
+- Síma- og vinnurammar: `python tools/build_incident_art.py` endurbyggir myndblað og rammahnit úr fyrirliggjandi persónurömmum; `--check` staðfestir samræmi. Endurbyggðu síðan HTML-skrána.
 - GitHub Pages birtir `gh-pages/index.html`, afrit af prófaðri `demo/gonguprofun.html`. Varðveittu `.nojekyll`.
 - Staðfestu birtingarvinnslu, raunverulega vefslóð og samræmi HTML-skráa áður en birting er merkt staðfest.
 - Varðveittu óskyldar breytingar. Notaðu vænt fyrra commit við uppfærslu greinar og endurlesið stöðu ef annað commit er komið inn.
 
 ## Umfang leiksins
 
-Íslenska er aðalmál. Núverandi leikur er gönguprófun með Gully og Raven. Tíu mínútna vakt, raunveruleg leikjatvik og tengingar atvikasetninga eru enn á verklistanum. Ekki lýsa þeim sem virkri spilun fyrr en þau hafa verið innleidd og prófuð.
+Íslenska er aðalmál. Gully getur leyst eitt erindi við útikamarinn (`rink_toilet`): hringt í Raven, gengið frá og fengið staðfestingu þegar hann lýkur verkinu. Ábending skautagests er texti; gesturinn hefur ekki eigin leikjafígúru. Raven sem valin persóna er enn í gönguprófun. Tíu mínútna vakt og önnur atvik eru á verklistanum. Fimm atvikasetningar tengjast kamrinum; aðrar bíða tengingar. Lestu `docs/STATUS.md` fyrir staðfesta prófunar- og birtingarstöðu.

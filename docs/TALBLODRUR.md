@@ -13,7 +13,7 @@ Talblöðrurnar gefa Gully og Raven eigin rödd meðan þau ganga um Aðventugar
 5. Gakktu með **örvatökkunum eða WASD** á meðan talblaðran sést. Breyttu síðan **Aðdrætti** í stillingum og lokaðu stillingaglugganum til að halda áfram.
 6. Veldu **Stillingar → Aftur í persónuval** og prófaðu hina persónuna.
 
-**T er tímabundin prófunarstýring.** Hún virkar meðan gengið er um garðinn og er óvirk á upphafs- og valskjám og þegar kort eða stillingar eru opin. Prófunin sýnir fyrst sjálfvirku setningarnar og síðan atvikasetningarnar í röðinni hér að neðan. Hún tekur við af talblöðru sem er þegar á skjánum.
+**T er tímabundin prófunarstýring.** Hún virkar á leikskjánum og er óvirk á upphafs- og valskjám og þegar kort, stillingar eða tengiliðaval símans eru opin. Prófunin sýnir fyrst sjálfvirku setningarnar og síðan atvikasetningarnar í röðinni hér að neðan. Hún tekur við af talblöðru sem er þegar á skjánum.
 
 ## Virkni og tímasetningar
 
@@ -24,7 +24,8 @@ Talblöðrurnar gefa Gully og Raven eigin rödd meðan þau ganga um Aðventugar
 | Hlé milli sjálfvirkra setninga | Slembið 25–45 sekúndna hlé **frá því talblaðran hverfur** þar til sú næsta birtist. Birtingartíminn bætist því við bilið milli upphafs tveggja talblaðra. |
 | Endurtekningarvörn | Næsta sjálfvirka setning er valin úr `idle` að undanskildum síðustu fimm sjálfvirku setningunum. |
 | T-prófun | Fer í gegnum `idle` og síðan `events`. Breytir ekki síðustu fimm sjálfvirku setningunum, en endurstillir tímann fram að næstu sjálfvirku setningu. |
-| Opnir gluggar | Leiktíminn og talblöðrutíminn stöðvast meðan kort eða stillingar eru opin. Tímarnir halda áfram þegar glugganum er lokað. |
+| Opnir gluggar og falinn flipi | Leiktíminn og talblöðrutíminn stöðvast meðan kort, stillingar eða tengiliðaval símans eru opin, og þegar vafraflipi er falinn. Tímarnir halda áfram þegar leikurinn er sýnilegur án opins glugga. |
+| Símtal Gully | Sjálfvirkar almennar athugasemdir bíða meðan símahreyfingarnar spilast. T er áfram handvirk prófunarstýring. |
 | Endurræsing eða ný persóna | Tæmir núverandi talblöðru og endurtekningasögu, byrjar T-listann aftur og stillir fyrstu sjálfvirku setninguna eftir þrjár sekúndur. |
 | Ekkert hljóðtal | Setningarnar birtast sem texti; þær hafa ekki upptökur eða talgervil. |
 
@@ -36,9 +37,23 @@ Talblaðran er teiknuð á sama Canvas og persónan, með stölluðum kanti í 1
 
 Festipunkturinn notar sömu vörpun staðsetningar og persónan. Blaðran fylgir því göngu og breytingum á aðdrætti. Leturstærðin er föst í hnitum Canvas svo textinn minnki ekki með persónunni þegar dregið er frá. Breiddin er að hámarki 220 Canvas-pixlar og textinn skiptist á línur eftir mældri breidd. Staðsetning er færð inn frá köntum teikniflatarins þegar þörf er á.
 
+## Setningar tengdar kamarerindinu
+
+Fimm setningar úr óbreyttum listunum tengjast nú raunverulegri framvindu `rink_toilet` þegar Gully er valin. Svör Raven eru merkt honum á erindisspjaldinu; talblöðrurnar fylgja Gully.
+
+| Stöðubreyting | Setning | Birting og tenging í kóða |
+| --- | --- | --- |
+| Símtal staðfest | Raven: „Raven speaking.“ | Erindisspjald, `dialogue.raven.events[2]`. |
+| Raven leggur af stað með kerruna | Raven: „Challenge accepted.“ | Erindisspjald, `dialogue.raven.events[0]`. |
+| Gully fær aftur göngustjórn | Gully: „Við náum þessu. Bara aðeins áfram!“ | Talblaðra við `dispatched`, `dialogue.gully.events[6]`. |
+| Raven lýkur vinnunni | Raven: „Like a boss.“ | Erindisspjald, `dialogue.raven.events[4]`. |
+| Erindinu er lokið | Gully: „Okkur tókst það! Hver vill kakó?“ | Talblaðra við `complete`, `dialogue.gully.events[7]`. |
+
+Atvikatalblaðra tekur við af núverandi talblöðru og frestar næstu almennu athugasemd með sama 25–45 sekúndna bili. Erindisspjaldið heldur stöðunni sýnilegri eftir að talblaðran hverfur. Verklok hér merkja lok eins erindis; tíu mínútna vakt er ekki innleidd.
+
 ## Það sem bíður innleiðingar
 
-**Atvikasetningarnar eru aðeins prófanlegar með T.** Þær eru tilbúinn texti fyrir framtíðarviðbrögð, en raunveruleg leikjatvik kalla ekki á þær enn. Til dæmis hefur „Kaffi. Svart. Strax.“ ekki verið tengt við þorsta og „Okkur tókst það! Hver vill kakó?“ ekki við lok vaktar.
+Hinar **6 atvikasetningar Gully og 13 Raven** eru enn aðeins prófanlegar með T. Til dæmis hefur „Kaffi. Svart. Strax.“ ekki verið tengt við þorsta.
 
 Hungur, þorsti, stress, matar- og kaffipásur og önnur fyrirhuguð atvik þurfa eigin tengingar þegar sú leikjavirkni bætist við. Orka og þreyta hafa þegar áhrif á gönguhraða, en láta persónuna ekki segja ákveðna setningu. Sjá [verklistann](../ROADMAP.md) og [atvikaskrána](ATVIK.md).
 
@@ -68,7 +83,7 @@ Röðin hér er sama röð og T-prófunin notar. Talan fyrir framan atvikasetnin
 11. Mikið væri nú gott að setjast aðeins.
 12. Jæja, tökum einn hring í viðbót.
 
-### Gully: atvikasetningar, eingöngu í T-prófun
+### Gully: atvikasetningar
 
 13. Já, ég kem! Hvar ertu?
 14. Haldið í húfurnar!
@@ -107,7 +122,7 @@ Röðin hér er sama röð og T-prófunin notar. Talan fyrir framan atvikasetnin
 24. Living the dream.
 25. Ekki amalegt að vera ég.
 
-### Raven: atvikasetningar, eingöngu í T-prófun
+### Raven: atvikasetningar
 
 26. Challenge accepted.
 27. Ekki í minni vakt.
@@ -139,7 +154,7 @@ Röðin hér er sama röð og T-prófunin notar. Talan fyrir framan atvikasetnin
 
 ### Þegar setningum er breytt
 
-1. Breyttu réttum lista í `dialogue` í frumkóðanum. Hafðu almennar athugasemdir í `idle` og framtíðarviðbrögð í `events`.
+1. Breyttu réttum lista í `dialogue` í frumkóðanum. Hafðu almennar athugasemdir í `idle` og atvikaviðbrögð í `events`. Ef röð `events` breytist skaltu líka uppfæra tengingarnar í `renderIncidentUI()` og `updateIncident()` og töfluna hér að ofan.
 2. Haltu a.m.k. sex ólíkum setningum í hverjum `idle`-lista svo alltaf sé til setning utan síðustu fimm. Gully hefur nú 12 og Raven 25.
 3. Uppfærðu setningalistana og fjöldana í þessu skjali. Prófaðu sérstaklega lengstu setninguna á mjóum skjá og í láréttri símasýn.
 4. Endurbyggðu sjálfstæðu skrána og staðfestu samræmi:
@@ -155,7 +170,9 @@ Röðin hér er sama röð og T-prófunin notar. Talan fyrir framan atvikasetnin
 
 ## Prófunarlisti
 
-### Lokastaðfesting 3. desember 2026
+Nýjasta prófunar- og birtingarstaða, þar á meðal kamarerindið, er í [STATUS.md](STATUS.md). Færslan hér fyrir neðan varðveitir niðurstöður fyrri talblöðruáfanga og staðfestir ekki sjálfkrafa síðari kóðabreytingar.
+
+### Fyrri staðfesting 3. desember 2026 — áður en kamarerindið bættist við
 
 Allar þrjár útgáfurnar stóðust prófanir í **Chromium 158.0.8127.0**. Prófaður leikjakóði er [`9c3a176`](https://github.com/aron5109/adventugardurinn-i-haska/commit/9c3a176f3e8657c04e0ec445e27ff054baa1ef4f); birt útgáfa á `gh-pages` er [`2ab80e9`](https://github.com/aron5109/adventugardurinn-i-haska/commit/2ab80e965b160bda0533b17368d00f28a1be1d47). Þessi staðfesting kemur í stað fyrri stöðu þar sem vefprófunin var enn ólokin.
 
@@ -193,4 +210,4 @@ Vafraprófið opnaði sjálfa HTTPS-vefslóðina. Engin staðbundin HTML-skrá v
 
 ### Mörk þessarar staðfestingar
 
-Símahlutföllin voru prófuð í Chromium á tölvu, ekki á raunverulegu iOS- eða Android-tæki. Safari og Firefox eru óprófuð. Lengri sjálfvirkar setningarunur nota hraðaðan leiktíma; fyrsta sjálfvirka setningin er prófuð í rauntíma. Atvikasetningar eru enn eingöngu í T-prófun og ekki tengdar raunverulegum leikjatvikum.
+Símahlutföllin voru prófuð í Chromium á tölvu, ekki á raunverulegu iOS- eða Android-tæki. Safari og Firefox voru óprófuð. Lengri sjálfvirkar setningarunur notuðu hraðaðan leiktíma; fyrsta sjálfvirka setningin var prófuð í rauntíma. Í þessari eldri útgáfu voru atvikasetningar eingöngu í T-prófun. Tengingar kamarerindisins eru lýstar hér að ofan og nýrri niðurstöður í [STATUS.md](STATUS.md).
