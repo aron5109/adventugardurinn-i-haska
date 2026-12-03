@@ -1,6 +1,6 @@
 # Atvik á vakt
 
-Þessi fjögur atvik mynda hönnun fyrstu vaktarinnar. Hér er hægt að breyta vísbendingum, hlutverkum og prófunum áður en leiklykkjan er forrituð. Auðkennin eru ætluð til að vísa í sama atvik í kóða, myndefni og verkefnalista.
+Fyrstu fjögur atvikin hér að neðan voru í drögum að fyrstu vaktinni. Á eftir þeim koma uppákomur sem tengjast nýja vetrarkortinu. Hér er hægt að breyta vísbendingum, hlutverkum og prófunum áður en leiklykkjan er forrituð. Auðkennin eru ætluð til að vísa í sama atvik í kóða, myndefni og verkefnalista.
 
 ### Klósettið við svellið fyllist · `rink_toilet`
 
@@ -33,3 +33,30 @@
 ## Fyrsta spilaprófun
 
 Byrjum á klósettinu og hundinum svo hægt sé að bera saman báðar persónur á sömu vakt. Prófum sérstaklega að hundurinn birtist meðan Raven er á leiðinni eftir símtal. Þá sést hvort Gully getur yfirgefið svellið, sinnt hundinum og fengið skýr skilaboð þegar Raven lýkur verkinu. Jólatónlistin og bréfin bætast við eftir að þessi röð virkar.
+
+## Þrjár hugmyndir að nýjum atvikum
+
+Númer staða fylgja [kortinu](LEIKSVAEDI.md). Atvikin hér fyrir neðan eru fyrirhuguð verkefni í tíu mínútna vaktinni. Gönguprófunin snýst eingöngu um hreyfingu og sjónarhorn.
+
+| Staður og auðkenni | Hvað gerist? | Aðgerð og lok |
+| --- | --- | --- |
+| 7 · `arch_blackout` | Rafmagnið fer af ljósbogunum. Ef bilunin stendur of lengi kviknar eldur í þeim. | Gully eða Raven þarf að bregðast við áður en eldurinn kviknar. Tími til viðbragða, viðgerð og afleiðing elds bíða spilaprófunar. |
+| 13 · `reindeer_droppings` | Hreindýrin skilja eftir sig skít þar sem þau ganga um. | Starfsmaður fer á staðinn og hreinsar upp. Atvikinu lýkur þegar svæðið er orðið hreint. |
+| 12 · `snowball_hit` | Barn kastar snjóbolta í þá persónu sem spilarinn stýrir. Þetta getur hent bæði Gully og Raven. | Gönguhraði lækkar í **30 sekúndur** frá höggi og fer síðan aftur í venjulegan hraða viðkomandi persónu. Stærð hraðalækkunar og áhrif annars höggs bíða prófunar. |
+
+## Átta hugmyndir með húmor
+
+| Staður og auðkenni | Uppákoman | Hvað gerir spilarinn og hvernig endar þetta? |
+| --- | --- | --- |
+| 16 → 8 · `hotdog_gull` | **„Ein með öllu!“** Raven heldur að pylsan sé handa sér. Hún er fyrir jólasveininn á sviðinu. Máfurinn á þakinu hefur líka augastað á henni. | Komdu pylsunni frá Pulsuvagninum á sviðið. Náði máfurinn henni? Sæktu aðra. Afgreiðslumaðurinn spyr: „Máfurinn aftur?“ |
+| 8 · `stage_count_in` | **„Einn, tveir, þrír og …“** Jólasveinarnir telja í lagið en enginn man hver á að byrja. Gestirnir byrja að telja með. | Gefðu gítarleikaranum merki á fjórða slagi. Missirðu af því segir hann: „Fínt. Tökum þetta frá byrjun.“ |
+| 9 · `family_photo` | **„Geturðu tekið eina mynd?“** Fyrst eru þau tvö. Svo kemur amma. Pabbi er enn í pylsuröðinni. | Veldu hvenær þú smellir af. Bíðirðu of lengi er hreindýr komið fremst og fjölskyldan horfin á bak við hornin. |
+| 10 · `occupied_boots` | **„Það er búið að vera einhver þarna inni í korter!“** Röðin lengist og undan hurðinni sjást tvö stígvél. | Bankaðu og athugaðu málið. Raven skildi stígvélin eftir til þerris. Gully getur hringt í hann: „Raven. Ertu nokkuð berfættur?“ |
+| 6 · `runaway_seal` | **Selurinn er strokinn.** Barn ýtir of fast í sellaga skautahjálpina. Hún rennur ein yfir svellið og gestur við bakkann klappar fyrir henni. | Gakktu meðfram svellinu og gríptu selinn þar sem hann kemur að bakkanum. Barnið kallar: „Aftur!“ |
+| 11 · `raven_exhibit` | **Raven er orðinn hluti af sýningunni.** Hekluð lengja á trénu hefur krækst í úlpuna hans. Barn bendir á hann: „Þennan gerði ég!“ | Raven rekur sporin að réttri grein. Ef þú stýrir Gully geturðu losað hann á meðan hann stendur grafkyrr fyrir myndatöku. |
+| 2 · `receipt_queue` | **„Viltu kvittun?“** Prentarinn í baksturskofanum heldur áfram eftir eina piparköku. Gestur heldur að ný röð byrji þar sem pappírinn endar. | Stöðvaðu prentarann og rúllaðu kvittuninni upp áður en röðin nær að næsta kofa. Á miðanum stendur *1 stk. piparkaka.* |
+| 15 → 8 · `marshmallow_beard` | **Sykurpúðinn situr eftir.** Gestur lyftir tómum grillpinna. Sykurpúðinn situr fastur á skegginu á jólasveininum við hliðina. | Náðu til sveinsins áður en hann fer á sviðið. Verðirðu of seinn byrjar hann næsta lag með sykurpúðann enn í skegginu. |
+
+### Tillaga að spilaprófun á húmornum
+
+Prófum snjóboltann, selinn og pylsuferðina fyrst úr þessum hugmyndum. Selurinn reynir á staðsetningu og pylsan á ferðatíma. Síðan má láta snjóbolta hitta Raven í miðri pylsuferðinni. Raven hægir á sér í 30 sekúndur. Máfurinn heldur sínum hraða.

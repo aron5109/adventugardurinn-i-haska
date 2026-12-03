@@ -8,11 +8,11 @@
 | --- | --- | --- |
 | Byrjun | Ljósbogar yfir snævi þöktum stíg og jólatré við enda hans. „Hefja vakt“ á að opna persónuvalið. | Mynd tilbúin. Tenging hnappsins er eftir. |
 | Persónuval | „Hver tekur vaktina?“ Berðu saman Gully og Raven, veldu fígúru og staðfestu. | Virk frumgerð með mús, snertingu og lyklaborði. |
-| Inn í garðinn | Valda persónan birtist á leiksvæðinu. Klukkan byrjar í 10:00 þegar spilarinn fær stjórn. | Hönnun. |
+| Inn í garðinn | Valda persónan birtist á leiksvæðinu. Klukkan byrjar í 10:00 þegar spilarinn fær stjórn. | Gully getur gengið um allt svæðið í gönguprófun. Vaktarklukkan er í hönnun. |
 | Á vakt | Taktu eftir vísbendingu, farðu á staðinn og veldu aðgerð. Annað atvik getur þurft athygli á meðan. | Hönnun. |
 | Vakt lýkur | Klukkan nær 00:00. Tillagan er að kveikja á jólatrénu og sýna „Þú bjargaðir jólunum!“ þegar vaktin tekst. | Úrslitareglur og lokaskjár bíða prófunar. |
 
-Persónuvalið og staðfesting þess eru eini gagnvirki hluti þessarar útgáfu. Opnaðu [frumgerðina](../prototype/personuval.html) eftir að þú hefur sótt geymsluna.
+Sæktu [gönguprófunina](../demo/gonguprofun.html) og veldu Gully. Í [eldra persónuvalinu](../prototype/personuval.html) má skoða bæði Gully og Raven.
 
 ## Tvær leiðir í gegnum sömu vakt
 
@@ -28,7 +28,7 @@ Persónuvalið og staðfesting þess eru eini gagnvirki hluti þessarar útgáfu
 
 ## Leiksvæðið og íbúar þess
 
-Tillagan er eitt lítið, samfellt svæði séð skáhallt ofan frá. Ljósbogarnir marka innganginn. Svellið, klósettið og kerran þurfa að liggja þannig að spilarinn geti uppgötvað lausnina á göngu. Endanleg staðsetning byggist á myndum af garðinum og prófun á ferðatíma.
+Garðurinn er eitt samfellt göngusvæði. Ljósbogarnir liggja að jólatrénu og fjórum sölukofum, en útikamarinn er við skautasvellið. Á [vetrarkortinu](LEIKSVAEDI.md) eru sextán staðir merktir eftir loftmyndinni. Staðsetning verkfæra og ferðatími milli verkefna bíða spilaprófunar.
 
 | Staður | Hver eða hvað er þar? | Hlutverk |
 | --- | --- | --- |
@@ -49,4 +49,4 @@ Fyrsta tillaga að sigri var að ljósin loguðu og klósettið væri í lagi vi
 
 Notum 16 bita leikjafígúrurnar í fullri lengd. Fíngerð andlitstjáning fær stuðning frá líkamsstöðunni. Gully spennir til dæmis greipar þegar hún hefur áhyggjur og lyftir hnefa þegar vel tekst til. Tilkynningar um bilun eiga að sjást líka þegar slökkt er á hljóði.
 
-Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Fyrir leiksvæðið á eftir að prófa hreyfingu í fjórar áttir, aðgerðarhnapp og snertistýringu á síma. Leikjavél og hljóðskrár hafa enn ekki verið valdar.
+Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Í gönguprófuninni fylgir myndavélin Gully. Örvar, WASD og snertihnappar stýra göngu, V skiptir um sjónarhorn og M sýnir kortið. Aðgerðarhnappur og hljóð fyrir vaktina bíða síðari prófunar.

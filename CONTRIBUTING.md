@@ -25,3 +25,9 @@ Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramm
 - Skráðu nýtt myndefni, eiganda hreyfingarinnar og notkun í [myndaskrána](docs/MYNDEFNI.md). Notaðu stöðug auðkenni á borð við `walk_left` og `phone_draw`.
 - Haltu hugmyndum og opnum ákvörðunum á [verklistanum](ROADMAP.md). Þegar viðbót er komin inn skaltu skrá hvað breyttist í [breytingaskrána](CHANGELOG.md).
 - GitHub Issue getur haldið utan um eina villu eða viðbót. Í pull request má tengja verkefnið, lýsa því sem hægt er að prófa og sýna mynd eða GIF þegar útlitið breytist.
+
+## Uppfæra gönguprófunina
+
+Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringunni eða myndavélinni. Staðir og árekstrasvæði eru í `prototype/park/world.js`. Í `prototype/park/gardur.js` geymir `modes` hallann, stærðina og hæð fígúra í hvoru sjónarhorni.
+
+Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.

@@ -6,7 +6,7 @@
 | Persónuval | Tilbúin frumgerð | Báðar fígúrur sjást í fullri lengd. Hægt er að velja, staðfesta og breyta vali. |
 | Gully | Myndefni tilbúið | 48 aðskildir rammar, atlas, hreyfisýnishorn og lýsing á hverjum ramma eru til. |
 | Raven | Fyrirmynd tilbúin | Næst þarf fjórar gönguáttir, kyrrstöðu, kerru, fötu, vinnuhreyfingar og viðbrögð. |
-| Leiksvæði og stýring | Í hönnun | Fyrsta prófun er að ganga frá inngangi að svelli og skúr. Staðfesta þarf stærð og snertistýringu. |
+| Leiksvæði og stýring | Virk gönguprófun með Gully | Ganga um garðinn með örvum, WASD eða snertingu. Bera saman tvö sjónarhorn á sömu leið. |
 | Gestir og munir | Í hönnun | Skautagestur, starfsmaður, hundur, kerra, fata og skúr með tveimur ljósastillingum nýtast í fyrstu prófun. |
 | Fyrstu tvö atvikin | Í hönnun | Prófa klósett og hund með báðum persónum, fyrst sitt í hvoru lagi og síðan samtímis. |
 | Tónlist og óskabréf | Í hönnun | Prófa ólíkar lausnir við jólatréð og allar þrjár staðsetningar bréfanna. |
@@ -15,6 +15,7 @@
 
 ## Ákvarðanir sem bíða spilaprófunar
 
+- Í hvoru sjónarhorninu er auðveldara að sjá Gully ganga undir ljósbogana, greina sölufólkið og finna leiðina að svellinu?
 - Hversu löng er leiðin frá kerrunni að svellinu? Hvernig finnst munurinn á gönguhraða og úthaldi í þeirri ferð?
 - Hvernig kemur viska Gully fram þegar tvennt fer úrskeiðis samtímis?
 - Hvað lokkar hundinn frá skúrnum og hvernig verða ljósin virk aftur?

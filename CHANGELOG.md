@@ -1,5 +1,12 @@
 # Breytingaskrá
 
+## 2026-12-03 · Gönguprófun og vetrarkort
+
+- Gully gengur um allt leiksvæðið. Skipt er milli tveggja sjónarhorna í miðri göngu. Stýring er fyrir lyklaborð og snertiskjá.
+- Sjálfstæð gönguprófun opnast úr einni HTML-skrá. Persónuvalið tengist líka göngunni þegar Gully er valin.
+- Skráðir 16 staðir á vetrarkorti, 12 leikskissur og 25 ólíkar viðmiðunarmyndir, þar á meðal báðar merktu loftmyndirnar.
+- Atvikaskráin nær nú einnig til ljósboganna, hreindýranna og snjóboltanna, ásamt átta tillögum að fleiri uppákomum.
+
 ## 2026-12-03 · Fyrsta hönnunarútgáfa
 
 - Skráð tíu mínútna vakt, persónurnar tvær og fjögur fyrirhuguð atvik.

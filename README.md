@@ -6,14 +6,22 @@ Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirr
 
 ## Hvað er hægt að prófa?
 
-Sæktu geymsluna og opnaðu [prototype/personuval.html](prototype/personuval.html) í vafra. Smelltu á Gully eða Raven, eða notaðu örvatakkana og **Enter**. Þegar valið er staðfest sést hver tekur vaktina. Hnappurinn **Breyta vali** fer til baka. Myndirnar liggja í `assets/menu/`, svo haltu möppuskipaninni þegar þú prófar frumgerðina.
+Sæktu [gönguprófun Gully](demo/gonguprofun.html) með **Download raw file** á GitHub og opnaðu HTML-skrána í vafra. Myndir og stýring fylgja í sömu skrá. Veldu Gully til að byrja við ljósbogana. Þaðan getur þú gengið að öllum 16 stöðum garðsins á eigin hraða.
 
-Persónuvalið virkar og 48 hreyfirammar Gully eru tilbúnir. Byrjunarskjárinn er myndefni. Leiksvæðið, tíu mínútna klukkan og atvikin eru í hönnun.
+| Stýring | Aðgerð |
+| --- | --- |
+| Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
+| V | Skipta milli skáhallrar sýnar og sýnar hærra ofan frá á sama stað. |
+| M | Skoða kort með staðsetningu Gully og öllum 16 stöðunum. |
+| Stillingar | Breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
+
+[Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. Eldra [persónuvalið](prototype/personuval.html) sýnir báðar fígúrur og þar er hægt að hefja göngu með Gully. Tíu mínútna vaktin, Raven á göngu og atvikin eru á [verklistanum](ROADMAP.md).
 
 ## Hvar finn ég hvað?
 
 | Ég vil … | Opna |
 | --- | --- |
+| Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
 | Sjá hvað gerist við svellið, skúrana, tréð og póstkassann | [Atvik og lausnir](docs/ATVIK.md) |
 | Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [Skrá yfir alla 48 ramma Gully](docs/GULLY-SPRITES.md) |

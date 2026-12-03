@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska · Gönguprófun</title><link rel="stylesheet" href="park/gardur.css"></head>
+<body>
+<main id="play">
+  <canvas id="scene" tabindex="-1" aria-label="Göngusvæði Gully. Notaðu örvar, WASD eða snertistýringuna.">Vafrinn þarf stuðning við Canvas til að sýna leikinn.</canvas>
+  <section id="welcome" aria-labelledby="game-name">
+    <img id="backdrop" src="../assets/park/walk/inngangur.webp" alt="">
+    <div class="splash-content">
+      <p class="eyebrow">Gönguprófun · Reykjanesbær</p>
+      <h1 id="game-name">Aðventugarðurinn<br><em>í háska</em></h1>
+      <div class="selection"><img src="../assets/menu/gully.webp" alt="Gully í ólífugrænu úlpunni"><div><h2>Gully</h2><p>Gakktu um garðinn og prófaðu tvö sjónarhorn.</p>
+        <button id="start" class="gold" disabled>Hleð leiksvæðinu …</button></div></div>
+      <p id="load-status" role="status"></p>
+    </div>
+  </section>
+  <div id="hud" hidden>
+    <header class="rail"><div class="location"><span>Gully</span><strong id="location-name">Ljósbogarnir</strong></div>
+      <div class="actions"><button id="open-map" aria-haspopup="dialog" aria-keyshortcuts="M">Kort <kbd>M</kbd></button><button id="open-settings" aria-haspopup="dialog" aria-label="Stillingar og stýring">Stillingar</button></div>
+    </header>
+    <div class="bottom-tools"><div class="camera" role="group" aria-label="Sjónarhorn"><span>Sjónarhorn</span><button data-camera="angled" aria-pressed="true">Skáhallt</button><button data-camera="high" aria-pressed="false">Ofan frá</button></div>
+      <div class="keys">Örvar eða WASD til að ganga <i>·</i> <kbd>V</kbd> skipta um sýn</div></div>
+    <div class="pad" role="group" aria-label="Göngustýring"><button data-dir="up" aria-label="Ganga upp">▲</button><button data-dir="left" aria-label="Ganga til vinstri">◀</button><button data-dir="down" aria-label="Ganga niður">▼</button><button data-dir="right" aria-label="Ganga til hægri">▶</button></div>
+  </div>
+  <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með stöðu Gully og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> Gully er hér</p></dialog>
+  <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
+    <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">100%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="100">
+    <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á V til að skipta um sjónarhorn og M til að sjá kortið.</p>
+    <button id="restart">Byrja aftur við ljósbogana</button><button id="quit">Aftur í persónuval</button>
+  </dialog>
+</main>
+<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/gardur.js"></script>
+</body></html>

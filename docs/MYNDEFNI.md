@@ -41,6 +41,10 @@ Uppruni hvers ramma í atlasnum er `x = dálkur × 256`, `y = röð × 384`. Ra�
 
 Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissunum voru teknar úr því. Hakið á valinni persónu, reitirnir fyrir eiginleikana og hnappar eru teiknuð með CSS í [frumgerðinni](../prototype/personuval.html).
 
+## Garðurinn
+
+[Vetrarkortið og staðaskráin](LEIKSVAEDI.md) tengja hverja af 12 skissunum við réttan stað. [Ljósmyndaskráin](../assets/park/references/README.md) sýnir hvaða fyrirmynd tilheyrir hverju númeri. Gönguprófunin notar [snjóþakinn grunn](../assets/park/walk/grunnur.webp), [samsett myndblað](../assets/park/walk/sprites.webp) og [rammahnit](../prototype/park/atlas.js). Fjórar gönguraðir Gully eru smækkaðar útgáfur af römmunum í persónusafninu.
+
 ## Myndefni sem bíður
 
 | Fyrirhugað myndefni | Fyrsta notkun |
@@ -50,4 +54,4 @@ Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissun
 | Klósett, kerra og fata sem leikmunur | Raven getur sótt kerruna og tæmt klósettið. Fatan á kyrrmynd hans er þegar til. |
 | Hljóðnemi, hljóðborð og Gully að syngja | Jólalagið festist og gestir þurfa hjálp við að klára það. |
 | Póstkassi með loki, þrjú bréf, bekkur og tré | Viðvörun, vindhviða og leit að bréfunum. |
-| Göngufletir, árekstrasvæði og snertihnappar | Færa persónuna um garðinn og eiga við hluti. |
+| Aðgerðarhnappur og vinnustellingar | Leyfa persónunni að nota muni og leysa atvik á göngusvæðinu. |
