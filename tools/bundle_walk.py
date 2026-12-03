@@ -1,7 +1,7 @@
 """Build demo/gonguprofun.html from the park prototype for offline play."""
 
+import argparse
 import base64
-import mimetypes
 import re
 from pathlib import Path
 
@@ -18,18 +18,32 @@ def source_text(match):
 def embedded_asset(match):
     path = SOURCE / match[0]
     data = base64.b64encode(path.read_bytes()).decode("ascii")
-    mime = mimetypes.guess_type(path.name)[0]
+    mime = {".webp": "image/webp", ".mp3": "audio/mpeg"}[path.suffix]
     return f"data:{mime};base64,{data}"
 
 
-def main():
+def build_html():
     html = (SOURCE / "gardur.html").read_text(encoding="utf-8")
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', source_text, html)
     html = re.sub(r'<script src="([^"]+)"></script>', source_text, html)
     html = re.sub(r"\.\./assets/[\w/-]+\.(?:webp|mp3)", embedded_asset, html)
+    return html
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check that the committed demo matches the source without writing it.")
+    args = parser.parse_args()
+    html = build_html()
     output = ROOT / "demo" / "gonguprofun.html"
+    if args.check:
+        if not output.exists() or output.read_bytes() != html.encode("utf-8"):
+            parser.exit(1, "demo/gonguprofun.html is out of date. Run: python tools/bundle_walk.py\n")
+        print("demo/gonguprofun.html matches the source.")
+        return
     output.parent.mkdir(exist_ok=True)
-    output.write_text(html, encoding="utf-8")
+    output.write_bytes(html.encode("utf-8"))
+    print("Built demo/gonguprofun.html")
 
 
 if __name__ == "__main__":

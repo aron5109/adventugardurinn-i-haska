@@ -32,6 +32,38 @@ Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringun
 
 Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.
 
+Keyrðu `python tools/bundle_walk.py --check` áður en breytingar fara inn. Skipunin breytir engum skrám og skilar villu ef sjálfstæða HTML-skráin vantar eða passar ekki við frumkóðann. GitHub Actions keyrir sömu athugun ásamt JavaScript-setningafræðiprófun undir **Staðfesta gönguprófun**. Athugunin birtir ekki leikinn sjálfkrafa.
+
+## Prófa talblöðrur og setningar
+
+Veldu persónu og ýttu á **T** á leikskjánum. Gully á 20 setningar og Raven 41. T sýnir fyrst almennar athugasemdir og síðan atvikasetningar; atvikasetningarnar hafa enn ekki verið tengdar raunverulegum uppákomum. [Virkni, allir setningalistarnir og prófunarlisti](docs/TALBLODRUR.md).
+
+Vafraprófið notar Node.js og Playwright. Settu upp prófunartólin einu sinni úr rót verkefnisins:
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+```
+
+Keyrðu síðan frumgerðina og sjálfstæðu útgáfuna:
+
+```sh
+node tools/check_speech.cjs prototype/gardur.html
+node tools/check_speech.cjs demo/gonguprofun.html
+```
+
+Prófið opnar raunverulegan Chromium-vafra án sýnilegs glugga, velur báðar persónur og prófar T-röðina, teiknaðan texta, göngu, aðdrátt, hlé og endurstillingar. Fyrsta sjálfvirka setningin er prófuð í rauntíma; lengri runur af slembnum setningum nota hraðaðan leiktíma. Prófun á fjórum skjástærðum kemur ekki í stað spilaprófunar á eigin síma eða í öðrum vöfrum.
+
+`CHROMIUM_PATH` má vísa á fyrirliggjandi Chromium-forrit. `SPEECH_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Vafraprófið er keyrt sérstaklega; sjálfvirka GitHub-prófunin athugar aðeins setningafræði og samræmi byggðu skrárinnar.
+
 ## Birta gönguprófun á GitHub Pages
 
-GitHub Pages birtir rót greinarinnar `gh-pages`. Við nýja útgáfu skaltu endurbyggja og prófa `demo/gonguprofun.html` á `main`, afrita hana sem `index.html` á `gh-pages` og ýta breytingunni á þá grein. Skráin `.nojekyll` fylgir svo GitHub þjóni leiknum sem kyrrstæðri vefsíðu. Framvinda birtist undir **Actions → pages build and deployment**.
+GitHub Pages birtir rót greinarinnar `gh-pages`. Við nýja útgáfu skaltu endurbyggja og prófa `demo/gonguprofun.html` á `main`, afrita hana sem `index.html` á `gh-pages` og ýta breytingunni á þá grein. Skráin `.nojekyll` fylgir svo GitHub þjóni leiknum sem kyrrstæðri vefsíðu. Framvinda birtist undir **Actions → pages build and deployment**. Uppfærsla á `main` ein og sér uppfærir ekki þessa birtu leikjaútgáfu.
+
+Þegar birting hefur heppnast skaltu prófa sjálfa vefslóðina:
+
+```sh
+node tools/check_speech.cjs https://aron5109.github.io/adventugardurinn-i-haska/
+```
+
+Staðfestu líka að birt `index.html` sé sama skrá og prófaða `demo/gonguprofun.html`, til dæmis með SHA-256-gildi. Skráðu dagsetningu, hvaða útgáfur voru prófaðar og raunverulegar niðurstöður í [talblöðruskjalið](docs/TALBLODRUR.md#prófunarlisti).

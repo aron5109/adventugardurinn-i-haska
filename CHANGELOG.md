@@ -1,5 +1,13 @@
 # Breytingaskrá
 
+## 2026-12-03 · Talblöðrur og samræmd gönguprófun
+
+- Talblöðrur og persónubundnar setningar úr frumkóðanum fylgja nú einnig endurbyggðri sjálfstæðri HTML-prófun. Nafnalitir Gully og Raven eru ólíkir og talblöðrurnar fylgja göngu og aðdrætti.
+- Gully á 12 almennar setningar og 8 atvikasetningar; Raven á 25 almennar og 16 atvikasetningar. T prófar allar setningar valinnar persónu í röð og er nú útskýrt á leikskjá og í stillingum.
+- Fyrsta sjálfvirka setningin birtist eftir 3 sekúndur. Talblaðra sést í 3–5 sekúndur og 25–45 sekúndna hlé fylgir. Síðustu fimm sjálfvirku setningarnar eru undanskildar næsta vali.
+- [Ný skjöl](docs/TALBLODRUR.md) geyma setningalistana, virkni, viðhald og prófunarupplýsingar. Atvikasetningar bíða enn tengingar við raunveruleg leikjatvik.
+- `python tools/bundle_walk.py --check` og GitHub Actions-prófun greina ef sjálfstæða HTML-skráin er orðin ósamræmd frumkóðanum.
+
 ## 2026-12-03 · Persónuspjald og þreyta á göngu
 
 - Neðst til vinstri birtast myndin úr persónuvalinu, orka af heildarorku, hungur, þorsti, stress og núverandi gönguhraði. Myndavélin notar fastan 40° halla.

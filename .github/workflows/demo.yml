@@ -1,0 +1,41 @@
+name: Staðfesta gönguprófun
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - 'assets/park/walk/**'
+      - 'assets/menu/**'
+      - 'assets/audio/music/**'
+      - 'demo/gonguprofun.html'
+      - 'tools/bundle_walk.py'
+      - '.github/workflows/demo.yml'
+  pull_request:
+    paths:
+      - 'prototype/**'
+      - 'assets/park/walk/**'
+      - 'assets/menu/**'
+      - 'assets/audio/music/**'
+      - 'demo/gonguprofun.html'
+      - 'tools/bundle_walk.py'
+      - '.github/workflows/demo.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Staðfesta JavaScript
+        run: |
+          for file in prototype/park/*.js; do
+            node --check "$file"
+          done
+      - name: Staðfesta að HTML-prófunin sé uppfærð
+        run: python tools/bundle_walk.py --check

@@ -14,9 +14,12 @@ Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirr
 | --- | --- |
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
 | M | Skoða staðsetningu persónunnar og alla 16 staðina. |
+| T | Prófa næstu talblöðru: allar 20 setningar Gully eða 41 setningu Raven í röð. |
 | Stillingar | Kveikja eða slökkva á tónlist, breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
 
 Neðst til vinstri sést sama fígúra og í persónuvalinu ásamt mælum fyrir orku, hungur, þorsta og stress. Gönguhraðinn undir mælunum lækkar þegar orkan fer undir helming. Stattu kyrr til að hvílast. Matarpásur eru á [verklistanum](https://github.com/aron5109/adventugardurinn-i-haska/issues/1).
+
+Talblaðra fylgir persónunni þegar hún gengur og þegar aðdráttur breytist. Fyrsta sjálfvirka athugasemdin kemur eftir 3 sekúndur í leiknum. Hún sést í 3–5 sekúndur og síðan líða 25–45 sekúndur þar til næsta birtist. Sjálfvirka spjallið velur úr 12 setningum Gully og 25 setningum Raven og sleppir síðustu fimm. Atvikasetningarnar (8 hjá Gully og 16 hjá Raven) eru enn aðeins prófanlegar með T. [Setningalistar, virkni og prófanir](docs/TALBLODRUR.md).
 
 [Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. [Persónuvalið](prototype/personuval.html) opnar sömu prófun beint á valskjánum. Tíu mínútna vaktin og atvikin eru á [verklistanum](ROADMAP.md).
 
@@ -32,6 +35,7 @@ Gully fær ábendingu um útikamarinn við svellið. Hún hringir í Raven og ge
 | Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
 | Skoða 15 fyrirhugaðar uppákomur og lausnir | [Atvik og lausnir](docs/ATVIK.md) |
+| Prófa talblöðrur, fara yfir allar 61 setningarnar eða breyta orðalagi | [Talblöðrur og setningar](docs/TALBLODRUR.md) |
 | Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [48 rammar Gully](docs/GULLY-SPRITES.md) · [48 rammar Raven](docs/RAVEN-SPRITES.md) |
 | Sækja tölvulesnar upplýsingar um sömu ramma | [Gully](assets/characters/gully/animations.json) · [Raven](assets/characters/raven/animations.json) |
 | Finna persónuval, fyrirmynd Raven, bakgrunna eða hluti sem vantar | [Myndefni og skráaskipan](docs/MYNDEFNI.md) |
