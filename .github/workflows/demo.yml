@@ -6,21 +6,29 @@ on:
     paths:
       - 'prototype/**'
       - 'assets/park/walk/**'
+      - 'assets/characters/**/frames/**'
       - 'assets/menu/**'
       - 'assets/audio/music/**'
       - 'demo/gonguprofun.html'
       - 'tools/bundle_walk.py'
+      - 'tools/build_walk_art.py'
+      - 'tools/build_incident_art.py'
       - 'tools/check_incident_logic.cjs'
+      - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
   pull_request:
     paths:
       - 'prototype/**'
       - 'assets/park/walk/**'
+      - 'assets/characters/**/frames/**'
       - 'assets/menu/**'
       - 'assets/audio/music/**'
       - 'demo/gonguprofun.html'
       - 'tools/bundle_walk.py'
+      - 'tools/build_walk_art.py'
+      - 'tools/build_incident_art.py'
       - 'tools/check_incident_logic.cjs'
+      - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
 
 permissions:
@@ -34,6 +42,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Staðfesta leikjamyndblöð persóna
+        run: |
+          python tools/build_walk_art.py --check
+          python tools/build_incident_art.py --check
       - name: Staðfesta JavaScript
         run: |
           for file in prototype/park/*.js; do

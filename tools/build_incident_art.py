@@ -23,7 +23,9 @@ def build():
                 name = f"{character}_{animation}_{column + 1:02d}.png"
                 source = ROOT / "assets/characters" / character / "frames" / animation / name
                 with Image.open(source) as original:
-                    frame = original.convert("RGBA").resize((40, 60), Image.Resampling.NEAREST)
+                    # Match the walking atlas: preserve shading during reduction,
+                    # then let the game enlarge the result with sharp pixel edges.
+                    frame = original.convert("RGBA").resize((40, 60), Image.Resampling.LANCZOS)
                     sheet.paste(frame, (column * 40, row * 60))
                 frames[f"{character}_{animation}{column}"] = [column * 40, row * 60, 40, 60]
             row += 1

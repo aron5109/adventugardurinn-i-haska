@@ -19,7 +19,18 @@ python tools/sprites.py
 
 Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramma, gagnsæi og stærð. Síðan setur hún rammana saman í minni og ber útkomuna saman við atlasinn, pixil fyrir pixil. Hún ber einnig rammaskrána saman við JSON-lýsingarnar.
 
-Símahreyfingar Gully og kerru-, fötu- og fagnaðarhreyfingar Raven eru einnig í litla leikjamyndblaðinu `assets/park/walk/incident.webp`. Ef þeim römmum er breytt skaltu endurbyggja það og `prototype/park/incident-atlas.js` með `python tools/build_incident_art.py`. `python tools/build_incident_art.py --check` ber alla 32 rammana og hnitin saman við upprunalegu myndirnar. Endurbyggðu síðan HTML-skrána.
+Leikurinn notar 40 × 60 px útgáfur af persónurömmunum. Ganga og kyrrstaða eru í `assets/park/walk/sprites.webp`; símahreyfingar Gully og kerru-, fötu- og fagnaðarhreyfingar Raven eru í `assets/park/walk/incident.webp`. Eftir breytingar á viðkomandi frumrömmum skaltu endurbyggja leikjamyndblöðin og HTML-skrána:
+
+```sh
+python tools/build_walk_art.py
+python tools/build_incident_art.py
+python tools/bundle_walk.py
+python tools/build_walk_art.py --check
+python tools/build_incident_art.py --check
+python tools/bundle_walk.py --check
+```
+
+Bæði myndblöðin nota **LANCZOS við minnkun** úr 256 × 384 px svo fínar línur og skygging varðveitist. Stækkun í leiknum notar áfram skarpa pixla (`nearest-neighbor`). Göngubyggingin uppfærir aðeins 40 persónureiti í fyrirliggjandi myndblaði og varðveitir leikmyndina og hnitin; `--check` ber sýnilega RGBA-pixla saman og hunsar aðeins RGB undir fullu gagnsæi. Atvikabyggingin endurgerir alla 32 síma-/vinnurammana og `prototype/park/incident-atlas.js`; `--check` ber pixla og hnit saman. Stærðir og fótfestipunktar haldast óbreyttir.
 
 ## Bæta við atviki eða persónu
 
@@ -34,7 +45,7 @@ Opnaðu `prototype/gardur.html` til að prófa breytingar á kortinu, stýringun
 
 Keyrðu `python tools/bundle_walk.py` eftir breytingar og opnaðu svo `demo/gonguprofun.html` í vafra. Sú skrá inniheldur myndir, stíl og kóða og má færa hana eina og sér milli tækja.
 
-Keyrðu `python tools/bundle_walk.py --check` áður en breytingar fara inn. Skipunin breytir engum skrám og skilar villu ef sjálfstæða HTML-skráin vantar eða passar ekki við frumkóðann. GitHub Actions keyrir sömu athugun, JavaScript-setningafræðiprófun og rökpróf kamarerindisins undir **Staðfesta gönguprófun**. Athugunin birtir ekki leikinn sjálfkrafa.
+Keyrðu `python tools/bundle_walk.py --check` áður en breytingar fara inn. Skipunin breytir engum skrám og skilar villu ef sjálfstæða HTML-skráin vantar eða passar ekki við frumkóðann. GitHub Actions keyrir sömu athugun, samræmispróf beggja leikjamyndblaða, JavaScript-setningafræðiprófun og rökpróf kamarerindisins undir **Staðfesta gönguprófun**. Athugunin birtir ekki leikinn sjálfkrafa.
 
 ## Prófa fyrsta erindið
 
@@ -72,7 +83,7 @@ node tools/check_speech.cjs demo/gonguprofun.html
 
 Prófið opnar raunverulegan Chromium-vafra án sýnilegs glugga, velur báðar persónur og prófar T-röðina, teiknaðan texta, göngu, aðdrátt, hlé og endurstillingar. Fyrsta sjálfvirka setningin er prófuð í rauntíma; lengri runur af slembnum setningum nota hraðaðan leiktíma. Prófun á fjórum skjástærðum kemur ekki í stað spilaprófunar á eigin síma eða í öðrum vöfrum.
 
-`CHROMIUM_PATH` má vísa á fyrirliggjandi Chromium-forrit. `SPEECH_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Vafraprófin eru keyrð sérstaklega; sjálfvirka GitHub-prófunin athugar setningafræði, samræmi byggðu skrárinnar og rök kamarerindisins.
+`CHROMIUM_PATH` má vísa á fyrirliggjandi Chromium-forrit. `SPEECH_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Vafraprófin eru keyrð sérstaklega; sjálfvirka GitHub-prófunin athugar setningafræði, samræmi leikjamyndblaða og byggðu skrárinnar og rök kamarerindisins.
 
 ## Birta gönguprófun á GitHub Pages
 

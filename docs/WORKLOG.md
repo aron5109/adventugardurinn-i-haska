@@ -47,3 +47,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Raunveruleg vefslóð stóðst **16/16 erindispróf og 21/21 talblöðrupróf**. Heild þessa áfanga er **119/119** með frumgerð, HTML-skrá og rökprófum. Skjámynd af birtu símtali og mjóum lokaskjá yfirfarin.
 - Chromium þurfti netstaðgengil umhverfisins og undanþágu fyrir vottorð hans. Prófið sótti raunverulega slóð; engin staðbundin síða eða svarskipti notuð. Venjuleg curl-sótt útgáfa samsvaraði HTML-skránni. Umhverfistakmörkun skráð í [niðurstöðum](qa/2026-12-03-toilet.json).
 - **Áfanganum lokið.** Næsta afmarkaða leikjatvik samkvæmt verklista er hundurinn við kakókofann; það er ekki hafið. Raunveruleg símatæki/aðrir vafrar og mat á leiktilfinningu bíða.
+
+## 3. desember 2026 — áfangi 6: Raven-myndlagfæring tilbúin til prófunar
+
+- Nýjasta `main` (`6b8e59b`) og `gh-pages` (`454534d`) lesin áður en vinna hófst.
+- Rekin nákvæm orsök sjónræns munar: 20/20 göngurammar Gully höfðu LANCZOS-minnkun, 20/20 Raven NEAREST. Atvikamyndblaðið notaði líka NEAREST.
+- Samræmd LANCZOS-minnkun allra 40 göngu-/kyrrstöðuramma og 32 síma-/vinnuramma. Sýnilegir göngupixlar Gully óbreyttir; allar 17 leikmyndir og allir RGBA-pixlar utan persónureita óbreyttir.
+- Nýr endurgeranlegur göngumyndblaðssmiður með `--check`; báðir smiðir keyrðir tvisvar með nákvæmlega sömu útkomu. Allir 96 frumrammar standast samræmispróf. Byggingarathuganir tengdar GitHub Actions.
+- HTML endurbyggt og sjónrænn fyrir/eftir-samanburður úr leiknum vistaður. Upprunateikning, persónueinkenni, hnit, fótfesta og leikjarök haldast.
+- Vafraprófun og birting bíða við þessa vistun; engin ný birting eða vafraprófun merkt staðfest fyrirfram.

@@ -1,8 +1,18 @@
 # Núverandi staða — byrja hér
 
-Uppfært: **3. desember 2026** (`2026-12-03T14:58:53+00:00`).
+Uppfært: **3. desember 2026** (`2026-12-03T15:13:22+00:00`).
 
-## Þessum áfanga er lokið
+## Raven — myndgæði samræmd, vafraprófun og birting bíða
+
+Gully og Raven voru minnkuð úr 256 × 384 í 40 × 60 px með ólíkum aðferðum: allir 20 göngu-/kyrrstöðurammar Gully samsvöruðu LANCZOS en allir 20 Raven-rammarnir NEAREST. Sama NEAREST-minnkun var í öllum 32 síma-/vinnurömmunum. Þetta lét fíngerð smáatriði Raven verða brotakennd og gróf.
+
+- Göngu-/kyrrstöðurammar Raven og allir síma-/vinnurammar nota nú LANCZOS við minnkun. Skörp pixlastækkun leiksins helst.
+- Upprunalegir persónurammar, stærðir, hnit, fótfesta og leikjarök eru óbreytt. Göngu-/kyrrstöðurammar Gully eru sjónrænt eins og áður; enginn RGBA-pixill utan persónureita göngumyndblaðsins breyttist.
+- Nýtt `tools/build_walk_art.py` og báðar `--check` athuganir tryggja endurgeranleg myndblöð; GitHub Actions keyrir þær.
+- Myndblaðssamræmi og allir 96 frumrammar staðfest. Sjálfstæð HTML-skrá endurbyggð. [Samanburður úr leiknum](qa/raven-2026-12-03/comparison.png) skoðaður.
+- **Í þessari vistun bíða erindispróf nýju útgáfunnar, birting á `gh-pages` og staðfesting raunverulegrar vefslóðar.** Síðast staðfesta birtingin er enn útgáfan hér fyrir neðan.
+
+## Síðast staðfest birt útgáfa — kamarerindið
 
 **Fyrsta erindið við útikamarinn (`rink_toilet`) er spilanlegt með Gully og staðfest á GitHub Pages.**
 
@@ -37,7 +47,9 @@ HTML: **4.823.990 bæti**. SHA-256: `394d98d7c8dfbcfc12917c263da327e82cbe354bfd6
 
 ## Næsta afmarkaða skref
 
-Ekki endurtaka þennan staðfestingaráfanga nema kóði breytist eða villa komi upp. Næsta fyrirhugaða leikjatvik er **hundurinn við kakókofann (3)**, samkvæmt [verklistanum](../ROADMAP.md): fyrst eitt sjálfstætt atvik, síðan samspil við Raven meðan hann sinnir kamrinum. Það verk er ekki hafið í þessum áfanga.
+Ljúka markvissri erindisprófun Raven-myndlagfæringarinnar, birta prófaða HTML-skrá og staðfesta sömu skrá á vefslóðinni.
+
+Að því loknu: ekki endurtaka þennan staðfestingaráfanga nema kóði breytist eða villa komi upp. Næsta fyrirhugaða leikjatvik er **hundurinn við kakókofann (3)**, samkvæmt [verklistanum](../ROADMAP.md): fyrst eitt sjálfstætt atvik, síðan samspil við Raven meðan hann sinnir kamrinum. Það verk er ekki hafið í þessum áfanga.
 
 Við næsta spjall: lestu þessa skrá og `AGENTS.md`, athugaðu nýjustu `main` og `gh-pages` og taktu eitt afmarkað skref. Vistaðu breytingar og stöðu saman eftir áfangann.
 
