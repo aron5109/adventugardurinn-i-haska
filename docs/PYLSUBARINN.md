@@ -45,3 +45,7 @@ Verð og vöruheiti koma úr ósk notandans. Upphafsveski, tveggja sekúndna bor
 Staða og reglur: `prototype/park/hotdog.js`. Teikning og tenging við viðmót: `prototype/park/gardur.js`, `gardur.css` og `prototype/gardur.html`. Uppruni mynda og myndlýsingar: [PYLSUBAR-MYNDEFNI.md](PYLSUBAR-MYNDEFNI.md).
 
 `tools/check_hotdog_logic.cjs` prófar reglur og árekstrasvæði. `tools/check_hotdog.cjs` prófar göngu, inngang, afgreiðslu, kaup, hlé, útgöngu og viðmót í vafra. [CONTRIBUTING.md](../CONTRIBUTING.md) geymir skipanirnar; [STATUS.md](STATUS.md) geymir raunverulega staðfestingar- og birtingarstöðu.
+
+## Útlit í birtum leik
+
+[Byggingin og inngangurinn](qa/hotdog-2026-12-03/exterior.png) · [Innra rýmið](qa/hotdog-2026-12-03/interior.png) · [Matseðillinn](qa/hotdog-2026-12-03/menu.png) · [Gully borðar](qa/hotdog-2026-12-03/eating.png). Þessar skjámyndir voru teknar á raunverulegri GitHub Pages-vefslóð eftir birtingu.

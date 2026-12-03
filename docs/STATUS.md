@@ -1,12 +1,14 @@
 # Núverandi staða — byrja hér
 
-Uppfært: **3. desember 2026** (`2026-12-03T16:02:23+00:00`).
+Uppfært: **3. desember 2026** (`2026-12-03T16:06:33+00:00`).
 
-## Pylsubarinn er prófaður — birting bíður
+## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
-**Gagnvirki pylsubarinn er tilbúinn og staðbundin próf standast. Ný Pages-birting og prófun á raunverulegu vefslóðinni bíða enn í þessari vistun.**
+**Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**
 
-Frumkóði og prófuð HTML-skrá: [`4e2f8ea`](https://github.com/aron5109/adventugardurinn-i-haska/commit/4e2f8ea1b5d7e5862aeae20d362788dd6244d82c). GitHub Pages er enn á Raven-útgáfunni [`ac9d101`](https://github.com/aron5109/adventugardurinn-i-haska/commit/ac9d1010d201fc88e84b6f932d7be4f003a4432c).
+**[Spila uppfærða leikinn](https://aron5109.github.io/adventugardurinn-i-haska/)** — veldu Gully eða Raven, finndu stað 16 á kortinu og gakktu inn um opnu dyrnar.
+
+Frumkóði og prófuð HTML-skrá: [`4e2f8ea`](https://github.com/aron5109/adventugardurinn-i-haska/commit/4e2f8ea1b5d7e5862aeae20d362788dd6244d82c). Prófuð útgáfa og niðurstöður voru [vistaðar fyrir birtingu](https://github.com/aron5109/adventugardurinn-i-haska/commit/79d132423b5b1302b034a816e2683c1c9a05abe1). GitHub Pages birtir nákvæmlega sama HTML-blob í [`ebbdcfc`](https://github.com/aron5109/adventugardurinn-i-haska/commit/ebbdcfc34d4676803fc1fcd62e6d414affa8e515); síðari commit skrá lokastaðfestingu.
 
 ## Núverandi virkni
 
@@ -18,7 +20,7 @@ Frumkóði og prófuð HTML-skrá: [`4e2f8ea`](https://github.com/aron5109/adven
 
 [Leikhegðun og stillanleg gildi](PYLSUBARINN.md) · [Frummyndir og myndlýsingar](PYLSUBAR-MYNDEFNI.md).
 
-## Staðfest prófun fyrir birtingu
+## Staðfest prófun og birting
 
 | Prófun | Niðurstaða |
 | --- | --- |
@@ -29,11 +31,11 @@ Frumkóði og prófuð HTML-skrá: [`4e2f8ea`](https://github.com/aron5109/adven
 | Fyrra kamarerindi í frumgerð | **16/16** |
 | Fyrra kamarerindi í sjálfstæðri HTML-skrá | **16/16** |
 | Talblöðrur í sjálfstæðri HTML-skrá | **21/21** |
-| Birting á GitHub Pages og próf raunverulegrar slóðar | **Bíður** |
+| Pylsubarinn á raunverulegri GitHub Pages-vefslóð | **21/21**, HTTP 200 og nákvæmlega sama HTML |
 
-**114/114 án bilana: 95 vafrapróf og 19 rökpróf.** Fyrsta ferð í hverju pylsubarprófi er gengin með lyklaborði frá ljósbogunum á venjulegum leiktíma, án tilfærslu persónunnar. Síðari afmörkuð jaðartilvik stilla hnit/orku í prófunaruppsetningu. Engar ómeðhöndlaðar vafravillur.
+**135/135 án bilana: 116 vafrapróf og 19 rökpróf.** Fyrsta ferð í hverju pylsubarprófi er gengin með lyklaborði frá ljósbogunum á venjulegum leiktíma, án tilfærslu persónunnar. Síðari afmörkuð jaðartilvik stilla hnit/orku í prófunaruppsetningu. Engar ómeðhöndlaðar vafravillur.
 
-Chromium **158.0.8127.0**; **1280×720, 390×844, 320×568 og 844×390**, auk sýndarsnertiskjás. Stuttur láréttur skjár notar venjulegt lóðrétt skrun í matseðlinum. Viðbótarpróf á frumgerð og HTML-skrá staðfesti að báðir hnappar kæmu á skjá eftir skrun, Hætta við kostaði ekkert og Kaupa pylsu ræsti borðun. Þessar afmörkuðu viðbótarathuganir eru ekki lagðar ofan á 114 prófin. Próf falins vafraflipa hermir eftir `document.hidden`; raunveruleg stýrikerfisfærsla apps í bakgrunn var ekki prófuð.
+Chromium **158.0.8127.0**; **1280×720, 390×844, 320×568 og 844×390**, auk sýndarsnertiskjás. Stuttur láréttur skjár notar venjulegt lóðrétt skrun í matseðlinum. Viðbótarpróf á frumgerð og HTML-skrá staðfesti að báðir hnappar kæmu á skjá eftir skrun, Hætta við kostaði ekkert og Kaupa pylsu ræsti borðun. Þessar afmörkuðu viðbótarathuganir eru ekki lagðar ofan á 135 prófin. Próf falins vafraflipa hermir eftir `document.hidden`; raunveruleg stýrikerfisfærsla apps í bakgrunn var ekki prófuð.
 
 Frumgerðarpróf kamarerindis var keyrt á fyrsta áfanga; eina síðari leikjabreytingin var afmörkuð CSS-lagfæring á pylsubarspjaldinu. Erindiskóði og stílar þess breyttust ekki. Bæði seinni HTML-prófin voru keyrð á lokaútgáfu.
 
@@ -41,11 +43,15 @@ Frumgerðarpróf kamarerindis var keyrt á fyrsta áfanga; eina síðari leikjab
 
 Myndsmiður, JavaScript, HTML-samræmi og rökpróf standast í [GitHub Actions](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145142456). HTML: **5.772.646 bæti**. SHA-256: `ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b`. Git-blob: `f509160d40fa71b44297b186c4b6fba52855819e`.
 
-## Næsta skref til að ljúka
+[Pages-birting tókst](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145940578) og `.nojekyll` var varðveitt. Raunverulega slóðin svarar HTTP 200 með sömu 5.772.646 bætum og prófaða skráin. Vafraprófun slóðarinnar notaði netstaðgengil umhverfisins og undanþágu fyrir vottorð hans; engin svarskipti eða staðbundin staðgengilssíða. Venjuleg curl-sótt útgáfa samsvaraði einnig prófuðu HTML-skránni.
 
-1. Birta sama prófaða HTML-blob sem `gh-pages/index.html`; varðveita `.nojekyll` og vænt fyrra commit.
-2. Staðfesta Pages-vinnslu, HTTP 200 og nákvæmlega sama HTML á raunverulegri vefslóð.
-3. Keyra pylsubarpróf á vefslóðinni, skoða birtar skjámyndir og skrá lokaniðurstöður hér og í QA/WORKLOG.
+**Skjámyndir úr birtum leik:** [Byggingin](qa/hotdog-2026-12-03/exterior.png) · [Innréttingin](qa/hotdog-2026-12-03/interior.png) · [Matseðill](qa/hotdog-2026-12-03/menu.png) · [Borðun](qa/hotdog-2026-12-03/eating.png) · [Símastærð](qa/hotdog-2026-12-03/mobile-menu.png) · [Láréttur matseðill eftir skrun](qa/hotdog-2026-12-03/landscape-actions.png).
+
+## Næsta afmarkaða skref
+
+Pylsubar-áfanganum er lokið. Notandinn getur nú metið hlutföll, göngu og matarpásuna í birtum leik. Næsta fyrirhugaða leikjatvik samkvæmt [verklistanum](../ROADMAP.md) er hundurinn við kakókofann (3); það verk er ekki hafið. Ekki endurtaka staðfestingarvinnuna nema kóði/myndir breytist eða villa komi upp.
+
+Við næsta spjall: lestu þessa stöðu og `AGENTS.md`, athugaðu nýjustu `main` og `gh-pages`, taktu eitt afmarkað skref og vistaðu breytingar og stöðu saman.
 
 ## Þekkt mörk
 

@@ -92,3 +92,13 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Sjónræn yfirferð á inngangi, innra rými, matseðli, borðun og síma-/láréttri uppsetningu. Skörun spjalda leyst án breytinga á erindisspjaldinu. Innrétting/hlutföll og íslensk peningasnið samþykkt í óháðri yfirferð.
 - [QA-skrá](qa/2026-12-03-hotdog.json) varðveitir niðurstöður, fyrri mistök, lagfæringar og takmarkanir. HTML 5.772.646 bæti, SHA-256 `ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b`; blob `f509160d40fa71b44297b186c4b6fba52855819e`.
 - **Pages-birting og prófun raunverulegrar vefslóðar bíða enn í þessari vistun.** Raunverulegir símar, Safari og Firefox eru ekki prófuð.
+
+## 3. desember 2026 — áfangi 11: pylsubarinn birtur og staðfestur
+
+- [Staðfest útgáfa og prófaniðurstöður](https://github.com/aron5109/adventugardurinn-i-haska/commit/79d132423b5b1302b034a816e2683c1c9a05abe1) vistaðar á main fyrir birtingu. [Pages-commit](https://github.com/aron5109/adventugardurinn-i-haska/commit/ebbdcfc34d4676803fc1fcd62e6d414affa8e515) notar sama prófaða HTML-blob `f509160d40fa71b44297b186c4b6fba52855819e` og varðveitir `.nojekyll`.
+- [Birtingarvinnslan](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145940578) tókst. Raunveruleg slóð svarar HTTP 200 og þjónar nákvæmlega sömu 5.772.646 bætum; SHA-256 `ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b`.
+- **21/21 próf á birtum leik**, þar með raunveruleg lyklaborðsganga 550,5 kortaeiningar frá ljósbogunum inn í barinn. Báðar pylsur, orka/veski, borðun, hætta við, hlé, út-/endurinnkoma, Raven, áframhald kamarerindis, fjórar skjástærðir og sýndarsnertiskjár standast; engar ómeðhöndlaðar vafravillur.
+- Matseðilsskrun á lágum láréttum skjá staðfest með sterkari prófun á raunverulegum hnappamörkum og smellimörkum. Fullt birt próf notar þá viðbót; afmörkuð frumgerðar-/HTML-athugun hafði einnig staðfest raunveruleg hætta við/kaup eftir skrun.
+- Lokafjöldi þessa áfanga er **135/135: 116 vafrapróf og 19 rökpróf**. Fyrri misheppnaðar/hálfkláraðar keyrslur og viðbótarathuganir eru ekki lagðar ofan á þann fjölda. [QA-skrá](qa/2026-12-03-hotdog.json) og sex [skjámyndir úr birtum leik](qa/hotdog-2026-12-03) vistaðar.
+- Chromium notaði netstaðgengil umhverfisins og undanþágu fyrir vottorð hans; prófað var raunverulegt HTTPS án svarskipta. Curl-samanburður staðfesti sama HTML sjálfstætt. Raunverulegir símar/Safari/Firefox eru enn óprófuð.
+- **Áfanganum lokið.** Pylsubarinn er gagnvirk bygging með innra göngusvæði og matarpásu. Næsta fyrirhugaða erindi er óhafið.

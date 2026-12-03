@@ -1,7 +1,7 @@
 {
   "feature": "Gagnvirkur pylsubar — ganga inn, kaupa pylsu, borða og ganga út",
   "date": "2026-12-03",
-  "status": "local_verified_deployment_pending",
+  "status": "published_verified",
   "repository": "aron5109/adventugardurinn-i-haska",
   "source_commit": "4e2f8ea1b5d7e5862aeae20d362788dd6244d82c",
   "initial_checkpoint": "d4c3583b5418649d827e48ddedf69297d98b7ec0",
@@ -571,6 +571,105 @@
           "status": "PASS"
         }
       ]
+    },
+    "hotdog_live": {
+      "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T16:05:21.162Z",
+      "limitations": [
+        "Chromium on a computer; phone dimensions and touch are emulated, not physical iOS/Android devices.",
+        "First shop visit uses actual keyboard movement and normal game time. Later edge cases position characters and adjust energy explicitly as test setup.",
+        "The hidden-document guard is tested with a simulated document.hidden value while real animation frames continue."
+      ],
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Shop is shown on the map and cannot be opened from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey walks through the shop entrance",
+          "status": "PASS",
+          "detail": "108 keyboard-driven samples; 550.5 outdoor map units"
+        },
+        {
+          "name": "Gully walks to the counter; cancelling costs nothing",
+          "status": "PASS"
+        },
+        {
+          "name": "Both menu choices show 750 kr and the first purchase starts eating exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating is visible and movement is locked until it finishes",
+          "status": "PASS"
+        },
+        {
+          "name": "Settings and a hidden-document guard pause eating and game time",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating restores capped energy and cannot award or charge twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking out restores a valid park position without immediate reentry",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking straight back through the door reenters without needing to retreat",
+          "status": "PASS"
+        },
+        {
+          "name": "A full-energy purchase is blocked before any charge",
+          "status": "PASS"
+        },
+        {
+          "name": "The ketchup choice restores 25 energy and spends the remaining 750 kr",
+          "status": "PASS"
+        },
+        {
+          "name": "Insufficient cash cannot start another purchase",
+          "status": "PASS"
+        },
+        {
+          "name": "An ongoing Raven errand continues inside and survives walking out",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls fit and menu actions remain reachable at 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls fit and menu actions remain reachable at 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls fit and menu actions remain reachable at 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls fit and menu actions remain reachable at 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can enter, walk to the counter, choose and buy",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart during eating clears the transaction and resets the shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Changing to Raven resets the shop and caps his energy at 80",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
     }
   },
   "initial_runs_not_in_final_count": {
@@ -818,7 +917,19 @@
     "Short landscape menu uses native vertical dialog scrolling.",
     "Gameplay wallet resets on restart/character change/reload; no real payment or persistent wallet. Hunger/thirst and full shift remain unimplemented."
   ],
-  "deployment": null,
+  "deployment": {
+    "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+    "branch": "gh-pages",
+    "commit": "ebbdcfc34d4676803fc1fcd62e6d414affa8e515",
+    "tree": "473cf7cbd0787a5024c0aa39bb8092597531bd1c",
+    "index_blob": "f509160d40fa71b44297b186c4b6fba52855819e",
+    "nojekyll_preserved": true,
+    "http_status": 200,
+    "identical_to_tested_bundle": true,
+    "browser_used_actual_site": true,
+    "browser_routing_or_response_mocks": false,
+    "environment_note": "Live Chromium used the environment HTTPS proxy with ignoreHTTPSErrors for its certificate. Plain curl also fetched the canonical URL; its response body matches the tested bundle exactly."
+  },
   "focused_landscape_scroll": [
     {
       "status": "PASS",
@@ -891,9 +1002,9 @@
   ],
   "test_harness_note": "Native scrolling action visibility was strengthened after both21/21 local fullruns; extra focused prototype/bundle checks verify buttons are onscreen, hit-testable, cancellable without charge and purchasable. The final live fullrun uses the strengthened assertions.",
   "totals": {
-    "browser_passed": 95,
+    "browser_passed": 116,
     "logic_passed": 19,
-    "passed": 114,
+    "passed": 135,
     "failed": 0,
     "excluded": "Initial failed runs, canceled partial run, independent visual checks and focused supplementary checks are not added to this count."
   },
@@ -902,6 +1013,46 @@
       "id": 47145142456,
       "url": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145142456",
       "conclusion": "success"
+    },
+    "pages": {
+      "id": 47145940578,
+      "url": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145940578",
+      "conclusion": "success",
+      "head_sha": "ebbdcfc34d4676803fc1fcd62e6d414affa8e515"
     }
-  }
+  },
+  "verified_at": "2026-12-03T16:06:33+00:00",
+  "prepublication_commit": "79d132423b5b1302b034a816e2683c1c9a05abe1",
+  "screenshots": [
+    {
+      "path": "docs/qa/hotdog-2026-12-03/exterior.png",
+      "source": "actual_published_game",
+      "sha256": "7f11b960f0a5e0856cc676cb9c036e82d949dce476ad011558952148abb16e23"
+    },
+    {
+      "path": "docs/qa/hotdog-2026-12-03/interior.png",
+      "source": "actual_published_game",
+      "sha256": "6aeff2e0ef9e7c98ed2910c678f15bab4d4c8aa4ad3ed7291dc7babfe5e10719"
+    },
+    {
+      "path": "docs/qa/hotdog-2026-12-03/menu.png",
+      "source": "actual_published_game",
+      "sha256": "de5e4396fab4105759a2bda352795759ec1707490e74a6738abda93558579672"
+    },
+    {
+      "path": "docs/qa/hotdog-2026-12-03/eating.png",
+      "source": "actual_published_game",
+      "sha256": "3b4e6e8f132937f4cbe8ca2aab230c448a3835ce4f0a23b8c8ba89f9a8b47dd5"
+    },
+    {
+      "path": "docs/qa/hotdog-2026-12-03/mobile-menu.png",
+      "source": "actual_published_game",
+      "sha256": "946e86ef53cb4916d73ac001f5a2b44b04b1137acaa590212bf0e425a5581018"
+    },
+    {
+      "path": "docs/qa/hotdog-2026-12-03/landscape-actions.png",
+      "source": "actual_published_game",
+      "sha256": "fcef234ab56e3345ef11fe2abcb69177ef3ca3a6ab6b85a3da1e9088b58badc9"
+    }
+  ]
 }
