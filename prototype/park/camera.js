@@ -1,66 +1,42 @@
 'use strict';
 
-const cameraStorageKey = 'adventugardurinn-i-haska.walk-camera.v1';
-const cameraInputs = [...document.querySelectorAll('.camera input[type="range"]')];
-const tiltPresets = [...document.querySelectorAll('[data-tilt]')];
-const view = {};
+const angleInput = document.querySelector('#camera-angle');
+const angleOutput = document.querySelector('output[for="camera-angle"]');
+const angleStatus = document.querySelector('#angle-status');
+const angleStorageKey = 'adventugardurinn-i-haska.walk-camera.v1';
+const angleProjection = {};
 
-function readSavedView() {
+function readCameraAngle() {
   try {
-    const data = JSON.parse(localStorage.getItem(cameraStorageKey));
-    if (data && cameraInputs.every(input =>
-      Number.isInteger(data[input.id]) && data[input.id] >= Number(input.min) && data[input.id] <= Number(input.max)
-    )) return data;
+    const angle = JSON.parse(localStorage.getItem(angleStorageKey))?.tilt;
+    if (Number.isInteger(angle) && angle >= Number(angleInput.min) && angle <= Number(angleInput.max)) return angle;
   } catch {
-    // Storage may be unavailable, or its contents may belong to an older build.
+    // The game can also run with storage disabled.
   }
   return null;
 }
 
-let savedView = readSavedView();
-const viewTarget = {};
-
-function updateView() {
-  for (const input of cameraInputs) {
-    view[input.id] = input.valueAsNumber;
-    const unit = input.id === 'zoom' ? '%' : '°';
-    input.labels[0].querySelector('output').value = input.value + unit;
-    input.setAttribute('aria-valuetext', input.value + unit);
-  }
-  for (const button of tiltPresets) {
-    button.setAttribute('aria-pressed', String(view.tilt === Number(button.dataset.tilt)));
-  }
-  const matchesSaved = savedView && cameraInputs.every(input => view[input.id] === savedView[input.id]);
-  document.querySelector('#save-status').textContent = matchesSaved ? 'Vistað' : 'Óvistað';
-
-  const radians = Math.PI / 180;
-  viewTarget.cos = Math.cos(view.rotation * radians);
-  viewTarget.sin = Math.sin(view.rotation * radians);
-  viewTarget.pitch = Math.sin(view.tilt * radians);
-  // Match the scale and sprite heights of the two original views at 38° and 67°.
-  const blend = Math.min(1, Math.max(0, (view.tilt - 38) / (67 - 38)));
-  viewTarget.scale = (1.42 - .37 * blend) * view.zoom / 100;
-  viewTarget.elevation = 1 - .29 * blend;
+let savedAngle = readCameraAngle();
+function setCameraAngle(degrees) {
+  angleInput.value = degrees;
+  const angle = angleInput.valueAsNumber;
+  angleOutput.value = angle + '°';
+  angleInput.setAttribute('aria-valuetext', angleOutput.value);
+  angleStatus.textContent = angle === savedAngle ? 'Vistað' : 'Óvistað';
+  angleProjection.pitch = Math.sin(angle * Math.PI / 180);
+  // Keep the original sprite proportions at the two reference angles, 38° and 67°.
+  angleProjection.elevation = 1 - (angle - 38) * .01;
 }
-
-function setTilt(degrees) {
-  document.querySelector('#tilt').value = degrees;
-  updateView();
-}
-for (const input of cameraInputs) {
-  if (savedView) input.value = savedView[input.id];
-  input.addEventListener('input', updateView);
-}
-for (const button of tiltPresets) {
-  button.addEventListener('click', () => setTilt(button.dataset.tilt));
-}
-document.querySelector('#save-view').addEventListener('click', () => {
+angleInput.addEventListener('input', () => setCameraAngle(angleInput.valueAsNumber));
+angleInput.addEventListener('pointerup', () => document.querySelector('#scene').focus({preventScroll: true}));
+document.querySelector('#save-angle').addEventListener('click', () => {
+  const angle = angleInput.valueAsNumber;
   try {
-    localStorage.setItem(cameraStorageKey, JSON.stringify(view));
-    savedView = {...view};
-    updateView();
+    localStorage.setItem(angleStorageKey, JSON.stringify({tilt: angle}));
+    savedAngle = angle;
+    angleStatus.textContent = 'Vistað';
   } catch {
-    document.querySelector('#save-status').textContent = 'Vistun tókst ekki í þessum vafra.';
+    angleStatus.textContent = 'Vistun tókst ekki í þessum vafra.';
   }
 });
-updateView();
+setCameraAngle(savedAngle ?? angleInput.defaultValue);

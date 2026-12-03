@@ -13,11 +13,11 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 | Stýring | Aðgerð |
 | --- | --- |
 | Örvar eða WASD | Ganga. Á snertiskjá notarðu örvarnar á skjánum. |
-| Sjónarhorn | Snúðu kortinu, stilltu halla og aðdrátt og sjáðu breytinguna á meðan þú spilar. Smelltu á heitið til að fella stillingarnar saman. |
-| Vista sjónarhorn | Geyma snúning, halla og aðdrátt fyrir næstu heimsókn í sama vafra á sama tæki. |
+| Myndavélarhorn | Færðu sleðann frá 20° (skáhallt) upp í 90° (beint ofan frá). Hornið breytist á meðan þú spilar. |
+| Vista | Geyma valið myndavélarhorn fyrir næstu heimsókn í sama vafra á sama tæki. |
 | V | Skipta milli tveggja forstilltra halla, 38° og 67°. |
 | M | Skoða kort með staðsetningu Gully og öllum 16 stöðunum. |
-| Stillingar | Kveikja eða slökkva á tónlist, fara aftur að ljósbogunum eða opna persónuvalið. |
+| Stillingar | Kveikja eða slökkva á tónlist, breyta aðdrætti, fara aftur að ljósbogunum eða opna persónuvalið. |
 
 [Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. Eldra [persónuvalið](prototype/personuval.html) sýnir báðar fígúrur og þar er hægt að hefja göngu með Gully. Tíu mínútna vaktin, Raven á göngu og atvikin eru á [verklistanum](ROADMAP.md).
 

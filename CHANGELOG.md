@@ -2,8 +2,8 @@
 
 ## 2026-12-03 · Stillanlegt sjónarhorn
 
-- Hægt er að snúa kortinu, breyta halla og stilla aðdrátt á meðan Gully gengur. Örvar, WASD og snertihnappar fylgja áttunum á skjánum.
-- Hnappurinn **Vista sjónarhorn** geymir öll þrjú gildin í vafranum og leikurinn sækir þau í næstu heimsókn.
+- Einn sleði á leikskjánum stillir myndavélarhornið frá 20° upp í 90° á meðan Gully gengur. Aðdráttur er undir **Stillingar**.
+- Hnappurinn **Vista** geymir valið horn í vafranum og leikurinn sækir það í næstu heimsókn.
 
 ## 2026-12-03 · Göngustef Gully
 
