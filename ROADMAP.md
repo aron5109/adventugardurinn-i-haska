@@ -4,6 +4,8 @@
 
 [Spila leikinn](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
 
+**Pylsubarinn (16)** er nú sérstakt innra göngusvæði með afgreiðslu, tveimur pylsutegundum á 750 kr., leikjaveski og endurheimt orku. Þetta er afmörkuð matarpása; hungur/þorsti og pylsuferð sem sérstakt erindi bíða enn. [Virkni](docs/PYLSUBARINN.md).
+
 ## Það sem við byggjum á
 
 | Til í dag | Hvernig það nýtist í næstu útgáfu |

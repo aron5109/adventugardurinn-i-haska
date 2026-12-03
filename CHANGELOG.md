@@ -1,5 +1,13 @@
 # Breytingaskrá
 
+## 2026-12-03 · Gagnvirkur pylsubar
+
+- Ný bygging fyrir valið sjónarhorn garðsins, með opnum inngangi. Bæði Gully og Raven geta gengið inn og út aftur.
+- Innra rými með afgreiðsluborði, starfsmanni, pylsuvél, matseðli og drykkjaskáp. Ganga að borðinu opnar möguleika á afgreiðslu með E eða hnappi.
+- Pylsa með öllu og pylsa með tómatsósu kosta 750 kr. hvor. Persónan byrjar með 1.500 kr. og borðar sýnilega í tvær sekúndur; þá endurheimtir hún allt að 25 orkustig. Hætta við er gjaldfrjálst; full orka og ónógt fé hindra kaup.
+- Innandyra er sérstök göngustaða svo garðurinn, kortið og kamarerindi Raven haldi stöðu sinni. Opnir gluggar og falinn vafraflipi gera hlé; endurræsing hreinsar kaupastöðu og veski.
+- Frummyndir, endurgeranlegur myndsmiður, rökpróf og vafrapróf fylgja. [Lýsing pylsubars](docs/PYLSUBARINN.md), [myndlýsingar](docs/PYLSUBAR-MYNDEFNI.md) og [staða prófana/birtingar](docs/STATUS.md).
+
 ## 2026-12-03 · Fyrsta erindið með Gully: kamarinn við svellið
 
 - Gully fær textaábendingu skautagests, finnur stað 10 og opnar síma við dyrnar með E eða aðgerðarhnappi. Einn tengiliður, Raven, og hægt að hætta við áður en hringt er.

@@ -63,6 +63,24 @@ node tools/check_incident.cjs demo/gonguprofun.html
 
 Rökprófið þarf aðeins Node.js og athugar meðal annars leiðina með raunverulegum árekstrakóða. Vafraprófið notar Playwright samkvæmt uppsetningunni hér fyrir neðan. Fyrsta ferðin er gengin með lyklaborði á venjulegum leiktíma; sérpróf fyrir endurræsingu og snertistýringu staðsetja Gully við dyrnar sem prófundirbúning. `INCIDENT_SCREENSHOTS` má vísa á möppu fyrir skjámyndir. Skráðu útgáfu, niðurstöður og takmarkanir í [STATUS.md](docs/STATUS.md); keyrsluskipanir einar eru ekki staðfest prófun.
 
+## Prófa pylsubarinn
+
+Pylsubarinn er staður 16. Gakktu frá ljósbogunum að opnu dyrunum, inn á gólfið og að afgreiðsluborðinu. Prófaðu báðar pylsutegundir, **Hætta við**, fulla orku og tómt veski. Kostnaður er 750 kr., upphafsveski 1.500 kr. og endurheimt allt að 25 orkustig eftir tveggja sekúndna borðunarhreyfingu. Endurtekin kaup á meðan borðað er mega ekki taka meiri pening eða gefa tvöfalda orku.
+
+`prototype/park/hotdog.js` skilgreinir innra göngusvæðið, inngang, leikjaveski og kaup; `gardur.js` tengir það við myndir, viðmót og leiktíma. Hnit persónunnar á aðalkortinu haldast aðskilin frá innri hnitum. Prófaðu kort, stillingar, falinn flipa, útgöngu, endurkomu, endurræsingu og persónuskipti. Raven heldur áfram sínu erindi meðan spilarinn er inni þegar ekki er gert hlé.
+
+```sh
+python tools/build_shop_art.py
+python tools/bundle_walk.py
+python tools/build_shop_art.py --check
+python tools/bundle_walk.py --check
+node tools/check_hotdog_logic.cjs
+node tools/check_hotdog.cjs prototype/gardur.html
+node tools/check_hotdog.cjs demo/gonguprofun.html
+```
+
+Myndfrumskrár eru í `assets/park/shop/source/`; leikjamyndir í `assets/park/shop/`. [Myndlýsingar og uppruni](docs/PYLSUBAR-MYNDEFNI.md). Vafraprófun notar sömu Playwright-uppsetningu og önnur próf. `HOTDOG_SCREENSHOTS` vistar skjámyndir. Fyrsta ferðin er raunveruleg lyklaborðsganga; sérpróf setja upp afmarkaðar stöður til að prófa mörk kaupanna. Prófaðu líka raunverulegu Pages-slóðina eftir birtingu og skráðu niðurstöður, ekki aðeins skipanir.
+
 ## Prófa talblöðrur og setningar
 
 Veldu persónu og ýttu á **T** á leikskjánum. Gully á 20 setningar og Raven 41. T sýnir fyrst almennar athugasemdir og síðan atvikasetningar. Tvær atvikasetningar Gully og þrjár Raven tengjast nú kamrinum; hinar eru enn eingöngu í T-prófun. [Virkni, nákvæmar tengingar og setningalistar](docs/TALBLODRUR.md).

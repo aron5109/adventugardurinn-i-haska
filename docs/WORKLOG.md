@@ -66,3 +66,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - [Pages-commit](https://github.com/aron5109/adventugardurinn-i-haska/commit/ac9d1010d201fc88e84b6f932d7be4f003a4432c) varðveitir `.nojekyll` og notar sama HTML-blob `af4a47f16971666bc442c0a99a76a934b328d16a`. [Bygging](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136297628) og [birting](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136702465) tókst.
 - Canonical HTTPS-slóð skilar HTTP 200 og sömu **4.901.542 bætum** og prófaða skráin, SHA-256 `f771324ffe8f8dfe2b506e50ef6d960212bb74016e7623b492c80758ae7c65a0`. Raunveruleg vefslóð prófuð gegnum netstaðgengil umhverfisins; engin svarskipti.
 - [Niðurstöður, myndmælingar og takmarkanir](qa/2026-12-03-raven.json) vistaðar. **Áfanganum lokið.** Raunverulegir símar, Safari og Firefox bíða; næsta fyrirhugaða leikjatvik er óhafið.
+
+## 3. desember 2026 — áfangi 8: gagnvirkur pylsubar vistaður fyrir heildarprófun
+
+- Nýjasta `main` (`c26aad7`) og `gh-pages` (`ac9d101`) lesin áður en vinna hófst. Tekið eitt afmarkað verk samkvæmt nýrri beiðni notandans: pylsubarinn verður bygging sem hægt er að ganga inn í.
+- Nýtt útlit fyrir valið sjónarhorn og innrétting með borði, starfsmanni, pylsuvél, matseðli og drykkjaskáp. Frummyndir og nákvæmar myndlýsingar varðveittar; smærri leikjamyndir smíðaðar á endurgeranlegan hátt.
+- Ganga inn/út, afgreiðsla við borðið, tvær 750 kr. pylsur, 1.500 kr. upphafsveski og tveggja sekúndna borðun sem skilar allt að 25 orkustigum. Vörn gegn fjar-/tvöföldum kaupum, fullri orku og ónógu fé.
+- Garðurinn og erindið halda stöðu meðan spilarinn er inni. Kort, stillingar, matseðill og falinn vafraflipi gera hlé. Eiginleikinn virkar fyrir báðar persónur.
+- 11/11 ný rökpróf og 8/8 fyrri atvikarök standast. Stutt sjónræn Chromium-prófun á tölvu-/símastærð; persónuhlutföll innandyra og eðlileg endurinnkoma löguð eftir óháða yfirferð.
+- Frumkóði, myndir, próf, byggð HTML-skrá og staða vistuð saman fyrir lengri prófanir. Ný Pages-birting og heildarvafraprófun eru ekki enn staðfest við þessa vistun.

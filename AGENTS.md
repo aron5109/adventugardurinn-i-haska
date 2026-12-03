@@ -22,6 +22,7 @@
 - Staðfestu samræmi með `python tools/bundle_walk.py --check`.
 - Talblöðrupróf: `node tools/check_speech.cjs <HTML-skrá-eða-vefslóð>`. Uppsetning er í `CONTRIBUTING.md`.
 - Kamaratvikið: `prototype/park/incident.js`; rökpróf með `node tools/check_incident_logic.cjs` og vafrapróf með `node tools/check_incident.cjs <HTML-skrá-eða-vefslóð>`.
+- Pylsubarinn: `prototype/park/hotdog.js`; hegðun og viðhald í `docs/PYLSUBARINN.md`. `python tools/build_shop_art.py --check`, `node tools/check_hotdog_logic.cjs` og `node tools/check_hotdog.cjs <HTML-skrá-eða-vefslóð>` staðfesta myndir, rök og spilun.
 - Síma- og vinnurammar: `python tools/build_incident_art.py` endurbyggir myndblað og rammahnit úr fyrirliggjandi persónurömmum; `--check` staðfestir samræmi. Endurbyggðu síðan HTML-skrána.
 - GitHub Pages birtir `gh-pages/index.html`, afrit af prófaðri `demo/gonguprofun.html`. Varðveittu `.nojekyll`.
 - Staðfestu birtingarvinnslu, raunverulega vefslóð og samræmi HTML-skráa áður en birting er merkt staðfest.
@@ -29,4 +30,4 @@
 
 ## Umfang leiksins
 
-Íslenska er aðalmál. Gully getur leyst eitt erindi við útikamarinn (`rink_toilet`): hringt í Raven, gengið frá og fengið staðfestingu þegar hann lýkur verkinu. Ábending skautagests er texti; gesturinn hefur ekki eigin leikjafígúru. Raven sem valin persóna er enn í gönguprófun. Tíu mínútna vakt og önnur atvik eru á verklistanum. Fimm atvikasetningar tengjast kamrinum; aðrar bíða tengingar. Lestu `docs/STATUS.md` fyrir staðfesta prófunar- og birtingarstöðu.
+Íslenska er aðalmál. Gully getur leyst eitt erindi við útikamarinn (`rink_toilet`): hringt í Raven, gengið frá og fengið staðfestingu þegar hann lýkur verkinu. Ábending skautagests er texti; gesturinn hefur ekki eigin leikjafígúru. Bæði Gully og Raven geta gengið inn á pylsubarinn (16), keypt pylsu fyrir 750 kr., borðað og fengið allt að 25 orkustig. Raven hefur ekki eigið erindi enn. Tíu mínútna vakt og önnur atvik eru á verklistanum. Fimm atvikasetningar tengjast kamrinum; aðrar bíða tengingar. Lestu `docs/STATUS.md` fyrir staðfesta prófunar- og birtingarstöðu.

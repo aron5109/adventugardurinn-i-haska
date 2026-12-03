@@ -30,6 +30,38 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 .phone-note { color: #c7d4df; font-size: .85rem; }
 #map-task { font-size: .85rem; color: var(--gold); line-height: 1.4; }
 #place-list .task-target { color: #ffdb93; font-weight: bold; }
+.shop-card {
+  position: absolute;
+  top: max(64px, calc(env(safe-area-inset-top) + 56px));
+  left: max(14px, env(safe-area-inset-left));
+  width: min(300px, calc(100% - 28px));
+  padding: 12px 14px;
+  border: 1px solid #d6b66c;
+  border-radius: 5px;
+  background: #302b23f5;
+  box-shadow: inset 0 0 0 2px #514436, 0 3px 12px #07172a33;
+}
+.shop-card h2 { margin: 4px 0 6px; font: 700 1.1rem/1.2 var(--display); }
+.shop-card p:not(.eyebrow) { font-size: .83rem; line-height: 1.35; margin: 5px 0; }
+.shop-card .shop-wallet { color: #e9d7ab; }
+.shop-card button { margin-top: 7px; min-height: 36px; width: 100%; font-size: .82rem; border-color: #c59b51; }
+#shop-dialog { width: min(470px, 94vw); background: #302b23; border-color: #ddbc78; }
+#shop-dialog header { margin-bottom: 12px; }
+#shop-dialog h2 { color: #ffe1a1; }
+#shop-greeting { font-size: 1.1rem; margin: 8px 0 20px; }
+.hotdog-options { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.hotdog-options legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+.hotdog-options label { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 14px 12px; border: 1px solid #807059; background: #3d352b; border-radius: 4px; cursor: pointer; }
+.hotdog-options label:has(input:checked) { border-color: #f2cb7c; background: #4b4030; box-shadow: inset 0 0 0 1px #f2cb7c; }
+.hotdog-options input { margin: 0; accent-color: #f2cb7c; }
+.hotdog-options strong { color: #ffe1a1; font-size: .95rem; white-space: nowrap; }
+#shop-help, .shop-menu-balance { margin: 14px 0 6px; color: #e5d7bb; font-size: .9rem; }
+#shop-purchase-status { color: #ffdf96; font-size: .9rem; line-height: 1.4; }
+#shop-purchase-status:empty { display: none; }
+.shop-menu-actions { display: flex; gap: 10px; margin-top: 18px; }
+.shop-menu-actions button { flex: 1; min-height: 44px; }
+#buy-hotdog { color: #27251e; background: #f2cc7e; border-color: #ffe3ac; }
+#buy-hotdog:disabled { opacity: .5; cursor: default; }
 @media (max-width: 700px) {
   .location { min-width: 0; }
   .location strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 1rem; }
@@ -39,6 +71,13 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
   .incident h2 { margin: 3px 0 4px; font-size: .95rem; }
   .incident-copy > p:last-child { font-size: .76rem; line-height: 1.25; }
   .incident button { min-height: 33px; margin-top: 6px; padding: 6px 10px; font-size: .76rem; }
+  .shop-card { top: max(57px, calc(env(safe-area-inset-top) + 49px)); padding: 8px 10px; }
+  .shop-card .eyebrow { font-size: .59rem; }
+  .shop-card h2 { margin: 3px 0 4px; font-size: .95rem; }
+  .shop-card p:not(.eyebrow) { font-size: .76rem; line-height: 1.25; }
+  .shop-card button { min-height: 33px; margin-top: 6px; padding: 6px 10px; font-size: .76rem; }
+  .hotdog-options label { gap: 7px; padding: 12px 9px; font-size: .9rem; }
+  .hotdog-options strong { font-size: .82rem; }
 }
 @media (max-height: 460px) and (min-width: 701px) {
   .incident { width: 220px; padding: 8px 10px; }
@@ -46,6 +85,11 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
   .incident .eyebrow { font-size: .6rem; }
   .incident-copy > p:last-child { font-size: .75rem; }
   .incident button { margin-top: 6px; min-height: 32px; padding: 6px; }
+  .shop-card { width: 220px; padding: 8px 10px; }
+  .shop-card h2 { font-size: 1rem; }
+  .shop-card .eyebrow { font-size: .6rem; }
+  .shop-card p:not(.eyebrow) { font-size: .75rem; }
+  .shop-card button { min-height: 32px; margin-top: 6px; padding: 6px; }
 }
 
 .profile {

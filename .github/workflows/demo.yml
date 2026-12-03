@@ -6,6 +6,7 @@ on:
     paths:
       - 'prototype/**'
       - 'assets/park/walk/**'
+      - 'assets/park/shop/**'
       - 'assets/characters/**/frames/**'
       - 'assets/menu/**'
       - 'assets/audio/music/**'
@@ -13,13 +14,16 @@ on:
       - 'tools/bundle_walk.py'
       - 'tools/build_walk_art.py'
       - 'tools/build_incident_art.py'
+      - 'tools/build_shop_art.py'
       - 'tools/check_incident_logic.cjs'
+      - 'tools/check_hotdog_logic.cjs'
       - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
   pull_request:
     paths:
       - 'prototype/**'
       - 'assets/park/walk/**'
+      - 'assets/park/shop/**'
       - 'assets/characters/**/frames/**'
       - 'assets/menu/**'
       - 'assets/audio/music/**'
@@ -27,7 +31,9 @@ on:
       - 'tools/bundle_walk.py'
       - 'tools/build_walk_art.py'
       - 'tools/build_incident_art.py'
+      - 'tools/build_shop_art.py'
       - 'tools/check_incident_logic.cjs'
+      - 'tools/check_hotdog_logic.cjs'
       - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
 
@@ -47,6 +53,7 @@ jobs:
         run: |
           python tools/build_walk_art.py --check
           python tools/build_incident_art.py --check
+          python tools/build_shop_art.py --check
       - name: Staðfesta JavaScript
         run: |
           for file in prototype/park/*.js; do
@@ -56,3 +63,5 @@ jobs:
         run: python tools/bundle_walk.py --check
       - name: Staðfesta erindið við útikamarinn
         run: node tools/check_incident_logic.cjs
+      - name: Staðfesta inngang og pylsukaup
+        run: node tools/check_hotdog_logic.cjs

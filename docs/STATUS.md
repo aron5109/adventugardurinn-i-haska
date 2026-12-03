@@ -1,62 +1,47 @@
 # Núverandi staða — byrja hér
 
-Uppfært: **3. desember 2026** (`2026-12-03T15:20:53+00:00`).
+Uppfært: **3. desember 2026** (`2026-12-03T15:53:58+00:00`).
 
-## Þessum áfanga er lokið — Raven með samræmd myndgæði
+## Núverandi áfangi — gagnvirkur pylsubar, tilbúinn í heildarprófun
 
-**Raven-myndlagfæringin er prófuð, birt á GitHub Pages og staðfest á raunverulegu vefslóðinni.**
+**Kóði, myndir og sjálfstæð HTML-skrá eru vistuð fyrir lengri vafraprófun. Nýi pylsubarinn er ekki enn birtur á GitHub Pages í þessari stöðuvistun.**
 
-**[Opna leikinn](https://aron5109.github.io/adventugardurinn-i-haska/)** — veldu Raven til að prófa göngu eða Gully til að kalla hann að kamrinum, stað 10 á kortinu.
+Nýjasta staða við upphaf verks: `main` á `c26aad7704b7fa38dd53e9d706e61f9aa515809d`, `gh-pages` á `ac9d1010d201fc88e84b6f932d7be4f003a4432c`. Birt útgáfa hefur enn Raven-myndlagfæringuna. [Opna leikinn](https://aron5109.github.io/adventugardurinn-i-haska/).
 
-Gully og Raven voru minnkuð úr 256 × 384 í 40 × 60 px með ólíkum aðferðum. Allir 20 göngu-/kyrrstöðurammar Gully samsvöruðu LANCZOS; allir 20 Raven-rammarnir NEAREST. Sama NEAREST-minnkun var í öllum 32 síma-/vinnurömmunum. Fínar línur, hár og skygging Raven urðu því brotakennd.
+## Það sem er innleitt í þessum áfanga
 
-- **LANCZOS við minnkun** er nú samræmt í göngu-, kyrrstöðu-, síma- og vinnurömmum. Leikurinn stækkar þá áfram með skörpum pixlum.
-- Allir 40 Raven-rammarnir sem leikurinn notar hafa fengið þessa lagfæringu: 20 göngu-/kyrrstöðurammar og 20 kerru-/fötu-/fagnaðarrammar. Tólf símarammar Gully eru samræmdir við göngurammana hennar.
-- Göngu-/kyrrstöðurammar Gully eru sjónrænt óbreyttir. Allar 17 leikmyndir og allir RGBA-pixlar utan persónureita göngumyndblaðsins eru óbreyttir. Frumteikningar, rammahnit, stærðir, fótfesta og leikjarök eru óbreytt.
-- Nýtt `tools/build_walk_art.py` og uppfært `tools/build_incident_art.py` endurgera myndblöðin. GitHub Actions athugar bæði með `--check`.
+- **Pylsubarinn, staður 16**, hefur nýja 16-bita leikmynd með sýnilegu þaki og opnum inngangi fyrir 170° snúning og 40° halla garðsins.
+- Gully og Raven geta gengið inn um dyrnar, gengið á gólfinu innandyra og út aftur. E og aðgerðarhnappur bjóða einnig inn-/útgöngu nálægt dyrum.
+- Innandyra sjást afgreiðsluborð, starfsmaður, pylsuvél, matseðill og drykkjaskápur. Afgreiðslan er virk við borðið með **E / Kaupa pylsu** og spyr **„Má bjóða þér pylsu?“**
+- **Pylsa með öllu** og **Pylsa með tómatsósu** kosta báðar **750 kr.** Kaupa pylsu / Hætta við; ekkert tekið fyrir að hætta við.
+- Upphafsveski er **1.500 kr.** Persónan borðar í **tvær sekúndur** og endurheimtir **allt að 25 orkustig**, aldrei umfram hámark. Kaup eru varin gegn endurtekningu, fullri orku og ónógu fé.
+- Innandyra er sérstök göngustaða. Kortið heldur staðsetningu við barinn og kamarerindi Raven heldur áfram úti. Opnir gluggar og falinn vafraflipi gera hlé. Endurræsing og nýtt persónuval hreinsa kaup og veski.
+- Frummyndir, myndlýsingar, myndsmiður og próf eru varðveitt. [Leikhegðun og stillanleg gildi](PYLSUBARINN.md) · [Myndefni og uppruni](PYLSUBAR-MYNDEFNI.md).
 
-[**Fyrir og eftir — samanburður úr leiknum**](qa/raven-2026-12-03/comparison.png) · [Nákvæmar mælingar og prófaniðurstöður](qa/2026-12-03-raven.json).
+## Hvað er staðfest við þessa vistun?
 
-## Staðfest útgáfa og prófanir þessa áfanga
+- **11/11 rökpróf pylsubars** og **8/8 fyrri rökpróf kamarerindis** standast.
+- JavaScript-setningafræði, myndsmiður og byggingarsamræmi hafa verið athuguð.
+- Stutt upphafsprófun í Chromium opnaði byggingu, innra rými og matseðil án ómeðhöndlaðrar vafravillu. Skjámyndir voru skoðaðar á 1280×720 og 390×844. Sjónræn yfirferð leiddi til stærri persónu innandyra svo hún passi við borð og starfsmann.
+- Óháð kóðayfirferð fór yfir afgreiðsluvörn, hlé, endurræsingu, kortastöðu og áframhald kamarerindis. Endurinnkoma var löguð svo hægt sé að snúa við strax eftir útgöngu án þess að ganga lengra frá dyrunum.
 
-| Atriði | Niðurstaða |
-| --- | --- |
-| Leikjamyndir og prófuð HTML-skrá | [`fbf6993`](https://github.com/aron5109/adventugardurinn-i-haska/commit/fbf6993618bfb3b3f8362600f051d3f566f58efa). Síðari commit skrá lokaniðurstöður. |
-| Birtingargrein | `gh-pages` [`ac9d101`](https://github.com/aron5109/adventugardurinn-i-haska/commit/ac9d1010d201fc88e84b6f932d7be4f003a4432c); `.nojekyll` varðveitt. |
-| Atvikastýring og göngufær leið | **8/8** rökpróf. |
-| Frumgerð | **16/16** erindispróf. |
-| Sjálfstæð HTML-skrá | **16/16** erindispróf. |
-| Raunveruleg GitHub Pages-vefslóð | **16/16** erindispróf; HTTP 200 og nákvæmlega sama HTML og prófaða skráin. |
-| Myndblaðssamræmi | **40/40** göngu-/kyrrstöðurammar og **32/32** síma-/vinnurammar. Önnur bygging skilaði sömu bætum. |
-| Upprunaleg persónumyndblöð | **96/96** rammar standast fyrri samræmisathugun. |
-| GitHub-vinnslur | [Bygging og samræmispróf standast](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136297628); [birting tókst](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47136702465). |
-| Prófunarumhverfi | Chromium 158.0.8127.0; 1280×720, 390×844, 320×568 og 844×390, auk sýndarsnertiskjás. |
+**Enn óstaðfest í þessari færslu:** heildarvafrapróf frumgerðar og sjálfstæðu HTML-skrárinnar, endurpróf kamarerindis og talblöðru, CI þessarar vistunar, ný Pages-birting og prófun raunverulegrar vefslóðar. Ekki telja fyrri Raven-/kamarpróf sem ný próf þessa áfanga.
 
-**56/56 án bilana: 48 vafrapróf og 8 rökpróf.** Fyrsta ferðin í hverri vafraprófun var gengin með lyklaborði á venjulegum leiktíma. Allir 28 síma-/kerru-/föturammar sáust í Canvas-teikniköllum. Allar fjórar stellingar í hverri Raven-hreyfingu voru einnig skoðaðar í sjónrænum samanburði. Skoðaðar voru skjámyndir úr birtum leik. Myndblaðs- og byggingarathuganir eru skráðar sérstaklega og ekki lagðar ofan á 56 prófin.
+## Næstu skref til að ljúka þessum áfanga
 
-HTML: **4.901.542 bæti**. SHA-256: `f771324ffe8f8dfe2b506e50ef6d960212bb74016e7623b492c80758ae7c65a0`. Git-blob á báðum greinum: `af4a47f16971666bc442c0a99a76a934b328d16a`.
+1. Keyra heildarpróf pylsubars á frumgerð og sjálfstæðri HTML-skrá. Prófa lyklaborðsgöngu, kaup/hætta við, orku/veski, hlé, útgöngu, endurinnkomu, persónuskipti, símanotkun og fjórar skjástærðir.
+2. Endurprófa fyrra kamarerindi og talblöðrur þar sem leikjakóði hefur breyst. Skoða skjámyndir og laga staðfest vandamál.
+3. Vista prófaða útgáfu og stöðu á `main`; birta nákvæmlega sama HTML-blob sem `gh-pages/index.html` með `.nojekyll` varðveittri.
+4. Staðfesta vinnslur, raunverulega vefslóð, skráarsamræmi og vafraprófun. Skrá lokaniðurstöður í `docs/qa/2026-12-03-hotdog.json` og uppfæra þessa stöðu.
 
-Fyrri heildarprófun kamarerindis og talblöðra (**119/119**) er varðveitt í [fyrri niðurstöðum](qa/2026-12-03-toilet.json). Öll talblöðruprófin voru ekki endurkeyrð fyrir þessa myndlagfæringu; JavaScript leiksins breyttist ekki. Vafraprófun vefslóðarinnar notaði netstaðgengil umhverfisins og undanþágu fyrir vottorð hans, án svarskipta eða staðbundinnar staðgengilssíðu.
+## Þekkt mörk
 
-## Núverandi spilun
-
-Fyrsta erindið við útikamarinn (`rink_toilet`) er spilanlegt með Gully. Hún fær ábendingu frá skautagesti í texta, fer að dyrunum og notar **E / Hringja í Raven**. Símtalið spilar þrjár hreyfingar í 3,6 sekúndur; síðan fær hún aftur göngustjórn. Einn Raven kemur með kerru á um 10,1 sekúndu og vinnur með fötu í 8 sekúndur. Erindisspjaldið staðfestir verklok þótt Gully sé annars staðar. **Endurtaka erindið** byrjar nýja tilraun. Kort, stillingar og falinn vafraflipi stöðva framvindu.
-
-## Það sem er enn óklárað
-
-- Raven sem valin persóna er áfram í gönguprófun; hann hefur ekki eigið erindi enn.
-- Skautagesturinn er textaábending. Sérhreyfður gestur og laus kerra/fata á jörðu bíða; munirnir sjást í vinnurömmum Raven.
-- Fimm atvikasetningar tengjast kamrinum; hinar 6 Gully-setningarnar og 13 Raven-setningarnar eru enn aðeins prófanlegar með T.
-- Hundurinn, önnur atvik, hungur/þorsti, uppgjör og tíu mínútna vakt eru ekki innleidd.
-- Raunveruleg iOS-/Android-tæki, Safari og Firefox eru óprófuð. Sýndarskjástærðir eru ekki staðfesting á raunverulegum síma. Húmor og ferðatímar bíða ritstjórnarlegs/spilunarlegs mats.
-- Smáletrið á bol Raven verður áfram of smátt til að lesa við þessa leikjastærð; útlit þess er nú samfelldara.
-
-## Næsta afmarkaða skref
-
-Raven-lagfæringunni er lokið. Notandinn getur nú metið útlitið við hlið Gully í birtum leik. Næsta fyrirhugaða leikjatvik er **hundurinn við kakókofann (3)** samkvæmt [verklistanum](../ROADMAP.md); það verk er ekki hafið. Ekki endurtaka staðfestingarvinnuna nema kóði/myndir breytist eða villa komi upp.
-
-Við næsta spjall: lestu þessa skrá og `AGENTS.md`, athugaðu nýjustu `main` og `gh-pages` og taktu eitt afmarkað skref. Vistaðu breytingar og stöðu saman eftir áfangann.
+- Leikjaveski er fyrir þessa prófun og endurstillist; engin raunveruleg greiðsla eða vistað peningakerfi.
+- Pylsan endurheimtir orku. Hungur, þorsti, hundurinn, önnur atvik, uppgjör og heil tíu mínútna vakt bíða.
+- Raven hefur ekki eigið erindi enn. Skautagesturinn við kamarinn er textaábending.
+- Raunveruleg iOS-/Android-tæki, Safari og Firefox eru óprófuð. Sýndarskjástærðir eru ekki prófun á raunverulegum síma.
+- Fyrri [Raven-niðurstöður](qa/2026-12-03-raven.json) og [kamarprófanir](qa/2026-12-03-toilet.json) eru varðveittar.
 
 ## Flýtileiðir
 
-[Framvinda](WORKLOG.md) · [Keyrsla og birting](../CONTRIBUTING.md) · [Atvik](ATVIK.md) · [Talblöðrur](TALBLODRUR.md) · [Vinnureglur](../AGENTS.md)
+[Framvinda](WORKLOG.md) · [Pylsubarinn](PYLSUBARINN.md) · [Keyrsla og birting](../CONTRIBUTING.md) · [Atvik](ATVIK.md) · [Talblöðrur](TALBLODRUR.md) · [Vinnureglur](../AGENTS.md)
