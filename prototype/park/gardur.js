@@ -2,14 +2,13 @@
 const $ = selector => document.querySelector(selector);
 const scene = $('#scene'), ctx = scene.getContext('2d', {alpha:false});
 const player = {...WORLD.spawn, facing:'up', moving:false, step:0};
-const camera = {mode:'angled', x:player.x, y:player.y, pitch:.62, scale:1.3, elevation:1};
-const modes = {angled:{pitch:.62, scale:1.42, elevation:1}, high:{pitch:.92, scale:1.05, elevation:.71}};
+const camera = {x:player.x, y:player.y, pitch:viewTarget.pitch, scale:viewTarget.scale, elevation:viewTarget.elevation};
 const keys = new Set(), touches = new Map(), prints = [];
 const scenery = [...PLACES.filter(place=>place.art), ...SCENERY, ...ARCHES];
 const blocked = PLACES.filter(place=>place.foot);
 const directions = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
 let animationId;
-let active=false, lastTime=0, printDistance=0, clock=0, zoom=1, locationText='';
+let active=false, lastTime=0, printDistance=0, clock=0, locationText='';
 const images = {};
 const music = $('#walk-music');
 const musicEnabled = $('#music-enabled');
@@ -82,22 +81,28 @@ function start() {
   active=true;$('#welcome').hidden=true;$('#hud').hidden=false;resetPosition();resize();scene.focus();lastTime=0;animationId=requestAnimationFrame(tick);
   syncMusic();
 }
-function switchCamera(mode) {
-  camera.mode=mode;
-  for(const button of document.querySelectorAll('[data-camera]'))button.setAttribute('aria-pressed',String(mode===button.dataset.camera));
+function depth(x,y) {
+  return x*viewTarget.sin+y*viewTarget.cos;
 }
 function project(x,y,z=0) {
-  return [Math.round(scene.width/2+(x-camera.x)*camera.scale),Math.round(scene.height*.57+(y-camera.y)*camera.pitch*camera.scale-z*camera.scale*camera.elevation)];
+  const dx=x-camera.x, dy=y-camera.y;
+  const across=dx*viewTarget.cos-dy*viewTarget.sin;
+  return [
+    Math.round(scene.width/2+across*camera.scale),
+    Math.round(scene.height*.57+(depth(dx,dy)*camera.pitch-z*camera.elevation)*camera.scale)
+  ];
 }
 function updateMotion(dt) {
   const dirs=new Set([...Array.from(keys, key=>directions[key]), ...touches.values()]);
-  let dx=Number(dirs.has('right'))-Number(dirs.has('left')),dy=Number(dirs.has('down'))-Number(dirs.has('up'));
+  const dx=Number(dirs.has('right'))-Number(dirs.has('left')),dy=Number(dirs.has('down'))-Number(dirs.has('up'));
   const length=Math.hypot(dx,dy), beforeX=player.x,beforeY=player.y;
   if(length) {
     player.facing=dx!==0&&dy===0?(dx<0?'left':'right'):(dy<0?'up':'down');
-    const delta=dt*67/length;dx*=delta;dy*=delta;
-    if(canWalk(player.x+dx,player.y))player.x+=dx;
-    if(canWalk(player.x,player.y+dy))player.y+=dy;
+    const delta=dt*67/length;
+    const worldX=(dx*viewTarget.cos+dy*viewTarget.sin)*delta;
+    const worldY=(-dx*viewTarget.sin+dy*viewTarget.cos)*delta;
+    if(canWalk(player.x+worldX,player.y))player.x+=worldX;
+    if(canWalk(player.x,player.y+worldY))player.y+=worldY;
   }
   const distance=Math.hypot(player.x-beforeX,player.y-beforeY);
   player.moving=distance>.001;player.step+=distance;printDistance+=distance;
@@ -122,7 +127,8 @@ function shadow(x,y,rx,ry,alpha=.17) {
 function drawObject(o) {
   const [x,y]=project(o.x,o.y),frame=SPRITES[o.art],height=o.h*camera.scale*camera.elevation,width=o.h*frame[2]/frame[3]*camera.scale;
   if(x+width/2<0||x-width/2>scene.width||y<0||y-height>scene.height)return;
-  const between=player.y<o.y && y-project(player.x,player.y)[1]<height*.88 && Math.abs(player.x-o.x)<width/camera.scale*.36;
+  const [px,py]=project(player.x,player.y);
+  const between=y>py && y-py<height*.88 && Math.abs(px-x)<width*.36;
   ctx.save();if(between)ctx.globalAlpha=.48;
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
   drawSprite(o.art,x-width/2,y-height,width,height);
@@ -169,14 +175,17 @@ function drawRink() {
 function draw() {
   const c=camera.scale,p=camera.pitch, [ox,oy]=project(0,0);
   ctx.fillStyle='#98b2cd';ctx.fillRect(0,0,scene.width,scene.height);
-  ctx.drawImage(images.ground,ox,oy,WORLD.width*c,WORLD.height*p*c);
+  ctx.save();
+  ctx.transform(viewTarget.cos*c,viewTarget.sin*p*c,-viewTarget.sin*c,viewTarget.cos*p*c,ox,oy);
+  ctx.drawImage(images.ground,0,0,WORLD.width,WORLD.height);
+  ctx.restore();
   for(const f of prints){
     if(clock-f.at>7)continue;
     const [x,y]=project(f.x,f.y);
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
   drawRink();
-  const front=[...scenery,player].sort((a,b)=>a.y-b.y);
+  const front=[...scenery,player].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
   for(const o of front){if(o===player)drawGully();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
   if(motionOK){
     ctx.fillStyle='rgba(248,249,248,.68)';
@@ -193,9 +202,9 @@ function tick(time){
   }
   const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
   if(!document.querySelector('dialog[open]')){clock+=dt;updateMotion(dt);updateLocation();}
-  const ease=motionOK?1-Math.exp(-dt*15):1,target=modes[camera.mode];
+  const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
-  camera.pitch+=(target.pitch-camera.pitch)*ease;camera.scale+=(target.scale*zoom-camera.scale)*ease;camera.elevation+=(target.elevation-camera.elevation)*ease;
+  camera.pitch+=(viewTarget.pitch-camera.pitch)*ease;camera.scale+=(viewTarget.scale-camera.scale)*ease;camera.elevation+=(viewTarget.elevation-camera.elevation)*ease;
   draw();animationId=requestAnimationFrame(tick);
 }
 function drawMap(){
@@ -222,8 +231,6 @@ for(const dialog of document.querySelectorAll('dialog')){
   dialog.addEventListener('close',()=>{clearMovement();if(active)scene.focus();});
 }
 for(const place of PLACES){const li=document.createElement('li');li.textContent=place.name;$('#place-list').append(li);}
-for(const b of document.querySelectorAll('[data-camera]'))b.addEventListener('click',()=>switchCamera(b.dataset.camera));
-$('#zoom').addEventListener('input',e=>{zoom=Number(e.target.value)/100;$('#zoom-value').value=e.target.value+'%';});
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
 $('#quit').addEventListener('click',()=>{active=false;syncMusic();music.currentTime=0;cancelAnimationFrame(animationId);clearMovement();$('#settings').close();$('#hud').hidden=true;$('#welcome').hidden=false;$('#start').focus();});
 for(const button of document.querySelectorAll('[data-dir]')){
@@ -235,9 +242,10 @@ window.addEventListener('keydown',e=>{
   if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=normalize(e.key),panel=document.querySelector('dialog[open]');
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
+  if(e.target.matches?.('input[type="range"]') && key.startsWith('Arrow'))return;
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat)return;
-  if(key==='v')switchCamera(camera.mode==='angled'?'high':'angled');
+  if(key==='v')setTilt(view.tilt===38?67:38);
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));

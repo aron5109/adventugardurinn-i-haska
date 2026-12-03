@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 2026-12-03 · Stillanlegt sjónarhorn
+
+- Hægt er að snúa kortinu, breyta halla og stilla aðdrátt á meðan Gully gengur. Örvar, WASD og snertihnappar fylgja áttunum á skjánum.
+- Hnappurinn **Vista sjónarhorn** geymir öll þrjú gildin í vafranum og leikurinn sækir þau í næstu heimsókn.
+
 ## 2026-12-03 · Göngustef Gully
 
 - „Icelandic Christmas Park“ spilar þegar gangan hefst. Í prufunni endurtekur leikurinn kaflann frá 0:45,38 til 1:07,68. Hægt er að slökkva á tónlistinni í stillingum.
