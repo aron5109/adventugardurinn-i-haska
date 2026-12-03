@@ -38,3 +38,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Prófun fann árekstur langs staðarheitis við erindisspjald á 320 px skjá. Sjónræn yfirferð leiddi einnig til færslu aðgerðarpunkts fyrir framan sýnilegar dyr og vinnustaðar Raven til hliðar. Lokapróf staðfesta lagfæringarnar.
 - Leiðbeiningar og stöðulýsingar samræmdar við eina innleidda Gully-atvikið. Rökpróf þess bætt við GitHub Actions.
 - [Niðurstöður og skráarauðkenni](qa/2026-12-03-toilet.json) vistuð fyrir birtingu. GitHub Pages og vafraprófun á raunverulegri slóð bíða enn í þessari færslu.
+
+## 3. desember 2026 — áfangi 5: fyrsta erindið birt og staðfest
+
+- [Prófuð útgáfa á main](https://github.com/aron5109/adventugardurinn-i-haska/commit/383aa10fdcb3d99cf1df801ea73ac36cf8dd2c11) birt óbreytt sem [gh-pages/index.html](https://github.com/aron5109/adventugardurinn-i-haska/commit/454534d914c587cadb9d2e5104e477e27d2ed274). `.nojekyll` varðveitt; báðar greinar deila sama HTML-blobbi.
+- [Byggingar- og rökprófun](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47132157748) og [Pages-birting](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47132265844) tókust.
+- Canonical HTTPS-slóð svarar HTTP 200 með sömu 4.823.990 bætum og prófaða skráin; SHA-256 `394d98d7c8dfbcfc12917c263da327e82cbe354bfd6e8ed384f937915c109a80`.
+- Raunveruleg vefslóð stóðst **16/16 erindispróf og 21/21 talblöðrupróf**. Heild þessa áfanga er **119/119** með frumgerð, HTML-skrá og rökprófum. Skjámynd af birtu símtali og mjóum lokaskjá yfirfarin.
+- Chromium þurfti netstaðgengil umhverfisins og undanþágu fyrir vottorð hans. Prófið sótti raunverulega slóð; engin staðbundin síða eða svarskipti notuð. Venjuleg curl-sótt útgáfa samsvaraði HTML-skránni. Umhverfistakmörkun skráð í [niðurstöðum](qa/2026-12-03-toilet.json).
+- **Áfanganum lokið.** Næsta afmarkaða leikjatvik samkvæmt verklista er hundurinn við kakókofann; það er ekki hafið. Raunveruleg símatæki/aðrir vafrar og mat á leiktilfinningu bíða.

@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-03T14:53:13+00:00",
+  "recordedAt": "2026-12-03T14:58:53+00:00",
   "scope": "One Gully rink_toilet errand. No dog, player-Raven errand or full shift.",
   "checkpointCommit": "f26a57f26529c432dcb4f2b3476d1def29077821",
   "environment": {
@@ -9,7 +9,8 @@
       "390x844",
       "320x568",
       "844x390"
-    ]
+    ],
+    "liveNetwork": "Actual canonical HTTPS URL through the environment HTTPS proxy. Chromium TLS verification was bypassed only for the environment proxy certificate; no local file or response substitution was used. Curl fetched the same URL with normal certificate validation and the response matched the tested bundle byte for byte."
   },
   "testedFiles": {
     "prototype/gardur.html": {
@@ -459,12 +460,214 @@
         }
       ],
       "recordedAt": "2026-12-03T14:51:05+00:00"
+    },
+    "publishedIncident": {
+      "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T14:57:49.795Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "177 keyboard-driven position samples; 992.7 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ],
+      "recordedAt": "2026-12-03T14:57:49+00:00"
+    },
+    "publishedSpeech": {
+      "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "First automatic bubble appears after three seconds of actual play",
+          "status": "PASS",
+          "detail": "3053 ms wall time; game clock 3.02 s"
+        },
+        {
+          "name": "gully: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "20 lines + wrap checked"
+        },
+        {
+          "name": "gully: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "gully: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "41 lines + wrap checked"
+        },
+        {
+          "name": "raven: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "raven: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "Character name colors are different",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ],
+      "recordedAt": "2026-12-03T14:56:56+00:00"
     }
   },
   "publication": {
-    "status": "pending",
+    "status": "verified",
     "url": "https://aron5109.github.io/adventugardurinn-i-haska/",
-    "previousGhPagesCommit": "2ab80e965b160bda0533b17368d00f28a1be1d47"
+    "ghPagesCommit": "454534d914c587cadb9d2e5104e477e27d2ed274",
+    "sourceCodeCommit": "383aa10fdcb3d99cf1df801ea73ac36cf8dd2c11",
+    "httpStatus": 200,
+    "htmlMatchesTestedBundle": true,
+    "bytes": 4823990,
+    "sha256": "394d98d7c8dfbcfc12917c263da327e82cbe354bfd6e8ed384f937915c109a80",
+    "gitBlob": "135208b156a85d1442ba890a4d551a9f4f53eaef",
+    "nojekyllPreserved": true,
+    "buildWorkflow": {
+      "id": 47132157748,
+      "conclusion": "success",
+      "url": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47132157748"
+    },
+    "pagesWorkflow": {
+      "id": 47132265844,
+      "conclusion": "success",
+      "url": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47132265844"
+    }
   },
   "visualReview": {
     "checked": [
@@ -485,6 +688,14 @@
     "Safari and Firefox not tested",
     "Skater report is text only; no separate skater sprite or free-standing cart/bucket",
     "One full first journey per incident run uses real keyboard walking and unaccelerated game time; reset/touch cases use direct position setup",
-    "Long idle speech sequences use accelerated game clock; first automatic line uses real time"
-  ]
+    "Long idle speech sequences use accelerated game clock; first automatic line uses real time",
+    "Direct Chromium egress failed with ERR_EMPTY_RESPONSE; proxy-only Chromium failed with ERR_CERT_AUTHORITY_INVALID. Live functional tests therefore do not independently certify the public TLS chain."
+  ],
+  "testedCodeCommit": "383aa10fdcb3d99cf1df801ea73ac36cf8dd2c11",
+  "summary": {
+    "passed": 119,
+    "failed": 0,
+    "browserChecks": 111,
+    "controllerChecks": 8
+  }
 }
