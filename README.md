@@ -4,6 +4,10 @@ Gully og Raven sjá um Aðventugarðinn í Reykjanesbæ. Þú velur hvort þeirr
 
 ![Ljósbogarnir við inngang Aðventugarðsins á byrjunarskjá leiksins.](assets/screens/start.png)
 
+## Halda áfram í nýju spjalli
+
+Byrjaðu á [núverandi stöðu og næsta skrefi](docs/STATUS.md). [Framvinduskráin](docs/WORKLOG.md) geymir stutta áfanga og [AGENTS.md](AGENTS.md) lýsir hvernig breytingar og prófanir eru vistaðar jafnóðum.
+
 ## Hvað er hægt að prófa?
 
 **[Spila gönguprófunina í vafra](https://aron5109.github.io/adventugardurinn-i-haska/)**
