@@ -75,3 +75,11 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Garðurinn og erindið halda stöðu meðan spilarinn er inni. Kort, stillingar, matseðill og falinn vafraflipi gera hlé. Eiginleikinn virkar fyrir báðar persónur.
 - 11/11 ný rökpróf og 8/8 fyrri atvikarök standast. Stutt sjónræn Chromium-prófun á tölvu-/símastærð; persónuhlutföll innandyra og eðlileg endurinnkoma löguð eftir óháða yfirferð.
 - Frumkóði, myndir, próf, byggð HTML-skrá og staða vistuð saman fyrir lengri prófanir. Ný Pages-birting og heildarvafraprófun eru ekki enn staðfest við þessa vistun.
+
+## 3. desember 2026 — áfangi 9: lagfæringar eftir fyrstu pylsubarprófun
+
+- [Fyrsti kóðaáfangi](https://github.com/aron5109/adventugardurinn-i-haska/commit/d4c3583b5418649d827e48ddedf69297d98b7ec0) vistaður áður en heildarpróf hófust; bygging/rökpróf á GitHub standast.
+- Frumgerð og HTML-skrá skiluðu 18/21. Kaup, borðun, hlé, útganga, endurinnkoma, veski, persónuskipti og áframhald kamarerindis stóðust. Ein raunveruleg viðmótsvilla fannst: spjald pylsubars skaraðist lítillega við orkuspjaldið á 844×390.
+- Leiðarval sjálfvirka gönguprófsins lá of þétt við fyrirliggjandi skilti; næsta skáspor rakst réttilega í það. Leiðarharness fékk svigrúm og varastaða orku samræmd hámarksprófinu. Engum árekstrum leiksins var breytt til að láta prófið standast.
+- Afmörkuð ný lyklaborðsganga gekk 547,1 kortaeiningar frá upphafi inn í barinn, 108 sýni án tilfærslu eða hraðaðs leiktíma. Fyrra kamarerindi stóðst 16/16 í frumgerðinni.
+- Lagfærð uppsetning á láréttum skjá, prófunarharness og uppfærð HTML-skrá vistuð fyrir endurpróf og birtingu. Lokaniðurstöður og Pages eru enn óstaðfest í þessari færslu.

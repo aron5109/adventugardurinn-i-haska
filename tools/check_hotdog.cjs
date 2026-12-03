@@ -80,10 +80,15 @@ async function start(page) {
 async function parkRoute(page, target) {
   return page.evaluate(target => {
     const origin = { x: player.x, y: player.y }, step = 8;
+    // Keyboard motion has eight directions. Leave enough room for turns and
+    // finite frame steps instead of following a collider's mathematical edge.
+    const clearance = [[0, 0], ...Array.from({ length: 8 }, (_, i) =>
+      [6 * Math.cos(i * Math.PI / 4), 6 * Math.sin(i * Math.PI / 4)])];
     const clear = (a, b) => {
       const count = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2));
       for (let n = 0; n <= count; n++) {
-        if (!canWalk(a.x + (b.x - a.x) * n / count, a.y + (b.y - a.y) * n / count)) return false;
+        const x = a.x + (b.x - a.x) * n / count, y = a.y + (b.y - a.y) * n / count;
+        if (clearance.some(([dx, dy]) => !canWalk(x + dx, y + dy))) return false;
       }
       return true;
     };
@@ -145,7 +150,7 @@ async function walkTo(page, target, indoors = false) {
       if (steering.changedRoom) return samples;
       assert.ok(steering.valid, 'Keyboard walking entered a blocked position');
       const exiting = indoors && target.y >= 68;
-      if (steering.distance < (indoors ? (exiting ? .3 : 1.8) : 5.5)) return samples;
+      if (steering.distance < (indoors ? (exiting ? .3 : 1.8) : 2.5)) return samples;
       const octant = (Math.round(Math.atan2(steering.sy, steering.sx) / (Math.PI / 4)) + 8) % 8;
       const directions = [
         ['ArrowRight'], ['ArrowRight', 'ArrowDown'], ['ArrowDown'], ['ArrowDown', 'ArrowLeft'],
@@ -231,7 +236,9 @@ async function main() {
 
     const arrived = await check('Actual keyboard journey walks through the shop entrance', async () => {
       const before = await state(page);
-      const route = await parkRoute(page, config.door);
+      // Plan to the clear floor in front of the shop, then walk through the
+      // opening. Clearance probes should not project through the door's wall.
+      const route = [...await parkRoute(page, config.returnPoint), config.door];
       let samples = 0;
       for (const waypoint of route) {
         samples += await walkTo(page, waypoint);
@@ -246,7 +253,7 @@ async function main() {
       await screenshot(page, 'entered-desktop');
       return `${samples} keyboard-driven samples; ${(after.player.step - before.player.step).toFixed(1)} outdoor map units`;
     });
-    if (!arrived) await setupCounter(page);
+    if (!arrived) await setupCounter(page, 55);
 
     await check('Gully walks to the counter; cancelling costs nothing', async () => {
       const parked = (await state(page)).player;
