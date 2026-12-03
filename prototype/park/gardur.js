@@ -118,7 +118,35 @@ function updateVitals() {
   const pace = String(roundedPace).replace('.', ',') + '/5';
   if (paceReadout.textContent !== pace) paceReadout.textContent = pace;
 }
+
+const dialogue = {"gully":{"idle":["Þetta verður nú ljómandi hjá okkur.","Gaman að sjá svona líf hérna.","Hvar lagði ég nú hanskana?","Ég átti einhvers staðar heitt kakó.","Það er nú ansi notalegt hérna.","Þetta reddast. Ég er með límband.","Aðeins að anda. Svo áfram!","Ætli ég nái einum kakósopa?","Ég ætti að telja skrefin mín.","Mikið eru þessi ljós nú falleg.","Mikið væri nú gott að setjast aðeins.","Jæja, tökum einn hring í viðbót."],"events":["Já, ég kem! Hvar ertu?","Haldið í húfurnar!","Ó, ekki þessi sería líka.","Æ, grípið þetta áður en það fer lengra!","Ég þarf eiginlega að vera tvær.","Svona! Nú er þetta jólalegt.","Við náum þessu. Bara aðeins áfram!","Okkur tókst það! Hver vill kakó?"]},"raven":{"idle":["Þetta er létt.","Ég er með þetta.","Hvar eru pylsurnar?","Það vantar aðeins meiri bassa í þetta jólalag.","Ég væri til í einn tvöfaldan espresso.","Engin pressa.","Þetta er bara góð upphitun.","Ég er eiginlega of svalur fyrir þennan kulda.","Einn með öllu, takk.","Góður fílingur hérna.","Ég vinn best undir pressu.","Spurning um að setja upp sólhlífðargleraugun.","Kaffi fyrst. Svo heimsyfirráð.","Þetta er minn heimavöllur.","Ég er í mínu elementi.","Jólasveinninn mætti taka sér mig til fyrirmyndar.","Pylsa væri ekki vitlaus núna.","Smooth.","Easy peasy.","Það er ákveðinn stíll yfir þessu.","Hver er DJ hérna?","Kaffi er lykillinn að árangri.","Bara business as usual.","Living the dream.","Ekki amalegt að vera ég."],"events":["Challenge accepted.","Ekki í minni vakt.","Raven speaking.","Bring it on.","Like a boss.","Smá gola.","Vantar eldsneyti á vélina.","Þetta er orðið pylsumál.","Kaffi. Svart. Strax.","Stay cool, Raven.","That's what I'm talking about.","Og þá erum við mættir aftur.","Full power, baby.","Let's finish this.","Einhver hissa?","Við tölum ekkert um þetta."]}};
+let speech='', speechUntil=0, nextSpeech=0, recentSpeech=[], testIndex=0;
+function resetSpeech(){speech='';speechUntil=0;nextSpeech=clock+3;recentSpeech=[];testIndex=0;}
+function sayLine(line){speech=line;speechUntil=clock+Math.max(3,Math.min(5,line.length/12));nextSpeech=speechUntil+25+Math.random()*20;}
+function randomSpeech(){
+ const lines=dialogue[player.character].idle;
+ const pool=lines.filter(line=>!recentSpeech.includes(line));
+ const line=pool[Math.floor(Math.random()*pool.length)];
+ recentSpeech.push(line);if(recentSpeech.length>5)recentSpeech.shift();sayLine(line);
+}
+function drawSpeech(){
+ if(clock>=nextSpeech)randomSpeech();
+ if(!speech||clock>=speechUntil)return;
+ const [px,py]=project(player.x,player.y);
+ const h=27*camera.scale*(.8+.2*camera.elevation);
+ ctx.save();ctx.font='600 14px system-ui, sans-serif';
+ const maxWidth=Math.min(220,scene.width-28), lines=[];let line='';
+ for(const word of speech.split(' ')){const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>maxWidth-20){lines.push(line);line=word;}else line=candidate;}if(line)lines.push(line);
+ const w=Math.min(maxWidth,Math.max(110,...lines.map(t=>ctx.measureText(t).width+20)));
+ const bh=lines.length*19+29,x=Math.max(5,Math.min(scene.width-w-5,px-w/2)),y=Math.max(5,py-h-16-bh);
+ ctx.fillStyle='#fff6e3';ctx.strokeStyle='#42372c';ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x+w-5,y);ctx.lineTo(x+w-5,y+5);ctx.lineTo(x+w,y+5);ctx.lineTo(x+w,y+bh-5);ctx.lineTo(x+w-5,y+bh-5);ctx.lineTo(x+w-5,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))+7,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px)),y+bh+9);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))-7,y+bh);ctx.lineTo(x+5,y+bh);ctx.lineTo(x+5,y+bh-5);ctx.lineTo(x,y+bh-5);ctx.lineTo(x,y+5);ctx.lineTo(x+5,y+5);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=player.character==='gully'?'#8a5b12':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(characters[player.character].name,x+10,y+15);
+ ctx.font='600 14px system-ui, sans-serif';ctx.fillStyle='#30271e';lines.forEach((t,i)=>ctx.fillText(t,x+10,y+33+i*19));ctx.restore();
+}
+
 function resetPosition() {
+  resetSpeech();
   player.energy = characters[player.character].maxEnergy;
   updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
@@ -285,7 +313,7 @@ function tick(time){
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
   camera.scale+=(targetScale-camera.scale)*ease;
-  draw();animationId=requestAnimationFrame(tick);
+  draw();drawSpeech();animationId=requestAnimationFrame(tick);
 }
 function drawMap(){
   const canvas=$('#mini'),m=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
@@ -361,6 +389,7 @@ window.addEventListener('keydown',e=>{
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat)return;
+  if(key==='t'){e.preventDefault();const d=dialogue[player.character];const lines=[...d.idle,...d.events];sayLine(lines[testIndex++%lines.length]);}
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
