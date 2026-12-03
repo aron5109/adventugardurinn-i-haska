@@ -1,0 +1,53 @@
+# Myndefni leiksins
+
+## Gully
+
+[Rammasafnið](GULLY-SPRITES.md) sýnir hvernig hver rammi lítur út og hvenær hann nýtist. Gully ber gleraugu, er með stutt brúnt hár og klæðist ólífugrænni úlpu með ljósum loðkraga. Kraginn, hárið og gleraugun þurfa að þekkjast í lítilli leikjafígúru.
+
+| Skrá | Innihald og notkun |
+| --- | --- |
+| [frames](../assets/characters/gully/frames) | Ein mappa á hreyfingu og fjórar PNG-skrár í hverri. Þessar skrár eru grunnurinn að samsetta myndblaðinu. |
+| [sheet.png](../assets/characters/gully/sheet.png) | Gagnsær 1024 × 4608 px atlas. Fjórir dálkar og tólf raðir, án bila. |
+| [animations.json](../assets/characters/gully/animations.json) | Raðnúmer, skráarslóð og íslensk lýsing fyrir hvern ramma. Inniheldur einnig stærð, festipunkt og tillögu að spilun. |
+| [overview.png](../assets/characters/gully/overview.png) | Merkt persónublað. Dálkahóparnir sýna göngu, bið og símtal, svo viðbrögð. Notað við yfirferð. |
+| [preview.gif](../assets/characters/gully/preview.gif) | Sýnishorn af þremur hreyfingum í einu. Röðin í GIF-myndinni er valin fyrir kynningu. |
+
+Uppruni hvers ramma í atlasnum er `x = dálkur × 256`, `y = röð × 384`. Raðnúmer úr JSON-skránni er núllgrundað. Rammi sem heitir `_03.png` er í dálki 2. Skerðu 256 × 384 px reit við þessi hnit og teiknaðu hann við heimsstöðu persónunnar að frádregnum festipunktinum (128, 352). Við aðdrátt á að halda brúnum pixlanna skörpum, til dæmis með nearest-neighbor stækkun.
+
+## Raven
+
+![Raven í kyrrstöðu, á gangi og með fötuna.](../assets/characters/raven/model.png)
+
+[Fyrirmyndablaðið](../assets/characters/raven/model.png) er 779 × 472 px. Það sýnir þrjár heilar fígúrur, frá vinstri til hægri.
+
+| Stelling | Lýsing | Hvernig hún nýtist |
+| --- | --- | --- |
+| Kyrrstaða | Raven snýr fram með hendur við mjaðmir. Höfuðband, sólgleraugu og Hellfire Club-merkið þurfa að sjást. | Viðmiðun fyrir framtíðarhreyfingu í kyrrstöðu. |
+| Gönguskref | Hliðarsýn til hægri, fætur í sundur og handleggur sveiflast fram. | Viðmiðun fyrir lengd skrefs og líkamsstöðu. |
+| Með fötu | Raven snýr lítillega til hliðar og heldur á grárri fötu. | Sérstaða hans í persónuvalinu og fyrirmynd fyrir klósettatvikið. |
+
+Þessar þrjár stellingar eru fyrirmyndir. Enn þarf að útbúa og prófa raðir fyrir göngu í fjórar áttir, að sækja og draga kerru, lyfta fötu, hella, hugsa og fagna.
+
+## Allar myndir í viðmótinu
+
+| Mynd | Stærð | Hvar hún birtist |
+| --- | --- | --- |
+| [start.png](../assets/screens/start.png) | 1672 × 941 | Heildarmynd byrjunarskjás með titli, „Hefja vakt“ og hljóðtákni. Texti og hnappur eru hlutar myndarinnar. |
+| [selection.png](../assets/screens/selection.png) | 1440 × 810 | Skjáskot af virkri valmynd með Gully valda. Til samanburðar þegar útlitið breytist. |
+| [gully.webp](../assets/menu/gully.webp) | 270 × 480 | Gully með símann við eyrað, á litlum snjóbletti. Notuð á spjaldi Gully og eftir staðfestingu. |
+| [raven.webp](../assets/menu/raven.webp) | 270 × 480 | Raven með fötu á snjóbletti. Notuð á spjaldi Raven og eftir staðfestingu. |
+| [winter-path.webp](../assets/menu/winter-path.webp) | 1672 × 489 | Útskurður af göngustígnum undir ljósbogunum. Bakgrunnur persónuvalsins. |
+| [sprig.webp](../assets/menu/sprig.webp) | 103 × 57 | Kvistur við fyrirsögn persónuvalsins. Sama mynd er spegluð hægra megin. |
+
+Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissunum voru teknar úr því. Hakið á valinni persónu, reitirnir fyrir eiginleikana og hnappar eru teiknuð með CSS í [frumgerðinni](../prototype/personuval.html).
+
+## Myndefni sem bíður
+
+| Fyrirhugað myndefni | Fyrsta notkun |
+| --- | --- |
+| Skautagestur, starfsmaður skúrs og hópur gesta | Segja frá klósettinu, benda á ljósin og ganga í kringum tréð. |
+| Hundur, snúra og jólaskúr með kveiktum og slökktum ljósum | Atvikið við jólaskúrinn. |
+| Klósett, kerra og fata sem leikmunur | Raven getur sótt kerruna og tæmt klósettið. Fatan á kyrrmynd hans er þegar til. |
+| Hljóðnemi, hljóðborð og Gully að syngja | Jólalagið festist og gestir þurfa hjálp við að klára það. |
+| Póstkassi með loki, þrjú bréf, bekkur og tré | Viðvörun, vindhviða og leit að bréfunum. |
+| Göngufletir, árekstrasvæði og snertihnappar | Færa persónuna um garðinn og eiga við hluti. |

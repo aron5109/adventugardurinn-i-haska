@@ -1,0 +1,27 @@
+# Breytingar og viðbætur
+
+## Prófa persónuvalið
+
+Opnaðu `prototype/personuval.html` úr staðbundnu afriti af allri geymslunni. Veldu Gully, staðfestu, farðu til baka og veldu Raven. Prófaðu líka örvatakka og Enter og athugaðu að báðar fígúrur sjáist frá toppi til táar á mjóum skjá.
+
+## Breyta ramma Gully
+
+1. Finndu hreyfinguna í [rammaskránni](docs/GULLY-SPRITES.md). Breyttu samsvarandi PNG í `assets/characters/gully/frames/`. Haltu 256 × 384 px myndfleti, gagnsæjum bakgrunni og festipunkti (128, 352).
+2. Ef stellingin breytist skaltu uppfæra rammalýsinguna í [animations.json](assets/characters/gully/animations.json). Fyrir nýja fjögurra ramma röð bætirðu við auðkenni, næsta raðnúmeri, skráarslóðum og lýsingum. Skráðu spilaröðina sem 01, 02, 03 og 04.
+3. Settu upp Pillow og endurbyggðu atlasinn og Markdown-skrána með skipununum hér að neðan. Skipta má um `python` og `python3` eftir því hvað Python heitir á tölvunni.
+4. Berðu útlitið saman við persónublaðið og spilaðu hreyfinguna. Ef yfirlitsmyndin eða GIF-sýnishornið sýnir eldri stellingu skaltu uppfæra það með breytingunni.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python tools/sprites.py --refresh
+python tools/sprites.py
+```
+
+Síðasta skipunin les eingöngu skrár. Hún prófar skráarnöfn, fjölda ramma, gagnsæi og stærð. Síðan setur hún rammana saman í minni og ber útkomuna saman við atlasinn, pixil fyrir pixil. Hún ber einnig rammaskrána saman við JSON-lýsingarnar.
+
+## Bæta við atviki eða persónu
+
+- Lýstu því fyrst hvað spilarinn sér, hvernig Gully bregst við, hvað Raven gerir og hvernig má sjá að atvikinu sé lokið. [Atvikaskráin](docs/ATVIK.md) sýnir dæmi.
+- Skráðu nýtt myndefni, eiganda hreyfingarinnar og notkun í [myndaskrána](docs/MYNDEFNI.md). Notaðu stöðug auðkenni á borð við `walk_left` og `phone_draw`.
+- Haltu hugmyndum og opnum ákvörðunum á [verklistanum](ROADMAP.md). Þegar viðbót er komin inn skaltu skrá hvað breyttist í [breytingaskrána](CHANGELOG.md).
+- GitHub Issue getur haldið utan um eina villu eða viðbót. Í pull request má tengja verkefnið, lýsa því sem hægt er að prófa og sýna mynd eða GIF þegar útlitið breytist.
