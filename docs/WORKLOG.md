@@ -83,3 +83,12 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Leiðarval sjálfvirka gönguprófsins lá of þétt við fyrirliggjandi skilti; næsta skáspor rakst réttilega í það. Leiðarharness fékk svigrúm og varastaða orku samræmd hámarksprófinu. Engum árekstrum leiksins var breytt til að láta prófið standast.
 - Afmörkuð ný lyklaborðsganga gekk 547,1 kortaeiningar frá upphafi inn í barinn, 108 sýni án tilfærslu eða hraðaðs leiktíma. Fyrra kamarerindi stóðst 16/16 í frumgerðinni.
 - Lagfærð uppsetning á láréttum skjá, prófunarharness og uppfærð HTML-skrá vistuð fyrir endurpróf og birtingu. Lokaniðurstöður og Pages eru enn óstaðfest í þessari færslu.
+
+## 3. desember 2026 — áfangi 10: pylsubarinn prófaður og tilbúinn til birtingar
+
+- [Lagfæringar vistaðar](https://github.com/aron5109/adventugardurinn-i-haska/commit/4e2f8ea1b5d7e5862aeae20d362788dd6244d82c) áður en full endurprófun hófst. [Bygging og rökpróf](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145142456) standast á GitHub.
+- Lokapróf pylsubars: frumgerð 21/21, sjálfstæð HTML-skrá 21/21. Fyrra kamarerindi 16/16 í hvorri útgáfu og talblöðrur 21/21 í HTML-skránni. Með 11 + 8 rökprófum eru þetta 114/114 án bilana. Frumgerðarpróf kamarerindis var áður en aðeins pylsubar-CSS breyttist; seinni HTML-próf á lokaútgáfu.
+- Fyrsta ferð í báðum pylsubarprófum gekk raunverulega frá ljósbogunum í gegnum dyr og að borði. Báðar pylsur, greiðsla einu sinni, borðun, orkuhámark, tómt veski, hætta við, hlé, útganga/endurinnkoma, Raven og áframhald kamarerindis staðfest.
+- Sjónræn yfirferð á inngangi, innra rými, matseðli, borðun og síma-/láréttri uppsetningu. Skörun spjalda leyst án breytinga á erindisspjaldinu. Innrétting/hlutföll og íslensk peningasnið samþykkt í óháðri yfirferð.
+- [QA-skrá](qa/2026-12-03-hotdog.json) varðveitir niðurstöður, fyrri mistök, lagfæringar og takmarkanir. HTML 5.772.646 bæti, SHA-256 `ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b`; blob `f509160d40fa71b44297b186c4b6fba52855819e`.
+- **Pages-birting og prófun raunverulegrar vefslóðar bíða enn í þessari vistun.** Raunverulegir símar, Safari og Firefox eru ekki prófuð.

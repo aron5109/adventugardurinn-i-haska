@@ -1,0 +1,907 @@
+{
+  "feature": "Gagnvirkur pylsubar — ganga inn, kaupa pylsu, borða og ganga út",
+  "date": "2026-12-03",
+  "status": "local_verified_deployment_pending",
+  "repository": "aron5109/adventugardurinn-i-haska",
+  "source_commit": "4e2f8ea1b5d7e5862aeae20d362788dd6244d82c",
+  "initial_checkpoint": "d4c3583b5418649d827e48ddedf69297d98b7ec0",
+  "source_note": "All final local shop/bundle tests use refined release. Source incident16/16 used initial checkpoint; only shop-specific landscape CSS changed subsequently, no incident code or styles.",
+  "bundle": {
+    "path": "demo/gonguprofun.html",
+    "bytes": 5772646,
+    "sha256": "ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b",
+    "git_blob": "f509160d40fa71b44297b186c4b6fba52855819e"
+  },
+  "settings": {
+    "rotation_degrees": 170,
+    "tilt_degrees": 40,
+    "default_zoom_percent": 150,
+    "starting_wallet_kr": 1500,
+    "price_kr": 750,
+    "energy_restored_at_most": 25,
+    "eating_game_seconds": 2
+  },
+  "checks": {
+    "hotdog_logic": {
+      "passed": 11,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Door, return point and their connecting path are walkable",
+          "status": "PASS"
+        },
+        {
+          "name": "Entry requires an accessible door and leaves outdoor coordinates intact",
+          "status": "PASS"
+        },
+        {
+          "name": "Interior has walkable door-to-counter floor and blocks walls/counter",
+          "status": "PASS"
+        },
+        {
+          "name": "Unknown items, full energy and out-of-range purchases never spend money",
+          "status": "PASS"
+        },
+        {
+          "name": "A purchase charges 750 exactly once and locks movement and exit while eating",
+          "status": "PASS"
+        },
+        {
+          "name": "Invalid or zero delta time cannot advance eating or restore energy",
+          "status": "PASS"
+        },
+        {
+          "name": "Energy arrives only at animation completion and is awarded once",
+          "status": "PASS"
+        },
+        {
+          "name": "Second item caps energy correctly and empty wallet blocks further orders",
+          "status": "PASS"
+        },
+        {
+          "name": "Exit preserves wallet without bouncing, then allows walking straight back in",
+          "status": "PASS"
+        },
+        {
+          "name": "Reset abandons pending food and restores a fresh shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Both characters use their own energy cap",
+          "status": "PASS"
+        }
+      ]
+    },
+    "incident_logic": {
+      "passed": 8,
+      "failed": 0,
+      "routeLength": 906.0446430444302,
+      "travelSeconds": 10.1422907803481,
+      "results": [
+        {
+          "name": "Authored route and door are walkable, sampled at no more than one map unit",
+          "status": "PASS"
+        },
+        {
+          "name": "Only Gully at the accessible door can start one call",
+          "status": "PASS"
+        },
+        {
+          "name": "All three phone actions run before a single Raven is dispatched",
+          "status": "PASS"
+        },
+        {
+          "name": "Zero, negative and non-finite time do not advance the task",
+          "status": "PASS"
+        },
+        {
+          "name": "Raven walks the whole route with cart, then works once with bucket",
+          "status": "PASS"
+        },
+        {
+          "name": "Completion is emitted exactly once and cannot be called again",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart clears an active or completed task and switching to Raven removes the NPC",
+          "status": "PASS"
+        },
+        {
+          "name": "Large and small updates produce the same completion order and elapsed time",
+          "status": "PASS"
+        }
+      ]
+    },
+    "hotdog_prototype": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/prototype/gardur.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:59:56.904Z",
+      "limitations": [
+        "Chromium on a computer; phone dimensions and touch are emulated, not physical iOS/Android devices.",
+        "First shop visit uses actual keyboard movement and normal game time. Later edge cases position characters and adjust energy explicitly as test setup.",
+        "The hidden-document guard is tested with a simulated document.hidden value while real animation frames continue."
+      ],
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Shop is shown on the map and cannot be opened from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey walks through the shop entrance",
+          "status": "PASS",
+          "detail": "107 keyboard-driven samples; 551.6 outdoor map units"
+        },
+        {
+          "name": "Gully walks to the counter; cancelling costs nothing",
+          "status": "PASS"
+        },
+        {
+          "name": "Both menu choices show 750 kr and the first purchase starts eating exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating is visible and movement is locked until it finishes",
+          "status": "PASS"
+        },
+        {
+          "name": "Settings and a hidden-document guard pause eating and game time",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating restores capped energy and cannot award or charge twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking out restores a valid park position without immediate reentry",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking straight back through the door reenters without needing to retreat",
+          "status": "PASS"
+        },
+        {
+          "name": "A full-energy purchase is blocked before any charge",
+          "status": "PASS"
+        },
+        {
+          "name": "The ketchup choice restores 25 energy and spends the remaining 750 kr",
+          "status": "PASS"
+        },
+        {
+          "name": "Insufficient cash cannot start another purchase",
+          "status": "PASS"
+        },
+        {
+          "name": "An ongoing Raven errand continues inside and survives walking out",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can enter, walk to the counter, choose and buy",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart during eating clears the transaction and resets the shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Changing to Raven resets the shop and caps his energy at 80",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "hotdog_bundle": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T16:00:04.819Z",
+      "limitations": [
+        "Chromium on a computer; phone dimensions and touch are emulated, not physical iOS/Android devices.",
+        "First shop visit uses actual keyboard movement and normal game time. Later edge cases position characters and adjust energy explicitly as test setup.",
+        "The hidden-document guard is tested with a simulated document.hidden value while real animation frames continue."
+      ],
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Shop is shown on the map and cannot be opened from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey walks through the shop entrance",
+          "status": "PASS",
+          "detail": "107 keyboard-driven samples; 547.1 outdoor map units"
+        },
+        {
+          "name": "Gully walks to the counter; cancelling costs nothing",
+          "status": "PASS"
+        },
+        {
+          "name": "Both menu choices show 750 kr and the first purchase starts eating exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating is visible and movement is locked until it finishes",
+          "status": "PASS"
+        },
+        {
+          "name": "Settings and a hidden-document guard pause eating and game time",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating restores capped energy and cannot award or charge twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking out restores a valid park position without immediate reentry",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking straight back through the door reenters without needing to retreat",
+          "status": "PASS"
+        },
+        {
+          "name": "A full-energy purchase is blocked before any charge",
+          "status": "PASS"
+        },
+        {
+          "name": "The ketchup choice restores 25 energy and spends the remaining 750 kr",
+          "status": "PASS"
+        },
+        {
+          "name": "Insufficient cash cannot start another purchase",
+          "status": "PASS"
+        },
+        {
+          "name": "An ongoing Raven errand continues inside and survives walking out",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can enter, walk to the counter, choose and buy",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart during eating clears the transaction and resets the shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Changing to Raven resets the shop and caps his energy at 80",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "incident_prototype": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/prototype/gardur.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:56:34.423Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "177 keyboard-driven position samples; 993.8 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "incident_bundle": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T16:00:14.984Z",
+      "limitations": [
+        "Chromium on a computer; touch and phone dimensions are emulated, not physical iOS/Android devices.",
+        "The full first journey and event use normal game time and keyboard input; later reset and touch checks position Gully beside the toilet as test setup."
+      ],
+      "passed": 16,
+      "failed": 0,
+      "results": [
+        {
+          "name": "Gully receives a silent, persistent objective and cannot call from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey reaches the toilet through walkable terrain",
+          "status": "PASS",
+          "detail": "178 keyboard-driven position samples; 993.8 map units"
+        },
+        {
+          "name": "Phone has one contact and cancelling dispatches nobody",
+          "status": "PASS"
+        },
+        {
+          "name": "Call locks movement briefly and repeated confirmation does not dispatch twice",
+          "status": "PASS"
+        },
+        {
+          "name": "Map and settings pause Raven and the event clock",
+          "status": "PASS"
+        },
+        {
+          "name": "Gully walks away while the same Raven travels and performs the work",
+          "status": "PASS"
+        },
+        {
+          "name": "Work completes after arrival and remains visible away from the toilet",
+          "status": "PASS"
+        },
+        {
+          "name": "Phone, cart and bucket animations reach the actual Canvas renderer",
+          "status": "PASS",
+          "detail": "28 phone/cart/bucket frames observed in real drawImage calls"
+        },
+        {
+          "name": "Mission and controls fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Mission and controls fit 844×390",
+          "status": "PASS"
+        },
+        {
+          "name": "Explicit retry resets the job and a settings restart clears an active call",
+          "status": "PASS"
+        },
+        {
+          "name": "Switching to Raven leaves no helper mission and preserves walking",
+          "status": "PASS"
+        },
+        {
+          "name": "Emulated touch can open, cancel and confirm the phone",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "speech_bundle": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "passed": 21,
+      "failed": 0,
+      "results": [
+        {
+          "name": "First automatic bubble appears after three seconds of actual play",
+          "status": "PASS",
+          "detail": "3069 ms wall time; game clock 3.02 s"
+        },
+        {
+          "name": "gully: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "20 lines + wrap checked"
+        },
+        {
+          "name": "gully: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "gully: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "20 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "gully: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "gully: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: complete T sequence, wrap and keyboard repeat guard",
+          "status": "PASS",
+          "detail": "41 lines + wrap checked"
+        },
+        {
+          "name": "raven: visible duration, automatic gap, last-five exclusion and idle-only selection",
+          "status": "PASS",
+          "detail": "200 accelerated automatic lines; 3–5 s visible, 25–45 s silence"
+        },
+        {
+          "name": "raven: all rendered text fits at 1280×720",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 390×844",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 320×568",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: all rendered text fits at 844×390",
+          "status": "PASS",
+          "detail": "41 complete strings, actual Canvas metrics"
+        },
+        {
+          "name": "raven: bubble follows actual walking",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: bubble follows 70%, 150% and 160% camera zoom",
+          "status": "PASS"
+        },
+        {
+          "name": "raven: map/settings pause clock and suppress T, restart resets sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "Character name colors are different",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "initial_runs_not_in_final_count": {
+    "prototype": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/prototype/gardur.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:56:06.373Z",
+      "limitations": [
+        "Chromium on a computer; phone dimensions and touch are emulated, not physical iOS/Android devices.",
+        "First shop visit uses actual keyboard movement and normal game time. Later edge cases position characters and adjust energy explicitly as test setup.",
+        "The hidden-document guard is tested with a simulated document.hidden value while real animation frames continue."
+      ],
+      "passed": 18,
+      "failed": 3,
+      "results": [
+        {
+          "name": "Shop is shown on the map and cannot be opened from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey walks through the shop entrance",
+          "status": "FAIL",
+          "detail": "Keyboard movement stalled at 830.8, 492.1"
+        },
+        {
+          "name": "Gully walks to the counter; cancelling costs nothing",
+          "status": "PASS"
+        },
+        {
+          "name": "Both menu choices show 750 kr and the first purchase starts eating exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating is visible and movement is locked until it finishes",
+          "status": "PASS"
+        },
+        {
+          "name": "Settings and a hidden-document guard pause eating and game time",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating restores capped energy and cannot award or charge twice",
+          "status": "FAIL",
+          "detail": "Expected values to be strictly equal:\n\n45.0667 !== 60\n"
+        },
+        {
+          "name": "Walking out restores a valid park position without immediate reentry",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking straight back through the door reenters without needing to retreat",
+          "status": "PASS"
+        },
+        {
+          "name": "A full-energy purchase is blocked before any charge",
+          "status": "PASS"
+        },
+        {
+          "name": "The ketchup choice restores 25 energy and spends the remaining 750 kr",
+          "status": "PASS"
+        },
+        {
+          "name": "Insufficient cash cannot start another purchase",
+          "status": "PASS"
+        },
+        {
+          "name": "An ongoing Raven errand continues inside and survives walking out",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 844×390",
+          "status": "FAIL",
+          "detail": "Shop card overlaps .profile"
+        },
+        {
+          "name": "Emulated touch can enter, walk to the counter, choose and buy",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart during eating clears the transaction and resets the shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Changing to Raven resets the shop and caps his energy at 80",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    "bundle": {
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T15:56:15.972Z",
+      "limitations": [
+        "Chromium on a computer; phone dimensions and touch are emulated, not physical iOS/Android devices.",
+        "First shop visit uses actual keyboard movement and normal game time. Later edge cases position characters and adjust energy explicitly as test setup.",
+        "The hidden-document guard is tested with a simulated document.hidden value while real animation frames continue."
+      ],
+      "passed": 18,
+      "failed": 3,
+      "results": [
+        {
+          "name": "Shop is shown on the map and cannot be opened from the entrance",
+          "status": "PASS"
+        },
+        {
+          "name": "Actual keyboard journey walks through the shop entrance",
+          "status": "FAIL",
+          "detail": "Keyboard movement stalled at 830.8, 492.1"
+        },
+        {
+          "name": "Gully walks to the counter; cancelling costs nothing",
+          "status": "PASS"
+        },
+        {
+          "name": "Both menu choices show 750 kr and the first purchase starts eating exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating is visible and movement is locked until it finishes",
+          "status": "PASS"
+        },
+        {
+          "name": "Settings and a hidden-document guard pause eating and game time",
+          "status": "PASS"
+        },
+        {
+          "name": "Eating restores capped energy and cannot award or charge twice",
+          "status": "FAIL",
+          "detail": "Expected values to be strictly equal:\n\n45.0833 !== 60\n"
+        },
+        {
+          "name": "Walking out restores a valid park position without immediate reentry",
+          "status": "PASS"
+        },
+        {
+          "name": "Walking straight back through the door reenters without needing to retreat",
+          "status": "PASS"
+        },
+        {
+          "name": "A full-energy purchase is blocked before any charge",
+          "status": "PASS"
+        },
+        {
+          "name": "The ketchup choice restores 25 energy and spends the remaining 750 kr",
+          "status": "PASS"
+        },
+        {
+          "name": "Insufficient cash cannot start another purchase",
+          "status": "PASS"
+        },
+        {
+          "name": "An ongoing Raven errand continues inside and survives walking out",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 1280×720",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 390×844",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 320×568",
+          "status": "PASS"
+        },
+        {
+          "name": "Shop controls and menu fit 844×390",
+          "status": "FAIL",
+          "detail": "Shop card overlaps .profile"
+        },
+        {
+          "name": "Emulated touch can enter, walk to the counter, choose and buy",
+          "status": "PASS"
+        },
+        {
+          "name": "Restart during eating clears the transaction and resets the shift",
+          "status": "PASS"
+        },
+        {
+          "name": "Changing to Raven resets the shop and caps his energy at 80",
+          "status": "PASS"
+        },
+        {
+          "name": "No uncaught browser errors",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "issues_resolved": [
+    {
+      "type": "visual",
+      "issue": "Indoor player was too small relative to the clerk/counter.",
+      "fix": "Shared room characterHeight changed from13 to25; speech anchor follows it. Root and independent reviewer inspected updated screenshots."
+    },
+    {
+      "type": "interaction",
+      "issue": "After exit, auto-entry originally required walking farther away before returning.",
+      "fix": "Return distance12, rearm distance9, entry radius7; walking directly back inside is verified without automatic bounce."
+    },
+    {
+      "type": "layout",
+      "issue": "Shop card overlapped profile by2.34375px at844x390.",
+      "fix": "Shop-only landscape spacing compacted; verified desktop gap12.4375px and touch gap29.96875px, full viewport suite passes."
+    },
+    {
+      "type": "test_harness",
+      "issue": "Shortest planned route followed existing sign collision edge; keyboard diagonal step correctly collided. Fallback energy20 also contradicted cap60 assumption.",
+      "fix": "Route includes6-unit clearance and tighter waypoint tolerance, approaches clear returnpoint beforedoor; fallback55. No gamecolliders weakened. Real keyboard journeys fromspawn now pass."
+    },
+    {
+      "type": "formatting",
+      "issue": "is-IS locale fell back to English thousands separators in Chromium.",
+      "fix": "Deterministic Icelandic1.500 kr. formatting."
+    }
+  ],
+  "visual_review": [
+    "Exterior doorway alignment and scale",
+    "Interior employee, grill, counter, illustrated menu and drinks fridge",
+    "Player/clerk scale at spawn and counter",
+    "Visible food raising, shrinking bites and progress",
+    "Desktop, portrait phone and landscape layout"
+  ],
+  "limitations": [
+    "Chromium158.0.8127.0 only; phone dimensions and touch are emulated, not physical iOS/Android devices. Safari and Firefox not tested.",
+    "Each full shop suite starts with actual keyboard walking from spawn at normal game time. Later isolated edge cases explicitly position players/change energy as test setup.",
+    "Hidden-document pause uses simulated document.hidden while real animation frames continue; not a physical OS backgrounding test.",
+    "Short landscape menu uses native vertical dialog scrolling.",
+    "Gameplay wallet resets on restart/character change/reload; no real payment or persistent wallet. Hunger/thirst and full shift remain unimplemented."
+  ],
+  "deployment": null,
+  "focused_landscape_scroll": [
+    {
+      "status": "PASS",
+      "label": "prototype",
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/prototype/gardur.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T16:01:51.877Z",
+      "viewport": "844x390",
+      "layout": {
+        "left": 187,
+        "top": 19.5,
+        "right": 657,
+        "bottom": 370.5,
+        "controls": [
+          {
+            "selector": "#buy-hotdog",
+            "left": 213.3125,
+            "top": 300,
+            "right": 417,
+            "bottom": 344.15625,
+            "reachable": true
+          },
+          {
+            "selector": "#shop-dialog .close",
+            "left": 427,
+            "top": 300,
+            "right": 630.6875,
+            "bottom": 344.15625,
+            "reachable": true
+          }
+        ]
+      },
+      "cancelledWithoutCharge": true,
+      "purchaseStarted": true
+    },
+    {
+      "status": "PASS",
+      "label": "bundle",
+      "url": "file:///workspace/scratch/e94d03aee920/adventugardurinn-i-haska/demo/gonguprofun.html",
+      "browserVersion": "158.0.8127.0",
+      "testedAt": "2026-12-03T16:01:52.130Z",
+      "viewport": "844x390",
+      "layout": {
+        "left": 187,
+        "top": 19.5,
+        "right": 657,
+        "bottom": 370.5,
+        "controls": [
+          {
+            "selector": "#buy-hotdog",
+            "left": 213.3125,
+            "top": 300,
+            "right": 417,
+            "bottom": 344.15625,
+            "reachable": true
+          },
+          {
+            "selector": "#shop-dialog .close",
+            "left": 427,
+            "top": 300,
+            "right": 630.6875,
+            "bottom": 344.15625,
+            "reachable": true
+          }
+        ]
+      },
+      "cancelledWithoutCharge": true,
+      "purchaseStarted": true
+    }
+  ],
+  "test_harness_note": "Native scrolling action visibility was strengthened after both21/21 local fullruns; extra focused prototype/bundle checks verify buttons are onscreen, hit-testable, cancellable without charge and purchasable. The final live fullrun uses the strengthened assertions.",
+  "totals": {
+    "browser_passed": 95,
+    "logic_passed": 19,
+    "passed": 114,
+    "failed": 0,
+    "excluded": "Initial failed runs, canceled partial run, independent visual checks and focused supplementary checks are not added to this count."
+  },
+  "workflow": {
+    "main": {
+      "id": 47145142456,
+      "url": "https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145142456",
+      "conclusion": "success"
+    }
+  }
+}

@@ -1,48 +1,51 @@
 # Núverandi staða — byrja hér
 
-Uppfært: **3. desember 2026** (`2026-12-03T15:58:41+00:00`).
+Uppfært: **3. desember 2026** (`2026-12-03T16:02:23+00:00`).
 
-## Núverandi áfangi — gagnvirkur pylsubar, tilbúinn í heildarprófun
+## Pylsubarinn er prófaður — birting bíður
 
-**Kóði, myndir og sjálfstæð HTML-skrá eru vistuð; fyrsta heildarprófun fann lagfæringar sem eru nú tilbúnar í endurprófun. Nýi pylsubarinn er ekki enn birtur á GitHub Pages í þessari stöðuvistun.**
+**Gagnvirki pylsubarinn er tilbúinn og staðbundin próf standast. Ný Pages-birting og prófun á raunverulegu vefslóðinni bíða enn í þessari vistun.**
 
-Nýjasta staða við upphaf verks: `main` á `c26aad7704b7fa38dd53e9d706e61f9aa515809d`, `gh-pages` á `ac9d1010d201fc88e84b6f932d7be4f003a4432c`. Birt útgáfa hefur enn Raven-myndlagfæringuna. [Opna leikinn](https://aron5109.github.io/adventugardurinn-i-haska/).
+Frumkóði og prófuð HTML-skrá: [`4e2f8ea`](https://github.com/aron5109/adventugardurinn-i-haska/commit/4e2f8ea1b5d7e5862aeae20d362788dd6244d82c). GitHub Pages er enn á Raven-útgáfunni [`ac9d101`](https://github.com/aron5109/adventugardurinn-i-haska/commit/ac9d1010d201fc88e84b6f932d7be4f003a4432c).
 
-## Það sem er innleitt í þessum áfanga
+## Núverandi virkni
 
-- **Pylsubarinn, staður 16**, hefur nýja 16-bita leikmynd með sýnilegu þaki og opnum inngangi fyrir 170° snúning og 40° halla garðsins.
-- Gully og Raven geta gengið inn um dyrnar, gengið á gólfinu innandyra og út aftur. E og aðgerðarhnappur bjóða einnig inn-/útgöngu nálægt dyrum.
-- Innandyra sjást afgreiðsluborð, starfsmaður, pylsuvél, matseðill og drykkjaskápur. Afgreiðslan er virk við borðið með **E / Kaupa pylsu** og spyr **„Má bjóða þér pylsu?“**
-- **Pylsa með öllu** og **Pylsa með tómatsósu** kosta báðar **750 kr.** Kaupa pylsu / Hætta við; ekkert tekið fyrir að hætta við.
-- Upphafsveski er **1.500 kr.** Persónan borðar í **tvær sekúndur** og endurheimtir **allt að 25 orkustig**, aldrei umfram hámark. Kaup eru varin gegn endurtekningu, fullri orku og ónógu fé.
-- Innandyra er sérstök göngustaða. Kortið heldur staðsetningu við barinn og kamarerindi Raven heldur áfram úti. Opnir gluggar og falinn vafraflipi gera hlé. Endurræsing og nýtt persónuval hreinsa kaup og veski.
-- Frummyndir, myndlýsingar, myndsmiður og próf eru varðveitt. [Leikhegðun og stillanleg gildi](PYLSUBARINN.md) · [Myndefni og uppruni](PYLSUBAR-MYNDEFNI.md).
+- **Pylsubarinn, staður 16**, hefur nýtt ytra byrði með opnum inngangi fyrir 170° snúning og 40° halla garðsins.
+- Gully og Raven geta gengið inn og út. Sérstakt innra göngusvæði sýnir afgreiðsluborð, starfsmann, pylsuvél, matseðil og drykkjaskáp.
+- Við borðið opnar **E / Kaupa pylsu** matseðil og starfsmaðurinn spyr **„Má bjóða þér pylsu?“**. Pylsa með öllu og pylsa með tómatsósu kosta báðar **750 kr.**
+- Upphafsveski er **1.500 kr.** Persónan borðar sýnilega í **tvær sekúndur** og fær **allt að 25 orkustig**, aldrei yfir hámark. Hætta við er gjaldfrjálst; full orka, of lítið fé og tvöföld staðfesting geta ekki valdið aukakaupum.
+- Kortið heldur stöðu við barinn. Kamarerindi Raven heldur áfram meðan Gully er inni. Opnir gluggar og falinn vafraflipi gera hlé. Endurræsing og persónuval hreinsa kaup og veski.
 
-## Fyrsta heildarprófun og lagfæringar
+[Leikhegðun og stillanleg gildi](PYLSUBARINN.md) · [Frummyndir og myndlýsingar](PYLSUBAR-MYNDEFNI.md).
 
-Fyrsta útgáfa var [vistuð á main](https://github.com/aron5109/adventugardurinn-i-haska/commit/d4c3583b5418649d827e48ddedf69297d98b7ec0) áður en heildarprófin hófust. [GitHub-bygging og rökpróf](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47144428576) stóðust.
+## Staðfest prófun fyrir birtingu
 
-- Fyrstu vafrapróf pylsubars: **18/21** bæði í frumgerð og sjálfstæðri HTML-skrá. Ekki merkt sem lokastaðfesting.
-- Ein viðmótsvilla: spjald pylsubars skaraðist við persónuspjald um 2,34 px við 844×390. Uppsetning þess á lágum láréttum skjá var lagfærð; heildarendurpróf bíður í þessari vistun.
-- Tvær bilanir voru í prófunarharness: áætluð leið lá of þétt við skilti og varaprófun byrjaði með 20 orku þótt hámarksprófið gerði ráð fyrir meiri orku. Leiðarval hefur nú 6 eininga svigrúm og varastaðan er 55. Árekstrakorti leiksins var ekki breytt.
-- Afmörkuð endurprófun gekk frá ljósbogunum í gegnum dyrnar á venjulegum leiktíma: **108 sýni af lyklaborðsgöngu, 547,1 kortaeiningar**, engin tilfærsla persónu í ferðinni.
-- Fyrra kamarerindið stóðst **16/16** vafrapróf frumgerðar. Bundluð erindis-/talblöðrupróf bíða uppfærðrar HTML-skrár; stöðvuð hlutakeyrsla telst ekki lokið próf.
+| Prófun | Niðurstaða |
+| --- | --- |
+| Pylsubarsrök: inngangur, gólf, kaup, borðun, útganga og endurræsing | **11/11** |
+| Fyrri atvikarök og gönguleið Raven | **8/8** |
+| Pylsubarinn í frumgerð | **21/21** |
+| Pylsubarinn í sjálfstæðri HTML-skrá | **21/21** |
+| Fyrra kamarerindi í frumgerð | **16/16** |
+| Fyrra kamarerindi í sjálfstæðri HTML-skrá | **16/16** |
+| Talblöðrur í sjálfstæðri HTML-skrá | **21/21** |
+| Birting á GitHub Pages og próf raunverulegrar slóðar | **Bíður** |
 
-## Hvað er staðfest við þessa vistun?
+**114/114 án bilana: 95 vafrapróf og 19 rökpróf.** Fyrsta ferð í hverju pylsubarprófi er gengin með lyklaborði frá ljósbogunum á venjulegum leiktíma, án tilfærslu persónunnar. Síðari afmörkuð jaðartilvik stilla hnit/orku í prófunaruppsetningu. Engar ómeðhöndlaðar vafravillur.
 
-- **11/11 rökpróf pylsubars** og **8/8 fyrri rökpróf kamarerindis** standast.
-- JavaScript-setningafræði, myndsmiður og byggingarsamræmi hafa verið athuguð.
-- Stutt upphafsprófun í Chromium opnaði byggingu, innra rými og matseðil án ómeðhöndlaðrar vafravillu. Skjámyndir voru skoðaðar á 1280×720 og 390×844. Sjónræn yfirferð leiddi til stærri persónu innandyra svo hún passi við borð og starfsmann.
-- Óháð kóðayfirferð fór yfir afgreiðsluvörn, hlé, endurræsingu, kortastöðu og áframhald kamarerindis. Endurinnkoma var löguð svo hægt sé að snúa við strax eftir útgöngu án þess að ganga lengra frá dyrunum.
+Chromium **158.0.8127.0**; **1280×720, 390×844, 320×568 og 844×390**, auk sýndarsnertiskjás. Stuttur láréttur skjár notar venjulegt lóðrétt skrun í matseðlinum. Viðbótarpróf á frumgerð og HTML-skrá staðfesti að báðir hnappar kæmu á skjá eftir skrun, Hætta við kostaði ekkert og Kaupa pylsu ræsti borðun. Þessar afmörkuðu viðbótarathuganir eru ekki lagðar ofan á 114 prófin. Próf falins vafraflipa hermir eftir `document.hidden`; raunveruleg stýrikerfisfærsla apps í bakgrunn var ekki prófuð.
 
-**Enn óstaðfest í þessari færslu:** heildarvafrapróf frumgerðar og sjálfstæðu HTML-skrárinnar, endurpróf kamarerindis í HTML-skrá og talblöðru, CI þessarar lagfæringar, ný Pages-birting og prófun raunverulegrar vefslóðar. Ekki telja fyrri Raven-/kamarpróf sem ný próf þessa áfanga.
+Frumgerðarpróf kamarerindis var keyrt á fyrsta áfanga; eina síðari leikjabreytingin var afmörkuð CSS-lagfæring á pylsubarspjaldinu. Erindiskóði og stílar þess breyttust ekki. Bæði seinni HTML-prófin voru keyrð á lokaútgáfu.
 
-## Næstu skref til að ljúka þessum áfanga
+[**Nákvæmar prófaniðurstöður og fyrri bilanir**](qa/2026-12-03-hotdog.json). Fyrstu próf skiluðu 18/21 í hvorri útgáfu: ein lítil skörun spjalda á láréttum skjá og tvær villur í prófunarharness voru leiðréttar. Persónustærð innandyra, endurinnkoma og íslensk þúsundaskil voru einnig yfirfarin og löguð. Fyrri misheppnaðar keyrslur og stöðvuð hlutakeyrsla eru ekki taldar í lokafjöldanum.
 
-1. Keyra heildarpróf pylsubars á frumgerð og sjálfstæðri HTML-skrá. Prófa lyklaborðsgöngu, kaup/hætta við, orku/veski, hlé, útgöngu, endurinnkomu, persónuskipti, símanotkun og fjórar skjástærðir.
-2. Endurprófa fyrra kamarerindi og talblöðrur þar sem leikjakóði hefur breyst. Skoða skjámyndir og laga staðfest vandamál.
-3. Vista prófaða útgáfu og stöðu á `main`; birta nákvæmlega sama HTML-blob sem `gh-pages/index.html` með `.nojekyll` varðveittri.
-4. Staðfesta vinnslur, raunverulega vefslóð, skráarsamræmi og vafraprófun. Skrá lokaniðurstöður í `docs/qa/2026-12-03-hotdog.json` og uppfæra þessa stöðu.
+Myndsmiður, JavaScript, HTML-samræmi og rökpróf standast í [GitHub Actions](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47145142456). HTML: **5.772.646 bæti**. SHA-256: `ddeff382ec0ba80ef37946f5b23767b16d8694365915bb21d38cc65d7deb807b`. Git-blob: `f509160d40fa71b44297b186c4b6fba52855819e`.
+
+## Næsta skref til að ljúka
+
+1. Birta sama prófaða HTML-blob sem `gh-pages/index.html`; varðveita `.nojekyll` og vænt fyrra commit.
+2. Staðfesta Pages-vinnslu, HTTP 200 og nákvæmlega sama HTML á raunverulegri vefslóð.
+3. Keyra pylsubarpróf á vefslóðinni, skoða birtar skjámyndir og skrá lokaniðurstöður hér og í QA/WORKLOG.
 
 ## Þekkt mörk
 
@@ -50,7 +53,6 @@ Fyrsta útgáfa var [vistuð á main](https://github.com/aron5109/adventugarduri
 - Pylsan endurheimtir orku. Hungur, þorsti, hundurinn, önnur atvik, uppgjör og heil tíu mínútna vakt bíða.
 - Raven hefur ekki eigið erindi enn. Skautagesturinn við kamarinn er textaábending.
 - Raunveruleg iOS-/Android-tæki, Safari og Firefox eru óprófuð. Sýndarskjástærðir eru ekki prófun á raunverulegum síma.
-- Fyrri [Raven-niðurstöður](qa/2026-12-03-raven.json) og [kamarprófanir](qa/2026-12-03-toilet.json) eru varðveittar.
 
 ## Flýtileiðir
 

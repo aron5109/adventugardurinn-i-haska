@@ -212,6 +212,30 @@ async function assertLayout(page) {
   }
 }
 
+async function assertMenuActions(page) {
+  // A short landscape screen uses the native dialog's vertical scroll. Check
+  // actual visible bounds and hit targets, not only CSS visibility.
+  await page.locator('#shop-dialog .shop-menu-actions').scrollIntoViewIfNeeded();
+  const layout = await page.evaluate(() => {
+    const dialog = document.querySelector('#shop-dialog').getBoundingClientRect();
+    const controls = ['#buy-hotdog', '#shop-dialog .close'].map(selector => {
+      const button = document.querySelector(selector), rect = button.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return { selector, left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+        reachable: hit === button || button.contains(hit) };
+    });
+    return { left: Math.max(0, dialog.left), top: Math.max(0, dialog.top),
+      right: Math.min(innerWidth, dialog.right), bottom: Math.min(innerHeight, dialog.bottom), controls };
+  });
+  for (const button of layout.controls) {
+    assert.ok(button.left >= layout.left && button.top >= layout.top &&
+      button.right <= layout.right && button.bottom <= layout.bottom,
+    `${button.selector} remains clipped after scrolling: ${JSON.stringify(button)}`);
+    assert.ok(button.reachable, `${button.selector} is obstructed after scrolling`);
+  }
+  return layout;
+}
+
 async function main() {
   const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],
     ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
@@ -409,7 +433,7 @@ async function main() {
     for (const viewport of viewports) {
       await page.setViewportSize(viewport);
       await setupCounter(page);
-      await check(`Shop controls and menu fit ${viewport.width}×${viewport.height}`, async () => {
+      await check(`Shop controls fit and menu actions remain reachable at ${viewport.width}×${viewport.height}`, async () => {
         await assertLayout(page);
         await screenshot(page, 'interior-' + viewport.name);
         await page.keyboard.press('e');
@@ -419,6 +443,8 @@ async function main() {
           assert.ok(await page.locator(selector).isVisible(), selector + ' is hidden');
         }
         await screenshot(page, 'menu-' + viewport.name);
+        await assertMenuActions(page);
+        if (viewport.name === 'landscape') await screenshot(page, 'menu-actions-landscape');
         await page.locator('#shop-dialog .close').click();
       });
     }

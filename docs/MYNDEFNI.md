@@ -53,7 +53,7 @@ Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissun
 
 ### Myndir í fyrsta erindinu
 
-[`incident.webp`](../assets/park/walk/incident.webp) er gagnsætt 160 × 480 px myndblað með **32 fyrirliggjandi römmum**, hverjum í 40 × 60 px stærð. Gully á þrjár raðir fyrir símann; Raven fimm fyrir kerru, fötu og fögnuð. Upprunalegu PNG-skrárnar eru minnkaðar með nearest-neighbor og vistaðar í WebP án frekara upplýsingataps. Engar nýjar persónuteikningar bættust við.
+[`incident.webp`](../assets/park/walk/incident.webp) er gagnsætt 160 × 480 px myndblað með **32 fyrirliggjandi römmum**, hverjum í 40 × 60 px stærð. Gully á þrjár raðir fyrir símann; Raven fimm fyrir kerru, fötu og fögnuð. Upprunalegu PNG-skrárnar eru minnkaðar með LANCZOS og vistaðar í WebP án frekara upplýsingataps, eins og göngurammarnir eftir samræmingu myndgæða Raven. Stækkun í leiknum heldur pixlunum skörpum. Engar nýjar persónuteikningar bættust við.
 
 | Eigandi | Hreyfingar | Notkun í `rink_toilet` |
 | --- | --- | --- |
@@ -64,6 +64,18 @@ Persónuvalið notar heilar leikjafígúrur. Andlitsmyndirnar úr fyrstu skissun
 [`tools/build_incident_art.py`](../tools/build_incident_art.py) býr til myndblaðið og [`incident-atlas.js`](../prototype/park/incident-atlas.js). `--check` ber pixla og rammahnit saman við upprunalegu myndirnar. Fótfestipunkturinn helst í sömu hlutföllum og í göngurömmunum: `(20, 55)` í 40 × 60 px reit.
 
 Erindisspjald og símavalmynd eru HTML/CSS; staðarmerki, kortahringur og vinnumælir eru teiknuð á Canvas. Skautagesturinn kemur aðeins fram í textaábendingu.
+
+### Pylsubarinn
+
+Pylsubarinn á stað 16 notar sérstakar nýjar leikjamyndir í stað gömlu myndarinnar á sameiginlega myndblaðinu. Þær voru gerðar fyrir valið sjónarhorn og raunverulega göngu inn og út.
+
+| Skrá | Stærð | Notkun |
+| --- | --- | --- |
+| [exterior.webp](../assets/park/shop/exterior.webp) | 320 × 194 | Gagnsæ bygging með opnum inngangi; sýnilegur þröskuldur er festipunktur á kortinu. |
+| [interior.webp](../assets/park/shop/interior.webp) | 800 × 600 | Innra rými með afgreiðslu, starfsmanni, pylsuvél, matseðli og drykkjaskáp. Persónan er teiknuð sérstaklega á göngusvæðinu. |
+| [Frummyndir](../assets/park/shop/source) | 1610 × 977 / 1448 × 1086 | PNG-frumskrár fyrir endurgeranlega LANCZOS-minnkun með `tools/build_shop_art.py`. |
+
+[Myndlýsingar og uppruni](PYLSUBAR-MYNDEFNI.md) geyma nákvæm viðmið og allar myndlýsingar. [Pylsubarinn](PYLSUBARINN.md) lýsir virkni, hnitasvæðum og kaupum. Sýnileg pylsa, bitar og framvinda borðunar eru teiknuð ofan á persónuna í Canvas; verð og valmynd eru HTML.
 
 ## Myndefni sem bíður
 
