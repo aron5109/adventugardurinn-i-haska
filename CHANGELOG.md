@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 2026-12-03 · Áætlun fyrir fyrstu spilanlegu vaktina
+
+- Uppfærð leiklýsing og verklisti miðað við birtu gönguprófunina, 16 staði, sjónarhorn og tónlist.
+- Skráð forgangsröð fyrir 15 fyrirhugaðar uppákomur. Fyrsta prófun tengir Gully, símann og Raven við útikamarinn. Hundurinn við kofana bætist við svo hægt sé að prófa tvö erindi samtímis.
+
 ## 2026-12-03 · Sjónarhorn garðsins
 
 - Eftir gönguprófun var sjálfgefnum halla breytt úr 70° í 40°. Vistaður halli í vafranum gildir áfram.

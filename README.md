@@ -21,6 +21,10 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 
 [Frumkóði gönguprófunarinnar](prototype/gardur.html) sækir myndirnar úr safni leiksins. Eldra [persónuvalið](prototype/personuval.html) sýnir báðar fígúrur og þar er hægt að hefja göngu með Gully. Tíu mínútna vaktin, Raven á göngu og atvikin eru á [verklistanum](ROADMAP.md).
 
+## Næsta spilaprófun
+
+Gully fær ábendingu um útikamarinn við svellið. Hún hringir í Raven og getur farið aftur að kofunum á meðan hann sækir kerruna. Þetta er næsta fyrirhugaða verkefni ofan á gönguprófunina. Þar á eftir kemur hundurinn við jólakofana, svo hægt sé að prófa tvö erindi í einu. [Sjá þróunarröðina og hvað þarf að virka í hverjum áfanga](ROADMAP.md).
+
 ## Hvar finn ég hvað?
 
 | Ég vil … | Opna |
@@ -28,7 +32,7 @@ Veldu **Gully** til að byrja við ljósbogana. Þaðan getur þú gengið að �
 | Hlusta á göngustef Gully, „Icelandic Christmas Park“ | [MP3](assets/audio/music/icelandic-christmas-park.mp3) · [WAV (XZ-þjappað)](assets/audio/music/icelandic-christmas-park.wav.xz) · [M4A](assets/audio/music/icelandic-christmas-park.m4a) |
 | Skoða kort, 16 staði, leikskissur og upprunalegu ljósmyndirnar | [Leiksvæði og fyrirmyndir](docs/LEIKSVAEDI.md) |
 | Skilja vaktina, persónurnar og leikslokin | [Leiklýsingu](docs/LEIKUR.md) |
-| Sjá hvað gerist við svellið, skúrana, tréð og póstkassann | [Atvik og lausnir](docs/ATVIK.md) |
+| Skoða 15 fyrirhugaðar uppákomur og lausnir | [Atvik og lausnir](docs/ATVIK.md) |
 | Finna nákvæman ramma, myndina sjálfa og lýsingu á stellingunni | [Skrá yfir alla 48 ramma Gully](docs/GULLY-SPRITES.md) |
 | Sækja tölvulesnar upplýsingar um sömu ramma | [animations.json](assets/characters/gully/animations.json) |
 | Finna persónuval, fyrirmynd Raven, bakgrunna eða hluti sem vantar | [Myndefni og skráaskipan](docs/MYNDEFNI.md) |

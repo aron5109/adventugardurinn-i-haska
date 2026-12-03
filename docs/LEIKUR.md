@@ -2,17 +2,21 @@
 
 **Verkefnið er að halda Aðventugarðinum gangandi í tíu mínútur.** Annar starfsmaðurinn er fljótari að sjá lausnina, hinn er fljótari á milli staða. Húmorinn felst í litlum vandamálum sem lenda á borðinu á versta mögulega tíma.
 
-## Frá upphafi til leiksloka
+## Það sem er spilanlegt núna
 
-| Skref | Það sem spilarinn sér og gerir | Staða |
+Í [gönguprófuninni á GitHub Pages](https://aron5109.github.io/adventugardurinn-i-haska/) velurðu Gully og byrjar við ljósbogana. Þú getur gengið á milli 16 staða, opnað kortið með M, hlustað á göngustefið og vistað myndavélarhornið. Í [persónuvalinu](../prototype/personuval.html) má bera saman báðar fígúrur. Þar opnar val á Gully gönguprófunina, en val á Raven sýnir staðfestingarskjá.
+
+## Hvernig fyrsta vaktin á að spilast
+
+| Skref | Hvað gerir spilarinn? | Hvað á eftir að útfæra? |
 | --- | --- | --- |
-| Byrjun | Ljósbogar yfir snævi þöktum stíg og jólatré við enda hans. „Hefja vakt“ á að opna persónuvalið. | Mynd tilbúin. Tenging hnappsins er eftir. |
-| Persónuval | „Hver tekur vaktina?“ Berðu saman Gully og Raven, veldu fígúru og staðfestu. | Virk frumgerð með mús, snertingu og lyklaborði. |
-| Inn í garðinn | Valda persónan birtist á leiksvæðinu. Klukkan byrjar í 10:00 þegar spilarinn fær stjórn. | Gully getur gengið um allt svæðið í gönguprófun. Vaktarklukkan er í hönnun. |
-| Á vakt | Taktu eftir vísbendingu, farðu á staðinn og veldu aðgerð. Annað atvik getur þurft athygli á meðan. | Hönnun. |
-| Vakt lýkur | Klukkan nær 00:00. Tillagan er að kveikja á jólatrénu og sýna „Þú bjargaðir jólunum!“ þegar vaktin tekst. | Úrslitareglur og lokaskjár bíða prófunar. |
+| Byrjar | Velur Gully eða Raven og tekur vaktina. | Sameina byrjunarskjá, val og inngöngu í garðinn fyrir báðar persónur. |
+| Sér vandamál | Skautagestur segir frá kamrinum við svellið. Spilarinn finnur hann á kortinu og gengur þangað. | Bæta við gesti, vísbendingu og aðgerð við dyrnar. |
+| Bregst við | Gully hringir í Raven og getur haldið áfram. Ef spilarinn velur Raven sækir hann sjálfur kerruna og fötuna. | Tengja persónuhreyfingar við verkið og sýna þegar kamarinn er aftur nothæfur. |
+| Velur hvað liggur á | Hundur birtist við kofa á meðan enn er unnið við kamarinn. | Láta tvö atvik ganga samtímis og gefa skýr skilaboð um bæði. |
+| Lýkur vakt | Eftir tíu mínútur sér spilarinn hvað tókst og getur hafið aðra vakt. | Útfæra klukku, sigurskilyrði, lokaskjá og endurræsingu. |
 
-Sæktu [gönguprófunina](../demo/gonguprofun.html) og veldu Gully. Í [eldra persónuvalinu](../prototype/personuval.html) má skoða bæði Gully og Raven.
+Fyrstu tvö erindin eru prófuð áður en vaktin er tímasett. Í fullri vakt byrjar klukkan í 10:00 þegar spilarinn fær stjórn á persónunni. Sjá [þróunarröð og viðmið fyrir spilaprófun](../ROADMAP.md).
 
 ## Tvær leiðir í gegnum sömu vakt
 
@@ -28,7 +32,7 @@ Sæktu [gönguprófunina](../demo/gonguprofun.html) og veldu Gully. Í [eldra pe
 
 ## Leiksvæðið og íbúar þess
 
-Garðurinn er eitt samfellt göngusvæði. Ljósbogarnir liggja að jólatrénu og fjórum sölukofum, en útikamarinn er við skautasvellið. Á [vetrarkortinu](LEIKSVAEDI.md) eru sextán staðir merktir eftir loftmyndinni. Staðsetning verkfæra og ferðatími milli verkefna bíða spilaprófunar.
+Garðurinn er eitt samfellt göngusvæði. Göngustefið „Icelandic Christmas Park“ fer í gang þegar gangan hefst og má slökkva á því í stillingum. Ljósbogarnir liggja að jólatrénu og fjórum sölukofum, en útikamarinn er við skautasvellið. Á [vetrarkortinu](LEIKSVAEDI.md) eru sextán staðir merktir eftir loftmyndinni. Staðsetning kerrunnar og póstkassans bíður spilaprófunar. Taflan sýnir staðina sem tengjast fjórum grunnatvikum.
 
 | Staður | Hver eða hvað er þar? | Hlutverk |
 | --- | --- | --- |
@@ -41,12 +45,20 @@ Raven verður líka aukapersóna í vakt Gully þegar hún hringir. Í vakt Rave
 
 ## Hraði og leikslok
 
-Fyrsta prófun á að sýna eitt vandamál í einu. Síðan má láta tvö skarast svo spilarinn þurfi að velja hvort liggur meira á. Hámark tveggja samtímis er hönnunartillaga. Stillingar fyrir líkur, biðtíma, endurtekningar og lok vaktar eru óákveðnar.
+Þegar tveggja atvika prófunin virkar getum við prófað þessa skiptingu á fyrstu heilu vaktinni. Mínúturnar eru viðmið fyrir spilaprófun.
 
-Fyrsta tillaga að sigri var að ljósin loguðu og klósettið væri í lagi við 00:00. Áður en allir fjórir atburðirnir fara í leik þarf að ákveða hvort jólalag og bréf telji líka við uppgjör, hvað gerist ef verk er hálfnað og hvernig vakt sem mistekst endar. Sjá [verklistann](../ROADMAP.md).
+| Tími eftir | Upplifun spilarans |
+| --- | --- |
+| 10:00–08:00 | Eitt erindi kynnir leiðina, aðgerðarhnappinn og sérstöðu valinnar persónu. Spilarinn sér hvernig leikurinn gefur til kynna að verki sé lokið. |
+| 08:00–03:00 | Tvö vandamál geta skarast. Ef Raven er á leið að kamrinum getur Gully elt hundinn. Leiki spilarinn Raven þarf hann að velja hvort verkið bíður. |
+| 03:00–00:00 | Spilarinn fær svigrúm til að ljúka opnum verkum. Prófum hve seint má hefja nýtt erindi með hliðsjón af raunverulegum göngutíma. |
+
+Hámark tveggja samtímis vandamála er tillaga. Tíðni, endurtekningar og biðtímar ráðast af því hversu lengi tekur að fara milli svells og sölukofa í spilaprófun.
+
+Fyrsta tillaga að sigri var að ljósin loguðu og klósettið væri í lagi við 00:00. Þegar tónlistin og bréfin bætast við grunnvaktina þarf að ákveða hvort jólalag og bréf telji líka við uppgjör, hvað gerist ef verk er hálfnað og hvernig vakt sem mistekst endar. Sjá [verklistann](../ROADMAP.md).
 
 ## Útlit, stýring og endurgjöf
 
 Notum 16 bita leikjafígúrurnar í fullri lengd. Fíngerð andlitstjáning fær stuðning frá líkamsstöðunni. Gully spennir til dæmis greipar þegar hún hefur áhyggjur og lyftir hnefa þegar vel tekst til. Tilkynningar um bilun eiga að sjást líka þegar slökkt er á hljóði.
 
-Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Í gönguprófuninni fylgir myndavélin Gully. Örvar, WASD og snertihnappar stýra göngu, V skiptir um sjónarhorn og M sýnir kortið. Aðgerðarhnappur og hljóð fyrir vaktina bíða síðari prófunar.
+Persónuvalið sýnir hvaða fígúra er valin með haki og ramma. Örvar skipta um persónu og Enter staðfestir. Í gönguprófuninni fylgir myndavélin Gully. Örvar, WASD og snertihnappar stýra göngu, V skiptir um sjónarhorn og M sýnir kortið. Aðgerðarhnappur fyrir verkefni og hljóðmerki fyrir atvik eru næsta viðbót við þessa stýringu.

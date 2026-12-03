@@ -1,10 +1,19 @@
 # Atvik á vakt
 
-Fyrstu fjögur atvikin hér að neðan voru í drögum að fyrstu vaktinni. Á eftir þeim koma uppákomur sem tengjast nýja vetrarkortinu. Hér er hægt að breyta vísbendingum, hlutverkum og prófunum áður en leiklykkjan er forrituð. Auðkennin eru ætluð til að vísa í sama atvik í kóða, myndefni og verkefnalista.
+Hér eru 15 uppákomur í hönnun. Gönguprófunin sýnir marga staðina og íbúa þeirra. Verkefnin sjálf bíða útfærslu. [Verklistinn](../ROADMAP.md) lýsir röðinni sem lagt er til að prófa þau í.
+
+| Fjöldi | Hvað tilheyrir hópnum? |
+| --- | --- |
+| 2 | Kamarinn og hundurinn eru fyrsta parið sem á að verða spilanlegt. |
+| 2 | Jólalagið og óskabréfin bætast við til að gefa vaktinni fjölbreytni. |
+| 3 | Ljósbogarnir, hreindýrin og snjóboltinn tengjast vetrarkortinu. |
+| 8 | Stuttar uppákomur sem hægt er að prófa og velja á milli. |
+
+Staðanúmer vísa í [leiksvæðið](LEIKSVAEDI.md). Auðkennið við hvert atvik tengir saman lýsingu, myndefni og framtíðarkóða.
 
 ### Klósettið við svellið fyllist · `rink_toilet`
 
-- **Vísbending.** Skautagestur kemur frá klósettinu og gerir viðvart.
+- **Vísbending.** Skautagestur við svellið (6) segir frá útikamrinum (10). Aðgerðin birtist þegar spilarinn kemst að dyrunum.
 - **Raven.** Sækir kerruna í nágrenninu, kemur að klósettinu með fötuna og tæmir það.
 - **Gully.** Tekur upp símann og velur Raven, eina tengiliðinn. Hann kemur, sækir kerruna og sér um verkið. Gully getur snúið sér að öðru.
 - **Hreyfingar.** Spila `phone_draw`, síðan `phone_talk` og loks `phone_pocket`. Ferð Raven og vinnan við klósettið eru sér atburðir. Símtalið eitt lýkur ekki verkefninu.
@@ -28,13 +37,13 @@ Fyrstu fjögur atvikin hér að neðan voru í drögum að fyrstu vaktinni. Á e
 
 - **Vísbending.** Lokið á póstkassanum skröltir áður en vindhviðan kemur. Sá sem tekur eftir því getur lokað kassanum í tæka tíð.
 - **Báðar persónur.** Fjúki bréfin þarf að sækja þrjú. Eitt festist í trénu, annað lendir undir bekk og það þriðja á svellinu. Þeim er síðan skilað og lokið fest.
-- **Prófun.** Komi spilarinn tímanlega má ljúka atvikinu áður en bréfin fjúka. Annars þarf að skila þremur ólíkum bréfum. Sama bréf á aðeins að teljast einu sinni.
+- **Prófun.** Komi spilarinn tímanlega má ljúka atvikinu áður en bréfin fjúka. Annars þarf að skila þremur ólíkum bréfum. Sama bréf á aðeins að teljast einu sinni. Í gönguprófuninni kemst Gully ekki út á ísinn. Prófum að láta þriðja bréfið renna að bakkanum þar sem hægt er að ná til þess.
 
 ## Fyrsta spilaprófun
 
-Byrjum á klósettinu og hundinum svo hægt sé að bera saman báðar persónur á sömu vakt. Prófum sérstaklega að hundurinn birtist meðan Raven er á leiðinni eftir símtal. Þá sést hvort Gully getur yfirgefið svellið, sinnt hundinum og fengið skýr skilaboð þegar Raven lýkur verkinu. Jólatónlistin og bréfin bætast við eftir að þessi röð virkar.
+Prófum símtal Gully við kamarinn fyrst. Þegar hún getur gengið frá verkinu og fengið staðfestingu síðar bætist hundurinn við, til að byrja með við einn kofa. Spilarinn á þá að geta yfirgefið svellið, sinnt hundinum og séð hvenær Raven lýkur verkinu. Þegar Raven verður spilanlegur prófum við sömu tvö atvikin frá hans sjónarhorni.
 
-## Þrjár hugmyndir að nýjum atvikum
+## Þrjár uppákomur af vetrarkortinu
 
 Númer staða fylgja [kortinu](LEIKSVAEDI.md). Atvikin hér fyrir neðan eru fyrirhuguð verkefni í tíu mínútna vaktinni. Gönguprófunin snýst eingöngu um hreyfingu og sjónarhorn.
 
