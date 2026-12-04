@@ -8,7 +8,11 @@ Sviðið hefur nákvæmlega þrjá jólasveina, tvo við hljóðnema og einn á 
 
 [Svið á símastærð](qa/trio-deer-2026-12-04/svid.png) · [Hreindýr á símastærð](qa/trio-deer-2026-12-04/hreindyr.png) · [Sérmyndir](../assets/park/night/characters/README.md).
 
-Birting bíður staðfestingar.
+[Spila þessa útgáfu](https://aron5109.github.io/adventugardurinn-i-haska/?v=33622a9) · [Byggingarpróf](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47318974827) · [GitHub Pages-birting](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47319036368).
+
+7/7 samþætt Chromium-próf stóðust bæði í sjálfstæðu HTML og á birtri vefslóð, m.a. við 1280×720 og 390×844. Í samþætta stærðarprófinu mældust sveinarnir um 46–53 pixlar og Gully/Raven 47 pixlar við sama aðdrátt. Hreindýrin gengu hvert sína leið með mælanlegri hreyfingu fóta og höfuðs; stilling minnkaðrar hreyfingar og val notanda voru prófuð. Fyrri sviðs- og eldpróf stóðust 7/7 í sjálfstæðu skránni og 38 sérmyndir endurgerðust bætisnákvæmlega. Raunverulegir símar, Safari og Firefox voru ekki prófuð.
+
+Birt HTML samsvaraði prófuðu skránni bætisnákvæmlega: 5.832.048 bæti, SHA-256 `c4252dcbd9b92894e7719279d2872228b8f8e5d865b82bb383bb2ab3a35fef75`.
 
 ## Fyrri sviðs- og eldlagfæring
 

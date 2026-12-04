@@ -161,3 +161,4 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Ný skýr fyrirmæli: aðeins þrír jólasveinar á sviðinu. Bakröðvar fjarlægðar. Tveir syngja við hljóðnema og einn leikur á gítar; allir eru í sama stærðarflokki og Gully og Raven. Eldra jólasveinasafn er varðveitt utan spilunar.
 - Þrjú hreindýr hafa greinilega aðskildar leiðir, hraðari göngu og tólf ramma gönguhring með lyftum hófum og hreyfingu höfuðs. Valkostur í leikjastillingum getur virkjað hreindýrahreyfingu sérstaklega þótt tækið óski eftir minni hreyfingu.
 - Ný sérmyndablöð fyrir sviðstríóið og hreindýr endurgerð. Vistun fyrir lokapróf og birtingu.
+- Sviðstríó, stærðarhlutföll, hreyfing dýranna og valkostur fyrir minni hreyfingu staðfest: 7/7 í sjálfstæðu HTML og 7/7 í birtum leik. Fyrri eldpróf 7/7 í sjálfstæðu HTML, endurgerð 38 PNG-skráa og sérpróf á hreindýragöngu stóðust. Birt HTML bar saman við prófaða skrá bætisnákvæmlega.
