@@ -162,3 +162,8 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Þrjú hreindýr hafa greinilega aðskildar leiðir, hraðari göngu og tólf ramma gönguhring með lyftum hófum og hreyfingu höfuðs. Valkostur í leikjastillingum getur virkjað hreindýrahreyfingu sérstaklega þótt tækið óski eftir minni hreyfingu.
 - Ný sérmyndablöð fyrir sviðstríóið og hreindýr endurgerð. Vistun fyrir lokapróf og birtingu.
 - Sviðstríó, stærðarhlutföll, hreyfing dýranna og valkostur fyrir minni hreyfingu staðfest: 7/7 í sjálfstæðu HTML og 7/7 í birtum leik. Fyrri eldpróf 7/7 í sjálfstæðu HTML, endurgerð 38 PNG-skráa og sérpróf á hreindýragöngu stóðust. Birt HTML bar saman við prófaða skrá bætisnákvæmlega.
+
+## 4. desember 2026 · Upprunalega sviðið með hreyfingu
+
+- Beiðni Arons: halda upprunalegu þremur, ekki endurteikna. Sviðsreiturinn úr upprunalega myndblaðinu er grunnur allra ramma. Kóðinn færir afmörkuð svæði fyrir höfuð, búka og hönd gítarleikarans en teiknar ekki nýtt útlit, bakröð, gólfið eða umgjörðina.
+- Kyrrstaða endurskapar upprunalegu myndina pixil fyrir pixil. 24 rammar, sjálfstæð hreyfing allra þriggja og minni hreyfing staðfest í Chromium; fyrri eld- og hreindýrapróf einnig græn. Vistað fyrir Pages-birtingu.

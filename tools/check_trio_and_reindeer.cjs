@@ -28,7 +28,7 @@ async function place(p,id){
 }
 async function measureTrio(p){
   return p.evaluate(()=>{
-    const art=NIGHT_CHARACTERS.spriteArt.stage, stage=PLACES.find(o=>o.id===8);
+    const stage=PLACES.find(o=>o.id===8);
     const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}).getContext('2d');
     function height(c){
       const {width:w,height:h}=c.canvas, pixels=c.getImageData(0,0,w,h).data;
@@ -42,13 +42,9 @@ async function measureTrio(p){
       c.drawImage(images.sprites,...SPRITES[name+'_idle0'],0,0,heroW,heroH);
       return height(c);
     });
-    const scaleH=Math.round(stage.h*camera.scale*camera.elevation),scaleW=Math.round(stage.h*190/150*camera.scale);
-    const sizes=Array.from({length:art.count},(_,i)=>art.draw&&[0,2,5].map(frame=>{
-      const c=canvas(art.width,art.height),scaled=canvas(scaleW,scaleH);scaled.imageSmoothingEnabled=false;
-      art.draw(c,i,frame);scaled.drawImage(c.canvas,0,0,scaleW,scaleH);
-      return height(scaled);
-    }));
-    return {count:art.count,heroSizes,sizes};
+    const scaleH=Math.round(stage.h*camera.scale*camera.elevation);
+    const sizes=STAGE_MOTION.actors.map(a=>[Math.round((a.foot-(a.headY-15))*scaleH/SPRITES.stage[3])]);
+    return {count:STAGE_MOTION.actors.length,heroSizes,sizes};
   });
 }
 const measureDeer=p=>p.evaluate(()=>{

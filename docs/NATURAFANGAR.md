@@ -13,7 +13,7 @@
 | Jaðartré | Fleiri tré mynda skjól umhverfis garðinn án þess að loka gönguleiðum í leiknum. |
 | Fáni | Staður 14. Fáninn blaktir og fellur eftir 32 sekúndur af virkum leiktíma. Gully eða Raven getur híft hann upp með F eða hnappi við stöngina. |
 | Kamar | Staður 10. Notaðu K eða hnappinn **Fara inn í kamar**. Gakktu út í gegnum miðjudyr. E opnar enn símtal Gully þegar kamarerindið er óleyst. |
-| Jólasveinar | Staður 8. Aðeins þrír jólasveinar eru á sviðinu og þeir eru álíka háir og Gully og Raven. Tveir syngja við hljóðnema og einn spilar á gítar. Frumsamið hljóðgert 16-bita jólastemmi heyrist nálægt sviðinu þegar tónlist er virk og vafrinn heimilar hljóð. |
+| Jólasveinar | Staður 8. Aðeins þrír jólasveinar eru á sviðinu og þeir eru álíka háir og Gully og Raven. Tveir syngja við hljóðnema og einn spilar á gítar. Upprunalega grafíkin er notuð óendurteiknuð; afmörkuð hreyfing á hverri fígúru er teiknuð úr eigin atlaspixlum. Frumsamið hljóðgert 16-bita jólastemmi heyrist nálægt sviðinu þegar tónlist er virk og vafrinn heimilar hljóð. |
 | Höfundarréttur | © 2026 Aron Þór Guðmundsson í stillingum, README og [höfundarréttartilkynningu](../COPYRIGHT.md). Réttindi þriðju aðila haldast. |
 | Orka, hungur, þorsti og streita | Ganga eyðir orku og hækkar hungur og þorsta hraðar. Kakókofinn býður Gully kakó og sykurpúða og Raven kaffi; drykkur fæst einnig á pylsubarnum. Pylsur draga úr hungri og endurheimta orku. Viðbrögð við óleystum atvikum hækka streitu; kyrrð við eldstæðið lækkar hana hraðar þegar ekkert atvik liggur á. |
 
@@ -22,7 +22,7 @@ Kort og stillingar stöðva virkan leiktíma. Endurræsing hreinsar atvik og fæ
 ## Endurnýtanlegar myndir
 
 - [Jólatréð](qa/tree-2026-12-04/sprites.png): ljós, neistar, eldur og dimmd staða á gagnsæjum bakgrunni.
-- [Sviðstríóið og þrjú hreindýr](../assets/park/night/characters/README.md): sér PNG og hreyfiblöð fyrir hverja fígúru.
+- [Fyrri sviðsprófun og þrjú hreindýr](../assets/park/night/characters/README.md): sér PNG og hreyfiblöð fyrir hverja fígúru.
 - [Fallinn fáni](../assets/park/night/flag/flag-down.png) · [Hífing](../assets/park/night/flag/flag-hoisting.png) · [Tíu blaktrammar](../assets/park/night/flag/flag-flutter-strip.png).
 
 ## Viðhald

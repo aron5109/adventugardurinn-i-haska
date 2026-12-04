@@ -13,7 +13,7 @@ const atlas='data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/par
     const page=await browser.newPage({viewport:{width:960,height:720}});
     const errors=[];page.on('pageerror',err=>errors.push(err.message));
     await page.setContent('<body style="margin:0;background:#20283a"><canvas width=960 height=720></canvas></body>');
-    for(const file of ['atlas.js','world.js','night-characters.js']) await page.addScriptTag({path:path.join(root,'prototype/park',file)});
+    for(const file of ['atlas.js','world.js','stage-motion.js','night-characters.js']) await page.addScriptTag({path:path.join(root,'prototype/park',file)});
     const actual=await page.evaluate(async source=>{
       const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
       ctx.imageSmoothingEnabled=false;
@@ -23,21 +23,24 @@ const atlas='data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/par
       const groups=PLACES.filter(x=>[2,3,4,5,8].includes(x.id));
       const positions=(o,i)=>({x:i===4?315:132+i*228,y:i===4?460:170,width:i===4?285:180,height:i===4?225:154.5});
       const image=(o,p)=>{const sprite=SPRITES[o.art];ctx.drawImage(spriteSheet,...sprite,p.x-p.width/2,p.y-p.height,p.width,p.height);};
+      const perform=(o,p,time,reducedMotion=false)=>o.id===8
+        ?STAGE_MOTION.draw(ctx,spriteSheet,SPRITES.stage,{...p,time,reducedMotion})
+        :NIGHT_CHARACTERS.drawBuilding(ctx,o,{...p,time,reducedMotion});
       const metrics=[];
       for(const [i,o] of groups.entries()) {
         const p=positions(o,i), l=Math.round(p.x-p.width/2),t=Math.round(p.y-p.height);
         image(o,p);
         const roof=snapshot(ctx,l+Math.round(p.width*.48),t+6,12,10);
-        NIGHT_CHARACTERS.drawBuilding(ctx,o,{...p,time:0});
+        perform(o,p,0);
         const base=snapshot(ctx,l,t,Math.round(p.width),Math.round(p.height));
         const retained=roof===snapshot(ctx,l+Math.round(p.width*.48),t+6,12,10);
         ctx.clearRect(l-1,t-1,Math.round(p.width)+2,Math.round(p.height)+2);
         image(o,p);
-        NIGHT_CHARACTERS.drawBuilding(ctx,o,{...p,time:.51});
+        perform(o,p,.51);
         const anim=base!==snapshot(ctx,l,t,Math.round(p.width),Math.round(p.height));
         ctx.clearRect(l-1,t-1,Math.round(p.width)+2,Math.round(p.height)+2);
         image(o,p);
-        NIGHT_CHARACTERS.drawBuilding(ctx,o,{...p,time:20,reducedMotion:true});
+        perform(o,p,20,true);
         const reduced=base===snapshot(ctx,l,t,Math.round(p.width),Math.round(p.height));
         metrics.push({id:o.id,retained,anim,reduced});
       }

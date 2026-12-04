@@ -165,7 +165,7 @@ const NIGHT_CHARACTERS = (() => {
     poly(c,l.trim,[[x-4,head-2],[x-3,head-5],[x-1,head-6],[x+2,head-5],[x+4,head-2]]);
     rect(c,l.scarf,x-4,head-2,8,1); rect(c,'#f3e2c5',x-1+(l.height%3),head-6,2,1);
   }
-  // The stage cast is exactly three: two vocalists and a guitarist.
+  // Archived redraw retained for reproducible exports. Live art comes from stage-motion.js.
   const stageLeads=Object.freeze([
     {x:56,w:11,h:34,coat:'#a82f37',light:'#df5c50',scarf:true},
     {x:87,w:9,h:38,coat:'#922d38',light:'#ce514b'},
@@ -224,32 +224,11 @@ const NIGHT_CHARACTERS = (() => {
     lead(c,p,i,frame);
     c.restore();
   }
-  function stage(c,frame) {
-    // Replace the old baked-in figures while retaining roof, pillars and speakers.
-    poly(c,'#412a34',[[37,53],[144,53],[143,133],[37,138]]);
-    poly(c,'#59373d',[[39,55],[139,55],[139,118],[39,123]]);
-    for(let x=41;x<143;x+=7){
-      rect(c,'#352632',x,55,1,65);rect(c,'#644044',x+1,55,1,65);
-    }
-    poly(c,'rgba(206,123,71,.16)',[[46,55],[69,55],[83,130],[39,135]]);
-    poly(c,'rgba(220,146,77,.15)',[[98,55],[121,55],[139,128],[87,132]]);
-    poly(c,'#785047',[[38,117],[143,112],[143,133],[37,138]]);
-    for(let y=118;y<=130;y+=4)stroke(c,'#a8795c',1,[[38,y+4],[143,y]]);
-    stroke(c,'#ddb081',1,[[38,137],[142,132]]);
-    stageLeads.forEach((p,i)=>drawStageLead(c,p,i,frame));
-    for(const [i,x] of [49,75,103,127].entries()){
-      const y=62-((frame+i*3)%9);
-      const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf'][i];
-      rect(c,color,x,y,2,2);rect(c,color,x+2,y-3,1,4);rect(c,color,x+3,y-3,2,1);
-    }
-  }
   function drawBuilding(ctx, place, {x,y,width,height,time=0,reducedMotion=false}) {
-    const isStage=place.id===8;
-    if(!isStage && !hutJobs[place.id]) return false;
-    const frame=reducedMotion?0:Math.floor(Math.max(0,time)*(isStage?8:5))%(isStage?24:8);
-    const [w,h]=isStage?[190,150]:[120,103];
-    drawFrame(ctx, 'building'+place.id+':'+frame, w,h,
-      c=>isStage?stage(c,frame):hutWindow(c,place.id,frame), x-width/2,y-height,width,height);
+    if(!hutJobs[place.id])return false;
+    const frame=reducedMotion?0:Math.floor(Math.max(0,time)*5)%8;
+    drawFrame(ctx,'building'+place.id+':'+frame,120,103,
+      c=>hutWindow(c,place.id,frame),x-width/2,y-height,width,height);
     return true;
   }
 

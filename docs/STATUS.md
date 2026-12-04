@@ -2,7 +2,13 @@
 
 Uppfært: **4. desember 2026**.
 
-## Þrír jólasveinar á sviði og sýnileg hreindýraganga
+## Upprunalegu jólasveinarnir hreyfast
+
+Upprunalega sviðsmyndin með þremur jólasveinum er aftur í notkun. Enginn nýr búningur, andlit eða bakgrunnur; hreyfingin kemur úr tilfærslu upprunalegra pixla í 24 ramma lykkju. Söngvararnir vagga sér og gítarleikarinn hreyfir hendina. Óhreyfð sviðsmynd er nákvæmlega eins og upprunalegi atlasreiturinn; þak, hátalarar og gólf utan persónusvæðanna breytast ekki. Hreindýrin og eldurinn eru óbreytt frá síðustu útgáfu.
+
+[Svið á símastærð](qa/original-stage-2026-12-04/svid.png). Birting bíður staðfestingar.
+
+## Fyrri áfangi: þrír sveinar og hreindýraganga
 
 Sviðið hefur nákvæmlega þrjá jólasveina, tvo við hljóðnema og einn á gítar. Engar fígúrur eru í bakröð. Stærð þeirra miðast við Gully og Raven á sama aðdrætti. Hreindýrin þrjú ganga hvert sína leið í gerðinu með tólf ramma göngu, lyftum hófum og höfuðhreyfingu. Í stillingum má kveikja sérstaklega á hreindýrahreyfingu þegar tækið er stillt á minni hreyfingu.
 
