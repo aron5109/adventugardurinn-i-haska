@@ -20,13 +20,14 @@ const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
 const camera = {x:player.x, y:player.y, pitch:groundPitch, scale:targetScale, elevation:spriteElevation};
 const keys = new Set(), touches = new Map(), prints = [];
-const scenery = [...PLACES.filter(place=>place.art), ...SCENERY, ...ARCHES];
+const scenery = [...PLACES.filter(place=>place.art&&place.id!==13), ...SCENERY, ...ARCHES, ...NIGHT_CHARACTERS.penParts];
 const blocked = PLACES.filter(place=>place.foot);
 const directions = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
 let animationId;
 let active=false, lastTime=0, printDistance=0, clock=0, locationText='';
 const images = {};
 const music = $('#walk-music');
+const stageChoir=NIGHT_CHARACTERS.createStageChoir();
 const musicEnabled = $('#music-enabled');
 const loopStart = 45.38, loopEnd = 67.68;
 let waitingForGesture = false;
@@ -43,6 +44,7 @@ function syncMusic() {
   });
 }
 function unlockMusic() {
+  if(active&&musicEnabled.checked)stageChoir.unlock();
   if (waitingForGesture) syncMusic();
 }
 document.addEventListener('pointerup', unlockMusic);
@@ -95,7 +97,7 @@ function inside(x,y,polygon) {
   return yes;
 }
 function canWalk(x,y) {
-  if(!inside(x,y,PARK_BOUNDARY)||inside(x,y,RINK)||BUILDINGS.some(poly=>inside(x,y,poly))||hotdogBlocksWorld(x,y,rotationRadians)) return false;
+  if(!inside(x,y,PARK_BOUNDARY)||inside(x,y,RINK)||BUILDINGS.some(poly=>inside(x,y,poly))||hotdogBlocksWorld(x,y,rotationRadians)||NIGHT_CHARACTERS.blocksPen(x,y)) return false;
   return !blocked.some(p=>((x-p.x)/(p.foot[0]+1.4))**2+((y-p.y+1)/(p.foot[1]+1.4))**2<1);
 }
 const kamar = createNightKamar({canWalk});
@@ -399,6 +401,7 @@ function start(key) {
   $('#mini').setAttribute('aria-label', 'Kort með stöðu ' + name + ' og númerum staðanna');
   scene.setAttribute('aria-label', 'Göngusvæði ' + name + '. Notaðu örvar, WASD eða snertistýringuna.');
   active = true;
+  if(musicEnabled.checked)stageChoir.unlock();
   titleScreen.hidden = true;
   characterScreen.hidden = true;
   scene.hidden = false;
@@ -497,6 +500,7 @@ function drawObject(o) {
   ctx.save();if(between)ctx.globalAlpha=.48;
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
   drawSprite(o.art,x-width/2,y-height,width,height);
+  NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
 }
 function drawPlayer() {
@@ -581,8 +585,14 @@ function draw() {
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
   drawRink();
-  const front=[...scenery,player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
-  for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);else drawObject(o);}
+  const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!motionOK),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
+  for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);
+    else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);
+    else if(o.kind==='night-reindeer'){
+      const [x,y]=project(o.x,o.y);
+      if(x>-55&&x<scene.width+55&&y>-20&&y<scene.height+75)
+        NIGHT_CHARACTERS.drawReindeer(ctx,o,{x,y,scale:camera.scale,flip:project(o.x+o.dx*4,o.y+o.dy*4)[0]<x});
+    }else drawObject(o);}
   drawIncidentMarker();
   if(motionOK){
     ctx.fillStyle='rgba(248,249,248,.68)';
@@ -606,6 +616,9 @@ function tick(time){
     NIGHT_NEEDS.tick(needs,dt,{moving:player.moving,trouble,byFire:!kamar.inside&&!hotdogShop.inside&&!player.moving&&closeToPlace(15,29)});
     updateVitals();updateLocation();renderShopUI();renderNightActions();
   }
+  const choirLevel=stageChoir.update({time:clock,distance:hotdogShop.inside||kamar.inside?Infinity:Math.hypot(player.x-807,player.y-552),
+    enabled:musicEnabled.checked,paused:document.hidden||!!document.querySelector('dialog[open]')});
+  music.volume=.4*(1-choirLevel);
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;
   camera.scale+=(targetScale-camera.scale)*ease;
@@ -699,6 +712,7 @@ zoomInput.addEventListener('input',()=>{
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
 $('#quit').addEventListener('click', () => {
   active = false;
+  stageChoir.update({paused:true});
   cancelAnimationFrame(animationId);
   hotdogShop.reset();kamar.reset();delete $('#play').dataset.room;
   clearMovement();
@@ -728,7 +742,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
 window.addEventListener('blur',clearMovement);
-document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;syncMusic();});
+document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;if(document.hidden)stageChoir.update({paused:true});syncMusic();});
 const params = new URLSearchParams(location.search);
 const legacyGully = params.get('gully') === '1';
 if (legacyGully || params.get('screen') === 'selection') showPicker();

@@ -117,3 +117,8 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 
 - Sérteiknuð, spilanleg innrétting. K eða hnappur við dyrnar fyrir báðar persónur; ganga út um miðjudyr. Gamla kamarerindið og E-símtal Gully varðveitt.
 - Kamar-rökpróf 6/6. Sjálfstæð HTML-skrá endurbyggð. Vafrapróf og birting bíða.
+
+## 4. desember 2026 · Áfangi 4: líf í kofum, gerði og á sviði
+
+- Bakarinn, kakósalinn, prjónarinn og skreytingasmiðurinn hreyfast. Þrjú aðgreind hreindýr ganga innan gerðis, sem er með hlið. Þrettán jólasveinar syngja og dansa í tveimur röðum, með aðgreinanlegum hlutum og útliti. Hreyfing minnkar í samræmi við kerfisstillingu.
+- Chromium-myndpróf 9/9 á einingunni, þar með taldri frystingu hreyfingar og hermdu hljóðkalli. Vafrapróf inni í kamri 6/6, þar með talið símtal Gully og Raven við hermda snertingu. Engin ný Pages-birting í þessum áfanga.

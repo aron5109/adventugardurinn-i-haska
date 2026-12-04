@@ -10,6 +10,9 @@ Uppfært: **4. desember 2026**.
 
 - Áfangi 3: báðar persónur geta farið inn í kamarinn og úr honum. E opnar enn símtal Gully þegar það á við; K/hnappur opnar kamarinn. Sex rökpróf standast. Vafrapróf og birting bíða.
 
+- Áfangi 4: fjórir kofar með starfandi persónum, þrjú sjálfstæð gangandi hreindýr í gerði og allir þrettán jólasveinarnir á sviði. Söngur er hljóðgert, frumsamið 16-bita stef sem heyrist nálægt sviðinu þegar tónlist er virk. Níu Chromium-próf á þessum myndþáttum standast; móttökupróf í síma bíða.
+- Kamar: sex viðbótarpróf í Chromium staðfesta inngöngu, útgöngu og óbreytt símtal Gully; snerting hermd.
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**
