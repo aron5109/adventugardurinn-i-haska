@@ -67,3 +67,7 @@ Kaup eru óvirk þegar orkan er full eða peningur dugar ekki. Endurræsing og n
 ![Dæmi um göngu Gully, símtal og viðbrögð.](assets/characters/gully/preview.gif)
 
 ![Raven gengur, dregur kerru, vinnur með fötuna og bregst við.](assets/characters/raven/preview.gif)
+
+## Höfundarréttur
+
+© 2026 Aron Þór Guðmundsson. Allur réttur áskilinn á frumefni hans. Sjá [höfundarrétt og efni þriðju aðila](COPYRIGHT.md).

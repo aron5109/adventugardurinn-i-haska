@@ -2,6 +2,11 @@
 
 Uppfært: **3. desember 2026** (`2026-12-03T16:06:33+00:00`).
 
+## Næturvinna 4. desember 2026
+
+- Áfangi 1: höfundarréttur á frumefni Arons skráður í README og COPYRIGHT. Réttindi þriðju aðila eru undanskilin.
+- Næst: persónuþarfir og matar-/drykkjarhlé; síðan hreyfimyndir, umhverfi og atvik. Engin ný útgáfa er birt í þessum áfanga.
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**

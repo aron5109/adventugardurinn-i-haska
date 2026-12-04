@@ -102,3 +102,8 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Lokafjöldi þessa áfanga er **135/135: 116 vafrapróf og 19 rökpróf**. Fyrri misheppnaðar/hálfkláraðar keyrslur og viðbótarathuganir eru ekki lagðar ofan á þann fjölda. [QA-skrá](qa/2026-12-03-hotdog.json) og sex [skjámyndir úr birtum leik](qa/hotdog-2026-12-03) vistaðar.
 - Chromium notaði netstaðgengil umhverfisins og undanþágu fyrir vottorð hans; prófað var raunverulegt HTTPS án svarskipta. Curl-samanburður staðfesti sama HTML sjálfstætt. Raunverulegir símar/Safari/Firefox eru enn óprófuð.
 - **Áfanganum lokið.** Pylsubarinn er gagnvirk bygging með innra göngusvæði og matarpásu. Næsta fyrirhugaða erindi er óhafið.
+
+## 4. desember 2026 · Áfangi 1: höfundarréttur
+
+- Frumefni leiksins merkt © 2026 Aron Þór Guðmundsson í README og COPYRIGHT. Réttindi þriðju aðila breytast ekki.
+- Staðfest upphaf: `main` `37eca0f` og `gh-pages` `ebbdcfc`. Aðeins skjöl breyttust; engin birting eða ný spilunarpróf í þessum áfanga.
