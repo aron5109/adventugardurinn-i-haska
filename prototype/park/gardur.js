@@ -68,6 +68,8 @@ music.addEventListener('error', () => {
   status.hidden = false;
 });
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fireMotion = $('#fire-motion');
+fireMotion.checked = motionOK;
 function loadImage(url) {
   return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(url));im.src=url;});
 }
@@ -528,7 +530,7 @@ function drawObject(o) {
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
   if(o.id===14)NIGHT_SCENERY.drawFlag(ctx,{x,y,width,height,time:clock,state:nightEvents.flag,lift:nightEvents.lift,reducedMotion:!motionOK,drawPole:()=>drawSprite(o.art,x-width/2,y-height,width,height)});
   else drawSprite(o.art,x-width/2,y-height,width,height);
-  if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:!motionOK});
+  if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:nightEvents.tree==='fire'?!fireMotion.checked:!motionOK});
   NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
 }

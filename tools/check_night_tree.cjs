@@ -10,9 +10,9 @@ function render(state,time,reducedMotion=false,width=127,height=160){
   tree.draw(ctx,{x:63.5,y:160,width,height,state,time,reducedMotion});
   return draws;
 }
-for(const [mode,interval] of [['normal',.64],['sparks',.55],['fire',.48]]) {
-  const frames=Array.from({length:4},(_,i)=>render(mode,(i+.1)*interval));
-  assert.equal(new Set(frames.map(f=>JSON.stringify(f))).size,4,mode+' has four distinct visual frames');
+for(const [mode,interval,count] of [['normal',.64,4],['sparks',.55,4],['fire',.11,16]]) {
+  const frames=Array.from({length:count},(_,i)=>render(mode,(i+.1)*interval));
+  assert.equal(new Set(frames.map(f=>JSON.stringify(f))).size,count,mode+' has distinct visual frames');
   for(const f of frames) for(const [color,x,y,w,h] of f) {
     assert.match(color,/^#[0-9a-f]{6}([0-9a-f]{2})?$/);
     assert.ok([x,y,w,h].every(Number.isInteger));
@@ -30,4 +30,4 @@ assert.ok(render('fixed',1).every(([c])=>['#24334992','#29364bec'].includes(c)))
 assert.deepEqual(render('invalid',0),render('normal',0));
 assert.deepEqual(render('normal',0,false,0),[]);
 assert.ok(render('normal',0,false,39.5,52.5).every(([_,x,y,w,h])=>w>=1&&h>=1));
-console.log('Christmas tree: 12 animated frames checked for registration and reduced motion, plus stable dimmed isolation.');
+console.log('Christmas tree: 24 animated frames checked for registration and reduced motion, plus stable dimmed isolation.');

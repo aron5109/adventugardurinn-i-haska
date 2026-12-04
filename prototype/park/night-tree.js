@@ -32,17 +32,27 @@ const NIGHT_TREE = (() => {
     [[-1,-7],[0,-6],[2,-5],[1,-3],[1,-2],[4,-9],[6,-11],[-3,-5],[-5,-3],[5,-4]],
     [[0,-8],[1,-6],[2,-5],[3,-4],[2,-2],[4,-5],[6,-6],[-3,-6],[-6,-5],[-5,-2]]
   ];
-  const SMOKE = [
-    [[1,0,13,6],[0,-4,15,6],[-4,-8,14,6],[-2,-12,17,6],[1,-16,15,5]],
-    [[0,0,14,6],[-3,-5,15,5],[-2,-8,16,6],[1,-12,16,6],[5,-16,14,5]],
-    [[0,0,14,6],[-1,-4,15,6],[1,-8,16,5],[4,-12,15,6],[7,-16,14,4]],
-    [[2,0,13,6],[1,-4,14,6],[2,-8,16,6],[3,-12,17,5],[4,-16,14,5]]
+  // Staggered, pixel-stepped flame tongues. Each crest climbs, bends and then
+  // shrinks into its fixed root while the neighbouring tongues keep burning.
+  const FIRE_STEP = .11, FIRE_COUNT = 16;
+  const PULSE = [0,.18,.37,.55,.76,.93,1,.87,.69,.45,.24,.08,0,.06,.02,0];
+  const TONGUES = [
+    {x:48,y:133,width:33,low:27,high:47,offset:0,wind:-13},
+    {x:76,y:136,width:28,low:22,high:41,offset:5,wind:14},
+    {x:60,y:115,width:32,low:28,high:54,offset:9,wind:11},
+    {x:92,y:125,width:19,low:15,high:29,offset:12,wind:10},
+    {x:38,y:115,width:19,low:15,high:30,offset:3,wind:-9}
   ];
-  const phase = (seconds, interval) => Math.floor((Number.isFinite(seconds) ? Math.max(0,seconds) : 0)/interval)%4;
+  const EMBERS = [
+    [49,99,18,26,0],[60,86,20,27,2],[75,99,10,26,4],[56,102,-20,26,6],
+    [84,108,17,26,8],[61,111,16,22,10],[49,92,-16,24,12],[68,95,-4,33,14]
+  ];
+  const finiteTime = seconds => Number.isFinite(seconds) ? Math.max(0,seconds) : 0;
   function frameFor(state,time,reducedMotion=false) {
     const mode = ['normal','sparks','fire','fixed'].includes(state) ? state : 'normal';
-    // 1.7–2.1 local updates/sec, with a stable representative frame in reduced-motion.
-    const index = mode==='fixed' ? 0 : reducedMotion ? 1 : phase(time, mode==='sparks' ? .55 : mode==='fire' ? .48 : .64);
+    // The rapidly changing geometry of fire is local, with no on/off pulse or full-screen flash.
+    const count=mode==='fire'?FIRE_COUNT:4, interval=mode==='fire'?FIRE_STEP:mode==='sparks'?.55:.64;
+    const index=mode==='fixed'?0:reducedMotion?mode==='fire'?5:1:Math.floor(finiteTime(time)/interval)%count;
     return {mode,index};
   }
   function draw(ctx,{x,y,width,height,time=0,state='normal',reducedMotion=false}) {
@@ -95,25 +105,46 @@ const NIGHT_TREE = (() => {
       rect('#79d6ff',99,117,5,1.8);rect('#fffdec',100.6,115,1.8,5);
     }
     if(fire) {
-      for(const [u,v,w,h] of SMOKE[index]) {
-        rect('#4c394e55',42+u,77+v,w,h);
-        rect('#77596542',44+u,78+v,w-4,h-1);
+      // Lower-opacity trails travel upwards and broaden behind the flames.
+      // Their independent offsets keep multiple trails visible at wraparound.
+      const smokeColors=['#6f59615c','#6657624a','#675c6a37','#756a7626'];
+      for(let n=0;n<4;n++) {
+        const age=((index+n*4)%FIRE_COUNT)/(FIRE_COUNT-1);
+        const u=64+age*19+Math.sin((age+n*.27)*Math.PI*2)*5-n*2;
+        const v=78-age*51, w=10+age*12;
+        const color=smokeColors[Math.min(3,Math.floor(age*4))];
+        rect(color,u-w/2+3,v-2,w-6,3);
+        rect(color,u-w/2,v+1,w,5+age*3);
+        rect(color,u-w/2+2,v+4,w-4,4+age*2);
       }
-      const pixel=2.7;
-      const flame=(frame,u,v)=>{
-        FIRE[frame].forEach((row,t)=>{
+      for(const t of TONGUES) {
+        const local=(index+t.offset)%FIRE_COUNT;
+        const h=t.low+(t.high-t.low)*PULSE[local];
+        const bend=t.wind*(.25+.63*PULSE[local]+.12*Math.sin(local/FIRE_COUNT*Math.PI*2));
+        const texture=FIRE[(Math.floor(local/3)+t.offset)%FIRE.length];
+        texture.forEach((row,r)=>{
+          const top=1-r/texture.length;
+          const step=t.width/row.length;
+          const side=t.x-t.width/2+bend*top*top;
+          const y=t.y-h+(r*h)/texture.length;
           for(let k=0;k<row.length;){
             const ch=row[k],start=k++;
             while(row[k]===ch)k++;
-            if(ch!=='.')rect(FIRE_PALETTE[ch],u+start*pixel,v+t*pixel,(k-start)*pixel,pixel);
+            if(ch!=='.')rect(FIRE_PALETTE[ch],side+start*step,y,(k-start)*step,h/texture.length);
           }
         });
-      };
-      flame((index+1)%4,33,77);flame((index+2)%4,62,102);flame(index,29,108);
-      for(const [u,v] of [[45,73],[67,80],[79,90],[36,100],[58,96]]) {
-        rect('#ffd68c',u+((v+index)%4)-1,v-2*index,1.4,1.8);
+      }
+      for(const [u,v,dx,dy,offset] of EMBERS) {
+        const age=((index+offset)%FIRE_COUNT)/(FIRE_COUNT-1);
+        // As one ember cools out of view another rises near the root.
+        if(age>.88)continue;
+        const x1=u+dx*age, y1=v-dy*age;
+        const emberColor=age<.35?'#ffe6ad':age<.66?'#ffb463':'#d8805aa0';
+        rect(age<.55?'#e56d4270':'#b3675638',x1-.8,y1+1.5,2.2,4.3);
+        rect(emberColor,x1,y1,age<.5?2.8:2,age<.5?2.5:2);
       }
     }
   }
+
   return Object.freeze({draw,frameFor});
 })();

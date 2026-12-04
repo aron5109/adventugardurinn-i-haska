@@ -484,6 +484,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">
     <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
     <p id="music-status" role="status" hidden></p>
+    <label for="fire-motion">Hreyfing í eldlogum <input type="checkbox" id="fire-motion"></label>
     <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á M til að sjá kortið.</p>
     <p>Fyrsta erindið er spilanlegt með Gully. Finndu kamarinn, stað 10 á kortinu. Við dyrnar opnar E eða „Hringja í Raven“ símann. Raven sinnir verkinu meðan þú gengur áfram. Báðar persónur geta farið inn með K eða hnappnum við dyrnar og gengið út aftur.</p>
     <p>Ýttu á T á göngu til að prófa næstu setningu persónunnar. Allar 20 setningar Gully og 41 setning Raven eru í prófunarröðinni, líka viðbrögð við fyrirhuguðum atvikum.</p>
@@ -1466,33 +1467,84 @@ const NIGHT_CHARACTERS = (() => {
     poly(c,l.trim,[[x-4,head-2],[x-3,head-5],[x-1,head-6],[x+2,head-5],[x+4,head-2]]);
     rect(c,l.scarf,x-4,head-2,8,1); rect(c,'#f3e2c5',x-1+(l.height%3),head-6,2,1);
   }
+  // Retain the original band arrangement: two singers and a guitarist in front.
+  const stageLeads=Object.freeze([
+    {x:56,w:11,h:34,coat:'#a82f37',light:'#df5c50',scarf:true},
+    {x:87,w:9,h:38,coat:'#922d38',light:'#ce514b'},
+    {x:118,w:11,h:36,coat:'#aa372f',light:'#e46b49',guitar:true}
+  ]);
+  function lead(c,p,i,frame) {
+    const f=(frame+i*2)%8,sway=[0,1,2,1,0,-1,-2,-1][f];
+    const x=p.x+sway,y=130,h=y-p.h+4-Number(f===2||f===3)*2,w=p.w;
+    const dark='#33232c',fur='#f5dcad';
+    rect(c,'#3e2b31',p.x-11,y-2,23,3);
+    for(const side of [-1,1]){
+      const foot=p.x+side*(4+(f%3));
+      stroke(c,dark,6,[[x+side*4,y-13],[foot,y-4]]);
+      stroke(c,'#70383d',3,[[x+side*4,y-13],[foot,y-5]]);
+      rect(c,'#24212a',foot-3,y-5,6,5);rect(c,'#76534a',foot-3,y-1,6,1);
+    }
+    poly(c,dark,[[x-w+3,h+6],[x+w-3,h+6],[x+w,y-9],[x-w,y-9]]);
+    poly(c,p.coat,[[x-w+4,h+7],[x+w-4,h+7],[x+w-1,y-10],[x-w+1,y-10]]);
+    stroke(c,p.light,2,[[x-w+5,h+10],[x-w+3,y-12]]);
+    rect(c,'#a17767',x-w+1,y-12,2*w-2,3);rect(c,fur,x-w+2,y-12,2*w-4,1);
+    rect(c,'#482b32',x-w+2,y-17,2*w-4,3);rect(c,'#d6a861',x-2,y-17,4,3);
+    rect(c,dark,x-1,y-16,2,1);
+    const side=i===0?-1:1, hx=x+side*11, hy=h+15+sway;
+    stroke(c,dark,6,[[x+side*6,h+10],[hx,hy]]);
+    stroke(c,p.light,3,[[x+side*6,h+10],[hx,hy]]);
+    rect(c,fur,hx-2,hy-1,4,2);rect(c,'#ecb18b',hx-1,hy+1,3,2);
+    poly(c,dark,[[x-7,h-2],[x-5,h-8],[x+4,h-9],[x+8,h-2],[x+7,h+6],[x+3,h+11],[x-5,h+10],[x-7,h+5]]);
+    poly(c,p.light,[[x-6,h-3],[x-3,h-8],[x+3,h-8],[x+7,h-3]]);
+    rect(c,fur,x-6,h-3,13,2);rect(c,'#fff1d7',x-4,h-8,4,1);
+    rect(c,'#eab183',x-5,h-1,10,6);rect(c,'#ffc49b',x+2,h+1,5,3);
+    rect(c,'#49323a',x+1,h,1,2);rect(c,'#c27a6e',x-4,h+2,2,2);
+    poly(c,'#b49984',[[x-6,h+2],[x+6,h+3],[x+6,h+7],[x+2,h+12],[x-3,h+10],[x-6,h+7]]);
+    poly(c,fur,[[x-5,h+3],[x+5,h+4],[x+3,h+9],[x-2,h+9],[x-5,h+6]]);
+    if(f>1)rect(c,'#642f3e',x+2,h+5,2,2);
+    if(p.scarf)stroke(c,'#e2c897',2,[[x-5,h+10],[x-3,h+14],[x-4,h+19]]);
+    if(p.guitar){
+      const gy=h+18,strum=frame%4-1;
+      stroke(c,'#45303b',4,[[x-3,gy+1],[x+15,gy-7]]);
+      stroke(c,'#c69c62',2,[[x-3,gy+1],[x+15,gy-7]]);
+      poly(c,'#583232',[[x-10,gy-3],[x-4,gy-6],[x+3,gy-5],[x+6,gy-1],[x+3,gy+4],[x-4,gy+6],[x-10,gy+3]]);
+      poly(c,'#d59043',[[x-9,gy-2],[x-3,gy-5],[x+3,gy-4],[x+5,gy-1],[x+2,gy+3],[x-4,gy+5],[x-9,gy+2]]);
+      rect(c,'#7b4735',x-2,gy-2,4,4);stroke(c,'#ffcb75',.7,[[x-5,gy+2],[x+14,gy-7]]);
+      rect(c,'#f6bf90',x-4,gy+strum,3,2);rect(c,'#f6bf90',x+9,gy-6,3,2);
+    }else{
+      const mx=p.x+9,my=h+5;
+      stroke(c,'#42313d',2,[[mx,my+3],[mx,128],[mx-4,131]]);
+      stroke(c,'#a38884',1,[[mx,my+3],[mx,128]]);
+      stroke(c,'#332634',3,[[x+5,my],[mx+1,my+2]]);
+      rect(c,'#ae9994',mx-2,my+1,2,1);
+    }
+  }
   function stage(c,frame) {
-    // Paint inside the stage opening only: preserve the existing roof, pillars, lights, speakers, and front fascia.
-    poly(c,'#4e2c30',[[38,54],[143,54],[143,132],[39,137]]);
-    poly(c,'#713c3d',[[40,56],[100,56],[110,123],[40,132]]);
-    poly(c,'#472834',[[101,55],[141,55],[141,127],[110,124]]);
-    for(let x=43;x<142;x+=6) {
-      rect(c,x<104?'#63343b':'#512e36',x,57,1,65);
-      rect(c,x<104?'#76413e':'#5e363b',x+1,57,1,64);
+    // Replace the old baked-in figures while retaining roof, pillars and speakers.
+    poly(c,'#412a34',[[37,53],[144,53],[143,133],[37,138]]);
+    poly(c,'#59373d',[[39,55],[139,55],[139,118],[39,123]]);
+    for(let x=41;x<143;x+=7){
+      rect(c,'#352632',x,55,1,65);rect(c,'#644044',x+1,55,1,65);
     }
-    poly(c,'#86513e',[[39,123],[115,119],[142,121],[143,132],[40,138]]);
-    for(let y=125;y<134;y+=3) stroke(c,'#ac7052',.65,[[41,y+3],[139,y-3]]);
-    stroke(c,'#ddb081',1,[[39,137],[143,131]]);
-    // A choir riser gives the rear seven visible footing, not a floating row.
-    poly(c,'#77504b',[[42,98],[129,95],[140,100],[43,105]]);
-    poly(c,'#563740',[[43,105],[140,100],[140,113],[43,118]]);
-    stroke(c,'#b17d64',1,[[43,105],[140,100]]);
-    stroke(c,'#82514e',1,[[46,114],[137,109]]);
-    for(const x of [48,73,99,124]) rect(c,'#46313d',x,112-Math.floor((x-48)/26),2,4);
-    for(let i=0;i<lads.length;i++) {
-      const row=i<7, n=row?i:i-7;
-      const x=(row?47:52)+n*(row?14:15), y=(row?102:130)-Math.floor(n/2);
-      lad(c,lads[i],x,y,frame+i*3);
+    poly(c,'rgba(206,123,71,.16)',[[46,55],[69,55],[83,130],[39,135]]);
+    poly(c,'rgba(220,146,77,.15)',[[98,55],[121,55],[139,128],[87,132]]);
+    poly(c,'#785047',[[38,117],[143,112],[143,133],[37,138]]);
+    for(let y=118;y<=130;y+=4)stroke(c,'#a8795c',1,[[38,y+4],[143,y]]);
+    stroke(c,'#ddb081',1,[[38,137],[142,132]]);
+    for(const [top,bottom] of [[75,83],[91,100]]){
+      poly(c,'#7d5750',[[40,top],[140,top-1],[140,bottom],[40,bottom+1]]);
+      stroke(c,'#bb8a69',1,[[40,top],[140,top-1]]);
+      stroke(c,'#45313d',1,[[40,bottom],[140,bottom-1]]);
     }
-    for(let i=0;i<5;i++) {
-      const x=46+i*19+(frame%4), y=75-((frame+i*4)%12);
-      const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf','#c8bbf9'][i];
-      rect(c,color,x,y,2,2); rect(c,color,x+2,y-4,1,5); rect(c,color,x+3,y-4,2,1);
+    for(let i=0;i<10;i++){
+      const row=Math.floor(i/5),n=i%5;
+      lad(c,lads[i],(row?47:53)+n*18,(row?92:76)-Math.floor(n/2),frame+i*3);
+    }
+    stageLeads.forEach((p,i)=>lead(c,p,i,frame));
+    for(const [i,x] of [49,75,103,127].entries()){
+      const y=62-((frame+i*3)%9);
+      const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf'][i];
+      rect(c,color,x,y,2,2);rect(c,color,x+2,y-3,1,4);rect(c,color,x+3,y-3,2,1);
     }
   }
   function drawBuilding(ctx, place, {x,y,width,height,time=0,reducedMotion=false}) {
@@ -1722,17 +1774,27 @@ const NIGHT_TREE = (() => {
     [[-1,-7],[0,-6],[2,-5],[1,-3],[1,-2],[4,-9],[6,-11],[-3,-5],[-5,-3],[5,-4]],
     [[0,-8],[1,-6],[2,-5],[3,-4],[2,-2],[4,-5],[6,-6],[-3,-6],[-6,-5],[-5,-2]]
   ];
-  const SMOKE = [
-    [[1,0,13,6],[0,-4,15,6],[-4,-8,14,6],[-2,-12,17,6],[1,-16,15,5]],
-    [[0,0,14,6],[-3,-5,15,5],[-2,-8,16,6],[1,-12,16,6],[5,-16,14,5]],
-    [[0,0,14,6],[-1,-4,15,6],[1,-8,16,5],[4,-12,15,6],[7,-16,14,4]],
-    [[2,0,13,6],[1,-4,14,6],[2,-8,16,6],[3,-12,17,5],[4,-16,14,5]]
+  // Staggered, pixel-stepped flame tongues. Each crest climbs, bends and then
+  // shrinks into its fixed root while the neighbouring tongues keep burning.
+  const FIRE_STEP = .11, FIRE_COUNT = 16;
+  const PULSE = [0,.18,.37,.55,.76,.93,1,.87,.69,.45,.24,.08,0,.06,.02,0];
+  const TONGUES = [
+    {x:48,y:133,width:33,low:27,high:47,offset:0,wind:-13},
+    {x:76,y:136,width:28,low:22,high:41,offset:5,wind:14},
+    {x:60,y:115,width:32,low:28,high:54,offset:9,wind:11},
+    {x:92,y:125,width:19,low:15,high:29,offset:12,wind:10},
+    {x:38,y:115,width:19,low:15,high:30,offset:3,wind:-9}
   ];
-  const phase = (seconds, interval) => Math.floor((Number.isFinite(seconds) ? Math.max(0,seconds) : 0)/interval)%4;
+  const EMBERS = [
+    [49,99,18,26,0],[60,86,20,27,2],[75,99,10,26,4],[56,102,-20,26,6],
+    [84,108,17,26,8],[61,111,16,22,10],[49,92,-16,24,12],[68,95,-4,33,14]
+  ];
+  const finiteTime = seconds => Number.isFinite(seconds) ? Math.max(0,seconds) : 0;
   function frameFor(state,time,reducedMotion=false) {
     const mode = ['normal','sparks','fire','fixed'].includes(state) ? state : 'normal';
-    // 1.7–2.1 local updates/sec, with a stable representative frame in reduced-motion.
-    const index = mode==='fixed' ? 0 : reducedMotion ? 1 : phase(time, mode==='sparks' ? .55 : mode==='fire' ? .48 : .64);
+    // The rapidly changing geometry of fire is local, with no on/off pulse or full-screen flash.
+    const count=mode==='fire'?FIRE_COUNT:4, interval=mode==='fire'?FIRE_STEP:mode==='sparks'?.55:.64;
+    const index=mode==='fixed'?0:reducedMotion?mode==='fire'?5:1:Math.floor(finiteTime(time)/interval)%count;
     return {mode,index};
   }
   function draw(ctx,{x,y,width,height,time=0,state='normal',reducedMotion=false}) {
@@ -1785,26 +1847,47 @@ const NIGHT_TREE = (() => {
       rect('#79d6ff',99,117,5,1.8);rect('#fffdec',100.6,115,1.8,5);
     }
     if(fire) {
-      for(const [u,v,w,h] of SMOKE[index]) {
-        rect('#4c394e55',42+u,77+v,w,h);
-        rect('#77596542',44+u,78+v,w-4,h-1);
+      // Lower-opacity trails travel upwards and broaden behind the flames.
+      // Their independent offsets keep multiple trails visible at wraparound.
+      const smokeColors=['#6f59615c','#6657624a','#675c6a37','#756a7626'];
+      for(let n=0;n<4;n++) {
+        const age=((index+n*4)%FIRE_COUNT)/(FIRE_COUNT-1);
+        const u=64+age*19+Math.sin((age+n*.27)*Math.PI*2)*5-n*2;
+        const v=78-age*51, w=10+age*12;
+        const color=smokeColors[Math.min(3,Math.floor(age*4))];
+        rect(color,u-w/2+3,v-2,w-6,3);
+        rect(color,u-w/2,v+1,w,5+age*3);
+        rect(color,u-w/2+2,v+4,w-4,4+age*2);
       }
-      const pixel=2.7;
-      const flame=(frame,u,v)=>{
-        FIRE[frame].forEach((row,t)=>{
+      for(const t of TONGUES) {
+        const local=(index+t.offset)%FIRE_COUNT;
+        const h=t.low+(t.high-t.low)*PULSE[local];
+        const bend=t.wind*(.25+.63*PULSE[local]+.12*Math.sin(local/FIRE_COUNT*Math.PI*2));
+        const texture=FIRE[(Math.floor(local/3)+t.offset)%FIRE.length];
+        texture.forEach((row,r)=>{
+          const top=1-r/texture.length;
+          const step=t.width/row.length;
+          const side=t.x-t.width/2+bend*top*top;
+          const y=t.y-h+(r*h)/texture.length;
           for(let k=0;k<row.length;){
             const ch=row[k],start=k++;
             while(row[k]===ch)k++;
-            if(ch!=='.')rect(FIRE_PALETTE[ch],u+start*pixel,v+t*pixel,(k-start)*pixel,pixel);
+            if(ch!=='.')rect(FIRE_PALETTE[ch],side+start*step,y,(k-start)*step,h/texture.length);
           }
         });
-      };
-      flame((index+1)%4,33,77);flame((index+2)%4,62,102);flame(index,29,108);
-      for(const [u,v] of [[45,73],[67,80],[79,90],[36,100],[58,96]]) {
-        rect('#ffd68c',u+((v+index)%4)-1,v-2*index,1.4,1.8);
+      }
+      for(const [u,v,dx,dy,offset] of EMBERS) {
+        const age=((index+offset)%FIRE_COUNT)/(FIRE_COUNT-1);
+        // As one ember cools out of view another rises near the root.
+        if(age>.88)continue;
+        const x1=u+dx*age, y1=v-dy*age;
+        const emberColor=age<.35?'#ffe6ad':age<.66?'#ffb463':'#d8805aa0';
+        rect(age<.55?'#e56d4270':'#b3675638',x1-.8,y1+1.5,2.2,4.3);
+        rect(emberColor,x1,y1,age<.5?2.8:2,age<.5?2.5:2);
       }
     }
   }
+
   return Object.freeze({draw,frameFor});
 })();
 
@@ -2045,6 +2128,8 @@ music.addEventListener('error', () => {
   status.hidden = false;
 });
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fireMotion = $('#fire-motion');
+fireMotion.checked = motionOK;
 function loadImage(url) {
   return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(url));im.src=url;});
 }
@@ -2505,7 +2590,7 @@ function drawObject(o) {
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
   if(o.id===14)NIGHT_SCENERY.drawFlag(ctx,{x,y,width,height,time:clock,state:nightEvents.flag,lift:nightEvents.lift,reducedMotion:!motionOK,drawPole:()=>drawSprite(o.art,x-width/2,y-height,width,height)});
   else drawSprite(o.art,x-width/2,y-height,width,height);
-  if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:!motionOK});
+  if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:nightEvents.tree==='fire'?!fireMotion.checked:!motionOK});
   NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
 }

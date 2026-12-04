@@ -165,33 +165,84 @@ const NIGHT_CHARACTERS = (() => {
     poly(c,l.trim,[[x-4,head-2],[x-3,head-5],[x-1,head-6],[x+2,head-5],[x+4,head-2]]);
     rect(c,l.scarf,x-4,head-2,8,1); rect(c,'#f3e2c5',x-1+(l.height%3),head-6,2,1);
   }
+  // Retain the original band arrangement: two singers and a guitarist in front.
+  const stageLeads=Object.freeze([
+    {x:56,w:11,h:34,coat:'#a82f37',light:'#df5c50',scarf:true},
+    {x:87,w:9,h:38,coat:'#922d38',light:'#ce514b'},
+    {x:118,w:11,h:36,coat:'#aa372f',light:'#e46b49',guitar:true}
+  ]);
+  function lead(c,p,i,frame) {
+    const f=(frame+i*2)%8,sway=[0,1,2,1,0,-1,-2,-1][f];
+    const x=p.x+sway,y=130,h=y-p.h+4-Number(f===2||f===3)*2,w=p.w;
+    const dark='#33232c',fur='#f5dcad';
+    rect(c,'#3e2b31',p.x-11,y-2,23,3);
+    for(const side of [-1,1]){
+      const foot=p.x+side*(4+(f%3));
+      stroke(c,dark,6,[[x+side*4,y-13],[foot,y-4]]);
+      stroke(c,'#70383d',3,[[x+side*4,y-13],[foot,y-5]]);
+      rect(c,'#24212a',foot-3,y-5,6,5);rect(c,'#76534a',foot-3,y-1,6,1);
+    }
+    poly(c,dark,[[x-w+3,h+6],[x+w-3,h+6],[x+w,y-9],[x-w,y-9]]);
+    poly(c,p.coat,[[x-w+4,h+7],[x+w-4,h+7],[x+w-1,y-10],[x-w+1,y-10]]);
+    stroke(c,p.light,2,[[x-w+5,h+10],[x-w+3,y-12]]);
+    rect(c,'#a17767',x-w+1,y-12,2*w-2,3);rect(c,fur,x-w+2,y-12,2*w-4,1);
+    rect(c,'#482b32',x-w+2,y-17,2*w-4,3);rect(c,'#d6a861',x-2,y-17,4,3);
+    rect(c,dark,x-1,y-16,2,1);
+    const side=i===0?-1:1, hx=x+side*11, hy=h+15+sway;
+    stroke(c,dark,6,[[x+side*6,h+10],[hx,hy]]);
+    stroke(c,p.light,3,[[x+side*6,h+10],[hx,hy]]);
+    rect(c,fur,hx-2,hy-1,4,2);rect(c,'#ecb18b',hx-1,hy+1,3,2);
+    poly(c,dark,[[x-7,h-2],[x-5,h-8],[x+4,h-9],[x+8,h-2],[x+7,h+6],[x+3,h+11],[x-5,h+10],[x-7,h+5]]);
+    poly(c,p.light,[[x-6,h-3],[x-3,h-8],[x+3,h-8],[x+7,h-3]]);
+    rect(c,fur,x-6,h-3,13,2);rect(c,'#fff1d7',x-4,h-8,4,1);
+    rect(c,'#eab183',x-5,h-1,10,6);rect(c,'#ffc49b',x+2,h+1,5,3);
+    rect(c,'#49323a',x+1,h,1,2);rect(c,'#c27a6e',x-4,h+2,2,2);
+    poly(c,'#b49984',[[x-6,h+2],[x+6,h+3],[x+6,h+7],[x+2,h+12],[x-3,h+10],[x-6,h+7]]);
+    poly(c,fur,[[x-5,h+3],[x+5,h+4],[x+3,h+9],[x-2,h+9],[x-5,h+6]]);
+    if(f>1)rect(c,'#642f3e',x+2,h+5,2,2);
+    if(p.scarf)stroke(c,'#e2c897',2,[[x-5,h+10],[x-3,h+14],[x-4,h+19]]);
+    if(p.guitar){
+      const gy=h+18,strum=frame%4-1;
+      stroke(c,'#45303b',4,[[x-3,gy+1],[x+15,gy-7]]);
+      stroke(c,'#c69c62',2,[[x-3,gy+1],[x+15,gy-7]]);
+      poly(c,'#583232',[[x-10,gy-3],[x-4,gy-6],[x+3,gy-5],[x+6,gy-1],[x+3,gy+4],[x-4,gy+6],[x-10,gy+3]]);
+      poly(c,'#d59043',[[x-9,gy-2],[x-3,gy-5],[x+3,gy-4],[x+5,gy-1],[x+2,gy+3],[x-4,gy+5],[x-9,gy+2]]);
+      rect(c,'#7b4735',x-2,gy-2,4,4);stroke(c,'#ffcb75',.7,[[x-5,gy+2],[x+14,gy-7]]);
+      rect(c,'#f6bf90',x-4,gy+strum,3,2);rect(c,'#f6bf90',x+9,gy-6,3,2);
+    }else{
+      const mx=p.x+9,my=h+5;
+      stroke(c,'#42313d',2,[[mx,my+3],[mx,128],[mx-4,131]]);
+      stroke(c,'#a38884',1,[[mx,my+3],[mx,128]]);
+      stroke(c,'#332634',3,[[x+5,my],[mx+1,my+2]]);
+      rect(c,'#ae9994',mx-2,my+1,2,1);
+    }
+  }
   function stage(c,frame) {
-    // Paint inside the stage opening only: preserve the existing roof, pillars, lights, speakers, and front fascia.
-    poly(c,'#4e2c30',[[38,54],[143,54],[143,132],[39,137]]);
-    poly(c,'#713c3d',[[40,56],[100,56],[110,123],[40,132]]);
-    poly(c,'#472834',[[101,55],[141,55],[141,127],[110,124]]);
-    for(let x=43;x<142;x+=6) {
-      rect(c,x<104?'#63343b':'#512e36',x,57,1,65);
-      rect(c,x<104?'#76413e':'#5e363b',x+1,57,1,64);
+    // Replace the old baked-in figures while retaining roof, pillars and speakers.
+    poly(c,'#412a34',[[37,53],[144,53],[143,133],[37,138]]);
+    poly(c,'#59373d',[[39,55],[139,55],[139,118],[39,123]]);
+    for(let x=41;x<143;x+=7){
+      rect(c,'#352632',x,55,1,65);rect(c,'#644044',x+1,55,1,65);
     }
-    poly(c,'#86513e',[[39,123],[115,119],[142,121],[143,132],[40,138]]);
-    for(let y=125;y<134;y+=3) stroke(c,'#ac7052',.65,[[41,y+3],[139,y-3]]);
-    stroke(c,'#ddb081',1,[[39,137],[143,131]]);
-    // A choir riser gives the rear seven visible footing, not a floating row.
-    poly(c,'#77504b',[[42,98],[129,95],[140,100],[43,105]]);
-    poly(c,'#563740',[[43,105],[140,100],[140,113],[43,118]]);
-    stroke(c,'#b17d64',1,[[43,105],[140,100]]);
-    stroke(c,'#82514e',1,[[46,114],[137,109]]);
-    for(const x of [48,73,99,124]) rect(c,'#46313d',x,112-Math.floor((x-48)/26),2,4);
-    for(let i=0;i<lads.length;i++) {
-      const row=i<7, n=row?i:i-7;
-      const x=(row?47:52)+n*(row?14:15), y=(row?102:130)-Math.floor(n/2);
-      lad(c,lads[i],x,y,frame+i*3);
+    poly(c,'rgba(206,123,71,.16)',[[46,55],[69,55],[83,130],[39,135]]);
+    poly(c,'rgba(220,146,77,.15)',[[98,55],[121,55],[139,128],[87,132]]);
+    poly(c,'#785047',[[38,117],[143,112],[143,133],[37,138]]);
+    for(let y=118;y<=130;y+=4)stroke(c,'#a8795c',1,[[38,y+4],[143,y]]);
+    stroke(c,'#ddb081',1,[[38,137],[142,132]]);
+    for(const [top,bottom] of [[75,83],[91,100]]){
+      poly(c,'#7d5750',[[40,top],[140,top-1],[140,bottom],[40,bottom+1]]);
+      stroke(c,'#bb8a69',1,[[40,top],[140,top-1]]);
+      stroke(c,'#45313d',1,[[40,bottom],[140,bottom-1]]);
     }
-    for(let i=0;i<5;i++) {
-      const x=46+i*19+(frame%4), y=75-((frame+i*4)%12);
-      const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf','#c8bbf9'][i];
-      rect(c,color,x,y,2,2); rect(c,color,x+2,y-4,1,5); rect(c,color,x+3,y-4,2,1);
+    for(let i=0;i<10;i++){
+      const row=Math.floor(i/5),n=i%5;
+      lad(c,lads[i],(row?47:53)+n*18,(row?92:76)-Math.floor(n/2),frame+i*3);
+    }
+    stageLeads.forEach((p,i)=>lead(c,p,i,frame));
+    for(const [i,x] of [49,75,103,127].entries()){
+      const y=62-((frame+i*3)%9);
+      const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf'][i];
+      rect(c,color,x,y,2,2);rect(c,color,x+2,y-3,1,4);rect(c,color,x+3,y-3,2,1);
     }
   }
   function drawBuilding(ctx, place, {x,y,width,height,time=0,reducedMotion=false}) {

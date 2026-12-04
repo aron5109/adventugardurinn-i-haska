@@ -2,6 +2,14 @@
 
 Uppfært: **4. desember 2026**.
 
+## Lagfæring á sviði og eldi
+
+Þrír upprunalegu aðalsveinarnir hafa verið endurteiknaðir framan á sviðið, tveir með hljóðnema og einn með gítar. Hinir tíu mynda tvær raðir fyrir aftan. Eldurinn í jólatrénu hefur nú 16 sýnilega ólíka ramma, fimm loga og reyk og glóð sem stíga upp. Hægt er að kveikja sérstaklega á eldhreyfingu í stillingum þegar tækið biður um minni hreyfingu.
+
+[Sviðið í leiknum](qa/stage-fire-2026-12-04/stage.png) · [Eldur á símastærð](qa/stage-fire-2026-12-04/fire-mobile.png) · [Myndblað eldsins](qa/tree-2026-12-04/fire-frames.png).
+
+Birting bíður; tímabundin forskoðun og bygging eru ekki staðfesting á GitHub Pages.
+
 ## Næturútgáfan er birt og staðfest
 
 Öll tíu atriðin úr næturbeiðninni eru komin í [spilanlega útgáfu](https://aron5109.github.io/adventugardurinn-i-haska/). [Spilaleiðbeiningar og sérmyndir](NATURAFANGAR.md) · [Framvinduskrá](WORKLOG.md).

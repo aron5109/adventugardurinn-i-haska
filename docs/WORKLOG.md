@@ -148,3 +148,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Öll tíu atriðin eru í birtum leik. GitHub Actions fyrir frumkóða og GitHub Pages birting standast. Birt slóð svaraði HTTP 200; birt HTML var bætisnákvæmlega eins og prófaða skráin.
 - Á þessari útgáfu stóðust 80 sjálfstæð vafraathuganir á frumgerð og HTML, 35 rökpróf og viðbótar mynd-/útflutningspróf. Ný leikja- og kamarpróf á opinberri slóð stóðust 14/14. [Skráðar niðurstöður](STATUS.md) og [skjámyndir](qa/night-2026-12-04/README.md).
 - Raunveruleg Android-/iOS-tæki, Safari og Firefox bíða. Hundurinn, tíu mínútna vakt og uppgjör eru áfram sérstök verk.
+
+## 4. desember 2026 · Lagfæring á jólasveinum og eldi
+
+- Endurteiknaðir þrír stærri aðalsveinar úr upphaflegu sviðsmyndinni, tveir með hljóðnema og sá þriðji með gítar. Þeir hreyfa sig á gólfinu, með tíu aðgreindar fígúrur í kórnum fyrir aftan. Þak, hátalarar og húsgrind haldast óbreytt.
+- Fjögurra ramma eldlykkju skipt út fyrir 16 ramma. Fimm logar breyta útlínum og hæð; reykur og glóð stíga upp. Í leikjastillingum má virkja eldhreyfingu sérstaklega. Stilling tækisins um minni hreyfingu ræður sjálfgefnu gildi.
+- Vistun fyrir birtingu. `node tools/check_stage_fire.cjs` athugar hreyfingu í spilanlegri útgáfu í tveimur stærðum ásamt kyrrum eldi og virkjun hans.

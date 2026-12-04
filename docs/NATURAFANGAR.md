@@ -13,7 +13,7 @@
 | Jaðartré | Fleiri tré mynda skjól umhverfis garðinn án þess að loka gönguleiðum í leiknum. |
 | Fáni | Staður 14. Fáninn blaktir og fellur eftir 32 sekúndur af virkum leiktíma. Gully eða Raven getur híft hann upp með F eða hnappi við stöngina. |
 | Kamar | Staður 10. Notaðu K eða hnappinn **Fara inn í kamar**. Gakktu út í gegnum miðjudyr. E opnar enn símtal Gully þegar kamarerindið er óleyst. |
-| Jólasveinar | Staður 8. Allir þrettán syngja og dansa. Frumsamið hljóðgert 16-bita jólastemmi heyrist nálægt sviðinu þegar tónlist er virk og vafrinn heimilar hljóð. |
+| Jólasveinar | Staður 8. Þrír stærri sveinar eru í forgrunni, tveir við hljóðnema og einn með gítar; tíu sveinar syngja og dansa fyrir aftan. Frumsamið hljóðgert 16-bita jólastemmi heyrist nálægt sviðinu þegar tónlist er virk og vafrinn heimilar hljóð. |
 | Höfundarréttur | © 2026 Aron Þór Guðmundsson í stillingum, README og [höfundarréttartilkynningu](../COPYRIGHT.md). Réttindi þriðju aðila haldast. |
 | Orka, hungur, þorsti og streita | Ganga eyðir orku og hækkar hungur og þorsta hraðar. Kakókofinn býður Gully kakó og sykurpúða og Raven kaffi; drykkur fæst einnig á pylsubarnum. Pylsur draga úr hungri og endurheimta orku. Viðbrögð við óleystum atvikum hækka streitu; kyrrð við eldstæðið lækkar hana hraðar þegar ekkert atvik liggur á. |
 
