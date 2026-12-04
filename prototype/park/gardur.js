@@ -20,7 +20,7 @@ const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
 const camera = {x:player.x, y:player.y, pitch:groundPitch, scale:targetScale, elevation:spriteElevation};
 const keys = new Set(), touches = new Map(), prints = [];
-const scenery = [...PLACES.filter(place=>place.art&&place.id!==13), ...SCENERY, ...ARCHES, ...NIGHT_CHARACTERS.penParts];
+const scenery = [...PLACES.filter(place=>place.art&&place.id!==13), ...SCENERY, ...ARCHES, ...NIGHT_CHARACTERS.penParts, ...NIGHT_SCENERY.trees, ...NIGHT_SCENERY.speakers];
 const blocked = PLACES.filter(place=>place.foot);
 const directions = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
 let animationId;
@@ -526,7 +526,8 @@ function drawObject(o) {
   const between=y>playerY && y-playerY<height*.88 && Math.abs(x-playerX)<width*.36;
   ctx.save();if(between)ctx.globalAlpha=.48;
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
-  drawSprite(o.art,x-width/2,y-height,width,height);
+  if(o.id===14)NIGHT_SCENERY.drawFlag(ctx,{x,y,width,height,time:clock,state:nightEvents.flag,lift:nightEvents.lift,reducedMotion:!motionOK,drawPole:()=>drawSprite(o.art,x-width/2,y-height,width,height)});
+  else drawSprite(o.art,x-width/2,y-height,width,height);
   if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:!motionOK});
   NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
@@ -587,17 +588,6 @@ function drawArch(o) {
   }
   ctx.restore();
 }
-function drawRink() {
-  // Project the lights above the rink on the same ground plane as the paths.
-  const corners=RINK.map(p=>project(...p));
-  if(Math.max(...corners.map(p=>p[0]))<0||Math.min(...corners.map(p=>p[0]))>scene.width)return;
-  for(let i=0;i<8;i++){
-    const t=(i+.22)/8, a=[1361+(1478-1361)*t,1269+(1504-1269)*t], b=[1487+(1607-1487)*t,1205+(1438-1205)*t];
-    const line=Array.from({length:19},(_,j)=>{const u=j/18;return project(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,20-3*Math.sin(Math.PI*u));});
-    ctx.beginPath();line.forEach(([x,y],j)=>j===0?ctx.moveTo(x,y):ctx.lineTo(x,y));ctx.lineWidth=1;ctx.strokeStyle='#88788a';ctx.stroke();
-    ctx.fillStyle='#ffdf9a';for(const [x,y] of line)ctx.fillRect(x-1,y,2,2);
-  }
-}
 function draw() {
   if(kamar.inside){drawNightKamar(ctx,scene,kamar,player,drawSprite);return;}
   if(hotdogShop.inside){drawShopInterior();return;}
@@ -612,9 +602,10 @@ function draw() {
     const [x,y]=project(f.x,f.y);
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
-  drawRink();
+  NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale);
   const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!motionOK),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
   for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);
+    else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,camera.scale,camera.elevation);
     else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);
     else if(o.kind==='night-reindeer'){
       const [x,y]=project(o.x,o.y);

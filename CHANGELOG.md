@@ -1,5 +1,13 @@
 # Breytingaskrá
 
+## 4. desember 2026 · Næturáfangar
+
+- Bætt við rafmagnsbilun og eldi í jólatré, fallandi fána sem má hífa, fjórum virkum jólakofum og þrettán syngjandi og dansandi jólasveinum.
+- Hreindýrin ganga um í gerði, ljós skautasvellsins falla að því og fjórir hátalarar umlykja svellið. Jaðar garðsins er þéttari af trjám.
+- Útikamar er göngufær að innan. Hungur, þorsti og streita hafa virk gildi og hægt er að taka matar- og drykkjarhlé.
+- Höfundarréttur á frumefni Arons er skráður. [Staða og próf](docs/STATUS.md).
+
+
 ## 2026-12-03 · Gagnvirkur pylsubar
 
 - Ný bygging fyrir valið sjónarhorn garðsins, með opnum inngangi. Bæði Gully og Raven geta gengið inn og út aftur.

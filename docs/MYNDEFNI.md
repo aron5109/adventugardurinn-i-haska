@@ -87,3 +87,7 @@ Pylsubarinn á stað 16 notar sérstakar nýjar leikjamyndir í stað gömlu myn
 | Hljóðnemi, hljóðborð og Gully að syngja | Jólalagið festist og gestir þurfa hjálp við að klára það. |
 | Póstkassi með loki, þrjú bréf, bekkur og tré | Viðvörun, vindhviða og leit að bréfunum. |
 | Aðgerðir og vinnustellingar fyrir fleiri erindi | Símahnappur Gully og vinnuhreyfingar aðstoðarmannsins Raven eru komnar. Bein verkstýring þegar Raven er valinn bíður. |
+
+## Næturmyndir garðsins
+
+[Myndefni og nánari notkun](NATURAFANGAR.md). Jólatré og fáni hafa aðskildar hreyfistöður, íbúar í gluggum og jólasveinar eru teiknaðir á hreyfingu, og hreindýr nota hver sína gönguleið í gerði. Kamarinn fær sérstakt innra teiknilag.

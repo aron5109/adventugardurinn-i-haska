@@ -4,7 +4,7 @@
 
 [Spila leikinn](https://aron5109.github.io/adventugardurinn-i-haska/) · [Skoða kortið með staðanúmerum](docs/LEIKSVAEDI.md) · [Lesa um allar 15 uppákomurnar](docs/ATVIK.md)
 
-**Pylsubarinn (16)** er nú sérstakt innra göngusvæði með afgreiðslu, tveimur pylsutegundum á 750 kr., leikjaveski og endurheimt orku. Þetta er afmörkuð matarpása; hungur/þorsti og pylsuferð sem sérstakt erindi bíða enn. [Virkni](docs/PYLSUBARINN.md).
+**Pylsubarinn (16)** er nú sérstakt innra göngusvæði með afgreiðslu, tveimur pylsutegundum á 750 kr., leikjaveski og endurheimt orku. Þetta er afmörkuð matarpása; hungur og þorsti eru tengd leiktíma og matarpásum; pylsuferð sem sérstakt erindi bíður. [Virkni](docs/PYLSUBARINN.md).
 
 ## Það sem við byggjum á
 
@@ -12,11 +12,13 @@
 | --- | --- |
 | Spilarinn velur Gully eða Raven og gengur frá ljósbogunum um garð með 16 merktum stöðum. Gully getur hringt við dyr kamarsins (10); kortið sýnir erindið og Raven á leiðinni. | Halda sömu leiðum og árekstrasvæðum þegar fleiri erindi bætast við. |
 | Kortið er með föstum 170° snúningi og 40° halla. Aðdráttur byrjar í 150%. | Prófum hvort gesturinn, dyrnar og kerran þekkist í þessari sýn á tölvu og síma. |
-| Persónuspjaldið sýnir orku, hungur, þorsta, stress og gönguhraða. Ganga eyðir orku og hvíld skilar henni aftur. | Tengja hungur og þorsta við pylsur og heitt kaffi fyrir Raven, sykurpúða og kakó fyrir Gully. [Matarpása á vaktinni, verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1). |
+| Persónuspjaldið sýnir orku, hungur, þorsta, stress og gönguhraða. Ganga eyðir orku og hvíld skilar henni aftur. | Pylsur, kaffi, sykurpúðar og kakó hafa nú áhrif. Fínstillum hraða og áhrif þarfanna í raunspilun. [Matarpása á vaktinni, verkefni #1](https://github.com/aron5109/adventugardurinn-i-haska/issues/1). |
 | Talblöðrur fylgja persónunni. Gully á 20 setningar og Raven 41; T prófar þær allar. Tvær atvikasetningar Gully og þrjár Raven tengjast kamrinum. | Tengja hinar 6 atvikasetningar Gully og 13 Raven þegar viðeigandi atvik og þarfir verða innleidd. [Virkni og setningalistar](docs/TALBLODRUR.md). |
 | Gully á 48 fullgerða ramma. Ganga, kyrrstaða og þrjár símahreyfingar eru notaðar í leiknum. | Bæta við viðbrögðum eftir þörfum næstu erinda. |
 | Raven á [48 leikjaramma](docs/RAVEN-SPRITES.md). Sem aðstoðarmaður Gully dregur hann kerru, vinnur með fötu og fagnar. | Tengja vinnuhreyfingarnar við aðgerðir þegar spilarinn stýrir Raven sjálfur. |
-| Göngustefið „Icelandic Christmas Park“ er komið í prufuna. Sölukofar, börn og hreindýr sjást þegar í garðinum. | Gefum atvikum sjáanlegt upphaf og lok, líka þegar slökkt er á tónlist. Hreyfingar og viðbrögð þessara aukapersóna eru enn fram undan. |
+| Göngustefið „Icelandic Christmas Park“ er komið í prufuna. Sölukofar, börn og hreindýr sjást þegar í garðinum. | Gefum atvikum sjáanlegt upphaf og lok, líka þegar slökkt er á tónlist. Kofar, hreindýr og jólasveinar hafa fengið hreyfingar. |
+
+[Myndefni og spilanleg atvik næturáfanganna](docs/NATURAFANGAR.md)
 
 ## Tillaga að þróunarröð
 

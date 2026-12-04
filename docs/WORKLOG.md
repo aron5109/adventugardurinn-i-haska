@@ -130,3 +130,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Fjögur rökpróf á atvikum og sjálfstæð teiknipróf trés staðfest. Lokaheildarprófun og birting bíða.
 
 - Fyrri rökprófin þurftu að hlaða nýjum árekstrakóða hreindýragerðisins í afmarkað prófunarumhverfi. Eftir lagfæringu á prófuninni stóðust 8/8 kamar-rökpróf og 11/11 pylsubarsrökpróf. Kamar, talblöðrur og pylsubar stóðust einnig 16/16, 21/21 og 21/21 Chromium-próf á þessari sjálfstæðu HTML-skrá.
+
+## 4. desember 2026 · Áfangi 6: svell, jaðar og fáni
+
+- Ljósaþræðir haldast innan svells í öllum aðdrætti; einn hátalari situr á miðri hverri hlið. Tvær misþéttar trjáraðir með fyrirliggjandi greni og berum trjám marka jaðarinn án breytinga á gönguleiðum.
+- Gamla fánastöngin varðveitt; íslenski fáninn hefur vindramma, sérstaka mynd á jörðu og sýnilega hífingu. Sama atvik spilanlegt með Gully og Raven.
+- Samþætt Chromium-próf 8/8 og kamarpróf 6/6 stóðust með fullu nýju umhverfi. Skjámyndir yfirfarnar. Staða vistuð fyrir endanlega birtingu.

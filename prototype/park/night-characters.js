@@ -340,5 +340,12 @@ const NIGHT_CHARACTERS = (() => {
     }
     return Object.freeze({unlock,update});
   }
-  return Object.freeze({drawBuilding,reindeer,drawReindeer,penParts:Object.freeze(penPosts),drawPenPart,blocksPen,bounds,lads,createStageChoir});
+  // Maintainer export: same native pixel art that the live scenery renders.
+  const spriteArt = Object.freeze({
+    lad: Object.freeze({width:30,height:28,frames:24,count:lads.length,
+      draw(ctx,index,frame){lad(ctx,lads[index],14,25,frame+index*3);}}),
+    deer: Object.freeze({width:56,height:51,frames:8,count:profiles.length,
+      draw(ctx,index,frame){deerArt(ctx,profiles[index],frame);}})
+  });
+  return Object.freeze({drawBuilding,reindeer,drawReindeer,penParts:Object.freeze(penPosts),drawPenPart,blocksPen,bounds,lads,createStageChoir,spriteArt});
 })();

@@ -29,5 +29,6 @@
 - Varðveittu óskyldar breytingar. Notaðu vænt fyrra commit við uppfærslu greinar og endurlesið stöðu ef annað commit er komið inn.
 
 ## Umfang leiksins
+Íslenska er aðalmál. Gully getur leyst erindið við útikamarinn með því að hringja í Raven. Báðar persónur geta gengið inn í kamarinn sjálfan og á pylsubarinn. Jólatréð getur neistað og kviknað í því; fáninn getur fallið og báðar persónur geta híft hann. Hungur, þorsti og streita eru virk. [Næturáfangar](docs/NATURAFANGAR.md) lýsa nýju myndefni, aðgerðum og prófunarskipunum. Prófunartímasetningar eru ekki heil tíu mínútna vakt. Hundurinn og lokauppgjör eru enn á verklistanum.
 
-Íslenska er aðalmál. Gully getur leyst eitt erindi við útikamarinn (`rink_toilet`): hringt í Raven, gengið frá og fengið staðfestingu þegar hann lýkur verkinu. Ábending skautagests er texti; gesturinn hefur ekki eigin leikjafígúru. Bæði Gully og Raven geta gengið inn á pylsubarinn (16), keypt pylsu fyrir 750 kr., borðað og fengið allt að 25 orkustig. Raven hefur ekki eigið erindi enn. Tíu mínútna vakt og önnur atvik eru á verklistanum. Fimm atvikasetningar tengjast kamrinum; aðrar bíða tengingar. Lestu `docs/STATUS.md` fyrir staðfesta prófunar- og birtingarstöðu.
+Lestu `docs/STATUS.md` fyrir staðfesta prófunar- og birtingarstöðu.

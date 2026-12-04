@@ -15,6 +15,9 @@ Uppfært: **4. desember 2026**.
 
 - Áfangi 5: ljós, neistar og eldur á jólatrénu; hægt að aftengja ljósin eða slökkva eld. [Gagnsæ trémyndablöð](qa/tree-2026-12-04/sprites.png). Hífingarregla fánans og báðir atvikavísarnir virka; fánamynd og svell-/jaðarmyndir bíða næsta áfanga. Vafrapróf á samspili og birting bíða endurkeyrslu á lokaútgáfu.
 
+- Áfangi 6: skautasvell með ljósum innan svæðisins og fjórum hátölurum, tvöföld trjálína við jaðar og íslenskur fáni með blakti, falli og sýnilegri hífingu. Öll tíu atriði eru komin í frumkóða. [Spilaleiðbeiningar og myndaskrá](NATURAFANGAR.md).
+- Á lokaútgáfu í Chrome/Chromium stóðust 8/8 samþætt næturpróf og 6/6 kamarpróf. Prufubirting og samanburður við raunverulega vefslóð bíða. Raunveruleg iOS-/Android-tæki, Safari og Firefox eru ekki staðfest.
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**
