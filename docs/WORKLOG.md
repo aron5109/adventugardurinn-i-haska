@@ -154,3 +154,4 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Endurteiknaðir þrír stærri aðalsveinar úr upphaflegu sviðsmyndinni, tveir með hljóðnema og sá þriðji með gítar. Þeir hreyfa sig á gólfinu, með tíu aðgreindar fígúrur í kórnum fyrir aftan. Þak, hátalarar og húsgrind haldast óbreytt.
 - Fjögurra ramma eldlykkju skipt út fyrir 16 ramma. Fimm logar breyta útlínum og hæð; reykur og glóð stíga upp. Í leikjastillingum má virkja eldhreyfingu sérstaklega. Stilling tækisins um minni hreyfingu ræður sjálfgefnu gildi.
 - Vistun fyrir birtingu. `node tools/check_stage_fire.cjs` athugar hreyfingu í spilanlegri útgáfu í tveimur stærðum ásamt kyrrum eldi og virkjun hans.
+- Frumgerð á staðbundnum vefþjóni, sjálfstæð HTML-skrá og birt slóð stóðust hver 7/7 í samþættum Chromium-prófum. Fyrri næturvirkni stóðst 8/8 endurpróf. Birting staðfest á opinberri slóð með bætisamanburði. Raunverulegur sími enn óprófaður.

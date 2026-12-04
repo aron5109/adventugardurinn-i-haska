@@ -2,15 +2,17 @@
 
 Uppfært: **4. desember 2026**.
 
-## Lagfæring á sviði og eldi
+## Lagfæring á sviði og eldi er birt
 
 Þrír upprunalegu aðalsveinarnir hafa verið endurteiknaðir framan á sviðið, tveir með hljóðnema og einn með gítar. Hinir tíu mynda tvær raðir fyrir aftan. Eldurinn í jólatrénu hefur nú 16 sýnilega ólíka ramma, fimm loga og reyk og glóð sem stíga upp. Hægt er að kveikja sérstaklega á eldhreyfingu í stillingum þegar tækið biður um minni hreyfingu.
 
 [Sviðið í leiknum](qa/stage-fire-2026-12-04/stage.png) · [Eldur á símastærð](qa/stage-fire-2026-12-04/fire-mobile.png) · [Myndblað eldsins](qa/tree-2026-12-04/fire-frames.png).
 
-Birting bíður; tímabundin forskoðun og bygging eru ekki staðfesting á GitHub Pages.
+[Spila lagfærðu útgáfuna](https://aron5109.github.io/adventugardurinn-i-haska/?v=066cb1d). Sjö af sjö athugunum stóðust í frumgerð á staðbundnum vefþjóni, í sjálfstæðri HTML-skrá og á birtri slóð í Chromium 158.0.8127.0. Athuganir mældu sýnilega hreyfingu á 1280×720 og 390×844; þær staðfesta að minnkuð hreyfing haldi kyrrum, sýnilegum eldi og að val í stillingum kveiki á hreyfingu aftur. Fyrri næturvirkni stóðst 8/8 endurpróf. Raunverulegur sími, Safari og Firefox eru ekki prófuð.
 
-## Næturútgáfan er birt og staðfest
+[Bygging stóðst](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47307285778) · [GitHub Pages birti lagfæringuna](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47307364869). Opinbera slóðin skilaði bætisnákvæmlega prófuðu HTML: 5.829.843 bæti, SHA-256 `262d8d83a919342f8a5abfce2cf972c103e5983906ab76bc9ca82cccab92fdc8`. Vafrapróf á birtri slóð notaði netstaðgengil prófunarumhverfisins án svarskipta.
+
+## Fyrri staðfest næturútgáfa
 
 Öll tíu atriðin úr næturbeiðninni eru komin í [spilanlega útgáfu](https://aron5109.github.io/adventugardurinn-i-haska/). [Spilaleiðbeiningar og sérmyndir](NATURAFANGAR.md) · [Framvinduskrá](WORKLOG.md).
 
