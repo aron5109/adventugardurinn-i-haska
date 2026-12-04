@@ -35,7 +35,7 @@
 1. Gully byrjar við ljósbogana (7). Erindisspjald sýnir ábendingu skautagests og vísar á kamarinn (10). Hringur á kortinu og merki yfir kamrinum hjálpa við leitina.
 2. Framan við dyrnar opnar **E** eða **Hringja í Raven** síma með einum tengilið. **Hætta við** sendir engan af stað. Staðfest símtal spilar `phone_draw`, `phone_talk` og `phone_pocket` á 3,6 sekúndum.
 3. Gully fær aftur göngustjórn. Raven kemur frá þjónustustað við ljósbogana á um 10,1 sekúndu, vinnur í 8 sekúndur til hliðar við dyrnar og fagnar. Erindisspjaldið greinir á milli símtals, ferðar, vinnu og verkloka.
-4. **Endurtaka erindið** byrjar nýja beiðni. Endurræsing við ljósbogana hreinsar allt erindið; nýtt val á Raven fer aftur í gönguprófun án erindis. Opnir gluggar og falinn vafraflipi stöðva framvinduna.
+4. **Endurtaka erindið** byrjar nýja beiðni. Endurræsing við ljósbogana hreinsar allt erindið; nýtt val á Raven fer aftur í garðinn án símtalserindis Gully. Opnir gluggar og falinn vafraflipi stöðva framvinduna.
 
 Skautagesturinn er enn aðeins textaábending. Mynd og hreyfing hans, auk kerru og fötu sem sjálfstæðra hluta á jörðinni, bíða. Hundurinn við kofana er einnig fyrirhugaður; hann hefur ekki verið innleiddur í þessum áfanga.
 

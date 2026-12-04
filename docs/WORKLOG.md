@@ -142,3 +142,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - 32 gagnsæjar PNG-skrár fyrir þrettán jólasveina og þrjú hreindýr: ein kyrrmynd og eitt hreyfiblöð fyrir hverja fígúru. Útflutningspróf endurgerir allar skrár nákvæmlega úr sömu teikniaðgerðum og leikurinn notar.
 - Fáni: sérstök gagnsæ mynd á jörðu, mynd við hífingu og myndræma með tíu vindrömmum. Rök- og Chromium-myndpróf staðfesta lágmarks- og fulla hreyfingu, nákvæmlega fjóra hátalara og ljós innan vörpunar svellsins.
 - 227 ný jaðartré nota fyrirliggjandi stíl og eru sjónrænt lag, ekki nýir ósýnilegir veggir.
+
+## 4. desember 2026 · Áfangi 8: næturútgáfa birt og staðfest
+
+- Öll tíu atriðin eru í birtum leik. GitHub Actions fyrir frumkóða og GitHub Pages birting standast. Birt slóð svaraði HTTP 200; birt HTML var bætisnákvæmlega eins og prófaða skráin.
+- Á þessari útgáfu stóðust 80 sjálfstæð vafraathuganir á frumgerð og HTML, 35 rökpróf og viðbótar mynd-/útflutningspróf. Ný leikja- og kamarpróf á opinberri slóð stóðust 14/14. [Skráðar niðurstöður](STATUS.md) og [skjámyndir](qa/night-2026-12-04/README.md).
+- Raunveruleg Android-/iOS-tæki, Safari og Firefox bíða. Hundurinn, tíu mínútna vakt og uppgjör eru áfram sérstök verk.
