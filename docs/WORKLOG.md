@@ -128,3 +128,5 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Jólatré með fjórum ljósarömmum, neistaástandi, eldi og stöðugri dimmri lokastöðu. Gagnsæir endurnýtanlegir rammar og útflutningsverkfæri fylgja.
 - Kóði fánans stýrir falli og hífingu fyrir báðar persónur; sýnileg fánamynd er næst. Virkur leiktími knýr atvikin, F eða snertihnappur virkjar aðgerð og kort merkir óleyst atvik.
 - Fjögur rökpróf á atvikum og sjálfstæð teiknipróf trés staðfest. Lokaheildarprófun og birting bíða.
+
+- Fyrri rökprófin þurftu að hlaða nýjum árekstrakóða hreindýragerðisins í afmarkað prófunarumhverfi. Eftir lagfæringu á prófuninni stóðust 8/8 kamar-rökpróf og 11/11 pylsubarsrökpróf. Kamar, talblöðrur og pylsubar stóðust einnig 16/16, 21/21 og 21/21 Chromium-próf á þessari sjálfstæðu HTML-skrá.

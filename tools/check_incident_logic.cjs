@@ -25,7 +25,7 @@ function extractFunction(name) {
 const collision = ['inside', 'canWalk'].map(extractFunction).join('\n');
 const context = vm.createContext({});
 vm.runInContext(read('prototype/park/world.js') + '\n' + read('prototype/park/camera.js') + '\n'
-  + read('prototype/park/hotdog.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
+  + read('prototype/park/hotdog.js') + '\n' + read('prototype/park/night-characters.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
   + collision + '\n' + read('prototype/park/incident.js'), context);
 const { createToiletIncident, config, canWalk, spawn } = vm.runInContext(
   '({ createToiletIncident, config: TOILET_TASK, canWalk, spawn: WORLD.spawn })', context);

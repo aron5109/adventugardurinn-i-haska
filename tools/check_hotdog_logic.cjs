@@ -23,7 +23,7 @@ function extractFunction(name) {
 }
 const context = vm.createContext({});
 vm.runInContext(read('prototype/park/world.js') + '\n' + read('prototype/park/camera.js') + '\n'
-  + read('prototype/park/hotdog.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
+  + read('prototype/park/hotdog.js') + '\n' + read('prototype/park/night-characters.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
   + ['inside', 'canWalk'].map(extractFunction).join('\n'), context);
 const { createHotdogShop, config, canWalk, spawn, rotation } = vm.runInContext(
   '({ createHotdogShop, config: HOTDOG_SHOP, canWalk, spawn: WORLD.spawn, rotation: rotationRadians })', context);
