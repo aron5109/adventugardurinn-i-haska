@@ -485,6 +485,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
     <p id="music-status" role="status" hidden></p>
     <label for="fire-motion">Hreyfing í eldlogum <input type="checkbox" id="fire-motion"></label>
+    <label for="deer-motion">Hreyfing hreindýra <input type="checkbox" id="deer-motion"></label>
     <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á M til að sjá kortið.</p>
     <p>Fyrsta erindið er spilanlegt með Gully. Finndu kamarinn, stað 10 á kortinu. Við dyrnar opnar E eða „Hringja í Raven“ símann. Raven sinnir verkinu meðan þú gengur áfram. Báðar persónur geta farið inn með K eða hnappnum við dyrnar og gengið út aftur.</p>
     <p>Ýttu á T á göngu til að prófa næstu setningu persónunnar. Allar 20 setningar Gully og 41 setning Raven eru í prófunarröðinni, líka viðbrögð við fyrirhuguðum atvikum.</p>
@@ -1410,7 +1411,7 @@ const NIGHT_CHARACTERS = (() => {
     }
   }
 
-  // Traditional order, with different shapes, clothing, and a prop or gesture for each.
+  // Archived 13-character art set for reproducible exports. It is not drawn on the stage.
   const lads = Object.freeze([
     ['Stekkjastaur','#9b3946','#d56a5c','#a3c5bd','staff',20],
     ['Giljagaur','#555779','#7887b4','#d2d9d8','milk',18],
@@ -1467,7 +1468,7 @@ const NIGHT_CHARACTERS = (() => {
     poly(c,l.trim,[[x-4,head-2],[x-3,head-5],[x-1,head-6],[x+2,head-5],[x+4,head-2]]);
     rect(c,l.scarf,x-4,head-2,8,1); rect(c,'#f3e2c5',x-1+(l.height%3),head-6,2,1);
   }
-  // Retain the original band arrangement: two singers and a guitarist in front.
+  // The stage cast is exactly three: two vocalists and a guitarist.
   const stageLeads=Object.freeze([
     {x:56,w:11,h:34,coat:'#a82f37',light:'#df5c50',scarf:true},
     {x:87,w:9,h:38,coat:'#922d38',light:'#ce514b'},
@@ -1519,6 +1520,13 @@ const NIGHT_CHARACTERS = (() => {
       rect(c,'#ae9994',mx-2,my+1,2,1);
     }
   }
+  function drawStageLead(c,p,i,frame){
+    // Compensate for the stage atlas shrinking more than the walking sprites.
+    // Keep each performer's feet registered to the same plank in every pose.
+    c.save();c.translate(p.x,130-i);c.scale(1.12,1.76);c.translate(-p.x,-130);
+    lead(c,p,i,frame);
+    c.restore();
+  }
   function stage(c,frame) {
     // Replace the old baked-in figures while retaining roof, pillars and speakers.
     poly(c,'#412a34',[[37,53],[144,53],[143,133],[37,138]]);
@@ -1531,16 +1539,7 @@ const NIGHT_CHARACTERS = (() => {
     poly(c,'#785047',[[38,117],[143,112],[143,133],[37,138]]);
     for(let y=118;y<=130;y+=4)stroke(c,'#a8795c',1,[[38,y+4],[143,y]]);
     stroke(c,'#ddb081',1,[[38,137],[142,132]]);
-    for(const [top,bottom] of [[75,83],[91,100]]){
-      poly(c,'#7d5750',[[40,top],[140,top-1],[140,bottom],[40,bottom+1]]);
-      stroke(c,'#bb8a69',1,[[40,top],[140,top-1]]);
-      stroke(c,'#45313d',1,[[40,bottom],[140,bottom-1]]);
-    }
-    for(let i=0;i<10;i++){
-      const row=Math.floor(i/5),n=i%5;
-      lad(c,lads[i],(row?47:53)+n*18,(row?92:76)-Math.floor(n/2),frame+i*3);
-    }
-    stageLeads.forEach((p,i)=>lead(c,p,i,frame));
+    stageLeads.forEach((p,i)=>drawStageLead(c,p,i,frame));
     for(const [i,x] of [49,75,103,127].entries()){
       const y=62-((frame+i*3)%9);
       const color=['#ffd77c','#f8af9e','#bce7e0','#ffebaf'][i];
@@ -1559,51 +1558,86 @@ const NIGHT_CHARACTERS = (() => {
 
   const bounds = Object.freeze({minX:1066,maxX:1198,minY:881,maxY:992});
   const profiles=Object.freeze([
-    Object.freeze({cx:1102,cy:913,rx:23,ry:15,period:14,phase:.7,coat:'#765448',gloss:'#9a735b',mane:'#c4a188',antlers:2,size:0.94}),
-    Object.freeze({cx:1163,cy:914,rx:23,ry:18,period:17,phase:3.6,coat:'#8c6553',gloss:'#ae8669',mane:'#dbbb9b',antlers:3,size:1.08}),
-    Object.freeze({cx:1133,cy:961,rx:36,ry:17,period:19,phase:1.4,coat:'#684c49',gloss:'#87635a',mane:'#b9917d',antlers:1,size:.86})
+    Object.freeze({cx:1101,cy:914,rx:22,ry:16,period:9.6,phase:.7,coat:'#765448',gloss:'#a0785d',mane:'#d0ad89',antlers:2,size:0.96}),
+    Object.freeze({cx:1164,cy:914,rx:20,ry:17,period:10.8,phase:3.6,coat:'#8c6553',gloss:'#b78b6a',mane:'#e1bea0',antlers:3,size:1.08}),
+    Object.freeze({cx:1133,cy:960,rx:34,ry:16,period:12.9,phase:1.4,coat:'#684c49',gloss:'#906859',mane:'#c6a083',antlers:1,size:.89})
   ]);
+  const DEER_FRAMES=12, DEER_CYCLES_PER_SECOND=1.4;
   function reindeer(time=0,reducedMotion=false) {
+    const elapsed=reducedMotion?0:Math.max(0,time);
     return profiles.map((p,i)=>{
-      const t=p.phase+(reducedMotion?0:time/p.period)*TAU;
-      return {kind:'night-reindeer',i,x:p.cx+p.rx*Math.cos(t),y:p.cy+p.ry*Math.sin(t),
-        dx:-Math.sin(t)*p.rx/18,dy:Math.cos(t)*p.ry/18,frame:reducedMotion?0:Math.floor(time*6+i*2)%8};
+      // Each deer occupies its own part of the paddock and varies pace and heading.
+      const t=p.phase+elapsed/p.period*TAU;
+      const turn=t+.23*Math.sin(t+i), turnRate=1+.23*Math.cos(t+i);
+      const x=p.cx+p.rx*Math.cos(turn)+2*Math.sin(2*t+i);
+      const y=p.cy+p.ry*Math.sin(turn)+3*Math.sin(2*t+i);
+      const dx=-Math.sin(turn)*p.rx*turnRate+4*Math.cos(2*t+i);
+      const dy=Math.cos(turn)*p.ry*turnRate+6*Math.cos(2*t+i);
+      const stride=elapsed*DEER_CYCLES_PER_SECOND+.17*Math.sin(t+i)+i/3;
+      return {kind:'night-reindeer',i,x,y,dx:dx/20,dy:dy/20,
+        frame:reducedMotion?0:Math.floor(stride*DEER_FRAMES+DEER_FRAMES)%DEER_FRAMES};
     });
   }
+  function legPose(frame,offset,hipX,hind) {
+    const t=((frame+offset)%DEER_FRAMES)/DEER_FRAMES;
+    // Plant: a flat, rear-moving hoof. Swing: lifted hoof follows an arc forward.
+    const swing=t>=.625, u=(t-.625)/.375;
+    const stride=swing?-6+12*u:6-12*t/.625;
+    const lift=swing?Math.sin(Math.PI*u)*7:0;
+    return {
+      x:Math.round(hipX+(hind?-1:2)+stride),
+      y:Math.round(48-lift),
+      kneeX:Math.round(hipX+stride*.35+(hind?3:-1)+lift*(hind?.32:-.33)),
+      kneeY:Math.round(40-lift*.48)
+    };
+  }
+  function deerLeg(c,p,frame,offset,hipX,hipY,hind,far) {
+    const q=legPose(frame,offset,hipX,hind);
+    const px=far?1:0,py=far?1:0;
+    const points=[[hipX+px,hipY],[q.kneeX+px,q.kneeY-py],[q.x+px,q.y-py]];
+    stroke(c,far?'#4a373e':'#503741',far?3:4,points);
+    stroke(c,far?p.coat:p.gloss,far?1.45:2.6,points);
+    if(!far) stroke(c,p.mane,1,[[hipX-1,hipY+3],[q.kneeX-1,q.kneeY],[q.x-1,q.y]]);
+    rect(c,far?'#3b3039':'#392a33',q.x+px-1,q.y-py-1,4,2);
+  }
   function deerArt(c,p,frame) {
-    const k=[0,1,2,1,0,-1,-2,-1][frame], lift=Number(frame===2||frame===6);
-    // Rear legs and shaded hooves.
-    [[15,34,17-k,42,19-k,48],[31,31,32+k,40,29+k,48]].forEach(([x,y,mx,my,xx,yy])=>{
-      stroke(c,'#49353a',3,[[x,y],[mx,my],[xx,yy]]);
-      rect(c,'#382a31',xx-1,yy-1,3,2);
-    });
-    poly(c,'#3d3137',[[4,23],[8,21],[11,22],[17,19],[28,21],[32,20],[35,14],[38,10],[45,11],[47,15],[51,16],[52,20],[48,23],[41,21],[37,30],[34,35],[28,37],[20,36],[14,34],[10,31],[6,30]]);
-    poly(c,p.coat,[[6,24],[14,24],[18,21],[27,22],[34,22],[38,17],[41,13],[45,13],[46,17],[50,17],[50,20],[47,22],[41,19],[36,29],[33,34],[28,35],[19,34],[14,33],[11,29],[8,28]]);
+    // A slow quadruped walk has the feet land in sequence, not in unison.
+    // Exaggerate the lifted hoof and contrast just enough to read at normal zoom.
+    const nod=[0,1,2,3,3,2,0,-1,-2,-2,-1,0][frame];
+    const reach=[0,0,1,2,2,1,0,-1,-1,-1,0,0][frame];
+    const sway=[0,0,1,1,1,0,0,0,-1,-1,-1,0][frame];
+    deerLeg(c,p,frame,6,14,33+sway,true,true);
+    deerLeg(c,p,frame,9,31,32+sway,false,true);
+    c.save();c.translate(0,sway);
+    poly(c,'#3d3137',[[4,23],[8,21],[11,22],[17,19],[28,21],[33,21],[37,22],[39,26],[37,30],[34,35],[28,37],[20,36],[14,34],[10,31],[6,30]]);
+    poly(c,p.coat,[[6,24],[14,24],[18,21],[27,22],[34,23],[37,26],[36,29],[33,34],[28,35],[19,34],[14,33],[11,29],[8,28]]);
     poly(c,p.gloss,[[9,25],[16,24],[21,22],[28,23],[35,23],[34,26],[24,25],[20,27],[13,28],[10,27]]);
-    poly(c,p.mane,[[38,18],[41,19],[38,26],[36,31],[32,34],[29,33],[32,29],[35,24]]);
-    rect(c,'#eee2cc',43,16,2,2); rect(c,'#211d26',44,16,1,1); rect(c,'#3c2934',49,18,2,2);
-    poly(c,p.gloss,[[40,14],[37,11],[34,11],[36,14],[40,16]]);
-    poly(c,'#ddc2a0',[[9,26],[11,28],[14,30],[12,32],[9,30]]);
+    poly(c,'#ddc2a0',[[8,24-sway],[11,26-sway],[14,30],[12,32],[9,30]]);
+    poly(c,'#3d3137',[[31,30],[34,20+nod*.5],[37+reach,12+nod],[43+reach,13+nod],[44,24+nod*.5],[37,31],[33,35]]);
+    poly(c,p.coat,[[32,31],[36,21+nod*.5],[39+reach,14+nod],[42+reach,15+nod],[42,23+nod*.5],[36,31],[34,34]]);
+    poly(c,p.mane,[[39+reach,16+nod],[43+reach,18+nod],[40,24+nod*.5],[36,31],[32,34],[29,33],[32,29],[35,24]]);
+    if(p.antlers===3) {rect(c,'#97474a',37,22+Math.round(nod/2),2,2);rect(c,'#c49957',40,23+Math.round(nod/2),2,2);}
+    // Nodding head, ears and antlers travel together; the neck follows the motion.
+    c.save();c.translate(reach,nod);
+    poly(c,'#3d3137',[[36,14],[38,10],[45,11],[47,15],[51,16],[53,20],[49,23],[42,22],[37,19]]);
+    poly(c,p.coat,[[38,14],[41,12],[45,13],[47,17],[51,18],[51,20],[48,22],[42,20],[38,18]]);
+    poly(c,p.gloss,[[40,14],[37,10],[34,10+(frame===4?2:0)],[36,14],[40,16]]);
+    rect(c,'#eee2cc',43,16,2,2);rect(c,'#211d26',44,16,1,1);rect(c,'#3c2934',50,18,2,2);
     for(let n=0;n<p.antlers;n++) {
       const x=39+n*2,y=12-Math.floor(n/2);
-      stroke(c,'#634944',2,[[x,y],[x-1,8],[x-3,6],[x-3,2+n]]);
-      stroke(c,'#ab8969',1,[[x-1,8],[x+2,5],[x+2,3]]);
-      rect(c,'#ac947a',x-4,4+n,2,1);
+      stroke(c,'#634944',2,[[x,y],[x-1,8],[x-3,6],[x-3,3+n]]);
+      stroke(c,'#ab8969',1,[[x-1,8],[x+2,5],[x+2,4]]);
+      rect(c,'#ac947a',x-4,5+n,2,1);
     }
-    // Opposing leg phases and a darker hoof position keep the walk readable.
-    [[14,32,13+k,40,10+k,48-lift],[30,32,29-k,40,33-k,48-Number(frame===4)]].forEach(([x,y,mx,my,xx,yy])=>{
-      stroke(c,p.gloss,3,[[x,y],[mx,my],[xx,yy]]);
-      stroke(c,p.mane,1,[[x-1,y+3],[mx-1,my],[xx-1,yy]]);
-      rect(c,'#3c2b33',xx-1,yy-1,4,2);
-    });
-    rect(c,'#83636b',45,23,1,3);
-    if(p.antlers===3) {rect(c,'#97474a',37,22,2,2);rect(c,'#c49957',40,23,2,2);}
+    c.restore();c.restore();
+    deerLeg(c,p,frame,0,14,32+sway,true,false);
+    deerLeg(c,p,frame,3,32,32+sway,false,false);
   }
   function drawReindeer(ctx, deer, {x,y,scale=1,flip=false}) {
     const p=profiles[deer.i]; if(!p) return false;
-    const w=26*scale*p.size, h=23*scale*p.size;
+    const w=33*scale*p.size, h=29*scale*p.size;
     ctx.save(); ctx.translate(Math.round(x),Math.round(y));
-    ctx.fillStyle='rgba(43,56,80,.23)';ctx.beginPath();ctx.ellipse(0,0,w*.43,h*.09,0,0,TAU);ctx.fill();
+    ctx.fillStyle='rgba(43,56,80,.23)';ctx.beginPath();ctx.ellipse(0,0,w*.39,h*.08,0,0,TAU);ctx.fill();
     if(flip) ctx.scale(-1,1);
     drawFrame(ctx,'deer'+deer.i+':'+deer.frame,56,51,c=>deerArt(c,p,deer.frame),-w*.50,-h*.95,w,h);
     ctx.restore();
@@ -1695,9 +1729,11 @@ const NIGHT_CHARACTERS = (() => {
   }
   // Maintainer export: same native pixel art that the live scenery renders.
   const spriteArt = Object.freeze({
+    stage: Object.freeze({width:190,height:150,frames:24,count:stageLeads.length,
+      draw(ctx,index,frame){drawStageLead(ctx,stageLeads[index],index,frame);}}),
     lad: Object.freeze({width:30,height:28,frames:24,count:lads.length,
       draw(ctx,index,frame){lad(ctx,lads[index],14,25,frame+index*3);}}),
-    deer: Object.freeze({width:56,height:51,frames:8,count:profiles.length,
+    deer: Object.freeze({width:56,height:51,frames:DEER_FRAMES,count:profiles.length,
       draw(ctx,index,frame){deerArt(ctx,profiles[index],frame);}})
   });
   return Object.freeze({drawBuilding,reindeer,drawReindeer,penParts:Object.freeze(penPosts),drawPenPart,blocksPen,bounds,lads,createStageChoir,spriteArt});
@@ -2130,6 +2166,8 @@ music.addEventListener('error', () => {
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fireMotion = $('#fire-motion');
 fireMotion.checked = motionOK;
+const deerMotion = $('#deer-motion');
+deerMotion.checked = motionOK;
 function loadImage(url) {
   return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(url));im.src=url;});
 }
@@ -2665,7 +2703,7 @@ function draw() {
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
   NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale);
-  const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!motionOK),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
+  const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
   for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);
     else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,camera.scale,camera.elevation);
     else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);

@@ -23,8 +23,8 @@ const check=process.argv.includes('--check');
       const output=[];
       for(const [kind,spec] of Object.entries(spriteArt)){
         for(let i=0;i<spec.count;i++){
-          const prefix=kind==='lad'?`jolasveinar/${String(i+1).padStart(2,'0')}-${slug(lads[i].name)}`:`hreindyr/0${i+1}-hreindyr`;
-          const cols=kind==='lad'?8:4;
+          const prefix=kind==='stage'?['svid/01-songur','svid/02-songur','svid/03-gitar'][i]:kind==='lad'?`jolasveinar/${String(i+1).padStart(2,'0')}-${slug(lads[i].name)}`:`hreindyr/0${i+1}-hreindyr`;
+          const cols=kind==='deer'?4:8;
           const sheet=canvas(spec.width*cols,spec.height*(spec.frames/cols)), dst=sheet.getContext('2d');
           for(let frame=0;frame<spec.frames;frame++){
             const image=canvas(spec.width,spec.height);
@@ -42,8 +42,8 @@ const check=process.argv.includes('--check');
       }
       return output;
     });
-    assert.equal(records.length,32);
-    assert.equal(new Set(records.map(([,data])=>data)).size,32,'All stills and sheets differ');
+    assert.equal(records.length,38);
+    assert.equal(new Set(records.map(([,data])=>data)).size,38,'All stills and sheets differ');
     for(const [name,data] of records){
       const file=path.join(directory,name),bytes=Buffer.from(data,'base64');
       if(check){
@@ -52,6 +52,6 @@ const check=process.argv.includes('--check');
         fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);
       }
     }
-    console.log(`${check?'Verified':'Exported'} ${records.length} distinct PNGs (16 originals, 16 frame sheets).`);
+    console.log(`${check?'Verified':'Exported'} ${records.length} distinct PNGs (19 originals, 19 frame sheets).`);
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

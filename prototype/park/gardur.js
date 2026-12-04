@@ -70,6 +70,8 @@ music.addEventListener('error', () => {
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fireMotion = $('#fire-motion');
 fireMotion.checked = motionOK;
+const deerMotion = $('#deer-motion');
+deerMotion.checked = motionOK;
 function loadImage(url) {
   return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(url));im.src=url;});
 }
@@ -605,7 +607,7 @@ function draw() {
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
   NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale);
-  const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!motionOK),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
+  const front=[...scenery,...NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked),player,...(toiletIncident.npc?[toiletIncident.npc]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
   for(const o of front){if(o===player)drawPlayer();else if(o===toiletIncident.npc)drawHelper();else if(o.kind==='arch')drawArch(o);
     else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,camera.scale,camera.elevation);
     else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);

@@ -2,7 +2,15 @@
 
 Uppfært: **4. desember 2026**.
 
-## Lagfæring á sviði og eldi er birt
+## Þrír jólasveinar á sviði og sýnileg hreindýraganga
+
+Sviðið hefur nákvæmlega þrjá jólasveina, tvo við hljóðnema og einn á gítar. Engar fígúrur eru í bakröð. Stærð þeirra miðast við Gully og Raven á sama aðdrætti. Hreindýrin þrjú ganga hvert sína leið í gerðinu með tólf ramma göngu, lyftum hófum og höfuðhreyfingu. Í stillingum má kveikja sérstaklega á hreindýrahreyfingu þegar tækið er stillt á minni hreyfingu.
+
+[Svið á símastærð](qa/trio-deer-2026-12-04/svid.png) · [Hreindýr á símastærð](qa/trio-deer-2026-12-04/hreindyr.png) · [Sérmyndir](../assets/park/night/characters/README.md).
+
+Birting bíður staðfestingar.
+
+## Fyrri sviðs- og eldlagfæring
 
 Þrír upprunalegu aðalsveinarnir hafa verið endurteiknaðir framan á sviðið, tveir með hljóðnema og einn með gítar. Hinir tíu mynda tvær raðir fyrir aftan. Eldurinn í jólatrénu hefur nú 16 sýnilega ólíka ramma, fimm loga og reyk og glóð sem stíga upp. Hægt er að kveikja sérstaklega á eldhreyfingu í stillingum þegar tækið biður um minni hreyfingu.
 

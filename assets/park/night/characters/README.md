@@ -2,12 +2,13 @@
 
 © 2026 Aron Þór Guðmundsson. Sjá [höfundarréttarskrá](../../../../COPYRIGHT.md).
 
-Hver af jólasveinunum þrettán og hreindýrunum þremur er til sem sér PNG með gegnsæjum bakgrunni. Skrár sem enda á `-rammar.png` sýna alla ramma á hreyfimyndablaði; lesið frá vinstri til hægri og ofan frá niður, án bils milli ramma.
+Hver af þremur sviðssveinum og þremur hreindýrum er til sem sér PNG með gegnsæjum bakgrunni. Eldri 13-sveina myndasafnið er varðveitt til endurnýtingar en er ekki teiknað á svið leiksins. Skrár sem enda á `-rammar.png` sýna alla ramma á hreyfimyndablaði; lesið frá vinstri til hægri og ofan frá niður, án bils milli ramma.
 
 | Myndefni | Stærð ramma | Myndblað | Hreyfing |
 | --- | --- | --- | --- |
-| [Jólasveinar](jolasveinar/) | 30 × 28 px | 8 dálkar × 3 raðir | 24 rammar, 8 rammar á sekúndu; 3 sekúndna dans- og sönglykkja |
-| [Hreindýr](hreindyr/) | 56 × 51 px | 4 dálkar × 2 raðir | 8 rammar, 6 rammar á sekúndu; göngulykkja. Speglað við göngu í gagnstæða átt. |
+| [Eldra jólasveinasafn](jolasveinar/) | 30 × 28 px | 8 dálkar × 3 raðir | 24 rammar, 8 rammar á sekúndu; 3 sekúndna dans- og sönglykkja |
+| [Sviðssveinar](svid/) | 190 × 150 px | 8 dálkar × 3 raðir | 24 rammar; tveir söngvarar og gítarleikari, hver í sínu lagi. |
+| [Hreindýr](hreindyr/) | 56 × 51 px | 4 dálkar × 3 raðir | 12 rammar; göngulykkja með lyftum hófum og höfuðhreyfingu. Speglað við göngu í gagnstæða átt. |
 
 PNG-skrárnar eru útfluttar úr sömu teikniaðgerðum og leikurinn notar, án bakgrunns, kofa eða sviðs. Teikniaðgerðirnar í [night-characters.js](../../../../prototype/park/night-characters.js) eru frumheimild og leikurinn þarf ekki að sækja PNG-skrárnar sérstaklega.
 
