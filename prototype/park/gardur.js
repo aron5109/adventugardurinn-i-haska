@@ -101,6 +101,7 @@ function canWalk(x,y) {
 const hotdogShop = createHotdogShop({canWalk, rotation:rotationRadians});
 const shopCard = $('#shop-card'), shopAction = $('#shop-action');
 let shopUIKey = '';
+let needs = NIGHT_NEEDS.initial();
 const toiletIncident = createToiletIncident({canWalk});
 const incidentCard = $('#incident-card'), incidentAction = $('#incident-action');
 let incidentUIKey = '';
@@ -162,10 +163,46 @@ function updateVitals() {
     energyMeter.setAttribute('aria-valuetext', energy + ' af ' + maxEnergy);
     energyReadout.textContent = energy + '/' + maxEnergy;
   }
+  for(const id of ['hunger','thirst','stress']){
+    const meter=$('#'+id), value=Math.round(needs[id]), label=value+'%';
+    if(meter.value!==value){meter.value=value;meter.setAttribute('aria-valuetext',label);meter.previousElementSibling.textContent=label;}
+  }
   const roundedPace = Math.round(walkingPace() * 10) / 10;
   const pace = String(roundedPace).replace('.', ',') + '/5';
   if (paceReadout.textContent !== pace) paceReadout.textContent = pace;
 }
+
+const nightButtons=['#night-primary','#night-secondary'].map($);
+const closeToPlace=(id,radius)=>{const p=PLACES.find(place=>place.id===id);return Math.hypot(player.x-p.x,player.y-p.y)<=radius;};
+let nightChoices=[];
+function renderNightActions(){
+  const options=[];
+  if((!hotdogShop.inside&&closeToPlace(3,22)) || (hotdogShop.inside&&hotdogShop.nearCounter()&&!hotdogShop.eating)){
+    const drink=NIGHT_NEEDS.drink[player.character];
+    options.push({id:'drink', text:'Fá '+drink, disabled:needs.thirst<8, run:()=>consumeNight('drink')});
+    if(!hotdogShop.inside&&player.character==='gully')options.push({id:'snack',text:'Fá sykurpúða',disabled:needs.hunger<8,run:()=>consumeNight('marshmallows')});
+  }
+  nightChoices=options;
+  $('#night-actions').hidden=!options.length;
+  nightButtons.forEach((btn,i)=>{
+    const o=options[i];btn.hidden=!o;
+    if(!o)return;
+    if(btn.textContent!==o.text)btn.textContent=o.text;
+    btn.disabled=!!o.disabled;
+  });
+}
+function consumeNight(kind){
+  const served=NIGHT_NEEDS.satisfy(needs,kind,player.character);
+  if(!served)return false;
+  updateVitals();renderNightActions();
+  sayLine(kind==='drink'?'Þetta var gott! Þorstinn minnkaði.':'Sykurpúðar! Hungrið minnkaði.');
+  return true;
+}
+nightButtons.forEach((btn,i)=>btn.addEventListener('click',()=>{
+  if(!active||document.hidden||document.querySelector('dialog[open]'))return;
+  const option=nightChoices[i];
+  if(option&&!option.disabled){option.run();scene.focus();}
+}));
 
 function money(value){return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' kr.';}
 function renderShopUI() {
@@ -323,10 +360,11 @@ function resetPosition() {
   resetSpeech();
   toiletIncident.reset(player.character);
   player.energy = characters[player.character].maxEnergy;
+  needs=NIGHT_NEEDS.initial();
   updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
   scene.setAttribute('aria-label','Göngusvæði '+characters[player.character].name+'. Notaðu örvar, WASD eða snertistýringuna.');
-  camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();renderIncidentUI();renderShopUI();
+  camera.x=player.x;camera.y=player.y;prints.length=0;printDistance=0;clearMovement();updateLocation();renderIncidentUI();renderShopUI();renderNightActions();
 }
 function updateSelection() {
   const key = selection.elements.character.value;
@@ -537,8 +575,10 @@ function tick(time){
   if(!document.hidden&&!document.querySelector('dialog[open]')){
     clock+=dt;updateMotion(dt);updateIncident(dt);
     const meal=hotdogShop.update(dt,player,characters[player.character].maxEnergy);
-    if(meal){updateVitals();sayLine('Þetta var gott! Orka +'+Math.round(meal.restored)+'.');}
-    updateLocation();renderShopUI();
+    if(meal){NIGHT_NEEDS.satisfy(needs,'hotdog',player.character);sayLine('Orka +'+Math.round(meal.restored)+'. Hungrið minnkaði.');}
+    const trouble=['calling','enroute','working'].includes(toiletIncident.phase)?1:0;
+    NIGHT_NEEDS.tick(needs,dt,{moving:player.moving,trouble,byFire:!hotdogShop.inside&&!player.moving&&closeToPlace(15,29)});
+    updateVitals();updateLocation();renderShopUI();renderNightActions();
   }
   const ease=motionOK?1-Math.exp(-dt*15):1;
   camera.x+=(player.x-camera.x)*ease;camera.y+=(player.y-camera.y)*ease;

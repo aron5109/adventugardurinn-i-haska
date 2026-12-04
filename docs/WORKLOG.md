@@ -107,3 +107,8 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 
 - Frumefni leiksins merkt © 2026 Aron Þór Guðmundsson í README og COPYRIGHT. Réttindi þriðju aðila breytast ekki.
 - Staðfest upphaf: `main` `37eca0f` og `gh-pages` `ebbdcfc`. Aðeins skjöl breyttust; engin birting eða ný spilunarpróf í þessum áfanga.
+
+## 4. desember 2026 · Áfangi 2: hungur, þorsti og streita
+
+- Vísar fylgja virkum leiktíma, göngu, mat, drykk, atvikum og hvíld við eldstæðið. Pylsa viðheldur fyrri orkureglu. Hlé stöðvar þarfir og endurræsing núllstillir stöðuna í upphafsgildi.
+- Höfundarréttur sýnilegur í stillingum. `node tools/check_night_needs.cjs` 6/6; JavaScript-setningafræði og endurbyggð sjálfstæð HTML-skrá standast. Heildarvafrapróf og birting í bið.

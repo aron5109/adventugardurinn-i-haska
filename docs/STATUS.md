@@ -1,11 +1,12 @@
 # Núverandi staða — byrja hér
 
-Uppfært: **3. desember 2026** (`2026-12-03T16:06:33+00:00`).
+Uppfært: **4. desember 2026**.
 
 ## Næturvinna 4. desember 2026
 
 - Áfangi 1: höfundarréttur á frumefni Arons skráður í README og COPYRIGHT. Réttindi þriðju aðila eru undanskilin.
-- Næst: persónuþarfir og matar-/drykkjarhlé; síðan hreyfimyndir, umhverfi og atvik. Engin ný útgáfa er birt í þessum áfanga.
+- Áfangi 2: hungur, þorsti og streita tengd leiktíma, göngu, atvikum og matarpásum. Gully fær kakó og sykurpúða við kakókofann; Raven fær kaffi þar og á pylsubarnum. Pylsur draga úr hungri; hvíld við eldinn dregur úr streitu. Rökpróf 6/6 og HTML-samræmi standast. Vafrapróf og birting bíða.
+- Næst: hreyfimyndir, umhverfi, atvik og innganga í kamar. GitHub Pages sýnir enn fyrri staðfestu útgáfu þar til næsta birting stenst próf.
 
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 

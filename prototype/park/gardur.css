@@ -186,3 +186,12 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
   .vitals { gap: 4px; }
   .vital { font-size: .75rem; }
 }
+
+#night-actions{position:absolute;z-index:4;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 56px));transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;width:max-content;max-width:85vw}
+#night-actions[hidden]{display:none}
+#night-actions button{font-size:.82rem;min-height:38px;padding:7px 11px;box-shadow:0 2px 7px #0008}
+#night-actions button[hidden]{display:none}
+.credit{color:#d8dce1;font-size:.78rem}
+#play[data-room="shop"] #night-actions{top:auto;bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px))}
+@media(max-width:520px){#night-actions{top:auto;bottom:max(170px,calc(env(safe-area-inset-bottom) + 158px))}#night-actions button{font-size:.74rem}}
+@media(max-height:480px) and (orientation:landscape){#night-actions{top:57px;bottom:auto}#play[data-room="shop"] #night-actions{bottom:auto;top:57px}}
