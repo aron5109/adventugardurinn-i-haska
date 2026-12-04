@@ -195,3 +195,7 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #play[data-room="shop"] #night-actions{top:auto;bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px))}
 @media(max-width:520px){#night-actions{top:auto;bottom:max(170px,calc(env(safe-area-inset-bottom) + 158px))}#night-actions button{font-size:.74rem}}
 @media(max-height:480px) and (orientation:landscape){#night-actions{top:57px;bottom:auto}#play[data-room="shop"] #night-actions{bottom:auto;top:57px}}
+
+#night-alert{position:absolute;z-index:2;left:50%;top:110px;transform:translateX(-50%);margin:0;width:max-content;max-width:min(290px,70vw);padding:6px 10px;border:1px solid #b38351;border-radius:8px;background:#172942eb;color:#ffe5ad;font-size:.78rem;text-align:center;pointer-events:none}
+@media(max-width:520px){#night-alert{top:57px;max-width:60vw;font-size:.7rem}}
+@media(max-height:480px) and (orientation:landscape){#night-alert{top:104px}}

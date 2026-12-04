@@ -105,6 +105,8 @@ const hotdogShop = createHotdogShop({canWalk, rotation:rotationRadians});
 const shopCard = $('#shop-card'), shopAction = $('#shop-action');
 let shopUIKey = '';
 let needs = NIGHT_NEEDS.initial();
+const nightEvents = NIGHT_EVENTS.create();
+let nightAlertUntil=0;
 const toiletIncident = createToiletIncident({canWalk});
 const incidentCard = $('#incident-card'), incidentAction = $('#incident-action');
 let incidentUIKey = '';
@@ -180,6 +182,17 @@ const closeToPlace=(id,radius)=>{const p=PLACES.find(place=>place.id===id);retur
 let nightChoices=[];
 function renderNightActions(){
   const options=[];
+  if(!kamar.inside&&!hotdogShop.inside&&toiletIncident.phase!=='calling'){
+    if(closeToPlace(1,31)&&(nightEvents.tree==='sparks'||nightEvents.tree==='fire')){
+      options.push({id:'tree',text:nightEvents.tree==='fire'?'Slökkva eld · F':'Slökkva á jólaljósunum · F',run:()=>{
+        const fixed=nightEvents.fixTree();if(fixed)announceNight(fixed==='fire'?'Eldurinn er slökktur.':'Slökkt á ljósunum. Tréð er öruggt.');
+      }});
+    }
+    if(closeToPlace(14,28)&&(nightEvents.flag==='down'||nightEvents.flag==='hoisting')){
+      options.push({id:'flag',text:nightEvents.flag==='down'?'Hífa fánann · F':'Fáninn fer upp …',
+        disabled:nightEvents.flag==='hoisting',run:()=>nightEvents.hoistFlag()});
+    }
+  }
   if(kamar.inside){if(kamar.nearExit())options.push({id:'kamar',text:'Fara út · K',run:interactKamar});}
   else if(!hotdogShop.inside&&kamar.nearDoor(player)&&toiletIncident.phase!=='calling'){
     options.push({id:'kamar',text:'Fara inn í kamar · K',run:interactKamar});
@@ -189,6 +202,7 @@ function renderNightActions(){
     options.push({id:'drink', text:'Fá '+drink, disabled:needs.thirst<8, run:()=>consumeNight('drink')});
     if(!hotdogShop.inside&&player.character==='gully')options.push({id:'snack',text:'Fá sykurpúða',disabled:needs.hunger<8,run:()=>consumeNight('marshmallows')});
   }
+  if(kamar.inside||hotdogShop.inside||clock>=nightAlertUntil)$('#night-alert').hidden=true;
   nightChoices=options;
   $('#night-actions').hidden=!options.length;
   nightButtons.forEach((btn,i)=>{
@@ -197,6 +211,19 @@ function renderNightActions(){
     if(btn.textContent!==o.text)btn.textContent=o.text;
     btn.disabled=!!o.disabled;
   });
+}
+function announceNight(message){
+  const alert=$('#night-alert');
+  alert.textContent=message;nightAlertUntil=clock+6;
+  alert.hidden=hotdogShop.inside||kamar.inside;
+}
+function updateNightEvents(dt){
+  for(const event of nightEvents.tick(dt)){
+    if(event==='tree-fault')announceNight('Neistar í jólatrénu! Farðu að stað 1.');
+    if(event==='tree-fire')announceNight('Eldur í jólatrénu! Farðu að stað 1.');
+    if(event==='flag-down')announceNight('Fáninn féll niður! Farðu að stað 14.');
+    if(event==='flag-raised')announceNight('Fáninn er kominn upp aftur.');
+  }
 }
 function interactKamar(){
   if(!active||hotdogShop.inside||toiletIncident.phase==='calling'||document.querySelector('dialog[open]'))return false;
@@ -375,7 +402,7 @@ function resetPosition() {
   resetSpeech();
   toiletIncident.reset(player.character);
   player.energy = characters[player.character].maxEnergy;
-  needs=NIGHT_NEEDS.initial();
+  needs=NIGHT_NEEDS.initial();nightEvents.reset();nightAlertUntil=0;
   updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
   scene.setAttribute('aria-label','Göngusvæði '+characters[player.character].name+'. Notaðu örvar, WASD eða snertistýringuna.');
@@ -500,6 +527,7 @@ function drawObject(o) {
   ctx.save();if(between)ctx.globalAlpha=.48;
   shadow(x+width*.08,y,width*.32,Math.max(1.2,width*.078*camera.pitch));
   drawSprite(o.art,x-width/2,y-height,width,height);
+  if(o.id===1)NIGHT_TREE.draw(ctx,{x,y,width,height,time:clock,state:nightEvents.tree,reducedMotion:!motionOK});
   NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
 }
@@ -609,10 +637,10 @@ function tick(time){
   }
   const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
   if(!document.hidden&&!document.querySelector('dialog[open]')){
-    clock+=dt;updateMotion(dt);updateIncident(dt);
+    clock+=dt;updateMotion(dt);updateIncident(dt);updateNightEvents(dt);
     const meal=hotdogShop.update(dt,player,characters[player.character].maxEnergy);
     if(meal){NIGHT_NEEDS.satisfy(needs,'hotdog',player.character);sayLine('Orka +'+Math.round(meal.restored)+'. Hungrið minnkaði.');}
-    const trouble=['calling','enroute','working'].includes(toiletIncident.phase)?1:0;
+    const trouble=Number(['calling','enroute','working'].includes(toiletIncident.phase))+nightEvents.pressure;
     NIGHT_NEEDS.tick(needs,dt,{moving:player.moving,trouble,byFire:!kamar.inside&&!hotdogShop.inside&&!player.moving&&closeToPlace(15,29)});
     updateVitals();updateLocation();renderShopUI();renderNightActions();
   }
@@ -635,6 +663,10 @@ function drawMap(){
     const [x,y]=pos(p.x,p.y),[dx,dy]=offsets[p.id]||[0,0];
     if(p.id===10&&toiletIncident.phase!=='inactive'){
       m.strokeStyle=toiletIncident.phase==='complete'?'#a9e8b9':'#ffe2a0';m.lineWidth=3;
+      m.beginPath();m.arc(x,y,13,0,Math.PI*2);m.stroke();m.lineWidth=1;
+    }
+    if((p.id===1&&(nightEvents.tree==='sparks'||nightEvents.tree==='fire'))||(p.id===14&&(nightEvents.flag==='down'||nightEvents.flag==='hoisting'))){
+      m.strokeStyle=nightEvents.tree==='fire'&&p.id===1?'#ff8172':'#ffe2a0';m.lineWidth=3;
       m.beginPath();m.arc(x,y,13,0,Math.PI*2);m.stroke();m.lineWidth=1;
     }
     m.strokeStyle='#32465e';m.beginPath();m.moveTo(x,y);m.lineTo(x+dx,y+dy);m.stroke();
@@ -736,7 +768,7 @@ window.addEventListener('keydown',e=>{
   if(e.repeat)return;
   if(key==='e'){e.preventDefault();if(kamar.inside)interactKamar();else if(hotdogShop.inside||hotdogShop.nearDoor(player))interactShop();else if(toiletIncident.phase==='reported'&&toiletIncident.near(player))openPhone();else if(kamar.nearDoor(player))interactKamar();}
   if(key==='k'){e.preventDefault();interactKamar();}
-  if(key==='f'){e.preventDefault();const choice=nightChoices.find(o=>o.id!=='kamar'&&!o.disabled);if(choice)choice.run();}
+  if(key==='f'){e.preventDefault();const choice=nightChoices.find(o=>o.id!=='kamar'&&!o.disabled);if(choice){choice.run();renderNightActions();}}
   if(key==='t'){e.preventDefault();const d=dialogue[player.character];const lines=[...d.idle,...d.events];sayLine(lines[testIndex++%lines.length]);}
   if(key==='m'){e.preventDefault();openPanel($('#map-dialog'));}
 });

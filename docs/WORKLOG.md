@@ -122,3 +122,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 
 - Bakarinn, kakósalinn, prjónarinn og skreytingasmiðurinn hreyfast. Þrjú aðgreind hreindýr ganga innan gerðis, sem er með hlið. Þrettán jólasveinar syngja og dansa í tveimur röðum, með aðgreinanlegum hlutum og útliti. Hreyfing minnkar í samræmi við kerfisstillingu.
 - Chromium-myndpróf 9/9 á einingunni, þar með taldri frystingu hreyfingar og hermdu hljóðkalli. Vafrapróf inni í kamri 6/6, þar með talið símtal Gully og Raven við hermda snertingu. Engin ný Pages-birting í þessum áfanga.
+
+## 4. desember 2026 · Áfangi 5: jólatré og tvö ný atvik
+
+- Jólatré með fjórum ljósarömmum, neistaástandi, eldi og stöðugri dimmri lokastöðu. Gagnsæir endurnýtanlegir rammar og útflutningsverkfæri fylgja.
+- Kóði fánans stýrir falli og hífingu fyrir báðar persónur; sýnileg fánamynd er næst. Virkur leiktími knýr atvikin, F eða snertihnappur virkjar aðgerð og kort merkir óleyst atvik.
+- Fjögur rökpróf á atvikum og sjálfstæð teiknipróf trés staðfest. Lokaheildarprófun og birting bíða.

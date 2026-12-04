@@ -13,6 +13,8 @@ Uppfært: **4. desember 2026**.
 - Áfangi 4: fjórir kofar með starfandi persónum, þrjú sjálfstæð gangandi hreindýr í gerði og allir þrettán jólasveinarnir á sviði. Söngur er hljóðgert, frumsamið 16-bita stef sem heyrist nálægt sviðinu þegar tónlist er virk. Níu Chromium-próf á þessum myndþáttum standast; móttökupróf í síma bíða.
 - Kamar: sex viðbótarpróf í Chromium staðfesta inngöngu, útgöngu og óbreytt símtal Gully; snerting hermd.
 
+- Áfangi 5: ljós, neistar og eldur á jólatrénu; hægt að aftengja ljósin eða slökkva eld. [Gagnsæ trémyndablöð](qa/tree-2026-12-04/sprites.png). Hífingarregla fánans og báðir atvikavísarnir virka; fánamynd og svell-/jaðarmyndir bíða næsta áfanga. Vafrapróf á samspili og birting bíða endurkeyrslu á lokaútgáfu.
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**
