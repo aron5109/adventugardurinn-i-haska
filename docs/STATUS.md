@@ -8,6 +8,8 @@ Uppfært: **4. desember 2026**.
 - Áfangi 2: hungur, þorsti og streita tengd leiktíma, göngu, atvikum og matarpásum. Gully fær kakó og sykurpúða við kakókofann; Raven fær kaffi þar og á pylsubarnum. Pylsur draga úr hungri; hvíld við eldinn dregur úr streitu. Rökpróf 6/6 og HTML-samræmi standast. Vafrapróf og birting bíða.
 - Næst: hreyfimyndir, umhverfi, atvik og innganga í kamar. GitHub Pages sýnir enn fyrri staðfestu útgáfu þar til næsta birting stenst próf.
 
+- Áfangi 3: báðar persónur geta farið inn í kamarinn og úr honum. E opnar enn símtal Gully þegar það á við; K/hnappur opnar kamarinn. Sex rökpróf standast. Vafrapróf og birting bíða.
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**

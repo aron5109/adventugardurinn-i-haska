@@ -112,3 +112,8 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 
 - Vísar fylgja virkum leiktíma, göngu, mat, drykk, atvikum og hvíld við eldstæðið. Pylsa viðheldur fyrri orkureglu. Hlé stöðvar þarfir og endurræsing núllstillir stöðuna í upphafsgildi.
 - Höfundarréttur sýnilegur í stillingum. `node tools/check_night_needs.cjs` 6/6; JavaScript-setningafræði og endurbyggð sjálfstæð HTML-skrá standast. Heildarvafrapróf og birting í bið.
+
+## 4. desember 2026 · Áfangi 3: inn í kamarinn
+
+- Sérteiknuð, spilanleg innrétting. K eða hnappur við dyrnar fyrir báðar persónur; ganga út um miðjudyr. Gamla kamarerindið og E-símtal Gully varðveitt.
+- Kamar-rökpróf 6/6. Sjálfstæð HTML-skrá endurbyggð. Vafrapróf og birting bíða.
