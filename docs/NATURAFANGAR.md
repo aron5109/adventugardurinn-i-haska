@@ -19,6 +19,12 @@
 
 Kort og stillingar stöðva virkan leiktíma. Endurræsing hreinsar atvik og færir þarfir í upphafsstöðu. Prufutímasetningar eru viljandi stuttar og eru ekki endanleg tíu mínútna vakt. Hreyfingar taka mið af stillingu tækis fyrir minni hreyfingu; bilun, eldur og fallinn fáni eru áfram sjáanleg.
 
+## Endurnýtanlegar myndir
+
+- [Jólatréð](qa/tree-2026-12-04/sprites.png): ljós, neistar, eldur og dimmd staða á gagnsæjum bakgrunni.
+- [Þrettán jólasveinar og þrjú hreindýr](../assets/park/night/characters/README.md): sér PNG og hreyfiblöð fyrir hverja fígúru.
+- [Fallinn fáni](../assets/park/night/flag/flag-down.png) · [Hífing](../assets/park/night/flag/flag-hoisting.png) · [Tíu blaktrammar](../assets/park/night/flag/flag-flutter-strip.png).
+
 ## Viðhald
 
 - `prototype/park/night-needs.js` sér um þarfir og hvíld; `night-events.js` tímasetur trés- og fánaatvikið.

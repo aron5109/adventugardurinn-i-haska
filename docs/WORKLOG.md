@@ -136,3 +136,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Ljósaþræðir haldast innan svells í öllum aðdrætti; einn hátalari situr á miðri hverri hlið. Tvær misþéttar trjáraðir með fyrirliggjandi greni og berum trjám marka jaðarinn án breytinga á gönguleiðum.
 - Gamla fánastöngin varðveitt; íslenski fáninn hefur vindramma, sérstaka mynd á jörðu og sýnilega hífingu. Sama atvik spilanlegt með Gully og Raven.
 - Samþætt Chromium-próf 8/8 og kamarpróf 6/6 stóðust með fullu nýju umhverfi. Skjámyndir yfirfarnar. Staða vistuð fyrir endanlega birtingu.
+
+## 4. desember 2026 · Áfangi 7: sjálfstæðar leikjamyndir
+
+- 32 gagnsæjar PNG-skrár fyrir þrettán jólasveina og þrjú hreindýr: ein kyrrmynd og eitt hreyfiblöð fyrir hverja fígúru. Útflutningspróf endurgerir allar skrár nákvæmlega úr sömu teikniaðgerðum og leikurinn notar.
+- Fáni: sérstök gagnsæ mynd á jörðu, mynd við hífingu og myndræma með tíu vindrömmum. Rök- og Chromium-myndpróf staðfesta lágmarks- og fulla hreyfingu, nákvæmlega fjóra hátalara og ljós innan vörpunar svellsins.
+- 227 ný jaðartré nota fyrirliggjandi stíl og eru sjónrænt lag, ekki nýir ósýnilegir veggir.

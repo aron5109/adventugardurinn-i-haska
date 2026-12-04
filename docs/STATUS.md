@@ -18,6 +18,8 @@ Uppfært: **4. desember 2026**.
 - Áfangi 6: skautasvell með ljósum innan svæðisins og fjórum hátölurum, tvöföld trjálína við jaðar og íslenskur fáni með blakti, falli og sýnilegri hífingu. Öll tíu atriði eru komin í frumkóða. [Spilaleiðbeiningar og myndaskrá](NATURAFANGAR.md).
 - Á lokaútgáfu í Chrome/Chromium stóðust 8/8 samþætt næturpróf og 6/6 kamarpróf. Prufubirting og samanburður við raunverulega vefslóð bíða. Raunveruleg iOS-/Android-tæki, Safari og Firefox eru ekki staðfest.
 
+- Áfangi 7: sjálfstæðar gagnsæjar PNG-myndir og hreyfiblöð allra 13 jólasveinanna og þriggja hreindýra, auk fánans niðri, hífingar og blaktrammasafns. [Sækja myndefni](NATURAFANGAR.md#endurnýtanlegar-myndir).
+
 ## Áfanganum lokið — pylsubarinn er spilanlegur og birtur
 
 **Gagnvirki pylsubarinn er birtur á GitHub Pages og staðfestur á raunverulegri vefslóð.**
