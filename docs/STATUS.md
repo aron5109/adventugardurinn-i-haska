@@ -6,7 +6,11 @@ Uppfært: **4. desember 2026**.
 
 Upprunalega sviðsmyndin með þremur jólasveinum er aftur í notkun. Enginn nýr búningur, andlit eða bakgrunnur; hreyfingin kemur úr tilfærslu upprunalegra pixla í 24 ramma lykkju. Söngvararnir vagga sér og gítarleikarinn hreyfir hendina. Óhreyfð sviðsmynd er nákvæmlega eins og upprunalegi atlasreiturinn; þak, hátalarar og gólf utan persónusvæðanna breytast ekki. Hreindýrin og eldurinn eru óbreytt frá síðustu útgáfu.
 
-[Svið á símastærð](qa/original-stage-2026-12-04/svid.png). Birting bíður staðfestingar.
+[Svið á símastærð](qa/original-stage-2026-12-04/svid.png). [Spila birta útgáfu](https://aron5109.github.io/adventugardurinn-i-haska/?v=a166563) · [Byggingarpróf](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47321805239) · [Birting](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47321831514).
+
+7/7 samþætt próf stóðust á sjálfstæðu HTML og á birtum leik í Chromium 158.0.8127.0 við 1280×720 og 390×844. Þau staðfesta þrjár ólíkar hreyfingar, 24 ramma, nákvæmt samsvar kyrrstöðu, óbreyttan jaðar sviðsins og minni hreyfingu. Fyrri eld- og hreindýrapróf stóðust 7/7 hvort. Raunveruleg símtæki, Safari og Firefox voru ekki prófuð.
+
+Birt HTML samsvaraði prófuðu skránni bætisnákvæmlega: 5.834.385 bæti, SHA-256 `53c3051ec268cd8f03630a533c09c3ef7bffb6808187a69a1891971fa6d31a7e`.
 
 ## Fyrri áfangi: þrír sveinar og hreindýraganga
 
