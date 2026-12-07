@@ -2,6 +2,14 @@
 
 Uppfært: **7. desember 2026**.
 
+## Jólakötturinn og göngurammar í farsíma
+
+Jólakötturinn gengur í átta römmum með fjórum misfasa loppum. Hann stoppar á leiðinni, sest á afturendann, lyftir framloppunni, sleikir hana tvisvar, stendur upp og heldur áfram. Engin ný áhrif á leikreglur.
+
+Við kerfisstillinguna „minni hreyfing“ runnu hreyfanlegar fígúrur áður um með kyrran gönguramma. Gully, Raven, bæjarstjórinn, Grýla, börnin og kötturinn halda grunnskrefunum. Skrauthreyfingar fylgja áfram kerfisstillingu, þar á meðal snjókoma og loppusnyrting. Kötturinn sest kyrr áður en hann gengur aftur. Fyrri 1:00 snjóbylur er óbreyttur.
+
+[Myndblað](qa/jolakottur-2026-12-07/jolakottur.png) · [Sérprufa](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/). `node tools/check_winter_motion_browser.cjs` prófar snertingu, gönguramma og allt setu- og snyrtingarferlið á 390×844 í Chromium 131 með og án „minni hreyfingar“. 23 fyrri samþætt próf og 18 rökathuganir endurkeyrð. Raunverulegt símtæki og Safari voru ekki prófuð; aðalslóðin er óbreytt.
+
 ## Snjóvaktin: nýjar persónur og einnar mínútu bylur
 
 Bæjarstjórinn, Jólakötturinn og öll fjögur snjóboltabörnin voru endurteiknuð í pixelgrafík í fjórar áttir. Bæjarstjórinn hefur nýja göngu- og símastöðu; kötturinn gengur með hreyfanlegu skotti; hvert barn er með sinn búning, göngu og tvær kaststöður. Viðmiðunarmyndir eru ekki hluti af útgáfunni. Gully, Raven og Grýla eru óbreytt.

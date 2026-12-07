@@ -587,10 +587,11 @@ function drawObject(o) {
   NIGHT_CHARACTERS.drawBuilding(ctx,o,{x,y,width,height,time:clock,reducedMotion:!motionOK});
   ctx.restore();
 }
-function drawPerson(person,{reducedMotion=!motionOK}={}){
+// Preserve grounded locomotion when reduced decorative motion is requested.
+function drawPerson(person){
   const [x,y]=project(person.x,person.y),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
   const facing=person.facing||'down';
-  const pose=person.moving&&!reducedMotion?Math.floor(person.step/3.2)%4:1;
+  const pose=person.moving?Math.floor(person.step/3.2)%4:1;
   const frame=facing==='down'&&!person.moving?'idle0':'walk_'+facing+pose;
   shadow(x,y,w*.25,Math.max(1,w*.065),.28);
   drawSprite((person.character||person.id)+'_'+frame,x-w/2,y-h*352/384,w,h);
@@ -670,7 +671,7 @@ function draw() {
   for(const o of front){if(o===player)drawPlayer();else if(o===helper)drawHelper(o);else if(o.kind==='arch')drawArch(o);
     else if(o.kind==='winter-roamer')winterRoamers.draw(ctx,o,{scale:camera.scale,elevation:camera.elevation,reducedMotion:!motionOK,shadow,viewport:scene});
     else if(o.kind==='winter-tow-car'||o.kind==='winter-tow-trailer')WINTER_TRAILER.draw(ctx,o,{project,scale:camera.scale});
-    else if(o.kind==='winter-kid')winterSnowball.drawKid(ctx,o,{project,scale:camera.scale,reducedMotion:!motionOK});
+    else if(o.kind==='winter-kid')winterSnowball.drawKid(ctx,o,{project,scale:camera.scale});
     else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,camera.scale,camera.elevation);
     else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);
     else if(o.kind==='night-reindeer'){

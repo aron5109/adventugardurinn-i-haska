@@ -87,8 +87,8 @@ for(const id of ['gryla','cat','mayor']){
   const q={...p,step:6};
   assert.ok(screenshotSignature(p,false).length>600,id+' should have a detailed sprite');
   assert.notEqual(screenshotSignature(p,false),screenshotSignature(q,false),id+' should have animation');
-  assert.equal(screenshotSignature(p,true),screenshotSignature(q,true),id+' static art should honor reduced motion');
+  assert.ok(screenshotSignature(p,true)!==screenshotSignature(q,true),id+' walking must not glide under reduced motion');
 }
 screenshotSignature(roamer('raven'),true);
-assert.deepEqual(ravenRender.at(-1),['raven',true]);
-console.log('✓ Every original sprite draws, animates and uses a fixed reduced-motion pose');
+assert.deepEqual(ravenRender.at(-1),['raven',false]);
+console.log('✓ Every original sprite draws, animates with and without reduced decorative motion');

@@ -1,5 +1,12 @@
 # Framvinduskrá
 
+## 2026-12-07 · Loppuskref og setustopp
+
+- Bjó til setu, uppstöðu og sjálfstæða framloppu/höfuðhreyfingu fyrir Jólaköttinn. Kötturinn gengur síðan áfram frá sama stað. Samsvarandi fjögur sjónarhorn og engin breyting á atvikum.
+- Aðskildi nauðsynleg gönguskref frá skrauthreyfingum svo persónurnar fljóti ekki með kerfisstillinguna „minni hreyfing“.
+- Endurbyggði sjálfstætt HTML. Bætti við Chromium-snertiprófi fyrir báðar stillingar og myndblaði. Sérprufuslóðin tekur við af fyrri persónuprufu; aðalútgáfan er óbreytt.
+
+
 Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta skref eru alltaf í [STATUS.md](STATUS.md).
 
 ## 3. desember 2026 — áfangi 1: staða og afhending

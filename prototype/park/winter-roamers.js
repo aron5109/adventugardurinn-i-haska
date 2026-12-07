@@ -15,6 +15,17 @@ const WINTER_ROAMER_ROUTES = Object.freeze({
 
 function createWinterRoamers({canWalk, project, drawRaven}) {
   const scareDistance=61, relaxDistance=83, scareDuration=3.2;
+  const catPause=.45+1.2+2.4+.75+.45;
+  function catPose(e,reduced){
+    if(e.moving)return ['walk',Math.floor(e.step/2.15)%8];
+    const t=clock-e.catRestStart;
+    if(t<0||t>=catPause)return ['walk',-1];
+    if(reduced)return ['sit',0];
+    if(t<.45)return ['settle',Math.min(2,Math.floor(t/.15))];
+    if(t<1.65||t>=4.05&&t<4.8)return ['sit',0];
+    if(t<4.05)return ['groom',Math.floor((t-1.65)/.15)%8];
+    return ['rise',Math.min(2,Math.floor((t-4.8)/.15))];
+  }
   let actors={}, panics=new Map(), clock=0, showRaven=false;
   function clearLine(ax,ay,bx,by){
     const checks=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/2));
@@ -75,7 +86,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     const home=stops[0]||{x:885,y:795};
     return {kind:'winter-roamer',id,name,character:id==='raven'?'raven':null,...home,groundX:home.x,groundY:home.y,
       stops,index:1,path:[],speed,dx:1,dy:0,facing:'down',moving:false,step:0,
-      phone:false,scared:false,scareKey:id,restUntil:id==='raven'?clock+2.2:0};
+      phone:false,scared:false,scareKey:id,catRestStart:-Infinity,nextCatRest:clock+7,restUntil:id==='raven'?clock+2.2:0};
   }
   function reset(){
     clock=0;showRaven=false;panics=new Map();
@@ -105,6 +116,11 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       budget-=moved;direction=[dx/d*6,dy/d*6];
       if(moved+1e-6>=d){
         e.path.shift();
+        if(e.id==='cat'&&!e.path.length&&clock>=e.nextCatRest){
+          // Pause only at an authored route stop, not during a detour.
+          e.catRestStart=clock;e.restUntil=clock+catPause;e.nextCatRest=e.restUntil+13;
+          break;
+        }
         if(e.id==='raven'&&!e.path.length){
           e.restUntil=clock+1.05+(e.index%3)*.3;
           break;
@@ -202,9 +218,9 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       }
     }
   }
-  function stride(e,reduced,n=5){return !reduced&&e.moving?Math.floor(e.step/n)%4:0;}
+  function stride(e,n=5){return e.moving?Math.floor(e.step/n)%4:0;}
   function gryArt(ctx,e,reduced){
-    const phase=stride(e,reduced), left=[0,-2,0,1][phase],right=[0,1,0,-2][phase];
+    const phase=stride(e), left=[0,-2,0,1][phase],right=[0,1,0,-2][phase];
     const bob=phase%2;
     for(const [x,p] of [[-9,left],[1,right]]){
       rect(ctx,x,-8+p,6,6,P.o);rect(ctx,x+1,-7+p,4,4,P.m);
@@ -218,7 +234,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function draw(ctx,e,{scale=1,elevation=1,reducedMotion=false,shadow,viewport}={}){
     const [x,y]=project(e.x,e.y);
     if(viewport&&(x<-54*scale||x>viewport.width+54*scale||y<-12*scale||y>viewport.height+54*scale))return;
-    if(e.id==='raven'){if(drawRaven)drawRaven(e,{reducedMotion});}
+    if(e.id==='raven'){if(drawRaven)drawRaven(e,{reducedMotion:false});}
     else {
       const k=scale*(.8+.2*elevation);
       if(shadow)shadow(x,y,(e.id==='mayor'?6:11)*k,Math.max(1,2.6*k),.26);
@@ -226,10 +242,10 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       ctx.scale(e.id==='gryla'&&e.facing==='left'?-k:k,k);
       if(e.id==='gryla')gryArt(ctx,e,reducedMotion);
       else if(e.id==='cat'){
-        const phase=!reducedMotion&&e.moving?Math.floor(e.step/1.75)%8:-1;
-        globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase);
+        const [pose,phase]=catPose(e,reducedMotion);
+        globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase,pose);
       }else{
-        globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,reducedMotion,3.4),e.phone);
+        globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,3.4),e.phone);
       }
       ctx.restore();
     }

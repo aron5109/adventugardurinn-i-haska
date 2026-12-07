@@ -154,14 +154,14 @@ const WINTER_SNOWBALL = (() => {
     function remaining(target) {return target ? Math.max(0,(slowed.get(key(target))||0)-clock) : 0;}
     function pace(target) {return remaining(target)>0?PACE:1;}
 
-    function drawKid(ctx,k,{project,scale,reducedMotion=false}) {
+    function drawKid(ctx,k,{project,scale}) {
       const [sx,sy]=project(k.x,k.y);
       if(ctx.canvas && (sx<-40||sx>ctx.canvas.width+40||sy<-30||sy>ctx.canvas.height+45))return;
       const aim=k.aim!==null, release=clock<k.releaseUntil, flinch=reactions.has(k.id);
       const [toX,toY]=project(k.x+k.dx*6,k.y+k.dy*6);
       const dx=toX-sx, dy=toY-sy;
       const facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'E':'W'):(dy<0?'N':'S');
-      const step=!reducedMotion&&clock>=k.waitingUntil&&!aim&&!release?Math.floor(k.step/1.45)%4:0;
+      const step=clock>=k.waitingUntil&&!aim&&!release?Math.floor(k.step/1.45)%4:0;
       const unit=Math.max(.65,scale*.87);
       ctx.save();
       ctx.fillStyle='rgba(40,61,101,.20)';ctx.beginPath();
