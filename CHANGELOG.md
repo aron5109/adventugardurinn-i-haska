@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 7. desember 2026 · Snjóvaktin
+
+- Fjögur börn kasta raunverulegum snjóboltum, Raven ekur með kerru og Gully sér símann þegar hún hringir.
+- Tveggja mínútna snjóbylur, bæjarstjóri á símanum, Grýla, Jólakötturinn og Raven á miðsvæðinu. Sjá [Snjóvaktina](docs/SNJOVAKTIN.md).
+
 ## 4. desember 2026 · Næturáfangar
 
 - Bætt við rafmagnsbilun og eldi í jólatré, fallandi fána sem má hífa, fjórum virkum jólakofum og þrettán syngjandi og dansandi jólasveinum.

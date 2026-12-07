@@ -1,6 +1,19 @@
 # Núverandi staða
 
-Uppfært: **4. desember 2026**.
+Uppfært: **7. desember 2026**.
+
+## Snjóvaktin: snjóboltar, lokaður garður og kerruerindi
+
+Fjögur börn ganga og kasta hvert fyrir sig. Högg hægir á gönguhraða um 25% í 70 sekúndur af leiktíma. Raven labbar á miðsvæðinu þegar Gully er spiluð. Gully getur hringt í Raven í sýnilegum síma; Raven kemur þá með bíl og tengda kerru, mokar við kantinn og ekur á brott. Með Raven sem spilara má ganga að bílnum við suðurjaðarinn og hefja verkið með **E**. Bæjarstjórinn gengur við fánastöngina og notar símann. Grýla gengur víða um garðinn og nálægar hreyfanlegar persónur hörfa og snúa aftur. Jólakötturinn gengur án sérstaks atviks.
+
+**Stillingar → Prófa snjóbyl (2 mín.)** kveikir strax á bylnum. Annars kemur hann eftir 4:30 af vaktinni. Garðurinn lokar tímabundið fyrir gestum; starfsfólk getur áfram unnið. Leiktími stöðvast í valmyndum og á földum flipa.
+
+[Spilaleiðbeiningar](SNJOVAKTIN.md) · [Skjámyndir úr Chromium](qa/snjovaktin-2026-12-07/) · [Prófa sjálfstæða HTML-skrá](../demo/gonguprofun.html).
+
+**Prófun:** 23/23 nýjar samþættar Chromium-athuganir og 18/18 nýjar rökathuganir stóðust; [byggingarathugun á GitHub](https://github.com/aron5109/adventugardurinn-i-haska/actions/runs/47730889688) stóðst. Sjálfstætt HTML byggt úr frumkóða og bætisamsvörun staðfest með `python tools/bundle_walk.py --check`. Endurtekningarpróf í `tools/check_winter_*.cjs` ná yfir snjóbolta, snjóbyl, persónur, síma og báðar leiðir kerruerindisins. Vafrapróf í Chromium 131 á skjástærðum 1280×720 og 390×844; sum sérpróf staðsetja persónuna við atvik eða flýta leiktíma. Raunverulegt símtæki, Safari og Firefox voru ekki prófuð.
+
+**Birting:** [spila Snjóvaktina á sérprufuslóð](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin/?v=49db0f5). [Breyting á útgáfugrein](https://github.com/aron5109/adventugardurinn-i-haska/commit/49db0f5f6d1197eb1406c1349920a8c90ff77e1e). Á prufuslóð stóðust 8/8 endurpróf á fyrri leikjavirkni og snertipróf staðfesti persónuval, stillingar og ræsingu snjóbyls á 390×844 í Chromium. Prufuslóð skilaði HTTP 200 og sama HTML bætisnákvæmlega; aðalslóð leiksins er óbreytt. HTML SHA-256: `db1c6fae1371fc7ac483f62d4c21fe095c09108f6ac7eb5c9f197c3774abc63f`.
+
 
 ## Upprunalegu jólasveinarnir hreyfast
 

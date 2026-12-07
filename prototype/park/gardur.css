@@ -199,3 +199,18 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #night-alert{position:absolute;z-index:2;left:50%;top:110px;transform:translateX(-50%);margin:0;width:max-content;max-width:min(290px,70vw);padding:6px 10px;border:1px solid #b38351;border-radius:8px;background:#172942eb;color:#ffe5ad;font-size:.78rem;text-align:center;pointer-events:none}
 @media(max-width:520px){#night-alert{top:57px;max-width:60vw;font-size:.7rem}}
 @media(max-height:480px) and (orientation:landscape){#night-alert{top:104px}}
+
+#winter-hud{position:absolute;inset:0;pointer-events:none;z-index:3}
+#storm-banner{position:absolute;top:58px;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:85%;padding:7px 12px;background:#152c45f5;color:#eaf8ff;border:1px solid #a9d8f5;border-radius:7px;text-align:center;font-size:.78rem;font-variant-numeric:tabular-nums}
+#call-overlay{position:absolute;top:70%;left:50%;transform:translate(-50%,-50%);width:min(184px,70vw);padding:18px 12px 12px;display:grid;gap:7px;grid-template-columns:36px 1fr;align-items:center;border:4px solid #111b29;outline:1px solid #9fb7d4;border-radius:16px;box-shadow:0 18px 45px #09111a99;background:linear-gradient(155deg,#385779,#121f32);color:#fff;font-size:.86rem}
+#call-overlay[hidden]{display:none}
+.call-camera{position:absolute;top:5px;left:calc(50% - 9px);width:18px;height:4px;border-radius:3px;background:#101a26}
+#call-overlay img,#call-raven img{width:36px;height:36px;object-fit:cover;object-position:50% 15%;border-radius:50%;background:#203850}
+#call-overlay span{display:block;color:#d0e4f7;font-size:.72rem}
+#call-progress{grid-column:1/-1;width:100%;height:6px;accent-color:#a6e8bf}
+#snowball-effect{margin:4px 0 0;grid-column:1/-1;color:#e8f7ff;font-size:.73rem;font-variant-numeric:tabular-nums}
+#call-raven{grid-template-columns:36px 1fr;column-gap:12px;align-items:center}
+#call-raven img{grid-row:span 2}
+#call-raven span{grid-column:2}
+@media(max-width:520px){#storm-banner{top:94px;font-size:.7rem}}
+@media(max-height:480px) and (orientation:landscape){#storm-banner{top:54px}}

@@ -68,6 +68,15 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
       </div>
       <button id="shop-action" type="button">Ganga inn · E</button>
     </section>
+    <aside id="winter-hud" aria-label="Vetrarviðburðir">
+      <p id="storm-banner" hidden><strong role="status">Snjóbylur · lokað fyrir gestum</strong><br><span id="storm-remaining">2:00</span> þar til opnar aftur</p>
+      <section id="call-overlay" aria-label="Sími Gully" hidden>
+        <div class="call-camera" aria-hidden="true"></div>
+        <img src="../assets/menu/raven.webp" alt="" width="40" height="40">
+        <div><strong>Raven</strong><span id="call-phase">Hringir …</span></div>
+        <progress id="call-progress" max="3.6" value="0" aria-label="Framvinda símtals"></progress>
+      </section>
+    </aside>
     <p id="night-alert" role="status" aria-live="polite" hidden></p>
     <section id="night-actions" aria-label="Aðgerðir á staðnum" hidden>
       <button id="night-primary" type="button" hidden></button>
@@ -98,6 +107,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
           </div>
         </div>
         <div class="pace"><span>Gönguhraði</span><strong id="speed-readout"></strong></div>
+        <p id="snowball-effect" hidden>Snjóbolti · −25% <span id="snowball-countdown"></span></p>
       </section>
       <div class="keys">Örvar eða WASD til að ganga · <kbd>T</kbd> prófar talblöðrur</div>
     </div>
@@ -107,7 +117,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
   <dialog id="phone-dialog" aria-labelledby="phone-title" aria-describedby="phone-help">
     <header><div><p class="eyebrow">Sími Gully</p><h2 id="phone-title">Hringja eftir aðstoð</h2></div><button class="close" type="button">Hætta við</button></header>
     <p id="phone-help">Kamarinn við svellið er að fyllast. Raven kemur með kerruna og sér um verkið.</p>
-    <button id="call-raven" type="button"><strong>Raven</strong><span>Hringja í Raven</span></button>
+    <button id="call-raven" type="button"><img src="../assets/menu/raven.webp" alt="" width="40" height="40"><strong>Raven</strong><span>Hringja í Raven</span></button>
     <p class="phone-note">Þú getur haldið áfram að ganga þegar símtalinu lýkur.</p>
   </dialog>
   <dialog id="shop-dialog" aria-labelledby="shop-menu-title" aria-describedby="shop-greeting shop-help">
@@ -130,8 +140,10 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <p id="music-status" role="status" hidden></p>
     <label for="fire-motion">Hreyfing í eldlogum <input type="checkbox" id="fire-motion"></label>
     <label for="deer-motion">Hreyfing hreindýra <input type="checkbox" id="deer-motion"></label>
+    <button id="test-storm" type="button">Prófa snjóbyl (2 mín.)</button>
+    <p>Snjóbylur lokar garðinum fyrir gestum í tvær mínútur af leiktíma. Starfsfólk getur gengið og sinnt viðhaldi á meðan. Leiktíminn stöðvast í opnum valmyndum.</p>
     <p>Gakktu með örvatökkunum, WASD eða snertihnöppunum. Ýttu á M til að sjá kortið.</p>
-    <p>Fyrsta erindið er spilanlegt með Gully. Finndu kamarinn, stað 10 á kortinu. Við dyrnar opnar E eða „Hringja í Raven“ símann. Raven sinnir verkinu meðan þú gengur áfram. Báðar persónur geta farið inn með K eða hnappnum við dyrnar og gengið út aftur.</p>
+    <p>Finndu kamarinn, stað 10 á kortinu. Raven getur sótt bílinn og kerruna sjálfur; Gully hringir í Raven. Við dyrnar opnar E eða „Hringja í Raven“ símann. Raven sinnir verkinu meðan þú gengur áfram. Báðar persónur geta farið inn með K eða hnappnum við dyrnar og gengið út aftur.</p>
     <p>Ýttu á T á göngu til að prófa næstu setningu persónunnar. Allar 20 setningar Gully og 41 setning Raven eru í prófunarröðinni, líka viðbrögð við fyrirhuguðum atvikum.</p>
     <p>Hungur og þorsti aukast á vaktinni, hraðar á göngu. Gully fær sykurpúða og kakó við kakókofann; Raven fær kaffi þar eða á pylsubarnum. Pylsur draga úr hungri, og ró við eldstæðið dregur úr streitu.</p>
     <p>Orka minnkar á göngu og eykst þegar þú stendur kyrr. Þegar minna en helmingur orkunnar er eftir hægist smám saman á göngunni.</p>
@@ -141,5 +153,5 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <p class="credit">© 2026 Aron Þór Guðmundsson</p>
   </dialog>
 </main>
-<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/gardur.js"></script>
+<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-snowball.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/gardur.js"></script>
 </body></html>

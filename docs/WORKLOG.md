@@ -168,3 +168,10 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Beiðni Arons: halda upprunalegu þremur, ekki endurteikna. Sviðsreiturinn úr upprunalega myndblaðinu er grunnur allra ramma. Kóðinn færir afmörkuð svæði fyrir höfuð, búka og hönd gítarleikarans en teiknar ekki nýtt útlit, bakröð, gólfið eða umgjörðina.
 - Kyrrstaða endurskapar upprunalegu myndina pixil fyrir pixil. 24 rammar, sjálfstæð hreyfing allra þriggja og minni hreyfing staðfest í Chromium; fyrri eld- og hreindýrapróf einnig græn. Vistað fyrir Pages-birtingu.
 - Pages-birting staðfest bætisnákvæm við staðbundnu útgáfuna. Sviðsmynd stóðst 7/7 próf bæði í sjálfstæðu HTML og á birtri slóð; skjámynd og mælingar skráðar í stöðuskjali.
+
+## 7. desember 2026 · Snjóvaktin
+
+- Endurteiknuð fjögur snjóboltabörn; raunverulegt kast, forðun, sýnilegt högg og tímabundinn gönguhraði. Ný áttaleit og gönguleiðir fyrir Grýlu, bæjarstjóra, Raven og Jólakött.
+- Bíll, tengd kerra, mokstur og brottför með kerru; sýnilegt símtal frá Gully og aðgerð fyrir spilanlegan Raven. Snjóbylur með niðurtalningu, prófunarhnappi og sjálfvirkri opnun.
+- Sjá [spilaleiðbeiningar](SNJOVAKTIN.md) og [prófunarstöðu](STATUS.md). Þrír upprunalegu jólasveinar, hreindýr og eldhreyfing varðveitt.
+- Spilanleg sérprufa birt og staðfest bætisnákvæm. Aðalútgáfan er óbreytt; prufuslóð og tæknileg próf eru í STATUS.
