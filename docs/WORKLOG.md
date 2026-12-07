@@ -174,3 +174,4 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Endurteiknuð fjögur snjóboltabörn; raunverulegt kast, forðun, sýnilegt högg og tímabundinn gönguhraði. Ný áttaleit og gönguleiðir fyrir Grýlu, bæjarstjóra, Raven og Jólakött.
 - Bíll, tengd kerra, mokstur og brottför með kerru; sýnilegt símtal frá Gully og aðgerð fyrir spilanlegan Raven. Snjóbylur með niðurtalningu, prófunarhnappi og sjálfvirkri opnun.
 - Sjá [spilaleiðbeiningar](SNJOVAKTIN.md) og [prófunarstöðu](STATUS.md). Þrír upprunalegu jólasveinar, hreindýr og eldhreyfing varðveitt.
+- Spilanleg sérprufa birt og staðfest bætisnákvæm. Aðalútgáfan er óbreytt; prufuslóð og tæknileg próf eru í STATUS.
