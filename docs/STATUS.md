@@ -10,6 +10,10 @@ Nýtt verkefni hefst eftir 12 sekúndur af vaktinni þegar garðurinn er opinn. 
 
 Prófað: 4/4 rökpróf; Gully og Raven í Chromium 131 með snertingu (390×844, með og án minnkaðrar hreyfingar); sex samtímis verkefni við 320×690, 390×844 og 690×320. Vafraprófið settist við samtalsstaði en lét köttinn ganga sjálfan. Raunverulegt símtæki var ekki prófað. [Sérprufa Snjóvaktarinnar](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/).
 
+## Lyklaborð í verkefnalistanum
+
+Örvar skruna nú verkefnalistanum í stað þess að hreyfa persónuna þegar aðgerð í listanum er í fókus. Lokun korts sem opnað var úr verkefni og brotthvarf virkrar línu færa fókus aftur á verkefnahnappinn. Escape lokar listanum og næsta Escape skilar fókus til leiksins. Staðfest með lyklaborði í Chromium í þremur skjástærðum. Aðalútgáfa og birt sérprufa óbreytt.
+
 ## Verkefni taka minna pláss
 
 Nýtt verkefni birtist í fimm sekúndur af virkum leiktíma og fellur síðan saman í hnappinn **Verkefni**. Hnappurinn sýnir fjölda virkra verkefna; opnaðu hann til að sjá stöðu og kortahnappa fyrir kamar, ísbjörn, hreindýr, jólatré og fána. Snjóbylur er sér stutt stöðumerki. Kynning og opinn verkefnalisti birtast ekki samtímis.

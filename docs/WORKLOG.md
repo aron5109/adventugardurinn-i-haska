@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-07 · Lyklaborð í verkefnalista
+
+- Leyfði venjulegt örvaskrun og hnappastýringu í listanum og skilaði fókus á verkefnahnapp eftir kort eða þegar virk lína hverfur. Bætti prófi fyrir þetta við sex verkefna vafraprófið.
+
 ## 2026-12-07 · Snjóboltar á gesti og Jólakötturinn
 
 - Bætti við gangandi gestum og sérverkefni með merktum foringja, hláturbólu, samtali við kött og myndavél sem fylgir honum. Atriðið notar bara snjóský og „GLÚPS!“; hin börnin hætta að kasta. Aðalútgáfa óbreytt.

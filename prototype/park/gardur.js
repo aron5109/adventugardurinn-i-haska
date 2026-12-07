@@ -210,7 +210,12 @@ function renderTasks(){
   if(['reported','performing','return'].includes(winterBear.phase))ids.add('bear');
   if(tree==='sparks'||tree==='fire')ids.add('tree');
   if(flag==='down'||flag==='hoisting')ids.add('flag');
-  for(const row of taskRows){const show=ids.has(row.dataset.task);if(row.hidden===show)row.hidden=!show;}
+  let removedFocusedTask=false;
+  for(const row of taskRows){
+    const show=ids.has(row.dataset.task);
+    if(!show&&!row.hidden&&row.contains(document.activeElement))removedFocusedTask=true;
+    if(row.hidden===show)row.hidden=!show;
+  }
   const msg=(sel,value)=>{const el=$(sel);if(el.textContent!==value)el.textContent=value;};
   if(ids.has('snowballs'))msg('#snowballs-task',snowballQuest.phase==='leader'?'Finndu foringjann við stað 12 og biddu krakkana að hætta.':snowballQuest.laughing?'Krakkarnir hlæja.':'cat'===snowballQuest.phase?'Finndu Jólaköttinn. Hann er merktur á kortinu.':'Myndavélin fylgir Jólakettinum.');
   if(ids.has('tree'))msg('#tree-task',tree==='fire'?'Það kviknaði í trénu. Slökktu eldinn á stað 1.':'Það neistar í trénu. Slökktu á jólaljósunum á stað 1.');
@@ -221,6 +226,7 @@ function renderTasks(){
   msg('#tasks-count',String(ids.size));
   $('#tasks-count').hidden=!ids.size;
   if(tasksToggle.hidden&&!taskList.hidden)setTaskList(false);
+  if(removedFocusedTask&&active)(tasksToggle.hidden?scene:tasksToggle).focus({preventScroll:true});
   if(added.length&&taskList.hidden){
     msg('#task-intro-title',added.length===1?'Nýtt verkefni: '+taskNames[added[0]]:'Ný verkefni');
     msg('#task-intro-copy',added.length===1?taskCopy[added[0]]:added.map(id=>taskNames[id]).join(' · '));
@@ -231,7 +237,7 @@ function renderTasks(){
   if(!taskIntro.hidden)$('#night-alert').hidden=true;
 }
 tasksToggle.addEventListener('click',()=>setTaskList(taskList.hidden));
-taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'))));
+taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),true)));
 function openPhone() {
   if (snowballQuest.followCat||!active || kamar.inside || hotdogShop.inside || document.querySelector('dialog[open]') || toiletIncident.phase !== 'reported' || !toiletIncident.near(player)) return;
   openPanel($('#phone-dialog'));
@@ -948,7 +954,11 @@ function drawMap(){
   $('#place-list').children[12].classList.toggle('task-target',winterDeer.active);
   $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
 }
-function openPanel(panel){setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}
+let returnToTasks=false;
+function openPanel(panel,fromTask=false){
+  returnToTasks=panel.id==='map-dialog'&&fromTask;
+  setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();
+}
 $('#begin').addEventListener('click', showPicker);
 $('#back-to-title').addEventListener('click', () => {
   characterScreen.hidden = true;
@@ -981,7 +991,7 @@ incidentAction.addEventListener('click',()=>{
   if(toiletIncident.phase==='complete'&&!indoors){
     toiletIncident.reset(player.character);winterTrailer.reset(player.character);resetSpeech();renderIncidentUI();scene.focus();
   } else if(!indoors&&toiletIncident.phase==='reported'&&toiletIncident.near(player))openPhone();
-  else if(toiletIncident.phase!=='calling')openPanel($('#map-dialog'));
+  else if(toiletIncident.phase!=='calling')openPanel($('#map-dialog'),true);
 });
 $('#call-raven').addEventListener('click',()=>{
   if(!active||!$('#phone-dialog').open||!toiletIncident.beginCall(player))return;
@@ -1000,7 +1010,12 @@ $('#shop-menu').addEventListener('submit',event=>{
 });
 for(const dialog of document.querySelectorAll('dialog')){
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{clearMovement();if(active)scene.focus();});
+  dialog.addEventListener('close',()=>{
+    clearMovement();
+    const focus=dialog.id==='map-dialog'&&returnToTasks&&!tasksToggle.hidden?tasksToggle:scene;
+    returnToTasks=false;
+    if(active)focus.focus({preventScroll:true});
+  });
 }
 for(const place of PLACES){const li=document.createElement('li');li.textContent=place.name;$('#place-list').append(li);}
 zoomInput.addEventListener('input',()=>{
@@ -1043,7 +1058,14 @@ window.addEventListener('keydown',e=>{
   if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=normalize(e.key),panel=document.querySelector('dialog[open]');
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
-  if(key==='Escape'&&!taskList.hidden){e.preventDefault();setTaskList(false);return;}
+  const taskFocus=e.target===tasksToggle||taskList.contains(e.target instanceof Node?e.target:null);
+  if(key==='Escape'&&(!taskList.hidden||taskFocus)){
+    e.preventDefault();clearMovement();
+    if(taskList.hidden)scene.focus({preventScroll:true});
+    else {setTaskList(false);tasksToggle.focus({preventScroll:true});}
+    return;
+  }
+  if(taskFocus)return; // Native arrow/Tab scrolling and button activation.
   if(directions[key]){e.preventDefault();keys.add(key);}
   if(e.repeat||snowballQuest.followCat)return;
   if(key==='e'){e.preventDefault();if(kamar.inside)interactKamar();else if(hotdogShop.inside||hotdogShop.nearDoor(player))interactShop();else if(toiletIncident.phase==='reported'&&toiletIncident.near(player))openPhone();else if(winterTrailer.near(player))beginTrailer();else if(kamar.nearDoor(player))interactKamar();}

@@ -172,6 +172,8 @@ async function main() {
       assert.ok(await page.locator('#map-dialog').getAttribute('open') !== null, 'Distant action should show the map');
       assert.match(await page.locator('#place-list').innerText(), /Útikamarinn/);
       await page.locator('#map-dialog .close').click();
+      await page.waitForFunction(()=>document.activeElement?.id==='tasks-toggle');
+      await page.keyboard.press('Escape');
       assert.equal((await state(page)).player.x, before.player.x);
     });
 
