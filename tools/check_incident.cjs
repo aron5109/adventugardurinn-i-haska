@@ -273,16 +273,17 @@ async function main() {
       assert.equal(await page.locator('#incident-card').innerText(), text);
     });
 
-    await check('Phone, cart and bucket animations reach the actual Canvas renderer', async () => {
+    await check('Phone animations reach the actual Canvas renderer', async () => {
       const drawn = await page.evaluate(() => [...window.__incidentDrawn]);
-      const animations = ['gully_phone_draw', 'gully_phone_talk', 'gully_phone_pocket',
-        'raven_cart_pull', 'raven_bucket_lift', 'raven_bucket_carry', 'raven_bucket_pour'];
+      // Raven uses the convoy and shovel renderer now. The dedicated
+      // check_winter_shovel_browser.cjs covers those canvas poses.
+      const animations = ['gully_phone_draw', 'gully_phone_talk', 'gully_phone_pocket'];
       for (const animation of animations) {
         for (let frame = 0; frame < 4; frame++) {
           assert.ok(drawn.includes(animation + frame), `Frame never drawn: ${animation}${frame}`);
         }
       }
-      return '28 phone/cart/bucket frames observed in real drawImage calls';
+      return '12 phone frames observed in real drawImage calls';
     });
 
     for (const viewport of viewports) {
