@@ -113,6 +113,19 @@ const nightEvents = NIGHT_EVENTS.create();
 let nightAlertUntil=0;
 const toiletIncident = createToiletIncident({canWalk});
 const winterStorm = WINTER_STORM.create();
+const deerGate=NIGHT_CHARACTERS.penParts.find(p=>p.gate);
+const winterDeer=WINTER_DEER.create({animals:NIGHT_CHARACTERS.reindeer,gate:deerGate,canWalk});
+function strikeDeerGate(){
+  if(winterDeer.start(clock,!deerMotion.checked))announceNight('Elding í hreindýrahliðið! Farðu á stað 13 og lagaðu hliðið.');
+}
+function renderDeerTask(){
+  const panel=$('#deer-task'), shown=winterDeer.active&&!kamar.inside&&!hotdogShop.inside;
+  panel.hidden=!shown;
+  if(shown){
+    const text=winterDeer.gateBroken?'Hreindýrin sluppu · lagaðu hliðið á stað 13':'Hreindýr komin heim: '+winterDeer.count+'/3';
+    if(panel.textContent!==text)panel.textContent=text;
+  }
+}
 const winterSnowball = WINTER_SNOWBALL.create({canWalk});
 const winterTrailer = WINTER_TRAILER.create({canWalk});
 const winterRoamers = createWinterRoamers({canWalk,project,drawRaven:drawPerson});
@@ -185,7 +198,7 @@ function renderStorm(){
 }
 function updateStorm(dt){
   if(winterStorm.maybeStart(clock-vaktStartsAt)){
-    $('#test-storm').disabled=true;$('#night-alert').hidden=true;
+    $('#test-storm').disabled=true;strikeDeerGate();
   }else if(winterStorm.update(dt)){
     $('#test-storm').disabled=false;
     announceNight('Bylnum slotaði. Garðurinn er opinn aftur!');
@@ -226,6 +239,10 @@ let nightChoices=[];
 function renderNightActions(){
   const options=[];
   if(!kamar.inside&&!hotdogShop.inside&&toiletIncident.phase!=='calling'){
+    if(!winterTrailer.locksPlayer){
+      const deerChoice=winterDeer.choice(player);
+      if(deerChoice)options.push({...deerChoice,id:'deer',run:()=>{const notice=deerChoice.run?.();if(notice)announceNight(notice);}});
+    }
     if(closeToPlace(1,31)&&(nightEvents.tree==='sparks'||nightEvents.tree==='fire')){
       options.push({id:'tree',text:nightEvents.tree==='fire'?'Slökkva eld · F':'Slökkva á jólaljósunum · F',run:()=>{
         const fixed=nightEvents.fixTree();if(fixed)announceNight(fixed==='fire'?'Eldurinn er slökktur.':'Slökkt á ljósunum. Tréð er öruggt.');
@@ -454,7 +471,7 @@ function resetPosition() {
   if($('#shop-dialog').open)$('#shop-dialog').close();
   resetSpeech();
   toiletIncident.reset(player.character);
-  vaktStartsAt=clock;winterStorm.reset();winterSnowball.reset();winterTrailer.reset(player.character);winterRoamers.reset();$('#test-storm').disabled=false;renderStorm();renderCallOverlay();
+  vaktStartsAt=clock;winterStorm.reset();winterDeer.reset();renderDeerTask();winterSnowball.reset();winterTrailer.reset(player.character);winterRoamers.reset();$('#test-storm').disabled=false;renderStorm();renderCallOverlay();
   player.energy = characters[player.character].maxEnergy;
   needs=NIGHT_NEEDS.initial();nightEvents.reset();nightAlertUntil=0;
   updateVitals();
@@ -588,21 +605,21 @@ function drawObject(o) {
   ctx.restore();
 }
 // Preserve grounded locomotion when reduced decorative motion is requested.
-function drawPerson(person){
+function drawPerson(person,work=null){
   const [x,y]=project(person.x,person.y),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
-  const facing=person.facing||'down';
+  const facing=work?.facing||person.facing||'down';
   const pose=person.moving?Math.floor(person.step/3.2)%4:1;
   const frame=facing==='down'&&!person.moving?'idle0':'walk_'+facing+pose;
   shadow(x,y,w*.25,Math.max(1,w*.065),.28);
-  drawSprite((person.character||person.id)+'_'+frame,x-w/2,y-h*352/384,w,h);
+  const bodyHeight=h-(work?.crouch||0)*3.5*camera.scale;
+  const bodyLean=(work?.reach||0)*(facing==='left'?-1:facing==='right'?1:0)*1.9*camera.scale;
+  drawSprite((person.character||person.id)+'_'+frame,x-w/2+bodyLean,y-bodyHeight*352/384,w,bodyHeight);
 }
-function drawPlayer() {
+function drawPlayer(work=null) {
   if(winterTrailer.playerHidden)return;
   const phone = toiletIncident.phoneFrame();
   if(phone){drawWorkPose('gully',phone.animation,phone.frame,player.x,player.y);return;}
-  drawPerson(player);
-  const work=winterTrailer.playerWorkPose;
-  if(work)WINTER_TRAILER.drawShovel(ctx,player,{project,scale:camera.scale,elapsed:motionOK?work.elapsed:0});
+  drawPerson(player,work);
 }
 function drawWorkPose(character, animation, frame, worldX, worldY, flip=false) {
   const [x,y]=project(worldX,worldY),h=27*camera.scale*(.8+.2*camera.elevation),w=h*2/3;
@@ -612,14 +629,13 @@ function drawWorkPose(character, animation, frame, worldX, worldY, flip=false) {
   ctx.drawImage(images.incident,sx,sy,sw,sh,Math.round(-w/2),Math.round(-h*352/384),Math.round(w),Math.round(h));
   ctx.restore();
 }
-function drawHelper(npc) {
-  if(toiletIncident.phase==='working' && winterTrailer.phase==='staged'){
-    drawPerson({...npc,facing:'down',moving:false});
-    WINTER_TRAILER.drawShovel(ctx,npc,{project,scale:camera.scale,elapsed:motionOK?toiletIncident.elapsed:0});
+function drawHelper(npc,work=null) {
+  drawPerson(npc,work);
+  if(work){
     const [x,y]=project(npc.x,npc.y);
     ctx.fillStyle='#14273c';ctx.fillRect(x-13,y+4,26,4);
     ctx.fillStyle='#a9e8b9';ctx.fillRect(x-12,y+5,24*Math.min(1,toiletIncident.elapsed/TOILET_TASK.workDuration),2);
-  }else drawPerson(npc);
+  }
 }
 function drawIncidentMarker() {
   if(toiletIncident.phase==='inactive')return;
@@ -666,19 +682,23 @@ function draw() {
   }
   NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale);
   const helper=winterTrailer.helper;
-  const front=[...scenery,...(winterStorm.active?[]:winterSnowball.kids),...NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked),
+  const playerWork=winterTrailer.playerWorkPose;
+  const shovelBody=playerWork?player:toiletIncident.phase==='working'&&winterTrailer.phase==='staged'?helper:null;
+  const shovelWork=shovelBody?winterTrailer.workPose(shovelBody,playerWork?.elapsed??toiletIncident.elapsed):null;
+  const front=[...scenery,...(winterStorm.active?[]:winterSnowball.kids),...(winterDeer.phase==='idle'?NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked):winterDeer.deer),
     ...winterRoamers.entities(),...winterTrailer.poses,player,...(helper?[helper]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
-  for(const o of front){if(o===player)drawPlayer();else if(o===helper)drawHelper(o);else if(o.kind==='arch')drawArch(o);
+  for(const o of front){if(o===player)drawPlayer(shovelBody===player?shovelWork:null);else if(o===helper)drawHelper(o,shovelWork);else if(o.kind==='arch')drawArch(o);
     else if(o.kind==='winter-roamer')winterRoamers.draw(ctx,o,{scale:camera.scale,elevation:camera.elevation,reducedMotion:!motionOK,shadow,viewport:scene});
     else if(o.kind==='winter-tow-car'||o.kind==='winter-tow-trailer')WINTER_TRAILER.draw(ctx,o,{project,scale:camera.scale});
     else if(o.kind==='winter-kid')winterSnowball.drawKid(ctx,o,{project,scale:camera.scale});
     else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,camera.scale,camera.elevation);
-    else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale);
+    else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,camera.scale,winterDeer.phase);
     else if(o.kind==='night-reindeer'){
       const [x,y]=project(o.x,o.y);
       if(x>-55&&x<scene.width+55&&y>-20&&y<scene.height+75)
         NIGHT_CHARACTERS.drawReindeer(ctx,o,{x,y,scale:camera.scale,flip:project(o.x+o.dx*4,o.y+o.dy*4)[0]<x});
     }else drawObject(o);}
+  if(shovelWork)WINTER_TRAILER.drawShovel(ctx,shovelWork,{project,scale:camera.scale,reducedMotion:!motionOK});
   if(!winterStorm.active)winterSnowball.drawEffects(ctx,{project,scale:camera.scale,reducedMotion:!motionOK});
   drawIncidentMarker();
   if(winterStorm.active) WINTER_STORM.draw(ctx,scene.width,scene.height,clock,!motionOK);
@@ -687,6 +707,15 @@ function draw() {
     for(let i=0;i<27;i++) {
       const x=(i*117.31+clock*(4+i%4))%scene.width,y=(i*71.17+clock*(8+i%6))%scene.height;
       ctx.fillRect(Math.floor(x),Math.floor(y),i%4===0?2:1,1);
+    }
+  }
+  if(winterDeer.active){
+    const [gx,gy]=project(deerGate.x,deerGate.y,20);
+    WINTER_DEER.marker(ctx,gx,gy,winterDeer.gateBroken?'!':'↵');
+    const [sx,sy]=project(deerGate.x,deerGate.y,9);
+    WINTER_DEER.drawStrike(ctx,sx,sy,winterDeer.flash,camera.scale,!motionOK);
+    if(!winterDeer.gateBroken)for(const d of winterDeer.deer.filter(o=>['loose','follow'].includes(o.state))){
+      const [x,y]=project(d.x,d.y,42);WINTER_DEER.marker(ctx,x,y,d.state==='follow'?'↵':String(d.i+1));
     }
   }
 }
@@ -700,6 +729,8 @@ function tick(time){
     clock+=dt;updateMotion(dt);updateIncident(dt);updateNightEvents(dt);updateStorm(dt);
     for(const notice of winterTrailer.update(dt,{player,helperProgress:toiletIncident.phase==='working'?toiletIncident.elapsed/TOILET_TASK.workDuration:null}))announceNight(notice);
     const indoors=kamar.inside||hotdogShop.inside;
+    for(const notice of winterDeer.update(dt,indoors||winterTrailer.playerHidden?null:player,deerMotion.checked))announceNight(notice);
+    renderDeerTask();
     winterRoamers.update(dt,{player,inside:indoors,helperActive:!['parked','gone'].includes(winterTrailer.phase),
       visitorsClosed:winterStorm.active,pace:winterSnowball.pace});
     const wanderers=winterRoamers.entities();
@@ -743,6 +774,10 @@ function drawMap(){
     m.fillStyle='#192e43';m.beginPath();m.arc(x+dx,y+dy,8,0,Math.PI*2);m.fill();
     m.fillStyle='#ffdb93';m.font='bold 10px sans-serif';m.textAlign='center';m.fillText(p.id,x+dx,y+dy+3.5);
   }
+  if(winterDeer.active){
+    const [gx,gy]=pos(deerGate.x,deerGate.y);WINTER_DEER.marker(m,gx,gy,'!');
+    if(!winterDeer.gateBroken)for(const d of winterDeer.deer.filter(o=>o.state==='loose')){const [x,y]=pos(d.x,d.y);WINTER_DEER.marker(m,x,y,String(d.i+1));}
+  }
   const parked=winterTrailer.phase==='parked'&&winterTrailer.poses.find(o=>o.kind==='winter-tow-car');
   if(parked&&player.character==='raven'){
     const [cx,cy]=pos(parked.x,parked.y);
@@ -756,8 +791,10 @@ function drawMap(){
   }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
   $('#map-marker').textContent=characters[player.character].name+(hotdogShop.inside?' er inni á Pylsubarnum. Punkturinn sýnir innganginn.':kamar.inside?' er inni í útikamrinum. Punkturinn sýnir innganginn.':' er hér');
-  $('#map-task').hidden=toiletIncident.phase==='inactive'&&!mapRaven&&!parked;
+  $('#map-task').hidden=toiletIncident.phase==='inactive'&&!mapRaven&&!parked&&!winterDeer.active;
   $('#map-task').textContent='Hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrum kamarsins.'+(mapRaven?' Blágrænn punktur: Raven.':'')+(parked&&player.character==='raven'?' Blágrænn ferningur: bíllinn og kerran.':'');
+  if(winterDeer.active)$('#map-task').textContent+=' ! á kortinu: hreindýrahliðið, staður 13. Númer sýna laus hreindýr eftir viðgerð.';
+  $('#place-list').children[12].classList.toggle('task-target',winterDeer.active);
   $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
 }
 function openPanel(panel){clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();}
@@ -823,7 +860,7 @@ $('#test-storm').addEventListener('click',()=>{
   $('#test-storm').disabled=true;
   $('#settings').close();
   renderStorm();
-  $('#night-alert').hidden=true;renderIncidentUI();
+  strikeDeerGate();renderDeerTask();renderIncidentUI();
 });
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
 $('#quit').addEventListener('click', () => {

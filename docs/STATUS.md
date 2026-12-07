@@ -2,6 +2,16 @@
 
 Uppfært: **7. desember 2026**.
 
+## Snjóvaktin: viðgerð á hliði og persónur í farsíma
+
+Elding lendir í hreindýrahliðinu á stað 13 þegar einnar mínútu bylurinn hefst. Þrjú hreindýr hlaupa út. Lagfæra þarf hliðið áður en hægt er að leiða þau aftur inn, eitt í einu. Atvikið heldur áfram eftir að bylurinn gengur yfir.
+
+Raven mokar í kerrubotninn, með sýnilegum skóflu- og kaströmmum bæði sem spilari og hjálparmaður, líka í minni hreyfingu. Grýla og börnin eru endurteiknuð. Göngustefna bæjarstjórans og símastaðan eru stöðugri í farsíma.
+
+Prófað í Chromium 131 á 390×844 með tilbúnum snertiskjá: björgun allra þriggja, skorður fyrir viðgerð, göngurammar og kaststellingar, stöðug stefna bæjarstjóra og mokstur fyrir báðar leikleiðir með og án minnkaðrar hreyfingar.
+
+Sérprufa: [Snjóvaktin](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/). Aðalslóð og aðalgrein eru ekki hluti af þessari uppfærslu. Símastærð í Chromium er ekki það sama og prófun á raunverulegu símtæki.
+
 ## Jólakötturinn og göngurammar í farsíma
 
 Jólakötturinn gengur í átta römmum með fjórum misfasa loppum. Hann stoppar á leiðinni, sest á afturendann, lyftir framloppunni, sleikir hana tvisvar, stendur upp og heldur áfram. Engin ný áhrif á leikreglur.

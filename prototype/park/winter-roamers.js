@@ -96,9 +96,23 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function orient(e,dx,dy) {
     if(Math.hypot(dx,dy)<.0001)return;
     e.dx=dx;e.dy=dy;
-    const [a,b]=project(e.x,e.y),[c,d]=project(e.x+dx,e.y+dy);
-    const sx=c-a,sy=d-b;
-    if(sx||sy)e.facing=Math.abs(sx)>Math.abs(sy)?(sx<0?'left':'right'):(sy<0?'up':'down');
+    if(e.id==='mayor'){
+      // The renderer snaps screen positions to pixels. A short projected
+      // vector at phone scale makes a constant diagonal alternate between
+      // horizontal and vertical poses. The longer symmetric sample keeps
+      // direction separate from that rounding, with an axis dead band.
+      const length=Math.hypot(dx,dy),vx=dx/length*48,vy=dy/length*48;
+      const [a,b]=project(e.x-vx,e.y-vy),[c,d]=project(e.x+vx,e.y+vy);
+      const sx=c-a,sy=d-b,px=Math.abs(sx),py=Math.abs(sy);
+      if(!px&&!py)return;
+      const wasHorizontal=e.facing==='left'||e.facing==='right';
+      const horizontal=wasHorizontal?px>py*.88:px>py*1.14;
+      e.facing=horizontal?(sx<0?'left':'right'):(sy<0?'up':'down');
+    }else{
+      const [a,b]=project(e.x,e.y),[c,d]=project(e.x+dx,e.y+dy);
+      const sx=c-a,sy=d-b;
+      if(sx||sy)e.facing=Math.abs(sx)>Math.abs(sy)?(sx<0?'left':'right'):(sy<0?'up':'down');
+    }
   }
   function advance(e,budget){
     let direction=null;
@@ -192,44 +206,176 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     return offset(x,y,key);
   }
 
-  const P={o:'#201c2d',q:'#332636',s:'#563743',k:'#6c4644',a:'#895e52',b:'#a6725d',
-    n:'#bd8b72',h:'#686774',j:'#87899b',t:'#b4b8c3',g:'#3b4d4b',f:'#526760',
-    e:'#768677',p:'#9e825d',r:'#b69e74',m:'#604a3c',u:'#90704e',i:'#ffdca1',w:'#f5e4c7'};
-  const gryBody=[
-    '..........ooo','........oqjjjo','.......oqjttjjo..oo','.......ojjttjjooqqo',
-    '......ohjtjjjhoqqqo','......ohjhhjjqoooqoo','......ohjoobnoiioqqo',
-    '.....ohjjobbnoonooqoo','.....ohhjobbnnnbbqoouo','.....ohjohjoboobqoouuo',
-    '....oqhjohjbwbbqooouruo','....oqohohjobbbqoouruuo','...oqooohjjooqqoouruuuo',
-    '...oossohjhooqsoouruuuo','..oosbsssoohsssoouruuuo','..oskkksbskskssoouruuuoo',
-    '.ooskssbbbbkkksoourruumoo','.oqsskkssbbkssoourruummo','oqksksskbbskssoouuummmo',
-    'oqskskkssskksoouummmmo','...ooggfgffggouummmoo','...oggefggffgogooomo',
-    '..oggffgggffgfggooo','..oggeefggfgffggo','..oggfffgpmggggego','.oggggfgprmgffgego',
-    '.ogfggfgrrmgfgggfo','ogggggfgpmgffgffggo','ogfgfgfogggggfffggo',
-    'ooogfgooogfgggfggoo','...oooo.ooogffoooo'];
+  // Original Grýla art: wool hood, silver braids, patched dress, ash staff
+  // and a stitched sack. Author in physical pixel clusters, not canvas paths,
+  // so a mobile-sized sprite retains its outline and key facial features.
+  const gryTiles=new Map();
+  const G={ink:'#201929',deep:'#332637',mul:'#563345',red:'#743e4c',rim:'#98565b',warm:'#b66b62',
+    moss0:'#29343c',moss1:'#39494a',moss2:'#506257',moss3:'#71806b',moss4:'#9b9d7b',
+    fur0:'#4d4a5b',fur1:'#777582',fur2:'#a0a3ad',fur3:'#d3d0c5',
+    skin0:'#79504f',skin1:'#a46a5e',skin2:'#bd8b72',skin3:'#dfa890',skin4:'#eabf9b',
+    leather0:'#50363a',leather1:'#795448',leather2:'#a37455',ochre0:'#59483e',
+    ochre1:'#806049',ochre2:'#a57f5c',ochre3:'#c7a978',thread:'#ebc99a',
+    sclera:'#f6dbab',pupil:'#2c1a29'};
   function rect(ctx,x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
-  function bitmap(ctx,rows,palette,x,y) {
-    for(let row=0;row<rows.length;row++){
-      const line=rows[row];
-      for(let col=0;col<line.length;){
-        const ch=line[col];let end=col+1;
-        while(end<line.length&&line[end]===ch)end++;
-        if(palette[ch])rect(ctx,x+col,y+row,end-col,1,palette[ch]);
-        col=end;
+  function gryTile(view,phase,blink){
+    const tile=document.createElement('canvas');tile.width=56;tile.height=52;
+    const p=tile.getContext('2d'), palette=G;
+    const front=view==='down',back=view==='up',side=!front&&!back;
+    const lift=[0,2,3,1,0,2,3,1],b=[0,-1,-1,0,0,-1,-1,0][phase];
+    const y=n=>n+b;
+    const box=(c,x,y,w,h)=>rect(p,x,y,w,h,palette[c]);
+    function poly(c,...xy){
+      for(let row=0;row<52;row++){
+        const edges=[],cy=row+.5;
+        for(let i=0,j=xy.length-2;i<xy.length;j=i,i+=2){
+          const a=xy[j+1],d=xy[i+1];if((a>cy)===(d>cy))continue;
+          edges.push(xy[j]+(cy-a)*(xy[i]-xy[j])/(d-a));
+        }
+        edges.sort((a,b)=>a-b);
+        for(let i=0;i+1<edges.length;i+=2){
+          const l=Math.ceil(edges[i]-.5),r=Math.ceil(edges[i+1]-.5);
+          if(r>l)box(c,l,row,r-l,1);
+        }
       }
     }
+    // Each foot has its own offset and lift; one planted heel stays on y=49.
+    function boot(x,k,behind){
+      const j=(phase+k)%8,left=side?[0,2,4,2,0,-2,-4,-2][j]:[0,0,1,1,0,0,-1,-1][j];
+      const xb=x+left, floor=49-lift[j];
+      poly('ink',x-2,39,x+4,39,xb+4,floor-5,xb+6+(side?2:0),floor-3,xb+7+(side?2:0),floor-1,
+        xb+6+(side?2:0),floor,xb-2,floor,xb-3,floor-2,xb-3,floor-6);
+      poly(behind?'leather0':'leather1',x-1,40,x+2,40,xb+3,floor-5,xb+5+(side?2:0),floor-3,
+        xb+6+(side?2:0),floor-2,xb-2,floor-2,xb-2,floor-6);
+      box(behind?'ochre0':'leather2',xb,floor-5,3,1);
+      box('deep',xb-1,floor-1,7+(side?2:0),1);
+    }
+    boot(side?26:22,4,true);boot(side?28:32,0,false);
+
+    // A curved, heavy sack rides behind the shoulders; silhouette changes
+    // with heading rather than mirroring front art into a back view.
+    const sack=(dx)=>{
+      const x=n=>n+dx;
+      poly('ink',x(9),y(18),x(12),y(13),x(17),y(12),x(21),y(15),x(22),y(21),x(21),y(24),
+        x(24),y(30),x(23),y(39),x(20),y(43),x(13),y(44),x(7),y(42),x(4),y(39),x(4),y(30),x(6),y(24));
+      poly('ochre0',x(10),y(19),x(12),y(15),x(16),y(13),x(20),y(16),x(21),y(20),x(19),y(23),
+        x(22),y(29),x(22),y(38),x(19),y(42),x(13),y(43),x(8),y(41),x(5),y(37),x(5),y(31),x(7),y(25));
+      poly('ochre1',x(12),y(19),x(14),y(16),x(18),y(17),x(19),y(20),x(17),y(23),x(20),y(29),
+        x(20),y(36),x(18),y(40),x(12),y(41),x(8),y(39),x(6),y(36),x(6),y(31),x(9),y(25));
+      poly('ochre2',x(13),y(25),x(16),y(24),x(18),y(28),x(17),y(34),x(14),y(36),x(10),y(37),
+        x(8),y(34),x(9),y(30));
+      poly('ochre3',x(11),y(29),x(15),y(26),x(14),y(29),x(11),y(33),x(9),y(33));
+      poly('ochre3',x(10),y(21),x(20),y(19),x(20),y(21),x(11),y(23));
+      box('thread',x(15),y(20),3,1);box('thread',x(18),y(22),2,1);
+      for(let j=0;j<4;j++)box('ochre3',x(18+(j>>1)),y(31+j*2),1,1);
+      box('ochre0',x(12),y(39),4,1);
+    };
+    if(!back)sack(side?0:2);
+    // Mossy wool skirt, split hem, old apron, two raking lines of folds.
+    poly('ink',19,y(24),36,y(23),41,y(28),39,y(32),42,y(39),43,y(43),38,y(45),34,y(44),
+      30,y(46),25,y(44),20,y(45),15,y(43),16,y(37),19,y(31),17,y(28));
+    poly('moss0',20,y(25),35,y(24),39,y(28),37,y(32),41,y(39),41,y(43),38,y(44),33,y(43),
+      30,y(45),25,y(43),20,y(44),16,y(42),18,y(37),20,y(31),18,y(28));
+    poly('moss1',23,y(26),35,y(25),38,y(29),35,y(32),38,y(38),39,y(42),36,y(43),33,y(42),
+      30,y(44),26,y(42),21,y(43),18,y(41),20,y(36),23,y(31));
+    poly('moss2',24,y(30),27,y(31),26,y(36),24,y(41),20,y(42),22,y(35));
+    poly('moss3',23,y(35),25,y(33),24,y(38),22,y(40),21,y(39));
+    poly('moss2',34,y(31),36,y(34),37,y(40),35,y(41),34,y(38));
+    if(!back){
+      poly('ochre0',27,y(31),34,y(31),36,y(40),34,y(43),30,y(44),25,y(42));
+      poly('ochre1',28,y(32),33,y(32),34,y(37),34,y(41),30,y(43),27,y(41));
+      poly('ochre2',29,y(33),32,y(33),32,y(38),30,y(41),28,y(40));
+      box('ochre3',29,y(34),1,4); box('moss0',31,y(40),3,1);box('thread',32,y(39),1,1);
+    } else sack(10);
+    // A crooked walking staff. The grounded end is separate from the arm.
+    const s=side?42:back?15:43, sw=[-1,0,1,2,1,0,-1,-2][phase];
+    poly('ink',s+sw,y(19),s+sw+2,y(17),s+sw+5,y(18),s+sw+6,y(20),s+sw+4,y(22),
+      s+sw+3,y(21),s-1,48,s-3,49,s-4,48,s+1,y(21));
+    poly('leather2',s+sw+1,y(19),s+sw+4,y(18),s+sw+5,y(20),s+sw+3,y(20),s-2,48,s-3,48);
+    box('thread',s+sw+2,y(19),2,1);box('ochre0',s-2,45,1,2);
+    // Shawl collar, sewn folds and handed grip.
+    poly('ink',18,y(19),24,y(16),34,y(17),39,y(20),41,y(25),44,y(26),45,y(29),41,y(32),
+      37,y(30),33,y(32),30,y(30),27,y(32),22,y(30),19,y(31),14,y(28),15,y(24));
+    poly('mul',19,y(20),24,y(17),33,y(18),38,y(21),40,y(25),43,y(27),43,y(29),41,y(31),
+      37,y(29),33,y(31),30,y(29),27,y(31),22,y(29),19,y(30),15,y(27),16,y(24));
+    poly('red',19,y(21),24,y(19),32,y(19),37,y(21),37,y(24),33,y(26),30,y(29),26,y(28),
+      22,y(27),17,y(27),17,y(24));
+    poly('rim',18,y(23),23,y(20),29,y(20),34,y(21),36,y(24),32,y(24),28,y(26),25,y(25),21,y(25),17,y(26));
+    poly('warm',19,y(23),23,y(21),26,y(21),23,y(23),19,y(24));
+    box('deep',35,y(27),5,1);box('rim',39,y(27),2,1);box('rim',20,y(28),3,1);
+    box('ochre3',31,y(26),2,2);box('thread',31,y(26),1,1);
+    const handX=back?14:42+sw;
+    box('ink',handX-1,y(26),5,4);box('skin1',handX,y(26),3,3);box('skin3',handX,y(26),2,1);
+    box('skin0',handX+2,y(28),1,1);
+    // Hood and hair frame the oversized, very readable troll face.
+    if(side){
+      poly('ink',17,y(15),18,y(9),22,y(5),28,y(4),34,y(5),38,y(8),39,y(12),42,y(14),
+        44,y(17),43,y(19),40,y(20),39,y(22),34,y(24),30,y(22),27,y(25),23,y(24),20,y(26),17,y(22));
+      poly('mul',18,y(15),20,y(9),24,y(6),29,y(5),34,y(6),37,y(9),37,y(12),32,y(14),29,y(18),
+        27,y(23),23,y(23),20,y(25),18,y(21));
+      poly('red',19,y(12),23,y(8),28,y(6),33,y(7),36,y(9),35,y(11),30,y(10),26,y(12),
+        23,y(16),19,y(19));
+      poly('rim',21,y(10),26,y(7),31,y(7),33,y(8),27,y(9),24,y(10),21,y(13));
+      poly('skin0',29,y(11),34,y(10),37,y(11),39,y(14),42,y(15),43,y(17),42,y(18),39,y(18),
+        38,y(20),39,y(21),36,y(23),32,y(22),30,y(20),28,y(18));
+      poly('skin2',30,y(12),34,y(11),37,y(12),38,y(14),41,y(16),42,y(17),39,y(17),37,y(18),
+        38,y(21),35,y(22),32,y(21),30,y(19),29,y(17));
+      poly('skin3',32,y(12),35,y(11),37,y(12),37,y(14),40,y(16),36,y(16),35,y(17),32,y(15));
+      box('skin4',39,y(16),3,1);box('skin1',34,y(17),3,2);
+      box('skin0',34,y(20),4,1);box('sclera',35,y(21),1,1);
+      box('fur0',33,y(13),5,1);box(blink?'fur0':'sclera',34,y(14),4,1);
+      if(!blink)box('pupil',36,y(14),1,1);
+      poly('fur0',24,y(12),28,y(10),31,y(10),31,y(12),28,y(14),28,y(18),26,y(22),23,y(23),
+        22,y(20),23,y(16));
+      poly('fur1',24,y(13),27,y(11),29,y(11),27,y(14),27,y(17),25,y(21),23,y(21),24,y(17));
+      poly('fur2',25,y(13),28,y(12),27,y(14),26,y(16),25,y(20),24,y(19));
+      box('fur3',25,y(15),1,1);box('thread',24,y(21),2,1);
+    }else{
+      poly('ink',18,y(15),18,y(10),22,y(6),27,y(4),33,y(4),38,y(6),41,y(10),41,y(15),43,y(18),
+        41,y(22),38,y(25),34,y(25),31,y(23),27,y(24),23,y(25),19,y(24),16,y(20));
+      poly('mul',19,y(15),19,y(10),23,y(7),28,y(5),33,y(5),37,y(7),40,y(11),40,y(15),42,y(18),
+        40,y(21),37,y(24),34,y(24),30,y(22),26,y(24),22,y(24),18,y(22),17,y(20));
+      poly('red',20,y(12),23,y(8),28,y(6),33,y(6),37,y(8),39,y(11),37,y(13),34,y(11),28,y(10),24,y(12),20,y(15));
+      poly('rim',22,y(10),26,y(7),32,y(7),35,y(8),36,y(9),31,y(8),26,y(9),23,y(11),20,y(13));
+      if(front){
+        poly('skin0',25,y(11),32,y(10),36,y(12),38,y(16),38,y(20),35,y(22),30,y(24),
+          26,y(22),23,y(20),22,y(17),23,y(14));
+        poly('skin2',25,y(12),31,y(11),35,y(12),37,y(16),36,y(20),34,y(22),30,y(23),26,y(21),
+          24,y(19),23,y(16));
+        poly('skin3',26,y(12),31,y(11),35,y(13),35,y(15),32,y(15),30,y(16),27,y(15),24,y(16),24,y(14));
+        poly('skin1',28,y(15),31,y(14),33,y(16),34,y(18),32,y(20),29,y(20),28,y(19));
+        poly('skin3',30,y(15),31,y(15),33,y(18),32,y(19),29,y(19));
+        box('skin4',30,y(18),2,1);
+        box('fur0',24,y(14),4,1);box('fur0',33,y(14),4,1);
+        box(blink?'fur0':'sclera',24,y(15),4,1);box(blink?'fur0':'sclera',33,y(15),4,1);
+        if(!blink){box('pupil',26,y(15),1,1);box('pupil',34,y(15),1,1);}
+        box('skin1',25,y(18),3,1);box('skin0',28,y(21),6,1);box('sclera',32,y(21),1,1);
+      }else{
+        poly('mul',27,y(10),34,y(10),38,y(14),38,y(19),35,y(23),28,y(24),24,y(20),24,y(15));
+        poly('red',27,y(10),33,y(10),36,y(13),35,y(17),31,y(20),27,y(20),25,y(16));
+        box('rim',30,y(12),1,5);box('warm',29,y(12),1,2);
+      }
+      for(const d of [0,15]){
+        const x=v=>v+d;
+        poly('fur0',x(20),y(13),x(23),y(12),x(25),y(13),x(24),y(17),x(25),y(20),x(24),y(23),
+          x(22),y(25),x(19),y(24),x(20),y(21),x(18),y(18));
+        poly('fur1',x(21),y(14),x(23),y(13),x(24),y(14),x(23),y(17),x(24),y(19),x(23),y(22),
+          x(22),y(24),x(20),y(23),x(21),y(20),x(19),y(18));
+        poly('fur2',x(21),y(15),x(23),y(14),x(22),y(17),x(23),y(19),x(22),y(22),x(21),y(21),x(20),y(18));
+        box('fur3',x(21),y(16),1,2);box('thread',x(20),y(22),3,1);
+      }
+    }
+    return tile;
   }
   function stride(e,n=5){return e.moving?Math.floor(e.step/n)%4:0;}
   function gryArt(ctx,e,reduced){
-    const phase=stride(e), left=[0,-2,0,1][phase],right=[0,1,0,-2][phase];
-    const bob=phase%2;
-    for(const [x,p] of [[-9,left],[1,right]]){
-      rect(ctx,x,-8+p,6,6,P.o);rect(ctx,x+1,-7+p,4,4,P.m);
-      rect(ctx,x-1,-4+p,8,4,P.o);rect(ctx,x,-3+p,6,2,P.q);rect(ctx,x,-2+p,3,1,P.u);
-    }
-    rect(ctx,9,-31+bob,2,31-bob,P.o);rect(ctx,9,-29+bob,1,26-bob,P.u);
-    bitmap(ctx,gryBody,P,-13,-37+bob);
-    bitmap(ctx,['.oo','opo','oro','omo'],P,8,-32+bob);
-    if(!reduced&&Math.floor(e.step/8)%11===9)rect(ctx,-5,-30+bob,2,1,P.o);
+    const view=e.facing==='left'||e.facing==='right'?'side':e.facing==='up'?'up':'down';
+    const phase=e.moving?Math.floor(e.step/3.45)%8:0;
+    const blink=!reduced&&Math.floor(clock*6)%33===31;
+    const key=view+'-'+phase+'-'+Number(blink);
+    if(!gryTiles.has(key))gryTiles.set(key,gryTile(view,phase,blink));
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(gryTiles.get(key),-25,-43,49,46);
   }
   function draw(ctx,e,{scale=1,elevation=1,reducedMotion=false,shadow,viewport}={}){
     const [x,y]=project(e.x,e.y);

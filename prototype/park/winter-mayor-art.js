@@ -167,19 +167,21 @@ globalThis.WinterMayorArt = (() => {
   }
   const slateButton='#8d8490';
 
-  function handset(b,dir,frame) {
+  function handset(b,dir) {
     const y=v=>v+b;
     const x=dir==='up'?13:dir==='side'?32:34;
     const s=dir==='up'?-1:1;
     const X=v=>x+s*v;
-    shape(INK,X(-1),y(42),X(3),y(39),X(4),y(33),X(1),y(28),X(0),y(24),X(1),y(21),X(4),y(20),X(6),y(24),X(6),y(31),X(9),y(36),X(8),y(42),X(4),y(45),X(1),y(45));
-    shape(navy,X(1),y(42),X(4),y(38),X(4),y(33),X(2),y(29),X(6),y(28),X(8),y(36),X(7),y(42),X(4),y(44));
-    shape(blue,X(4),y(42),X(6),y(39),X(6),y(34),X(5),y(31),X(6),y(29),X(8),y(36),X(7),y(41),X(5),y(43));
+    // The upper sleeve reaches into the lapel/shoulder; the forearm
+    // bends toward the phone rather than floating beside the profile.
+    shape(INK,X(-6),y(36),X(-4),y(33),X(0),y(33),X(1),y(28),X(0),y(24),X(1),y(21),X(4),y(20),X(6),y(24),X(6),y(31),X(8),y(36),X(6),y(40),X(3),y(43),X(-1),y(42));
+    shape(navy,X(-5),y(36),X(-3),y(34),X(1),y(34),X(2),y(29),X(6),y(28),X(7),y(36),X(5),y(39),X(2),y(42),X(-1),y(41));
+    shape(blue,X(-3),y(36),X(1),y(36),X(4),y(33),X(5),y(30),X(6),y(30),X(6),y(36),X(3),y(40),X(1),y(40));
     shape(silk,X(2),y(29),X(3),y(27),X(6),y(27),X(6),y(29),X(4),y(31));
     shape(skinShade,X(1),y(24),X(3),y(22),X(5),y(23),X(6),y(27),X(4),y(29),X(2),y(28));
     shape(peach,X(2),y(25),X(3),y(24),X(5),y(24),X(5),y(27),X(4),y(28),X(2),y(27));
     shape(caseInk,X(-1),y(21),X(3),y(20),X(4),y(22),X(4),y(28),X(2),y(30),X(0),y(28));
-    shape(frame===3?ice:screen,X(0),y(22),X(2),y(21),X(3),y(22),X(3),y(26),X(2),y(27),X(0),y(26));
+    shape(screen,X(0),y(22),X(2),y(21),X(3),y(22),X(3),y(26),X(2),y(27),X(0),y(26));
     rect(white,Math.min(X(2),X(1)),y(22),1,1);
   }
 
@@ -202,7 +204,7 @@ globalThis.WinterMayorArt = (() => {
       jacket(b-4,dir);
       if(back)rearHead(b);else frontHead(b);
     }
-    if(phone)handset(b-3,dir,frame);
+    if(phone)handset(b-3,dir);
     const tile=document.createElement('canvas');
     tile.width=tileW;tile.height=tileH;
     const brush=tile.getContext('2d');
@@ -228,7 +230,8 @@ globalThis.WinterMayorArt = (() => {
     ctx.translate(x,y);
     ctx.scale(flip,1);
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(tiles.get(key),-11.5,-28,22,29.5);
+    // Pin the same sole row beneath the world location in every pose.
+    ctx.drawImage(tiles.get(key),-12,-27.5,22,29);
     ctx.restore();
   }
   return Object.freeze({draw});

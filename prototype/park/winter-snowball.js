@@ -161,12 +161,14 @@ const WINTER_SNOWBALL = (() => {
       const [toX,toY]=project(k.x+k.dx*6,k.y+k.dy*6);
       const dx=toX-sx, dy=toY-sy;
       const facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'E':'W'):(dy<0?'N':'S');
-      const step=clock>=k.waitingUntil&&!aim&&!release?Math.floor(k.step/1.45)%4:0;
+      const moving=clock>=k.waitingUntil&&!aim&&!release;
+      const step=moving?Math.floor(k.step/.95)%8:0;
+      const progress=aim?1-(k.readyAt-clock)/WINDUP:release?1-(k.releaseUntil-clock)/RELEASE_POSE:-1;
       const unit=Math.max(.65,scale*.87);
       ctx.save();
       ctx.fillStyle='rgba(40,61,101,.20)';ctx.beginPath();
       ctx.ellipse(sx,sy,5.5*unit,1.55*unit,0,0,Math.PI*2);ctx.fill();
-      globalThis.WinterChildrenArt.draw(ctx,Math.round(sx),Math.round(sy),k,step,aim,release,scale*.82,facing,flinch);
+      globalThis.WinterChildrenArt.draw(ctx,Math.round(sx),Math.round(sy),k,step,aim,release,scale*.86,facing,flinch,progress,moving);
       ctx.restore();
     }
     function drawEffects(ctx,{project,scale,reducedMotion=false}) {

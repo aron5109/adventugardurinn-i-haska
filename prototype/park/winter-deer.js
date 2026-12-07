@@ -1,0 +1,69 @@
+'use strict';
+
+const WINTER_DEER=(()=>{
+  const places=[[1250,905],[1290,946],[1255,1000]], distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const point=([x,y])=>({x,y});
+  function create({animals,gate,canWalk}){
+    const inside={x:gate.x-14,y:gate.y}, outside={x:gate.x+16,y:gate.y};
+    let phase,deer,delay,flash,leader;
+    function reset(){phase='idle';deer=[];delay=0;flash=0;leader=null;}
+    reset();
+    function start(clock,still){if(phase!=='idle')return false;deer=animals(clock,still).map((d,i)=>({...d,state:'flee',route:[inside,outside,point(places[i])],stride:i*.13}));phase='broken';flash=.65;return true;}
+    function step(d,p,dt,speed,check=false){
+      const len=distance(d,p),n=Math.min(len,dt*speed);
+      if(len<.01)return true;
+      const dx=(p.x-d.x)/len,dy=(p.y-d.y)/len;
+      const x=d.x+dx*n,y=d.y+dy*n;
+      if(check&&!canWalk(x,y))return false;
+      d.x=x;d.y=y;d.dx=dx;d.dy=dy;d.stride+=n*.037;d.frame=Math.floor(d.stride*12)%12;
+      return n>=len-.01;
+    }
+    const count=()=>deer.filter(d=>d.state==='home').length;
+    function update(dt,player,patrol=true){
+      if(!Number.isFinite(dt)||dt<=0)return [];
+      flash=Math.max(0,flash-dt);
+      const notes=[];
+      if(phase==='repairing'&&(delay-=dt)<=1e-6){phase='herd';notes.push('Hliðið er heilt. Sæktu hreindýrin eitt í einu.');}
+      for(const d of deer){
+        if(['flee','return'].includes(d.state)&&d.route.length){
+          if(step(d,d.route[0],dt,d.state==='flee'?57:43))d.route.shift();
+          if(!d.route.length){d.state=d.state==='flee'?'loose':'home';d.frame=0;
+            if(d.state==='home'){d.home={x:d.x,y:d.y};d.orbit=0;leader=null;const returned=count();if(returned===deer.length){phase='done';notes.push('Öll þrjú hreindýrin eru komin heim!');}else notes.push(returned+' af 3 hreindýrum komin heim.');}}
+        }else if(d.state==='follow'&&player){
+          if(distance(player,outside)<24&&distance(d,outside)<34){d.state='return';d.route=[outside,inside,{x:gate.x-45-d.i*15,y:gate.y+(d.i-1)*23}];}
+          else if(distance(d,player)>11) step(d,player,dt,56,true);
+          else d.frame=0;
+        }else if(d.state==='home'&&patrol){
+          d.orbit+=dt*(.65+d.i*.07);
+          step(d,{x:d.home.x+12*Math.sin(d.orbit),y:d.home.y+7*(1-Math.cos(d.orbit))},dt,15);
+        }else if(d.state==='home')d.frame=0;
+      }
+      return notes;
+    }
+    function choice(player){
+      if(!player)return null;
+      if(phase==='broken'&&distance(player,outside)<=25)return {text:'Gera við hliðið · F',run:()=>{if(phase!=='broken'||distance(player,outside)>25)return;phase='repairing';delay=2.5;}};
+      if(phase==='repairing'&&distance(player,outside)<=25)return {text:'Geri við hliðið …',disabled:true};
+      if(phase==='herd'&&!leader){
+        const d=deer.filter(o=>o.state==='loose'&&distance(player,o)<=20).sort((a,b)=>distance(a,player)-distance(b,player))[0];
+        if(d)return {text:'Leiða hreindýr að hliðinu · F',run:()=>{if(phase!=='herd'||leader||d.state!=='loose'||distance(player,d)>20)return;leader=d;d.state='follow';return 'Hreindýrið fylgir þér. Gakktu að hliðinu.';}};
+      }
+      return null;
+    }
+    return {start,update,choice,reset,get phase(){return phase;},get count(){return count();},get deer(){return deer;},get flash(){return flash;},get gateBroken(){return phase==='broken'||phase==='repairing';},get active(){return ['broken','repairing','herd'].includes(phase);}};
+  }
+  function marker(ctx,x,y,label){
+    ctx.save();ctx.fillStyle='#13243b';ctx.strokeStyle='#ffe2a0';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#ffe2a0';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 10px system-ui';ctx.fillText(label,x,y+.4);ctx.restore();
+  }
+  function drawStrike(ctx,x,y,remaining,scale,still){
+    if(remaining<=0)return;
+    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+    ctx.globalAlpha=still?.88:Math.min(1,remaining*2.8);
+    const bolt=new Path2D('M -10 -58 L 9 -58 L -2 -38 L 11 -38 L -5 -16 L 2 -16 L -10 0 L -6 -25 L -15 -25 L -5 -46 L -16 -46 Z');
+    ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#94c4ff';ctx.fillStyle='#fff4b6';ctx.stroke(bolt);ctx.fill(bolt);
+    ctx.restore();
+  }
+  return Object.freeze({create,marker,drawStrike});
+})();

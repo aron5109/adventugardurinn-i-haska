@@ -1,5 +1,11 @@
 # Framvinduskrá
 
+## 2026-12-07 · Hreindýrahlið og lagfæringar í farsíma
+
+- Bætti við eldingu, flótta, viðgerð og endurheimt þriggja hreindýra. Kortið sýnir lausu dýrin eftir viðgerð.
+- Færði vinnustað Raven að kerrunni, lét snjóinn falla í botninn og hélt skófluhreyfingu með minnkaðri skrauthreyfingu.
+- Endurteiknaði Grýlu og snjóboltabörnin og lagaði stefnu og símastöðu bæjarstjórans. Spilareglum snjóbolta var ekki breytt.
+
 ## 2026-12-07 · Loppuskref og setustopp
 
 - Bjó til setu, uppstöðu og sjálfstæða framloppu/höfuðhreyfingu fyrir Jólaköttinn. Kötturinn gengur síðan áfram frá sama stað. Samsvarandi fjögur sjónarhorn og engin breyting á atvikum.

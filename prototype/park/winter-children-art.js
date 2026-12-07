@@ -1,213 +1,240 @@
-// © 2026 Aron Þór Guðmundsson — hand-set pixel sprites for the snowball children.
-// Small native grid, anchored at the soles; enlarged with nearest-neighbour sampling.
+// © 2026 Aron Þór Guðmundsson — four original, direction-aware snowball character sprites.
+// Hand-plotted pixel contours; no source photos or interpolation at runtime.
 window.WinterChildrenArt = (() => {
   'use strict';
-  const W = 43, H = 44, OX = 21, OY = 43;
-  const INK = '#202238', EYE = '#292033', BOOT = '#283249';
-  const profiles = [
-    {coat:['#60334e','#943f59','#c35c6c','#ec8c91'], knit:['#473255','#674370','#9e6296','#ca89b0'],
-      scarf:['#8d5c34','#c89542','#efbe66'], pants:'#506586', hair:'#553444',
-      face:['#b46b61','#df937a','#f5bb96','#ffd6ae'], sole:'#768093'},
-    {coat:['#23434f','#2e646d','#478995','#75bbc0'], knit:['#602f42','#963a47','#bf5861','#ee8180'],
-      scarf:['#87494d','#c8755c','#f8ad80'], pants:'#4c5976', hair:'#443043',
-      face:['#834f4b','#ae6b56','#d88e69','#ecad83'], sole:'#708493'},
-    {coat:['#684833','#976235','#c08646','#e7ad63'], knit:['#313453','#4a5477','#687ba0','#a2a8c3'],
-      scarf:['#8b725c','#c1a48b','#e6d4aa'], pants:'#63556c', hair:'#57383a',
-      face:['#a55e55','#c98069','#eeb68e','#ffd5a5'], sole:'#797b89'},
-    {coat:['#44375e','#564a81','#7465a5','#a191cc'], knit:['#24474d','#326171','#509084','#8ac0aa'],
-      scarf:['#436b73','#83b8ad','#c6e6d5'], pants:'#496881', hair:'#3b2839',
-      face:['#6f463f','#986054','#bb8066','#d89a77'], sole:'#6c8b99'}
+  const W=50,H=47,OX=24,OY=45,INK='#252438';
+  // Each costume has its own crown, jacket hem, pockets, accents and face shape.
+  const kids=[
+    {hat:['#4a294d','#7d3d73','#ac578d','#ec96b8'], coat:['#622b42','#9b354d','#ce5261','#f1837f'], scarf:['#8b482d','#ca873c','#ffca63'], skin:['#a65c57','#dd9276','#ffbd95','#ffdbad'], hair:['#533145','#8a4661','#c07679'], boots:'#593b55', pants:'#43405d', w:8, hem:-7, top:-22, face:0},
+    {hat:['#542f3c','#91424b','#cb6355','#faa079'], coat:['#204754','#21676d','#339494','#73c5b6'], scarf:['#943d41','#db6957','#ffac7a'], skin:['#713c42','#ab6050','#de936d','#ffd1a1'], hair:['#362a3c','#584053','#86534f'], boots:'#2d4e62', pants:'#3b414f', w:10, hem:-8, top:-20, face:1},
+    {hat:['#4b394a','#876045','#c89d68','#fbe0a5'], coat:['#61403f','#976033','#cd8941','#f5b763'], scarf:['#3d4058','#667590','#a8c4cf'], skin:['#924f4e','#c57c61','#f5b08a','#ffd6a8'], hair:['#463141','#754b47','#a56f58'], boots:'#414564', pants:'#5c4659', w:9, hem:-5, top:-21, face:2},
+    {hat:['#23464b','#386d69','#63a38a','#9cd1ab'], coat:['#433652','#67518a','#9071ae','#bfa7d4'], scarf:['#3c6972','#6cac9e','#b5e3cc'], skin:['#613b3b','#885747','#bb7e59','#eda77a'], hair:['#2e253c','#50313e','#89514f'], boots:'#35475d', pants:'#465d76', w:9, hem:-7, top:-22, face:3},
   ];
-  const cache = new Map();
-
-  function makeSprite(which, view, frame, pose) {
-    const canvas = document.createElement('canvas');
-    canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingEnabled = false;
-    const p = profiles[which], [cs,cm,cl,ch] = p.coat, [hs,hm,hl,hh] = p.knit,
-      [ss,sm,sl] = p.scarf, [fs,fm,fl,fh] = p.face;
-    const side = view === 'side', back = view === 'back';
-    const active = pose === 'walk', wind = pose === 'aim', cast = pose === 'throw', recoil = pose === 'hit';
-    const stance = [0,1,0,-1][frame] * Number(active);
-    const bob = (stance ? -1 : 0) + Number(recoil);
-    const short = which === 1 || which === 3 ? 1 : 0;
-    const waist = [-6,-7,-7,-5][which], torso = -19 + short + bob;
-    const cx = side ? 2 : 0, crown = -33 + short + bob;
-    const rect = (color, x, y, w = 1, h = 1) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(OX + x, OY + y, w, h);
-    };
-    // Pixel-centre scan conversion keeps every contour a single deliberately stepped edge.
-    const poly = (color, points, dx = 0, dy = 0) => {
-      const lo = Math.min(...points.map(a=>a[1])), hi = Math.max(...points.map(a=>a[1]));
-      for (let y=lo; y<hi; y++) {
-        const row = y+.5, intersections = [];
-        for (let i=0,j=points.length-1; i<points.length; j=i++) {
-          const a=points[j], b=points[i];
-          if ((a[1]>row)!==(b[1]>row)) intersections.push(a[0]+(row-a[1])*(b[0]-a[0])/(b[1]-a[1]));
+  const cache=new Map();
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  const gait=[
+    // near boot offset, far offset, lifts, torso bounce, hand swing
+    [0,0,0,0,0,0],[3,-3,0,1,-1,2],[4,-4,1,0,-1,3],[2,-2,2,0,0,2],
+    [-1,1,0,0,0,0],[-3,3,1,0,-1,-2],[-4,4,0,1,-1,-3],[-2,2,0,2,0,-2],
+  ];
+  const armAim=[[-5,-7],[-8,-10],[-11,-11],[-12,-10]];
+  const armCast=[[15,-9],[18,-5],[15,0],[11,5]];
+  const armFrontAim=[[8,-6],[9,-9],[10,-11],[12,-10]];
+  const armFrontCast=[[11,-8],[13,-2],[10,4],[6,8]];
+  function make(id,view,pose,frame){
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    const ctx=c.getContext('2d'), p=kids[id];
+    const [cs,cm,cl,ch]=p.coat,[hs,hm,hl,hh]=p.hat,[ss,sm,sh]=p.scarf;
+    const [fs,fm,fl,fh]=p.skin,[ds,dm,dh]=p.hair;
+    const side=view==='side', back=view==='back', aiming=pose==='aim', casting=pose==='throw', hit=pose==='hit';
+    const [near,far,nearLift,farLift,bob,swing]=pose==='walk'?gait[frame]:gait[0];
+    const lean=casting?(side?[2,3,2,0][frame]:[2,2,0,-1][frame]):aiming?(side?-1-Number(frame>0):-1):hit?-2:0;
+    const t=p.top+bob+Number(hit)+(casting?[0,-1,1,0][frame]:0), b=p.hem+bob, crown=t-13-Number(id===1);
+    const r=(color,x,y,w=1,h=1)=>{ctx.fillStyle=color;ctx.fillRect(OX+x,OY+y,w,h);};
+    const poly=(color,points,ox=0,oy=0)=>{
+      const min=Math.min(...points.map(v=>v[1])), max=Math.max(...points.map(v=>v[1]));
+      for(let i=min;i<max;i++){
+        const y=i+.5, hits=[];
+        for(let u=0,v=points.length-1;u<points.length;v=u++){
+          const [ax,ay]=points[v],[bx,by]=points[u];
+          if((ay>y)!==(by>y))hits.push(ax+(y-ay)*(bx-ax)/(by-ay));
         }
-        intersections.sort((a,b)=>a-b);
-        for (let i=0;i+1<intersections.length;i+=2) {
-          const l=Math.ceil(intersections[i]-.5), r=Math.ceil(intersections[i+1]-.5);
-          if (r>l) rect(color,l+dx,y+dy,r-l);
+        hits.sort((a,b)=>a-b);
+        for(let j=0;j<hits.length;j+=2){
+          const x=Math.ceil(hits[j]-.5), x1=Math.ceil(hits[j+1]-.5);
+          if(x1>x)r(color,ox+x,oy+i,x1-x);
         }
       }
     };
-
-    function leg(x, reach, raised, far) {
-      const top=waist-2+bob, tip=x+reach, foot=-raised;
-      poly(INK,[[x-3,top],[x+3,top],[tip+3,foot-3],[tip+(side?6:4),foot-2],
-        [tip+(side?6:4),foot],[tip-3,foot],[tip-4,foot-2]]);
-      poly(far?'#3a405e':p.pants,[[x-2,top],[x+2,top],[tip+2,foot-4],[tip-2,foot-4]]);
-      poly(BOOT,[[tip-3,foot-4],[tip+2,foot-4],[tip+3,foot-2],[tip+(side?5:3),foot-2],
-        [tip+(side?5:3),foot-1],[tip-3,foot-1]]);
-      rect(p.sole,tip-2,foot-1,side?6:4);
-      if (!far) { rect('#a3aeb7',tip-1,foot-3,2); rect('#5d6982',tip-2,foot-5,2); }
+    function leg(x,offset,lift,distant){
+      const a=side?x+offset:x+Math.round(offset/4),
+        f=-lift+(side?0:Math.round(offset*.46)), point=side?4:1;
+      poly(INK,[[x-3,b-2],[x+3,b-2],[a+3,f-4],[a+point+2,f-2],[a+point+2,f],[a-4,f],[a-4,f-3]]);
+      poly(distant?'#37334a':p.pants,[[x-2,b-2],[x+2,b-2],[a+2,f-3],[a-3,f-3]]);
+      poly(p.boots,[[a-3,f-4],[a+2,f-4],[a+point+1,f-2],[a+point+1,f-1],[a-3,f-1]]);
+      r(distant?'#666175':'#8c8395',a-3,f-1,point+4);r(distant?'#6a6278':'#a296a7',a-1,f-3,2);
+      if(!distant&&id===2)r('#b78e78',a-2,f-4,3);
     }
-    const pass = Number(active && frame===2);
-    leg(side ? -1 : -4,side ? -3*stance-pass : -stance,stance>0?2:pass,true);
-    leg(side ? 1 : 3,side ? 3*stance+pass : stance,stance<0?2:0,false);
+    const nudge=casting?2:aiming?-1:0;
+    leg(side?-2:-5,far-nudge,farLift,true);
+    leg(side?1:4,near+nudge,nearLift,false);
 
-    function glove(x, y, snow=false) {
+    function mitten(x,y,behind,snow){
       poly(INK,[[-2,-2],[2,-2],[4,0],[3,3],[-1,3],[-3,1]],x,y);
-      poly(ss,[[-1,-1],[2,-1],[3,1],[2,2],[-1,2],[-2,1]],x,y);
-      rect(sl,x,y-1,2); rect(sm,x-1,y,3);
-      if (snow) {
-        poly('#8eaec6',[[-2,-2],[-1,-4],[2,-5],[4,-3],[4,0],[1,1],[-2,0]],x+2,y-2);
-        poly('#d5eef5',[[-1,-2],[0,-4],[2,-4],[3,-3],[3,0],[0,0]],x+2,y-2);
-        rect('#f7ffff',x+3,y-5,2);
+      const glove=[cs,ss,'#38465f','#4b5269'][id];
+      poly(glove,[[-1,-1],[2,-1],[3,1],[2,2],[-1,2],[-2,1]],x,y);
+      if(!behind){r(id<2?sh:hl,x-1,y-1,3);r(id<2?sm:hm,x-2,y,4);}
+      if(snow){
+        poly('#748da8',[[-3,-1],[-2,-4],[1,-6],[4,-5],[5,-2],[4,0],[1,1],[-2,0]],x,y-1);
+        poly('#c1dfeb',[[-2,-1],[-1,-4],[1,-5],[4,-4],[4,-1],[2,0],[-1,0]],x,y-1);
+        r('#f6fbff',x,y-5,3,2);r('#e2f2f7',x-1,y-3,4);
       }
     }
-    function sleeve(x, y, ex, ey, hx, hy, far, snow=false) {
-      poly(INK,[[x-2,y],[x+2,y-1],[ex+3,ey-2],[hx+2,hy-2],[hx+2,hy+2],
-        [ex-2,ey+3],[ex-3,ey+2],[x-3,y+3]]);
-      poly(far?cs:cm,[[x-1,y],[x+2,y],[ex+2,ey-1],[hx+1,hy-1],[hx+1,hy+1],[ex-1,ey+2],[ex-2,ey+1],[x-2,y+2]]);
-      if (!far) poly(cl,[[x-1,y],[x+1,y],[ex+1,ey-1],[hx+1,hy],[ex,ey+1],[ex-1,ey]]);
-      glove(hx,hy,snow);
+    function sleeve(x,y,hx,hy,distant,snow=false){
+      // Overlapping tapered segments keep sleeve/elbow/mitten contiguous at full extension.
+      const dx=hx-x,dy=hy-y;
+      const ex=x+Math.round(dx*.49)+(dx>2?1:-1), ey=y+Math.round(dy*.53)+(dy<1?2:0);
+      function segment(color,x0,y0,x1,y1,a,b){
+        const d=Math.hypot(x1-x0,y1-y0)||1;
+        const nx=(y0-y1)/d, ny=(x1-x0)/d;
+        const gx=x0===x1&&y0===y1?1:nx;
+        poly(color,[[Math.round(x0+gx*a),Math.round(y0+ny*a)],[Math.round(x1+gx*b),Math.round(y1+ny*b)],
+          [Math.round(x1-gx*b),Math.round(y1-ny*b)],[Math.round(x0-gx*a),Math.round(y0-ny*a)]]);
+      }
+      r(INK,ex-3,ey-2,6,5);
+      segment(INK,x,y,ex,ey,3.5,3.1);segment(INK,ex,ey,hx,hy,3.1,2.5);
+      r(distant?cs:cm,ex-2,ey-1,4,3);
+      segment(distant?cs:cm,x,y,ex,ey,2.8,2.3);segment(distant?cs:cm,ex,ey,hx,hy,2.3,1.9);
+      if(!distant){
+        segment(cl,x,y-1,ex,ey-1,1.5,1);segment(cl,ex,ey-1,hx,hy,1,1);
+        r(ch,x-1,y-1,2);if(id===1)r(sh,ex-1,ey+1,3);
+      }
+      mitten(hx,hy,distant,snow);
     }
-    const farEnd = side ? -5-2*stance : -9-stance;
-    sleeve(-5,torso+2,farEnd,torso+5,farEnd+(recoil?-3:0),torso+8,true);
-    // Far/right throw is behind the body when passing away from camera.
-    const throwX = cast ? (side?14:10) : wind ? (side?-10:10) : 7 + stance + Number(recoil)*3;
-    const throwY = cast ? torso-2 : wind ? torso-12 : torso+9 - Number(recoil)*6;
-    const throwArm = () => {
-      if (wind) sleeve(5,torso+1,side?-4:10,torso-1,throwX,throwY,false,true);
-      else if(cast) sleeve(5,torso+1,side?10:9,torso-1,throwX,throwY,false);
-      else sleeve(5,torso+2,7+stance,torso+5,throwX,throwY,false);
+    const farX=side?-7:-p.w-1, closeX=side?5:p.w-2;
+    const [armX,armY]=aiming?(side?armAim:armFrontAim)[frame]:casting?(side?armCast:armFrontCast)[frame]:
+      hit?[closeX+5,0]:[closeX+(side?swing:1),8-Math.abs(swing)];
+    sleeve(lean+(side?-5:-p.w+2),t+3,farX+(side?-swing:Math.min(0,-swing)),t+(casting?4:8),true);
+    const mainArm=()=>{
+      const hx=back&&casting?armX-3:armX;
+      sleeve(lean+closeX-1,t+2,hx+lean,t+armY,false,aiming);
     };
-    if (back) throwArm();
+    if(back)mainArm();
 
-    // Tailored coats: parka with flared hem, boxy ski anorak, toggle duffle, long quilted coat.
-    const hemWidth = [8,7,7,8][which], topWidth = side ? 5 : 7;
-    const front = side ? hemWidth-1 : hemWidth;
-    poly(INK,[[0,torso-2],[topWidth-1,torso-1],[topWidth+1,torso+2],[front,waist+bob-2],
-      [front-1,waist+bob],[-hemWidth+1,waist+bob],[-hemWidth,waist+bob-2],[-topWidth-1,torso+2],[-topWidth+1,torso-1]]);
-    poly(cs,[[0,torso-1],[topWidth-1,torso],[topWidth,torso+2],[front-1,waist+bob-2],
-      [front-2,waist+bob-1],[-hemWidth+2,waist+bob-1],[-hemWidth+1,waist+bob-3],[-topWidth,torso+2],[-topWidth+2,torso]]);
-    poly(cm,[[-topWidth+2,torso], [topWidth-2,torso],[topWidth-1,torso+2],[front-2,waist+bob-3],
-      [-hemWidth+2,waist+bob-3],[-topWidth+1,torso+1]]);
-    poly(cl,[[-topWidth+1,torso+2],[-1,torso+1],[1,torso+3],[-1,torso+7],[-hemWidth+2,waist+bob-4],[-hemWidth+2,waist+bob-6]]);
-    rect(ch,-topWidth+2,torso+2,3); rect(ch,-topWidth+1,torso+3,2);
-    if (which===0) {
-      rect(cs,-5,torso+7,4,2); rect(ch,-5,torso+7,3);
-      if (!back) { rect(cs,1,torso+1,1,waist+bob-torso-2); rect('#e7bc91',1,torso+5); rect('#a45b64',3,torso+8,3); }
-    } else if (which===1) {
-      rect(cs,-6,torso+4,12,2); rect(ch,-5,torso+4,10);
-      if (!back) { rect('#e6b791',0,torso+2,2,3); rect(cs,-4,torso+8,8); }
-    } else if (which===2) {
-      rect('#705348',-5,torso+3,1,6); rect('#a47148',-3,torso+7,7,2);
-      if (!back) for(let i=0;i<3;i++) {rect('#583d3c',0,torso+3+i*3,4);rect('#eec985',1,torso+3+i*3,2);}
-    } else {
-      for(let row=torso+4;row<waist+bob-1;row+=3) { rect(cs,-6,row,12); rect(cl,-5,row+1,9); }
-      if(!back) { rect('#312b53',0,torso+2,1,waist+bob-torso-3); rect('#c4b5e4',0,torso+5); }
+    const w=p.w-(side?2:0), hood=id===2&&!side;
+    poly(INK,[[-w+3,-1],[-3,-3],[4,-3],[w-1,-1],[w+2,3],[w+1,b-t-2],[w-1,b-t+1],
+      [-w+1,b-t+1],[-w-1,b-t-1],[-w-1,4]],lean,t);
+    poly(cs,[[-w+3,0],[-3,-2],[4,-2],[w-2,0],[w+1,3],[w,b-t-3],[w-2,b-t],[-w+1,b-t],[-w,b-t-2],[-w,4]],lean,t);
+    poly(cm,[[-w+2,1],[w-1,1],[w,4],[w-1,b-t-4],[-w+1,b-t-2],[-w+1,4]],lean,t);
+    poly(cl,[[-w+3,1],[w-2,1],[w-2,3],[w-4,7],[-w+2,8],[-w+1,4]],lean,t);
+    r(ch,lean-w+3,t+2,w-1);r(cl,lean-w+1,t+9,3,2);
+    if(id===0){
+      // Bright scarf, diagonal slope of parka pockets, warm fleecy edge.
+      if(!back){r(cs,lean,t+4,1,b-t-2);r(ch,lean+1,t+4,1,b-t-4);}
+      poly(cs,[[-w+2,8],[-2,10],[-2,13],[-w+2,11]],lean,t);
+      r(ch,lean-w+3,t+8,3);r(cm,lean+w-5,t+10,3,2);
+    }else if(id===1){
+      r('#e9986b',lean-w+1,t+5,2*w-1,2);r('#f8c389',lean-w+2,t+5,w+1);
+      r(cs,lean-w+2,t+9,2*w-4,2);r(cl,lean-w+1,t+9,2);
+      if(!back){r('#b4ced0',lean,t+2,2,3);r('#456d79',lean+1,t+7,1,4);}
+    }else if(id===2){
+      if(!back)for(const ay of [5,8,11]){r(cs,lean-2,t+ay,5,2);r(hh,lean-1,t+ay,3);}
+      r(cs,lean-w+1,t+11,3,3);r(cl,lean-w+1,t+11,3);
+      if(back){r(cm,lean-4,t+5,9,6);r(cs,lean-3,t+10,7);}
+    }else{
+      for(const ay of [5,8,11]){r(cs,lean-w+2,t+ay,2*w-4);r(cl,lean-w+2,t+ay+1,2*w-5);}
+      if(!back){r(cs,lean+1,t+3,1,10);r('#e7cbf1',lean+1,t+4,2,2);}
     }
-    if (!back) throwArm();
+    if(!back)mainArm();
 
-    // Neck scarf, wrap, and in a couple of silhouettes a loose tail or braid below.
-    rect(INK,-6,torso-4,12,4);
-    rect(ss,-5,torso-3,10,3); rect(sm,-5,torso-3,9,2); rect(sl,-4,torso-3,7);
-    const tail = back ? -3 : side ? -5 : 4;
-    if(which===0||which===3){
-      poly(ss,[[0,-1],[3,-1],[3,3],[2,6],[-1,6],[-1,4]],tail,torso);
-      poly(sm,[[0,0],[2,0],[2,3],[1,5],[0,5]],tail,torso);
-      rect(sl,tail,torso+3,2); rect(sm,tail-1,torso+6,1);rect(sm,tail+1,torso+6,1);
-    } else if(which===1) {
-      rect(sl,-4,torso-2,2); rect(sl,0,torso-2,2);rect(sl,4,torso-2);
+    // A high soft collar leaves the jaw visible; the long scarf tail follows the shoulder.
+    poly(INK,[[-w+1,-3],[-3,-6],[4,-6],[w-1,-3],[w-2,1],[-w+2,1]],lean,t);
+    poly(ss,[[-w+2,-3],[-3,-5],[4,-5],[w-2,-3],[w-3,0],[-w+3,0]],lean,t);
+    r(sm,lean-w+3,t-3,2*w-5,2);r(sh,lean-w+3,t-3,w);
+    if(id===0||id===3){
+      const tail=lean+(back?-4:side?-5:3), shift=casting?(side?-3:2):Math.sign(swing);
+      poly(ss,[[0,0],[4,-1],[4+shift,4],[3+shift,9],[shift,9],[shift-1,6]],tail,t);
+      poly(sm,[[1,0],[3,0],[3+shift,4],[2+shift,8],[shift,7]],tail,t);
+      r(sh,tail+shift,t+6,3);r(sm,tail+shift,t+9);r(sm,tail+shift+2,t+9);
     }
 
-    const head = crown+5;
-    poly(INK,[[-6,-1],[-4,-4],[4,-4],[7,0],[8,3],[6,7],[3,9],[-3,9],[-6,7],[-7,3]],cx,head);
-    if (back) {
-      poly(p.hair,[[-5,-2],[5,-2],[6,0],[6,6],[3,8],[-4,8],[-6,5],[-6,1]],cx,head);
-      poly(hm,[[-4,-2],[4,-2],[5,0],[4,4],[-3,5],[-5,3]],cx,head);
-      rect(fs,cx-2,head+7,4);
-    } else {
-      poly(fm,[[-5,-2],[4,-2],[6,0],[6,5],[4,7],[1,8],[-3,8],[-5,6],[-6,2]],cx,head);
-      poly(fl,[[-4,0],[4,-1],[5,1],[5,5],[2,7],[-2,7],[-4,5],[-5,2]],cx,head);
-      rect(p.hair,cx-5,head,2,3); rect(fs,cx-5,head+4,1,2);
-      rect(fh,cx-2,head+1,4,2); rect(fl,cx+3,head+3,2);
-      if (side) {
-        rect(EYE,cx+3,head+3); rect(fh,cx+6,head+4,2); rect(fs,cx+4,head+6,2);
-      } else {
-        rect(EYE,cx-3,head+3); rect(EYE,cx+3,head+3);
-        rect(fm,cx-4,head+5,2);rect(fm,cx+3,head+5,2);
-        rect(fh,cx,head+4,2);rect(fs,cx-1,head+6,3);
+    const cx=lean+(side?2:0), y=crown+5, faceW=[8,9,7,8][id], edge=side?faceW-1:faceW;
+    if(hood){
+      poly(INK,[[-10,4],[-10,-3],[-7,-8],[-2,-9],[5,-8],[9,-5],[10,3],[8,9],[-8,9]],cx,y);
+      poly(hm,[[-9,4],[-9,-3],[-6,-7],[-1,-8],[5,-7],[8,-5],[9,3],[7,8],[-7,8]],cx,y);
+      poly(hl,[[-9,-2],[-7,-6],[-3,-7],[6,-6],[7,-3],[4,-4],[-4,-4],[-7,0],[-7,6],[-8,7]],cx,y);
+      r(hh,cx-6,y-5,4);r(hh,cx-8,y-2,2,3);
+    }
+    poly(INK,[[-edge,-3],[-edge+2,-6],[edge-2,-6],[edge,-3],[edge+1,0],
+      [edge+2,side?4:3],[edge,6],[3,9],[-4,9],[-edge,6],[-edge-1,2]],cx,y);
+    if(back){
+      poly(dm,[[-edge+1,-2],[-edge+2,-4],[edge-2,-4],[edge-1,-1],[edge,3],[edge-1,5],[2,8],[-4,8],[-edge+1,5]],cx,y);
+      poly(ds,[[-edge+1,1],[-edge+4,3],[edge-2,2],[edge-2,5],[2,8],[-4,8],[-edge+1,5]],cx,y);
+      r(dh,cx-edge+2,y+1,5,2);r(fm,cx-2,y+7,5,2);
+    }else{
+      poly(fm,[[-edge+1,-2],[-edge+2,-4],[edge-2,-4],[edge-1,-1],[edge,2],[edge+1,3],[edge-1,5],[3,8],[-3,8],[-edge+1,5]],cx,y);
+      poly(fl,[[-edge+2,-1],[-3,-3],[edge-3,-3],[edge-1,1],[edge,3],[edge-1,4],[2,7],[-3,7],[-edge+2,5]],cx,y);
+      r(fh,cx-edge+3,y,edge+2,2);r(fm,cx-edge+1,y+4,2,2);
+      r(dm,cx-edge+1,y-1,2,id===3?4:3);
+      if(side){
+        r(INK,cx+2,y+2,2,2);r('#fff0c8',cx+2,y+2);r(fh,cx+edge-1,y+3,2);
+        r(fs,cx+4,y+5,3);if(aiming)r(INK,cx+5,y+5,2,2);
+      }else{
+        r(ds,cx-5,y+1,3);r(ds,cx+3,y+1,3);
+        r(INK,cx-4,y+2,2,2);r(INK,cx+3,y+2,2,2);
+        r('#fff0d7',cx-4,y+2);r('#fff0d7',cx+3,y+2);
+        r(fm,cx-5,y+5,2);r(fm,cx+4,y+5,2);
+        r(fh,cx-1,y+4,3);r(fs,cx-1,y+6,4,aiming?2:1);if(!aiming)r(fh,cx+1,y+5);
       }
     }
-    // Four separate silhouettes, with single-pixel cloth grain instead of flat fills.
-    if (which===0) {
-      poly(INK,[[-7,4],[-7,2],[-5,0],[-3,-1],[3,-1],[6,1],[7,4],[7,7],[-7,7]],cx,crown);
-      poly(hm,[[-6,4],[-6,2],[-3,0],[3,0],[5,1],[6,4],[6,6],[-6,6]],cx,crown);
-      rect(hs,cx-6,crown+5,12,2);rect(hl,cx-5,crown+2,3);rect(hh,cx-3,crown+1,3);rect(hl,cx,crown+3,4);
-      poly(hs,[[-2,-3],[-1,-5],[2,-5],[4,-3],[3,-1],[-1,0]],cx,crown);
-      rect(hh,cx-1,crown-4,3);rect(hl,cx-1,crown-3,4,2);
-      for(const x of [cx-6,cx+5]) {rect(p.hair,x,crown+7,2,8);rect('#a76963',x,crown+10);rect(sm,x,crown+14,2);}
-    } else if (which===1) {
-      poly(INK,[[-7,2],[-5,0],[5,0],[7,2],[8,7],[6,12],[3,12],[3,6],[-3,6],[-4,12],[-7,11]],cx,crown);
-      poly(hm,[[-6,2],[-4,1],[4,1],[6,3],[6,6],[-6,6]],cx,crown);
-      rect(hl,cx-4,crown+2,8,2);rect(hh,cx-4,crown+2,3);
-      rect(hs,cx-6,crown+5,12,2);rect(hl,cx-5,crown+5,10);
-      rect(hs,cx-6,crown+7,2,4);rect(hs,cx+5,crown+7,2,4);
-      rect(sm,cx-5,crown+9);rect(sm,cx+6,crown+9);
-    } else if (which===2) {
-      // Structured shearling hood with dark knitted cap tucked inside.
-      poly(INK,[[-8,4],[-6,0],[-2,-2],[3,-2],[7,0],[8,3],[8,10],[6,13],[-6,13],[-8,10]],cx,crown);
-      poly(cs,[[-7,4],[-5,0],[-1,-1],[3,-1],[6,0],[7,3],[7,10],[5,12],[-5,12],[-7,9]],cx,crown);
-      poly(sm,[[-7,4],[-6,2],[-4,1],[4,1],[6,2],[7,4],[7,9],[5,11],[4,10],[5,8],[5,4],[3,2],[-3,2],[-5,4],[-5,9],[-4,10],[-5,12],[-7,10]],cx,crown);
-      rect(sl,cx-6,crown+4,2,3);rect(sl,cx+5,crown+4,1,3);rect(ch,cx-4,crown,4);
-      if (!back) {
-        poly(fl,[[-4,0],[3,-1],[5,1],[5,5],[2,7],[-2,7],[-4,5]],cx,head);
-        rect(EYE,cx+3,head+3);if(!side)rect(EYE,cx-3,head+3);
-        rect(fh,cx+1,head+4);rect(fs,cx,head+6,2);
-      } else rect(cm,cx-3,crown+9,7,3);
-      poly(hm,[[-5,4],[-4,2],[-1,1],[3,1],[5,3],[5,6],[-5,6]],cx,crown);
-      rect(hl,cx-4,crown+3,6);rect(hh,cx-3,crown+2,3);rect(hs,cx-5,crown+5,10);
-    } else {
-      poly(INK,[[-7,4],[-5,0],[-3,-2],[2,-2],[4,-1],[5,1],[7,3],[7,7],[-7,7]],cx,crown);
-      poly(hm,[[-6,4],[-4,0],[-2,-1],[2,-1],[4,1],[6,4],[6,6],[-6,6]],cx,crown);
-      rect(hl,cx-4,crown+1,3,3);rect(hh,cx-3,crown,2);
-      rect(hs,cx-6,crown+5,12,2);rect(hl,cx-5,crown+5,10);
-      for(const x of [-4,-1,2,5])rect(hh,cx+x,crown+5);
-      rect(p.hair,cx-5,crown+7,2,2);
+    switch(id){
+      case 0: {
+        poly(INK,[[-9,5],[-9,1],[-7,-3],[-3,-5],[4,-5],[8,-2],[9,3],[9,8],[-9,8]],cx,crown);
+        poly(hm,[[-8,5],[-8,1],[-6,-2],[-3,-4],[4,-4],[7,-2],[8,3],[8,7],[-8,7]],cx,crown);
+        poly(hl,[[-8,3],[-7,0],[-4,-3],[2,-3],[5,-1],[5,2],[0,2],[-4,4]],cx,crown);
+        r(hh,cx-4,crown-2,4);r(hs,cx-8,crown+5,16,2);r(hl,cx-7,crown+5,14);
+        for(let i=-6;i<8;i+=3)r(i<0?hh:hm,cx+i,crown+6,1,2);
+        poly(INK,[[-4,-4],[-4,-7],[-2,-9],[2,-9],[4,-7],[4,-4],[2,-3],[-3,-3]],cx,crown);
+        poly(hl,[[-3,-4],[-3,-7],[-1,-8],[2,-8],[3,-6],[2,-4]],cx,crown);
+        r(hh,cx-2,crown-7,3,2);r(hm,cx,crown-5,2);
+        for(const x of side?[cx-8]:[cx-8,cx+6]){
+          poly(ds,[[0,0],[3,-1],[3,4],[2,8],[0,9],[-1,7],[-1,3]],x,y+2);
+          r(dm,x,y+3,2);r(dh,x+1,y+6,2);r(dm,x,y+8,2);r(sh,x,y+9,2,2);
+        }
+        break;
+      }
+      case 1: {
+        // Blocky trapper cap, contrasting fleece rim and oversize earflaps.
+        poly(INK,[[-10,4],[-9,0],[-6,-3],[5,-3],[9,-1],[10,3],[10,12],[7,14],[5,12],[5,7],[-5,7],[-6,14],[-9,13]],cx,crown);
+        poly(hm,[[-9,3],[-8,0],[-5,-2],[5,-2],[8,0],[9,3],[8,6],[-8,6]],cx,crown);
+        r(hl,cx-7,crown,11,3);r(hh,cx-6,crown,6);r(hs,cx-9,crown+4,18,2);
+        r('#b18b79',cx-7,crown+4,14,3);r('#e7b491',cx-7,crown+4,12);r('#fbcfa1',cx-5,crown+4,5);
+        for(const x of side?[-8]:[-8,6]){r(hs,cx+x,crown+7,3,6);r(hm,cx+x,crown+7,2,4);r(hl,cx+x,crown+8);}
+        if(side)r(hm,cx+7,crown+2,4,3);
+        break;
+      }
+      case 2: {
+        // Shearling hood surrounds a low navy beanie, rather than a third recolor.
+        const [a,m,l]=p.scarf;
+        if(side){
+          poly(INK,[[-10,-1],[-8,-5],[-4,-7],[2,-6],[6,-4],[7,0],[5,4],[4,2],[1,-1],[-3,1],[-5,5],[-5,9],[-9,8]],cx,y);
+          poly(hm,[[-9,-1],[-7,-4],[-4,-6],[2,-5],[5,-4],[6,0],[4,0],[1,-2],[-4,0],[-6,4],[-6,8],[-8,7]],cx,y);
+          r(hl,cx-6,y-4,4);r(hh,cx-8,y,2,3);
+        }
+        poly(a,[[-6,6],[-6,4],[-3,1],[3,1],[6,4],[6,7],[-6,7]],cx,crown);
+        if(!back){r(m,cx-5,crown+4,10,2);r(l,cx-3,crown+3,5);r(a,cx-5,crown+6,11);}
+        break;
+      }
+      default: {
+        // Cypress-green bobble beret with a dimpled plaid brim and curling hair.
+        poly(INK,[[-9,5],[-9,2],[-5,-3],[-1,-4],[4,-4],[7,-2],[9,2],[9,7],[6,8],[-8,8]],cx,crown);
+        poly(hm,[[-8,5],[-8,2],[-5,-2],[-1,-3],[4,-3],[6,-2],[8,2],[8,6],[6,7],[-7,7]],cx,crown);
+        poly(hl,[[-8,2],[-5,-2],[-1,-3],[4,-3],[5,-1],[0,1],[-4,4]],cx,crown);
+        r(hh,cx-4,crown-1,5);r(hs,cx-8,crown+5,16,2);r(hl,cx-7,crown+5,14);
+        for(let n=-6;n<7;n+=3)r(hh,cx+n,crown+6,1,2);
+        r(hs,cx+3,crown-5,3,2);r(hh,cx+3,crown-5,2);
+        for(const x of side?[-8]:[-8,6]){
+          r(ds,cx+x,y+3,3,5);r(dm,cx+x,y+4,2,3);r(dh,cx+x+1,y+5);
+          r(ds,cx+x-1,y+7,3,2);r(dm,cx+x-1,y+7,2);
+        }
+      }
     }
-    return canvas;
+    return c;
   }
-  function draw(ctx,x,y,kid,frame=0,windup=false,release=false,scale=1,facing=null,flinch=false) {
-    if (!(scale>0) || !Number.isFinite(x+y+scale)) return;
-    const which = Math.max(0,Math.min(3,(Number(kid.id?.slice(-1)) || 1) - 1));
-    const dir = facing || (Math.abs(kid.dx) >= Math.abs(kid.dy) ? kid.dx<0?'W':'E' : kid.dy<0?'N':'S');
-    const view = dir==='N'?'back':dir==='S'?'front':'side';
-    const pose = windup?'aim':release?'throw':flinch?'hit':'walk';
-    const f = (Math.floor(frame)||0)&3, key = [which,view,pose,f].join(':');
-    if(!cache.has(key))cache.set(key,makeSprite(which,view,f,pose));
-    const image=cache.get(key), unit=scale*.76;
-    const w=Math.max(1,Math.round(W*unit)),h=Math.max(1,Math.round(H*unit));
-    ctx.save();
-    ctx.imageSmoothingEnabled=false;
-    ctx.translate(Math.round(x),Math.round(y));
-    if(dir==='W')ctx.scale(-1,1);
-    ctx.drawImage(image,-Math.round(OX*unit),-Math.round(OY*unit),w,h);
+  // The first nine arguments keep the old sprite preview and tools compatible.
+  function draw(ctx,x,y,kid,frame=0,windup=false,release=false,scale=1,facing=null,flinch=false,phaseProgress=-1,moving=true){
+    if(!(scale>0)||!Number.isFinite(x+y+scale))return;
+    const id=clamp((Number(kid.id?.slice(-1))||1)-1,0,3);
+    const dir=facing||(Math.abs(kid.dx)>=Math.abs(kid.dy)?kid.dx<0?'W':'E':kid.dy<0?'N':'S');
+    const view=dir==='N'?'back':dir==='S'?'front':'side';
+    const pose=windup?'aim':release?'throw':flinch?'hit':moving?'walk':'idle';
+    const f=windup||release?(phaseProgress<0?1:clamp(Math.floor(phaseProgress*4),0,3)):moving&&!flinch?(Math.floor(frame)||0)&7:0;
+    const key=[id,view,pose,f].join(':');
+    if(!cache.has(key))cache.set(key,make(id,view,pose,f));
+    const unit=scale*.79;
+    ctx.save();ctx.imageSmoothingEnabled=false;
+    ctx.translate(Math.round(x),Math.round(y));if(dir==='W')ctx.scale(-1,1);
+    ctx.drawImage(cache.get(key),-Math.round(OX*unit),-Math.round(OY*unit),Math.max(1,Math.round(W*unit)),Math.max(1,Math.round(H*unit)));
     ctx.restore();
   }
   return {draw};

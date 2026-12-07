@@ -332,7 +332,15 @@ const NIGHT_CHARACTERS = (() => {
       penPosts.push(Object.freeze({kind:'night-pen',x:(ax+bx)/2,y:(ay+by)/2,ax,ay,bx,by,gate:s===1&&j===3}));
     }
   }
-  function drawPenPart(ctx,part,project,scale=1) {
+  function drawPenPart(ctx,part,project,scale=1,gateState='idle') {
+    if(part.gate&&gateState!=='idle'){
+      const split=gateState==='broken'||gateState==='repairing';
+      for(const z of [4,9]){
+        const a=project(part.ax,part.ay,z), b=project(part.ax+(split?7:14),part.ay+(split?4:2),split?1:z);
+        stroke(ctx,split?'#705653':'#694c49',1.9*scale,[a,b]);
+        stroke(ctx,split?'#c29672':'#b39178',.65*scale,[[a[0],a[1]-.7*scale],[b[0],b[1]-.7*scale]]);
+      }
+    }
     if(!part.gate) {
       for(const z of [4,9]) {
         const a=project(part.ax,part.ay,z),b=project(part.bx,part.by,z);
