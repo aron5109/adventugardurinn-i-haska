@@ -100,8 +100,9 @@ function inside(x,y,polygon) {
   }
   return yes;
 }
+let winterDeer=null;
 function canWalk(x,y) {
-  if(!inside(x,y,PARK_BOUNDARY)||inside(x,y,RINK)||BUILDINGS.some(poly=>inside(x,y,poly))||hotdogBlocksWorld(x,y,rotationRadians)||NIGHT_CHARACTERS.blocksPen(x,y)) return false;
+  if(!inside(x,y,PARK_BOUNDARY)||inside(x,y,RINK)||BUILDINGS.some(poly=>inside(x,y,poly))||hotdogBlocksWorld(x,y,rotationRadians)||NIGHT_CHARACTERS.blocksPen(x,y,winterDeer?.gateClosed)) return false;
   return !blocked.some(p=>((x-p.x)/(p.foot[0]+1.4))**2+((y-p.y+1)/(p.foot[1]+1.4))**2<1);
 }
 const kamar = createNightKamar({canWalk});
@@ -114,7 +115,7 @@ let nightAlertUntil=0;
 const toiletIncident = createToiletIncident({canWalk});
 const winterStorm = WINTER_STORM.create();
 const deerGate=NIGHT_CHARACTERS.penParts.find(p=>p.gate);
-const winterDeer=WINTER_DEER.create({animals:NIGHT_CHARACTERS.reindeer,gate:deerGate,canWalk});
+winterDeer=WINTER_DEER.create({animals:NIGHT_CHARACTERS.reindeer,gate:deerGate,canWalk});
 function strikeDeerGate(){
   if(winterDeer.start(clock,!deerMotion.checked))announceNight('Elding í hreindýrahliðið! Farðu á stað 13 og lagaðu hliðið.');
 }
@@ -122,7 +123,8 @@ function renderDeerTask(){
   const panel=$('#deer-task'), shown=winterDeer.active&&!kamar.inside&&!hotdogShop.inside;
   panel.hidden=!shown;
   if(shown){
-    const text=winterDeer.gateBroken?'Hreindýrin sluppu · lagaðu hliðið á stað 13':'Hreindýr komin heim: '+winterDeer.count+'/3';
+    const text=winterDeer.gateBroken?(winterDeer.flash>0?'⚡ Elding við hreindýrin · staður 13':'Hreindýrin sluppu · lagaðu hliðið á stað 13')
+      :winterDeer.phase==='close'?'3/3 komin inn · lokaðu hreindýrahliðinu':'Hreindýr komin heim: '+winterDeer.count+'/3';
     if(panel.textContent!==text)panel.textContent=text;
   }
 }
@@ -754,7 +756,8 @@ function draw() {
     const [gx,gy]=project(deerGate.x,deerGate.y,20);
     WINTER_DEER.marker(ctx,gx,gy,winterDeer.gateBroken?'!':'↵');
     const [sx,sy]=project(deerGate.x,deerGate.y,9);
-    WINTER_DEER.drawStrike(ctx,sx,sy,winterDeer.flash,camera.scale,!motionOK);
+    if(sx>=18&&sx<=scene.width-18&&sy>=64&&sy<scene.height-16)WINTER_DEER.drawStrike(ctx,sx,sy,winterDeer.flash,Math.max(.72,camera.scale),!motionOK);
+    else WINTER_DEER.drawDistantStrike(ctx,sx,sy,scene.width,scene.height,winterDeer.flash,!motionOK);
     if(!winterDeer.gateBroken)for(const d of winterDeer.deer.filter(o=>['loose','follow'].includes(o.state))){
       const [x,y]=project(d.x,d.y,42);WINTER_DEER.marker(ctx,x,y,d.state==='follow'?'↵':String(d.i+1));
     }

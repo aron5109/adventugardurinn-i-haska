@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-07 · Bylur, elding og læsing hreindýrahliðs
+
+- Styrkti bláa stormbirtu og snjótauma á litlum skjá. Bætti við ljósu eldingartákni og stefnu að hliðinu ef höggið er utan skjás, án flass yfir allan skjáinn.
+- Verki lýkur þegar hliðið hefur verið lokað að utan eftir að öll þrjú dýrin eru komin inn. Lokað hlið er sýnilegt og stöðvar göngu í gegnum opið.
+
 ## 2026-12-07 · Ísbjarnavaktin
 
 - Teiknaði ísbjarnarbúning með rauðri slaufu eftir viðmiði. Geymdi búninginn á snaga í kamrinum; ljósmyndin sjálf er ekki í geymslunni.

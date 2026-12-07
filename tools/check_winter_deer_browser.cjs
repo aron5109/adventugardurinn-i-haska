@@ -12,7 +12,31 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       await page.goto(url);await page.locator('#begin').tap();await page.locator('#confirm').tap();
       await page.locator('#open-settings').tap();await page.locator('#test-storm').tap();
       assert.equal(await page.locator('#storm-remaining').textContent(),'1:00');
-      assert.match(await page.locator('#deer-task').textContent(),/lagaðu hliðið/);
+      assert.match(await page.locator('#deer-task').textContent(),/Elding.*staður 13/);
+      const visual=await page.evaluate(()=>{
+        function render(t,decor){
+          const c=document.createElement('canvas');c.width=333;c.height=720;
+          const g=c.getContext('2d');g.fillStyle='#c8ddec';g.fillRect(0,0,c.width,c.height);
+          WINTER_STORM.draw(g,c.width,c.height,t,decor);
+          return g.getImageData(0,0,c.width,c.height).data;
+        }
+        const a=render(1,!motionOK),b=render(1.41,!motionOK);
+        let white=0,blue=0,diff=0;
+        for(let i=0;i<a.length;i+=4){
+          if(a[i]>200&&a[i+1]>218&&a[i+2]>230)white++;
+          if(a[i]<158&&a[i+1]<190&&a[i+2]>a[i])blue++;
+          if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])diff++;
+        }
+        const c=document.createElement('canvas');c.width=333;c.height=720;const g=c.getContext('2d');
+        WINTER_DEER.drawDistantStrike(g,600,-100,c.width,c.height,winterDeer.flash,!motionOK);
+        const bolt=g.getImageData(270,60,63,65).data;let golden=0;
+        for(let i=0;i<bolt.length;i+=4)if(bolt[i]>240&&bolt[i+1]>195&&bolt[i+2]<206&&bolt[i+3]>150)golden++;
+        const [x,y]=project(deerGate.x,deerGate.y);
+        return {white,blue,diff,golden,offscreen:x<0||x>scene.width||y<0||y>scene.height};
+      });
+      assert.ok(visual.white>400&&visual.blue>4000,'snow streaks and storm tint paint on a small screen');
+      assert.ok(visual.golden>=10&&visual.offscreen,'clear lightning edge marker while the gate is offscreen');
+      assert.ok(reducedMotion==='reduce'?visual.diff===0:visual.diff>500,'weather respects reduced motion without vanishing');
       const layout=await page.evaluate(()=>{
         const rect=i=>document.querySelector(i).getBoundingClientRect();
         return {below:rect('#deer-task').y>=rect('#storm-banner').bottom-1,usable:!document.querySelector('#deer-task').hidden};
@@ -48,11 +72,19 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
         await page.waitForFunction(i=>winterDeer.count===i+1,i);
         assert.equal(await page.evaluate(i=>winterDeer.deer[i].x<deerGate.x,i),true);
       }
+      assert.equal(await page.evaluate(()=>winterDeer.phase),'close');
+      assert.match(await page.locator('#deer-task').textContent(),/lokaðu hreindýrahliðinu/);
+      assert.equal(await page.evaluate(()=>canWalk(deerGate.x,deerGate.y)),true);
+      await to({x:outside.x-30,y:outside.y});
+      assert.equal(await page.getByRole('button',{name:'Loka hreindýrahliðinu · F'}).count(),0,'cannot close from inside and trap the player');
+      await to(outside);
+      await page.getByRole('button',{name:'Loka hreindýrahliðinu · F'}).tap();
       assert.equal(await page.evaluate(()=>winterDeer.phase),'done');
-      assert.equal(await page.locator('#deer-task').isHidden(),true);
+      await page.waitForFunction(()=>document.querySelector('#deer-task').hidden);
+      assert.equal(await page.evaluate(()=>canWalk(deerGate.x,deerGate.y)),false,'closed gate blocks the opening');
       assert.equal(await page.evaluate(()=>winterDeer.start(clock,false)),false);
       assert.deepEqual(errors,[]);
-      console.log('PASS '+reducedMotion+': storm test, one-minute timer, 3 escape, repair before leading, 3 return in sequence, no duplicate');
+      console.log('PASS '+reducedMotion+': visible snow and offscreen lightning badge; 1:00 storm, repair, 3 deer in and gate latched');
       await page.close();
     }
   }finally{await browser.close();}

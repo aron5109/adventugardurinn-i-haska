@@ -10,7 +10,7 @@ Búningurinn er nýteiknaður eftir viðmiði, með stóra rauða slaufu, loðnu
 
 ## Snjóvaktin: viðgerð á hliði og persónur í farsíma
 
-Elding lendir í hreindýrahliðinu á stað 13 þegar einnar mínútu bylurinn hefst. Þrjú hreindýr hlaupa út. Lagfæra þarf hliðið áður en hægt er að leiða þau aftur inn, eitt í einu. Atvikið heldur áfram eftir að bylurinn gengur yfir.
+Elding lendir í hreindýrahliðinu á stað 13 þegar einnar mínútu bylurinn hefst. Bláleitur bylur og greinilegir snjótaumar sjást í farsímastærð. Ef hliðið er utan skjás birtist eldingartákn við skjábrún og vísar leiðina. Þrjú hreindýr hlaupa út. Lagaðu hliðið, leiddu þau inn eitt í einu og lokaðu síðan hliðinu að utan. Atvikið heldur áfram eftir að bylurinn gengur yfir.
 
 Raven mokar í kerrubotninn, með sýnilegum skóflu- og kaströmmum bæði sem spilari og hjálparmaður, líka í minni hreyfingu. Grýla og börnin eru endurteiknuð. Göngustefna bæjarstjórans og símastaðan eru stöðugri í farsíma.
 

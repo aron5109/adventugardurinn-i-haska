@@ -1,6 +1,7 @@
 'use strict';
 
 const WINTER_DEER=(()=>{
+  const strikeDuration=2.6;
   const places=[[1250,905],[1290,946],[1255,1000]], distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   const point=([x,y])=>({x,y});
   function create({animals,gate,canWalk}){
@@ -8,7 +9,7 @@ const WINTER_DEER=(()=>{
     let phase,deer,delay,flash,leader;
     function reset(){phase='idle';deer=[];delay=0;flash=0;leader=null;}
     reset();
-    function start(clock,still){if(phase!=='idle')return false;deer=animals(clock,still).map((d,i)=>({...d,state:'flee',route:[inside,outside,point(places[i])],stride:i*.13}));phase='broken';flash=.65;return true;}
+    function start(clock,still){if(phase!=='idle')return false;deer=animals(clock,still).map((d,i)=>({...d,state:'flee',route:[inside,outside,point(places[i])],stride:i*.13}));phase='broken';flash=strikeDuration;return true;}
     function step(d,p,dt,speed,check=false){
       const len=distance(d,p),n=Math.min(len,dt*speed);
       if(len<.01)return true;
@@ -28,7 +29,7 @@ const WINTER_DEER=(()=>{
         if(['flee','return'].includes(d.state)&&d.route.length){
           if(step(d,d.route[0],dt,d.state==='flee'?57:43))d.route.shift();
           if(!d.route.length){d.state=d.state==='flee'?'loose':'home';d.frame=0;
-            if(d.state==='home'){d.home={x:d.x,y:d.y};d.orbit=0;leader=null;const returned=count();if(returned===deer.length){phase='done';notes.push('Öll þrjú hreindýrin eru komin heim!');}else notes.push(returned+' af 3 hreindýrum komin heim.');}}
+            if(d.state==='home'){d.home={x:d.x,y:d.y};d.orbit=0;leader=null;const returned=count();if(returned===deer.length){phase='close';notes.push('Öll þrjú hreindýrin eru komin heim. Lokaðu hliðinu!');}else notes.push(returned+' af 3 hreindýrum komin heim.');}}
         }else if(d.state==='follow'&&player){
           if(distance(player,outside)<24&&distance(d,outside)<34){d.state='return';d.route=[outside,inside,{x:gate.x-45-d.i*15,y:gate.y+(d.i-1)*23}];}
           else if(distance(d,player)>11) step(d,player,dt,56,true);
@@ -43,6 +44,11 @@ const WINTER_DEER=(()=>{
     function choice(player){
       if(!player)return null;
       if(phase==='broken'&&distance(player,outside)<=25)return {text:'Gera við hliðið · F',run:()=>{if(phase!=='broken'||distance(player,outside)>25)return;phase='repairing';delay=2.5;}};
+      const nearLatch=()=>player.x>=gate.x+6&&distance(player,outside)<=25;
+      if(phase==='close'&&nearLatch())return {text:'Loka hreindýrahliðinu · F',run:()=>{
+        if(phase!=='close'||!nearLatch())return null;
+        phase='done';return 'Hliðinu er lokað. Hreindýrin eru örugg.';
+      }};
       if(phase==='repairing'&&distance(player,outside)<=25)return {text:'Geri við hliðið …',disabled:true};
       if(phase==='herd'&&!leader){
         const d=deer.filter(o=>o.state==='loose'&&distance(player,o)<=20).sort((a,b)=>distance(a,player)-distance(b,player))[0];
@@ -50,7 +56,7 @@ const WINTER_DEER=(()=>{
       }
       return null;
     }
-    return {start,update,choice,reset,get phase(){return phase;},get count(){return count();},get deer(){return deer;},get flash(){return flash;},get gateBroken(){return phase==='broken'||phase==='repairing';},get active(){return ['broken','repairing','herd'].includes(phase);}};
+    return {start,update,choice,reset,get phase(){return phase;},get count(){return count();},get deer(){return deer;},get flash(){return flash;},get gateBroken(){return phase==='broken'||phase==='repairing';},get gateClosed(){return phase==='done';},get active(){return ['broken','repairing','herd','close'].includes(phase);}};
   }
   function marker(ctx,x,y,label){
     ctx.save();ctx.fillStyle='#13243b';ctx.strokeStyle='#ffe2a0';ctx.lineWidth=1.5;
@@ -60,10 +66,24 @@ const WINTER_DEER=(()=>{
   function drawStrike(ctx,x,y,remaining,scale,still){
     if(remaining<=0)return;
     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-    ctx.globalAlpha=still?.88:Math.min(1,remaining*2.8);
+    ctx.globalAlpha=still?.92:Math.min(1,remaining*1.9);
     const bolt=new Path2D('M -10 -58 L 9 -58 L -2 -38 L 11 -38 L -5 -16 L 2 -16 L -10 0 L -6 -25 L -15 -25 L -5 -46 L -16 -46 Z');
     ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#94c4ff';ctx.fillStyle='#fff4b6';ctx.stroke(bolt);ctx.fill(bolt);
     ctx.restore();
   }
-  return Object.freeze({create,marker,drawStrike});
+  function drawDistantStrike(ctx,x,y,width,height,remaining,still){
+    if(remaining<=0)return;
+    // Edge marker gives the direction of the gate even when it is off-camera.
+    const edgeX=Math.max(24,Math.min(width-24,x));
+    const edgeY=Math.max(92,Math.min(height-98,y));
+    ctx.save();
+    ctx.fillStyle='#1c3152';ctx.strokeStyle='#ffdc83';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(edgeX,edgeY,18,0,Math.PI*2);ctx.fill();ctx.stroke();
+    drawStrike(ctx,edgeX+3,edgeY+13,remaining,.42,still);
+    const angle=Math.atan2(y-edgeY,x-edgeX);
+    ctx.translate(edgeX,edgeY);ctx.rotate(angle);ctx.fillStyle='#ffdc83';
+    ctx.beginPath();ctx.moveTo(27,0);ctx.lineTo(17,-5);ctx.lineTo(17,5);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+  return Object.freeze({create,marker,drawStrike,drawDistantStrike,strikeDuration});
 })();
