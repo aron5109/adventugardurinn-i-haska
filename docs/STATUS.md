@@ -2,6 +2,8 @@
 
 Uppfært: **7. desember 2026**.
 
+Prófun á Snjóvaktinni: Kamar- og pylsubarprófin skilgreina nú óvirkt hreindýraatvik í sínu eigin prófunarumhverfi. Staðbundin rökpróf stóðust (8/8 og 11/11) ásamt mynd-, JavaScript- og HTML-athugunum. Hvorki leikjakóði né birt prufa breyttust.
+
 ## Ísbjarnavaktin
 
 Búningurinn er nýteiknaður eftir viðmiði, með stóra rauða slaufu, loðnum loppum, fjórum áttum og átta göngurömmum. Hann hangir hægra megin inni í kamrinum (staður 10). Báðar persónur geta klæðst honum þegar ísbjarnarleikarinn sefur yfir sig. Skemmtu gestum úti í þrjár mínútur af virkum leiktíma. **Veifa til gestanna · F** er í boði við gesti og samkomustaði. Niðurtalning gerir hlé inni, þegar garðurinn er lokaður eða leikurinn er í hléi. Búningnum er síðan skilað á sama snaga.

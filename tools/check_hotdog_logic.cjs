@@ -21,7 +21,8 @@ function extractFunction(name) {
   }
   assert.fail(`Park function ${name} has no closing brace`);
 }
-const context = vm.createContext({});
+// The deer incident is idle in these independent park route checks.
+const context = vm.createContext({ winterDeer: null });
 vm.runInContext(read('prototype/park/world.js') + '\n' + read('prototype/park/camera.js') + '\n'
   + read('prototype/park/hotdog.js') + '\n' + read('prototype/park/night-characters.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
   + ['inside', 'canWalk'].map(extractFunction).join('\n'), context);

@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-07 · Endurpróf á kamri og pylsubar
+
+- Bætti óvirku `winterDeer` við tvö einangruð rökpróf sem nota gönguhindranir garðsins. Bæði höfðu stöðvast með `ReferenceError` eftir viðbót hreindýrahliðsins.
+- Keyrði bæði rökprófin (8/8 og 11/11), myndpróf, JavaScript-athuganir og samræmispróf HTML. Engin breyting á leikjakóða eða birtingu.
+
 ## 2026-12-07 · Bylur, elding og læsing hreindýrahliðs
 
 - Styrkti bláa stormbirtu og snjótauma á litlum skjá. Bætti við ljósu eldingartákni og stefnu að hliðinu ef höggið er utan skjás, án flass yfir allan skjáinn.
