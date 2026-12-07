@@ -6,7 +6,7 @@ Uppfært: **7. desember 2026**.
 
 Búningurinn er nýteiknaður eftir viðmiði, með stóra rauða slaufu, loðnum loppum, fjórum áttum og átta göngurömmum. Hann hangir hægra megin inni í kamrinum (staður 10). Báðar persónur geta klæðst honum þegar ísbjarnarleikarinn sefur yfir sig. Skemmtu gestum úti í þrjár mínútur af virkum leiktíma. **Veifa til gestanna · F** er í boði við gesti og samkomustaði. Niðurtalning gerir hlé inni, þegar garðurinn er lokaður eða leikurinn er í hléi. Búningnum er síðan skilað á sama snaga.
 
-**Prófa:** Stillingar → Prófa ísbjarnaratvik. [Myndblað](../assets/park/night/characters/isbjorn-proof.png). Rökpróf staðfestu nákvæmlega 180 sekúndur fyrir báðar persónur. Samþætt snertipróf í Chromium 131 við 390×844 staðfestu viðvörun, búning, veif, hlé og skil með og án minnkaðrar hreyfingar. Síðasti hluti tímatals var flýttur í vafraprófinu; ekki prófað á raunverulegu símtæki.
+**Prófa:** Stillingar → Prófa ísbjarnaratvik. [Myndblað](../assets/park/night/characters/isbjorn-proof.png). Rökpróf staðfestu nákvæmlega 180 sekúndur fyrir báðar persónur. Samþætt snertipróf í Chromium 131 við 390×844 staðfestu viðvörun, búning, veif, hlé og skil með og án minnkaðrar hreyfingar. Samhliða tilkynningar um snjóbyl, hreindýr og ísbjarnavakt voru prófaðar án skörunar við 320×690, 390×844 og 690×320. Síðasti hluti tímatals var flýttur í vafraprófinu; ekki prófað á raunverulegu símtæki.
 
 ## Snjóvaktin: viðgerð á hliði og persónur í farsíma
 

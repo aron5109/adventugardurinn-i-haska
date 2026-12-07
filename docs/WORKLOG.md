@@ -3,7 +3,7 @@
 ## 2026-12-07 · Ísbjarnavaktin
 
 - Teiknaði ísbjarnarbúning með rauðri slaufu eftir viðmiði. Geymdi búninginn á snaga í kamrinum; ljósmyndin sjálf er ekki í geymslunni.
-- Bætti við atviki, veifi, viðbrögðum, 180 sekúndna útivakt og skilum. Prófaði bæði Gullý og Raven með snertiskjá í Chromium.
+- Bætti við atviki, veifi, viðbrögðum, 180 sekúndna útivakt og skilum. Prófaði bæði Gullý og Raven með snertiskjá í Chromium. Raðaði saman tilkynningum svo textinn skarist ekki í lóðréttri eða láréttri símastærð.
 
 ## 2026-12-07 · Hreindýrahlið og lagfæringar í farsíma
 
