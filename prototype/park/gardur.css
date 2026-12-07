@@ -218,3 +218,7 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #deer-task{position:absolute;top:108px;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:85%;padding:5px 10px;background:#152c45f5;color:#ffe2a0;border:1px solid #bfa570;border-radius:7px;text-align:center;font-size:.75rem;pointer-events:none}
 @media(max-width:520px){#deer-task{top:142px}}
 @media(max-height:480px) and (orientation:landscape){#deer-task{top:96px}}
+#bear-task{position:absolute;top:151px;left:50%;transform:translateX(-50%);margin:0;width:max-content;max-width:84%;padding:5px 10px;background:#172a46f5;color:#fff2bf;border:1px solid #e0989b;border-radius:7px;text-align:center;font-size:.75rem;pointer-events:none}
+#deer-task[hidden]+#bear-task{top:108px}
+@media(max-width:520px){#bear-task{top:177px}#deer-task[hidden]+#bear-task{top:142px}}
+@media(max-height:480px) and (orientation:landscape){#bear-task{top:129px}#deer-task[hidden]+#bear-task{top:96px}}

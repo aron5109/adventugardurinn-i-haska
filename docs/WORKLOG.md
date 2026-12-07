@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-07 · Ísbjarnavaktin
+
+- Teiknaði ísbjarnarbúning með rauðri slaufu eftir viðmiði. Geymdi búninginn á snaga í kamrinum; ljósmyndin sjálf er ekki í geymslunni.
+- Bætti við atviki, veifi, viðbrögðum, 180 sekúndna útivakt og skilum. Prófaði bæði Gullý og Raven með snertiskjá í Chromium.
+
 ## 2026-12-07 · Hreindýrahlið og lagfæringar í farsíma
 
 - Bætti við eldingu, flótta, viðgerð og endurheimt þriggja hreindýra. Kortið sýnir lausu dýrin eftir viðgerð.
