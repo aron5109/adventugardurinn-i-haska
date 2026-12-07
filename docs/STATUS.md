@@ -4,6 +4,12 @@ Uppfært: **7. desember 2026**.
 
 Prófun á Snjóvaktinni: Kamar- og pylsubarprófin skilgreina nú óvirkt hreindýraatvik í sínu eigin prófunarumhverfi. Staðbundin rökpróf stóðust (8/8 og 11/11) ásamt mynd-, JavaScript- og HTML-athugunum. Hvorki leikjakóði né birt prufa breyttust.
 
+## Verkefni taka minna pláss
+
+Nýtt verkefni birtist í fimm sekúndur af virkum leiktíma og fellur síðan saman í hnappinn **Verkefni**. Hnappurinn sýnir fjölda virkra verkefna; opnaðu hann til að sjá stöðu og kortahnappa fyrir kamar, ísbjörn, hreindýr, jólatré og fána. Snjóbylur er sér stutt stöðumerki. Kynning og opinn verkefnalisti birtast ekki samtímis.
+
+Prófað með snertingu í Chromium 131 við 320×690, 390×844 og 690×320, þar á meðal með minnkaðri hreyfingu: fimm virk verkefni, sjálfvirk minnkun, skrun, kort og endurræsing. Þetta er ekki prófun á raunverulegu símtæki. Sérprufa: [Snjóvaktin](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/).
+
 ## Ísbjarnavaktin
 
 Búningurinn er nýteiknaður eftir viðmiði, með stóra rauða slaufu, loðnum loppum, fjórum áttum og átta göngurömmum. Hann hangir hægra megin inni í kamrinum (staður 10). Báðar persónur geta klæðst honum þegar ísbjarnarleikarinn sefur yfir sig. Skemmtu gestum úti í þrjár mínútur af virkum leiktíma. **Veifa til gestanna · F** er í boði við gesti og samkomustaði. Niðurtalning gerir hlé inni, þegar garðurinn er lokaður eða leikurinn er í hléi. Búningnum er síðan skilað á sama snaga.

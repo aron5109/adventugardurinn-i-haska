@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-07 · Samanbrjótanleg verkefni
+
+- Skipti föstu kamarspjaldi og stafla tilkynninga út fyrir stutta kynningu og einn hnapp með fjölda. Aðgerðir, staða og kort eru áfram aðgengileg.
+- Snertipróf með fimm samtímis verkefnum stóðust í þremur skjástærðum, án þess að opinn listi skarist við göngustýringu.
+
 ## 2026-12-07 · Endurpróf á kamri og pylsubar
 
 - Bætti óvirku `winterDeer` við tvö einangruð rökpróf sem nota gönguhindranir garðsins. Bæði höfðu stöðvast með `ReferenceError` eftir viðbót hreindýrahliðsins.

@@ -1,0 +1,55 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const input=process.argv[2]||'demo/gonguprofun.html';
+const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input)).href;
+(async()=>{
+  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:undefined);
+  try{
+    for(const viewport of [{width:320,height:690},{width:390,height:844},{width:690,height:320}]){
+      const page=await browser.newPage({viewport,isMobile:true,hasTouch:true,reducedMotion:viewport.width===390?'reduce':'no-preference'});
+      const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(url);await page.locator('#begin').tap();await page.locator('#confirm').tap();
+      const toggle=page.locator('#tasks-toggle'), count=page.locator('#tasks-count'), list=page.locator('#task-list'), intro=page.locator('#task-intro');
+      await intro.waitFor();assert.match(await intro.innerText(),/Nýtt verkefni: Kamarinn/);
+      assert.equal(await count.textContent(),'1');assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      await intro.waitFor({state:'hidden',timeout:13000});
+      assert.ok(await list.isHidden());
+      assert.ok((await toggle.boundingBox()).height<=45);
+      await page.locator('#open-settings').tap();await page.locator('#test-bear').tap();
+      await intro.waitFor();assert.match(await intro.innerText(),/Ísbjarnavaktin/);
+      assert.equal(await count.textContent(),'2');
+      await page.locator('#open-settings').tap();await page.locator('#test-storm').tap();
+      assert.equal(await count.textContent(),'3');
+      // Advance the independent scheduled events, not the park or quest clocks.
+      await page.evaluate(()=>{updateNightEvents(33);renderTasks();});
+      assert.equal(await count.textContent(),'5');assert.match(await intro.innerText(),/Jólatréð.*Fáninn/s);
+      await toggle.tap();
+      assert.ok(await intro.isHidden());assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      assert.deepEqual(await list.locator('h2').allTextContents(),['Kamarinn við svellið','Hreindýrahliðið','Ísbjarnavaktin','Jólatréð','Fáninn']);
+      const layout=await page.evaluate(()=>{
+        const r=s=>document.querySelector(s).getBoundingClientRect(), list=document.querySelector('#task-list');
+        const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+        const area=r('#task-list');
+        return {panelFits:area.right<=innerWidth&&area.bottom<=innerHeight&&area.height<=innerHeight*.36+1,
+          scrolls:list.scrollHeight>list.clientHeight,clear:!overlaps(area,r('.profile'))&&!overlaps(area,r('.pad')),
+          railClear:!overlaps(r('#tasks-toggle'),r('.rail')),stormClear:!overlaps(r('#tasks-toggle'),r('#storm-banner'))};
+      });
+      assert.deepEqual(layout,{panelFits:true,scrolls:true,clear:true,railClear:true,stormClear:true});
+      await toggle.tap();assert.ok(await list.isHidden());assert.equal(await count.textContent(),'5');
+      await toggle.tap();await page.locator('[data-task="flag"] button').tap();
+      assert.ok(await page.locator('#map-dialog').isVisible());assert.ok(await list.isHidden());
+      await page.locator('#map-dialog .close').tap();
+      await page.evaluate(()=>{nightEvents.fixTree();renderTasks();});
+      assert.equal(await count.textContent(),'4');assert.ok(await intro.isHidden());
+      await page.locator('#open-settings').tap();await page.locator('#restart').tap();
+      assert.equal(await count.textContent(),'1');assert.ok(await list.isHidden());
+      assert.match(await intro.innerText(),/Kamarinn/);
+      assert.deepEqual(errors,[]);
+      console.log('PASS '+viewport.width+'×'+viewport.height+': five simultaneous quests, five-second intro, compact count, scrollable details, map and reset.');
+      await page.close();
+    }
+  }finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

@@ -51,14 +51,6 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <header class="rail"><div class="location"><strong id="location-name">Ljósbogarnir</strong></div>
       <div class="actions"><button id="open-map" aria-haspopup="dialog" aria-keyshortcuts="M">Kort <kbd>M</kbd></button><button id="open-settings" aria-haspopup="dialog" aria-label="Stillingar og stýring">Stillingar</button></div>
     </header>
-    <section id="incident-card" class="incident" aria-labelledby="incident-title" hidden>
-      <div class="incident-copy" role="status" aria-live="polite" aria-atomic="true">
-        <p class="eyebrow" id="incident-stage">Erindi · 10</p>
-        <h2 id="incident-title">Kamarinn við svellið</h2>
-        <p id="incident-description"></p>
-      </div>
-      <button id="incident-action" type="button">Finna á korti</button>
-    </section>
     <section id="shop-card" class="shop-card" aria-labelledby="shop-title" hidden>
       <div role="status" aria-live="polite" aria-atomic="true">
         <p class="eyebrow">Pylsubarinn · staður 16</p>
@@ -70,9 +62,25 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     </section>
     <aside id="winter-hud" aria-label="Vetrarviðburðir">
       <div id="winter-notices">
-        <p id="storm-banner" hidden><strong role="status">Snjóbylur · lokað fyrir gestum</strong><br><span id="storm-remaining">1:00</span> þar til opnar aftur</p>
-        <p id="deer-task" role="status" hidden></p>
-        <p id="bear-task" hidden></p>
+        <div class="task-toolbar">
+          <p id="storm-banner" hidden><strong role="status">Snjóbylur · garður lokaður</strong> <span id="storm-remaining">1:00</span></p>
+          <button id="tasks-toggle" type="button" aria-expanded="false" aria-controls="task-list" hidden>Verkefni <span id="tasks-count">0</span></button>
+        </div>
+        <div id="task-intro" role="status" hidden><strong id="task-intro-title"></strong><p id="task-intro-copy"></p></div>
+        <section id="task-list" aria-label="Verkefni" hidden>
+          <section id="incident-card" class="incident" aria-labelledby="incident-title" hidden>
+            <div class="incident-copy">
+              <p class="eyebrow" id="incident-stage">Verkefni · staður 10</p>
+              <h2 id="incident-title">Kamarinn við svellið</h2>
+              <p id="incident-description"></p>
+            </div>
+            <button id="incident-action" type="button">Finna á korti</button>
+          </section>
+          <section class="quest-row" data-task="deer" hidden><h2>Hreindýrahliðið</h2><p id="deer-task"></p><button type="button" data-task-map>Finna á korti · 13</button></section>
+          <section class="quest-row" data-task="bear" hidden><h2>Ísbjarnavaktin</h2><p id="bear-task"></p><button type="button" data-task-map>Finna á korti · 10</button></section>
+          <section class="quest-row" data-task="tree" hidden><h2>Jólatréð</h2><p id="tree-task"></p><button type="button" data-task-map>Finna á korti · 1</button></section>
+          <section class="quest-row" data-task="flag" hidden><h2>Fáninn</h2><p id="flag-task"></p><button type="button" data-task-map>Finna á korti · 14</button></section>
+        </section>
         <p id="night-alert" role="status" aria-live="polite" hidden></p>
       </div>
       <section id="call-overlay" aria-label="Sími Gully" hidden>

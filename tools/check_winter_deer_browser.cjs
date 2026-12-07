@@ -37,11 +37,13 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       assert.ok(visual.white>400&&visual.blue>4000,'snow streaks and storm tint paint on a small screen');
       assert.ok(visual.golden>=10&&visual.offscreen,'clear lightning edge marker while the gate is offscreen');
       assert.ok(reducedMotion==='reduce'?visual.diff===0:visual.diff>500,'weather respects reduced motion without vanishing');
+      await page.locator('#tasks-toggle').tap();
       const layout=await page.evaluate(()=>{
         const rect=i=>document.querySelector(i).getBoundingClientRect();
         return {below:rect('#deer-task').y>=rect('#storm-banner').bottom-1,usable:!document.querySelector('#deer-task').hidden};
       });
       assert.deepEqual(layout,{below:true,usable:true});
+      await page.locator('#tasks-toggle').tap();
       const computed=await page.evaluate(()=>{
         const outside={x:deerGate.x+16,y:deerGate.y};const blocked=[];
         const test=WINTER_DEER.create({animals:NIGHT_CHARACTERS.reindeer,gate:deerGate,canWalk});

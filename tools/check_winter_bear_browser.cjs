@@ -45,8 +45,9 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       for(const size of [{width:320,height:690},{width:690,height:320},{width:390,height:844}]){
         await page.setViewportSize(size);
         const contained=await page.evaluate(()=>{
-          const bounds=[...document.querySelectorAll('#winter-notices p:not([hidden])')].map(el=>el.getBoundingClientRect());
-          return bounds.length>=3&&bounds.every((b,i)=>b.left>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&(!i||b.top>=bounds[i-1].bottom));
+          const bounds=[...document.querySelectorAll('#storm-banner, #tasks-toggle, #task-intro')].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
+          const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+          return bounds.length>=2&&bounds.every((b,i)=>b.left>=0&&b.right<=innerWidth&&b.bottom<=innerHeight&&bounds.slice(0,i).every(a=>!overlaps(a,b)));
         });
         assert.equal(contained,true,'simultaneous notices do not overlap at '+size.width+'×'+size.height);
       }
