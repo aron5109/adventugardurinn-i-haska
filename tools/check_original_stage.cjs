@@ -72,11 +72,12 @@ async function start(b,viewport,reducedMotion='no-preference'){
         const w=o.h*190/150*camera.scale,h=o.h*camera.elevation*camera.scale;
         const px=Math.round(x-w/2),py=Math.round(y-h);
         const result=[];
-        for(let k=0;k<6;k++){
+        {
           // Use the exact game compositor at a fixed pose and inspect the actor
           // part only. Frame clock left to the real RAF between captures.
           const d=ctx.getImageData(px+Math.floor(w*.23),py+Math.floor(h*.42),Math.floor(w*.38),Math.floor(h*.41)).data;
-          result.push(d[k]);
+          let hash=0;for(let i=0;i<d.length;i++)hash=(Math.imul(hash,31)+d[i])|0;
+          result.push(hash);
         }
         return {clock,mode:motionOK,frame:STAGE_MOTION.frameAt(clock,!motionOK),signature:result.join(',')};
       });
@@ -89,6 +90,7 @@ async function start(b,viewport,reducedMotion='no-preference'){
     for(const [label,page] of [['desktop',p],['mobile',await start(b,{width:390,height:844})]]){
       const v=await observe(page);
       assert(v.every(q=>q.mode)&&new Set(v.map(q=>q.frame)).size>=3);
+      assert(new Set(v.map(q=>q.signature)).size>=2,'the on-screen performer region changes');
       // Scheduled frames affect the live compositor, verified separately by the
       // stage/fire raster regression and by the fixed-region texture checks above.
       pass('Original stage advances on the '+label+' game clock',v.map(q=>q.frame));
@@ -97,8 +99,9 @@ async function start(b,viewport,reducedMotion='no-preference'){
     }
     const reduced=await start(b,{width:390,height:844},'reduce');
     const v=await observe(reduced);
-    assert(v.every(x=>!x.mode&&x.frame===0));
-    pass('Reduced motion uses the untouched atlas pose');
+    assert(v.every(x=>!x.mode)&&new Set(v.map(x=>x.frame)).size>=2);
+    assert(new Set(v.map(q=>q.signature)).size>=2,'reduced motion also paints live performer movement');
+    pass('Reduced motion keeps a slower live performance',v.map(q=>q.frame));
     assert.deepEqual(errors,[]);
     pass('No browser errors');
     console.log(passed+'/7 checks passed; Chromium '+b.version());

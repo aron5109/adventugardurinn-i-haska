@@ -1,5 +1,12 @@
 # Framvinduskrá
 
+## 2026-12-07 · Snjór, fánasímtal og farsímahreyfingar
+
+- Ræsti veðuratvikið við fyrstu nálgun að hreindýrum í stað fösts tíma. Hélt stillingaprófinu. Snjótaumar færast í báðum hreyfistillingum og eldingin teiknast í átt að hliðinu eða í stefnumiða á brún skjás.
+- Setti inn símtal frá bæjarstjóra áður en fánaverkefnið opnast. Teiknaði nýja gesti, lagaði stefnuhrökt á ská hjá Grýlu og Jólakettinum og hélt upprunalegu sviðshreyfingum á minni hraða.
+- Bætti við leiðarpílu fyrir valið verkefni. Prófið skiptir um verkefni og staðfestir píluna á leikskjánum og að hún hverfi eftir skil.
+- Bætti við vafraprófum fyrir hreyfingu, fánasímtal, nálgun, gesti og stefnuskipti. Prófað í Chromium/símastærð; ekki á símtæki. Aðalútgáfa óbreytt.
+
 ## 2026-12-07 · Markmið á korti
 
 - Tengdi kortahnappa við rétt verkefni, bætti skýringum við virkt jólatré og fána og aðgreindi Jólaköttinn frá foringjanum. Hélt fókushegðun verkefnahnappsins óbreyttri.

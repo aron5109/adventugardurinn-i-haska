@@ -100,23 +100,16 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function orient(e,dx,dy) {
     if(Math.hypot(dx,dy)<.0001)return;
     e.dx=dx;e.dy=dy;
-    if(e.id==='mayor'){
-      // The renderer snaps screen positions to pixels. A short projected
-      // vector at phone scale makes a constant diagonal alternate between
-      // horizontal and vertical poses. The longer symmetric sample keeps
-      // direction separate from that rounding, with an axis dead band.
-      const length=Math.hypot(dx,dy),vx=dx/length*48,vy=dy/length*48;
-      const [a,b]=project(e.x-vx,e.y-vy),[c,d]=project(e.x+vx,e.y+vy);
-      const sx=c-a,sy=d-b,px=Math.abs(sx),py=Math.abs(sy);
-      if(!px&&!py)return;
-      const wasHorizontal=e.facing==='left'||e.facing==='right';
-      const horizontal=wasHorizontal?px>py*.88:px>py*1.14;
-      e.facing=horizontal?(sx<0?'left':'right'):(sy<0?'up':'down');
-    }else{
-      const [a,b]=project(e.x,e.y),[c,d]=project(e.x+dx,e.y+dy);
-      const sx=c-a,sy=d-b;
-      if(sx||sy)e.facing=Math.abs(sx)>Math.abs(sy)?(sx<0?'left':'right'):(sy<0?'up':'down');
-    }
+    // Short vectors rounded by the phone camera can alternate axes on
+    // straight diagonal walks. Use a long symmetric sample and an axis dead
+    // band for all roamers, not just the mayor.
+    const length=Math.hypot(dx,dy),vx=dx/length*48,vy=dy/length*48;
+    const [a,b]=project(e.x-vx,e.y-vy),[c,d]=project(e.x+vx,e.y+vy);
+    const sx=c-a,sy=d-b,px=Math.abs(sx),py=Math.abs(sy);
+    if(!px&&!py)return;
+    const wasHorizontal=e.facing==='left'||e.facing==='right';
+    const horizontal=wasHorizontal?px>py*.88:px>py*1.14;
+    e.facing=horizontal?(sx<0?'left':'right'):(sy<0?'up':'down');
   }
   function advance(e,budget){
     let direction=null;
@@ -192,7 +185,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     e.x=e.groundX;e.y=e.groundY;const moved=Math.hypot(e.x-from.x,e.y-from.y);
     e.moving=moved>.001;e.step+=moved;
   }
-  function update(dt,{player,inside=false,helperActive=false,pace,visitorsClosed=false,catScene=false,catTarget=null}={}){
+  function update(dt,{player,inside=false,helperActive=false,pace,visitorsClosed=false,catScene=false,catTarget=null,mayorCalling=false}={}){
     if(!Number.isFinite(dt)||dt<0)return;
     clock+=dt;
     const visible=player?.character==='gully'&&!helperActive;
@@ -222,7 +215,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       if(e.scared||settling)orient(e,(e.x-beforeX)*20,(e.y-beforeY)*20);
       if(e.id==='raven'&&!e.moving&&!inside&&player&&Math.hypot(player.x-e.x,player.y-e.y)<50)
         orient(e,player.x-e.x,player.y-e.y);
-      e.phone=e.id==='mayor'&&!e.scared&&(clock+3)%13<9;
+      e.phone=e.id==='mayor'&&(mayorCalling||!e.scared&&(clock+3)%13<9);
     }
   }
   function entities(){
@@ -403,23 +396,143 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(gryTiles.get(key),-25,-43,49,46);
   }
+  // Two original visitors, rather than color-filtered copies of the mayor.
+  // Pixels are cached per heading/stride. Ground contact is pinned to y=37.
+  const guestTiles=new Map(),guestInk='#232637';
+  const guestPalettes=[
+    {coat:['#154957','#226575','#378991','#70b6ac'],trim:['#6e462c','#bb813f','#efbc63'],
+      skin:['#995f4f','#dca17b','#ffce9b'],hair:'#45302d',pants:['#324457','#536a80'],boots:['#42343d','#76584c']},
+    {coat:['#573548','#794758','#a46773','#c8908f'],trim:['#493844','#95625b','#dfa584'],
+      skin:['#774839','#a96c52','#dca57b'],hair:'#35252d',pants:['#352f46','#58506b'],boots:['#352c45','#68536d']}
+  ];
+  function guestTile(id,view,phase){
+    const c=document.createElement('canvas');c.width=38;c.height=39;
+    const p=c.getContext('2d'),pal=guestPalettes[id],side=view==='side',back=view==='up';
+    const [dark,mid,light,shine]=pal.coat,[t0,t1,t2]=pal.trim,[s0,s1,s2]=pal.skin;
+    const r=(color,x,y,w=1,h=1)=>rect(p,19+x,y,w,h,color);
+    function shape(color,...v){
+      const ys=v.filter((_,i)=>i%2);
+      for(let y=Math.min(...ys);y<Math.max(...ys);y++){
+        const edges=[],row=y+.5;
+        for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){
+          const a=v[j+1],b=v[i+1];
+          if((a>row)!==(b>row))edges.push(v[j]+(row-a)*(v[i]-v[j])/(b-a));
+        }
+        edges.sort((a,b)=>a-b);
+        for(let i=0;i+1<edges.length;i+=2){
+          const l=Math.ceil(edges[i]-.5),h=Math.ceil(edges[i+1]-.5);
+          if(h>l)r(color,l,y,h-l);
+        }
+      }
+    }
+    const g=phase<0?[0,0,0,0,0]:[
+      [0,0,0,1,0],[2,-2,0,1,-1],[3,-3,0,2,-1],[2,-2,1,0,0],
+      [0,0,1,0,0],[-2,2,1,0,-1],[-3,3,2,0,-1],[-2,2,0,1,0]
+    ][phase];
+    const [near,far,liftNear,liftFar,bob]=g;
+    const cuff=id===0?26:28,shoulder=id===0?17:18,bodyX=side?1:0;
+    function foot(center,stride,lift,distant){
+      const x=center+(side?stride:Math.round(stride/2)),sole=37-lift,tip=side?3:1;
+      shape(guestInk,center-3,cuff-1,center+3,cuff-1,x+3,sole-5,x+tip+3,sole-3,
+        x+tip+3,sole,x-3,sole,x-4,sole-2,x-3,sole-5);
+      shape(pal.pants[distant?0:1],center-2,cuff,center+2,cuff,x+2,sole-5,x-2,sole-5);
+      shape(pal.boots[distant?0:1],x-2,sole-6,x+2,sole-6,x+tip+2,sole-3,x+tip+2,sole-1,x-3,sole-1);
+      r(guestInk,x-2,sole-1,tip+4);
+      if(!distant)r(id===0?'#ad8b73':'#9f777a',x-1,sole-4,2);
+    }
+    foot(side?-1:-4,far,liftFar,true);
+    foot(side?1:4,near,liftNear,false);
+    const w=id===0?7:8,b=bodyX,top=shoulder+bob,bottom=cuff+bob,half=side?w-2:w;
+    // No outstretched arms: the hands remain below the waist and swing
+    // opposite their corresponding boot. One visitor carries a small tote.
+    function arm(x,s,distant){
+      const hand=x+(side?Math.round(-s*.66):0),y=bottom-(distant?2:1)+(side?0:Math.round(s*.44));
+      shape(guestInk,x-2,top+1,x+2,top+1,hand+2,y,hand+1,y+2,hand-2,y+2,hand-3,y);
+      shape(distant?dark:mid,x-1,top+2,x+1,top+2,hand+1,y,hand-2,y);
+      r(distant?t0:t1,hand-1,y,2,1);
+      return [hand,y];
+    }
+    arm(b-(side?3:half),far,true);
+    shape(guestInk,b-half+1,top,b+half-1,top,b+half+1,top+4,b+half+1,bottom-1,
+      b+half-1,bottom+2,b-half+1,bottom+2,b-half-1,bottom-1,b-half-1,top+4);
+    shape(mid,b-half+2,top+1,b+half-2,top+1,b+half,top+4,b+half,bottom-1,
+      b+half-2,bottom+1,b-half+2,bottom+1,b-half,bottom-1,b-half,top+4);
+    shape(light,b-half+2,top+2,b+half-2,top+2,b+half-2,bottom-1,b-half+1,bottom-1,b-half+1,top+4);
+    if(id===0){
+      r(dark,b-half,bottom-3,half*2,2);
+      r(shine,b-half+1,top+3,3,1);
+      if(!side&&!back){r(dark,b,top+2,1,bottom-top-4);r(t2,b,top+3);r(t1,b,bottom-3,2);}
+      r(mid,b+half-4,bottom-6,3,2);
+    }else{
+      for(let y=top+4;y<bottom;y+=3)r(mid,b-half+1,y,half*2-1);
+      r(shine,b-half+2,top+3,4,1);
+      if(!side&&!back)r(dark,b+1,top+2,1,bottom-top-1);
+      if(back){
+        shape(dark,-5,top,-4,top+4,0,top+6,4,top+4,5,top);
+        r(mid,-3,top+2,5,2);
+      }
+    }
+    const [hx,hy]=arm(b+(side?3:half),near,false);
+    if(id===1&&!back){
+      r(t0,hx,hy,1,4);r(t1,hx+2,hy+1,1,3);
+      shape(guestInk,hx-2,hy+3,hx+4,hy+3,hx+5,hy+8,hx+4,hy+10,hx-2,hy+10,hx-3,hy+8);
+      shape(t1,hx-1,hy+4,hx+3,hy+4,hx+4,hy+9,hx-2,hy+9);
+      r(t2,hx-1,hy+5,4);
+    }
+    const q=bob, head=side?1:0;
+    if(id===0){
+      shape(guestInk,-5+head,8+q,-4+head,5+q,-2+head,4+q,-2+head,2+q,
+        2+head,2+q,3+head,5+q,5+head,7+q,6+head,12+q,5+head,16+q,
+        2+head,19+q,-3+head,19+q,-6+head,16+q,-6+head,11+q);
+      r(t1,-1+head,3+q,3,2);r(t2,head,3+q);
+      shape(t1,-5+head,10+q,-4+head,6+q,3+head,6+q,5+head,10+q,5+head,12+q,-5+head,12+q);
+      r(t2,-3+head,7+q,5,1);r(t0,-5+head,11+q,10,1);
+    }else{
+      shape(guestInk,-6+head,9+q,-4+head,6+q,3+head,6+q,6+head,9+q,7+head,15+q,
+        5+head,19+q,-5+head,19+q,-7+head,15+q);
+      shape(mid,-5+head,9+q,-4+head,7+q,3+head,7+q,5+head,9+q,6+head,15+q,
+        4+head,18+q,-4+head,18+q,-6+head,15+q);
+      r(light,-3+head,8+q,5);r(shine,-4+head,9+q,2);
+    }
+    if(!back){
+      shape(pal.hair,head-4,12+q,head+4,11+q,head+5,15+q,head+3,18+q,head-3,18+q,head-5,15+q);
+      shape(s1,head-3,12+q,head+3,12+q,head+5,14+q,head+4,16+q,head+2,18+q,head-3,17+q,head-4,15+q);
+      r(s2,head-2,13+q,side?5:4,1);
+      r(s0,head+(side?3:-3),16+q,2,1);
+      r(guestInk,head+(side?3:-2),14+q);
+      if(!side)r(guestInk,head+2,14+q);
+      r(s0,head+(side?3:0),16+q);
+    }else if(id===0){
+      r(pal.hair,-4,12+q,8,4);r(s0,-2,16+q,4,2);
+    }
+    r(t0,head-5,17+q,10,3);r(t1,head-4,17+q,9,2);
+    if(id===1){r(t1,head+(side?-5:2),19+q,3,4);r(t2,head+(side?-5:2),21+q,3);}
+    return c;
+  }
+  function drawGuest(ctx,e){
+    const id=e.id==='guest-a'?0:1, side=e.facing==='left'||e.facing==='right';
+    const view=side?'side':e.facing==='up'?'up':'down', phase=e.moving?Math.floor(e.step/3.15)%8:-1;
+    const key=id+'-'+view+'-'+phase;
+    if(!guestTiles.has(key))guestTiles.set(key,guestTile(id,view,phase));
+    if(e.facing==='left')ctx.scale(-1,1);
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(guestTiles.get(key),-15,-29,30,30);
+  }
   function draw(ctx,e,{scale=1,elevation=1,reducedMotion=false,shadow,viewport}={}){
     const [x,y]=project(e.x,e.y);
     if(viewport&&(x<-54*scale||x>viewport.width+54*scale||y<-12*scale||y>viewport.height+54*scale))return;
     if(e.id==='raven'){if(drawRaven)drawRaven(e,{reducedMotion:false});}
     else {
       const k=scale*(.8+.2*elevation);
-      if(shadow)shadow(x,y,(e.id==='mayor'?6:11)*k,Math.max(1,2.6*k),.26);
+      if(shadow)shadow(x,y,(e.id==='mayor'||e.kind==='winter-guest'?6:11)*k,Math.max(1,2.6*k),.26);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));
       ctx.scale(e.id==='gryla'&&e.facing==='left'?-k:k,k);
       if(e.id==='gryla')gryArt(ctx,e,reducedMotion);
       else if(e.id==='cat'){
         const [pose,phase]=catPose(e,reducedMotion);
         globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase,pose);
-      }else{
-        if(e.kind==='winter-guest')ctx.filter=e.id==='guest-a'?'sepia(.6) hue-rotate(106deg)':'sepia(.8) hue-rotate(327deg) saturate(1.7)';
-        globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,3.4),e.phone);
-      }
+      }else if(e.kind==='winter-guest')drawGuest(ctx,e);
+      else globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,3.4),e.phone);
       ctx.restore();
     }
     if(e.scared){

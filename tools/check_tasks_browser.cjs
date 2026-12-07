@@ -24,7 +24,7 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       await page.locator('#open-settings').tap();await page.locator('#test-storm').tap();
       assert.equal(await count.textContent(),'3');
       // Advance the independent scheduled events, not the park or quest clocks.
-      await page.evaluate(()=>{updateNightEvents(33);snowballQuest.report();renderTasks();});
+      await page.evaluate(()=>{updateNightEvents(33);updateNightEvents(flagCallDuration);snowballQuest.report();renderTasks();});
       assert.equal(await count.textContent(),'6');assert.match(await intro.innerText(),/Jólatréð.*Fáninn/s);
       await toggle.tap();
       assert.ok(await intro.isHidden());assert.equal(await toggle.getAttribute('aria-expanded'),'true');
@@ -85,7 +85,7 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       if(viewport.width===390){
         await page.locator('#open-settings').tap();await page.locator('#quit').tap();
         await page.locator('label[for="Raven"]').tap();await page.locator('#confirm').tap();
-        await page.evaluate(()=>{updateNightEvents(33);renderTasks();});
+        await page.evaluate(()=>{updateNightEvents(33);updateNightEvents(flagCallDuration);renderTasks();});
         await page.locator('#open-map').tap();
         assert.match(await page.locator('#map-task').innerText(),/^1 · Jólatréð.*14 · Fánastöngin/);
         assert.equal(await page.locator('#place-list [aria-current]').count(),0);

@@ -28,7 +28,7 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
           if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])diff++;
         }
         const c=document.createElement('canvas');c.width=333;c.height=720;const g=c.getContext('2d');
-        WINTER_DEER.drawDistantStrike(g,600,-100,c.width,c.height,winterDeer.flash,!motionOK);
+        WINTER_DEER.drawDistantStrike(g,600,-100,c.width,c.height,WINTER_DEER.strikeDuration-.65,!motionOK);
         const bolt=g.getImageData(270,60,63,65).data;let golden=0;
         for(let i=0;i<bolt.length;i+=4)if(bolt[i]>240&&bolt[i+1]>195&&bolt[i+2]<206&&bolt[i+3]>150)golden++;
         const [x,y]=project(deerGate.x,deerGate.y);
@@ -36,7 +36,7 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       });
       assert.ok(visual.white>400&&visual.blue>4000,'snow streaks and storm tint paint on a small screen');
       assert.ok(visual.golden>=10&&visual.offscreen,'clear lightning edge marker while the gate is offscreen');
-      assert.ok(reducedMotion==='reduce'?visual.diff===0:visual.diff>500,'weather respects reduced motion without vanishing');
+      assert.ok(visual.diff>500,'snow moves even when reduced motion is on');
       await page.locator('#tasks-toggle').tap();
       const layout=await page.evaluate(()=>{
         const rect=i=>document.querySelector(i).getBoundingClientRect();

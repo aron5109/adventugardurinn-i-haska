@@ -11,7 +11,7 @@ const STAGE_MOTION = (() => {
   ].map(Object.freeze));
   const cache=new WeakMap();
   function frameAt(seconds,reducedMotion=false){
-    return reducedMotion?0:Math.floor(Math.max(0,Number.isFinite(seconds)?seconds:0)*fps)%count;
+    return Math.floor(Math.max(0,Number.isFinite(seconds)?seconds:0)*fps*(reducedMotion?.48:1))%count;
   }
   function oval(x,y,cx,cy,rx,ry){
     const d=((x-cx)/rx)**2+((y-cy)/ry)**2;

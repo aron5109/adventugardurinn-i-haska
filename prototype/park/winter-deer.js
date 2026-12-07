@@ -66,9 +66,27 @@ const WINTER_DEER=(()=>{
   function drawStrike(ctx,x,y,remaining,scale,still){
     if(remaining<=0)return;
     ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
-    ctx.globalAlpha=still?.92:Math.min(1,remaining*1.9);
-    const bolt=new Path2D('M -10 -58 L 9 -58 L -2 -38 L 11 -38 L -5 -16 L 2 -16 L -10 0 L -6 -25 L -15 -25 L -5 -46 L -16 -46 Z');
-    ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeStyle='#94c4ff';ctx.fillStyle='#fff4b6';ctx.stroke(bolt);ctx.fill(bolt);
+    const elapsed=Math.max(0,strikeDuration-remaining);
+    const reveal=Math.min(1,.16+elapsed/(still?.55:.27));
+    const points=[[-6,-68],[1,-54],[-9,-43],[4,-31],[-6,-17],[2,-11],[0,0]];
+    ctx.beginPath();ctx.moveTo(...points[0]);
+    const visible=(points.length-1)*reveal;
+    for(let i=1;i<points.length;i++){
+      const u=Math.min(1,Math.max(0,visible-i+1));
+      if(u<=0)break;
+      const [ax,ay]=points[i-1],[bx,by]=points[i];
+      ctx.lineTo(ax+(bx-ax)*u,ay+(by-ay)*u);
+    }
+    ctx.globalAlpha=Math.min(1,remaining/.65);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.lineWidth=7;ctx.strokeStyle='#89baff';ctx.stroke();
+    ctx.lineWidth=3;ctx.strokeStyle='#fff4b6';ctx.stroke();
+    if(reveal===1&&elapsed<1.35){
+      const r=4+Math.min(1,Math.max(0,elapsed-(still?.47:.23)))*18;
+      ctx.globalAlpha=Math.max(0,(1.35-elapsed)/1.35)*(still?.44:.74);
+      ctx.beginPath();ctx.ellipse(0,0,r,r*.42,0,0,Math.PI*2);
+      ctx.lineWidth=2;ctx.strokeStyle='#ffe4a1';ctx.stroke();
+    }
     ctx.restore();
   }
   function drawDistantStrike(ctx,x,y,width,height,remaining,still){

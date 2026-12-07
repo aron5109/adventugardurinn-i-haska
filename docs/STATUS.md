@@ -2,6 +2,16 @@
 
 Uppfært: **7. desember 2026**.
 
+## Farsímahreyfing og fyrstu heimsóknir
+
+- Í fyrstu heimsókn að hreindýragirðingunni (staður 13) byrjar 1:00 snjóbylur og elding skellur á hliðinu. Ekki er lengur beðið til 4:30. Bylnum er ekki ræst sjálfkrafa aftur á sömu vakt. **Stillingar → Prófa snjóbyl** virkar áfram.
+- Snjókoma og fok halda vægri hreyfingu í „minni hreyfingu“. Eldingin teiknast niður að hliðinu í einu lagi, án skjáflass; sé hliðið utan skjás hreyfist eldingartáknið við skjábrún. Viðgerð, smölun og lokun hliðs eru óbreytt.
+- Þegar fáninn fellur hringir bæjarstjórinn fyrst í Gully eða Raven og biður viðkomandi að hífa hann. Að símtalinu loknu opnast verkefni og kortamerki á stað 14.
+- **Finna á korti** virkjar líka leiðarpílu á leikskjá. Nýtt val færir píluna og lok verkefnis fela hana. Pílan fylgir hreyfanlegu markmiði og vísar á næsta lausa hreindýr við smölun.
+- Tveir gestir við snjóboltaleikinn fá sitt útlit og víxlandi skref: blágræn úlpa með gulri húfu, og plómulituð kápa með hettu og tösku. Jólakötturinn og Grýla nota nú stöðuga göngustefnu á ská. Upprunalegu þrír jólasveinarnir hreyfast áfram með „minni hreyfingu“, hægar og án nýrrar grafíkur.
+
+Prófað: Chromium 131 með snertingu, 390×844 með og án minnkaðrar hreyfingar. Próf fylgdust með teiknuðum römmum, báðum viðtakendum símtals og röð fánaverkefnis, og raunverulegu snertiinnslagi yfir mörk hreindýrasvæðis úr tilbúinni upphafsstaðsetningu. Raunverulegt símtæki var ekki prófað. [Sérprufa Snjóvaktarinnar](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/). Aðalslóðin er ekki hluti af þessari uppfærslu.
+
 Prófun á Snjóvaktinni: Kamar- og pylsubarprófin skilgreina nú óvirkt hreindýraatvik í sínu eigin prófunarumhverfi. Staðbundin rökpróf stóðust (8/8 og 11/11) ásamt mynd-, JavaScript- og HTML-athugunum. Hvorki leikjakóði né birt prufa breyttust.
 
 ## Snjóboltar á gesti
