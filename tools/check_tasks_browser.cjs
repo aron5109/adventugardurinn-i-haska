@@ -50,9 +50,29 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       await toggle.tap();assert.ok(await list.isHidden());assert.equal(await count.textContent(),'6');
       await toggle.tap();await page.locator('[data-task="flag"] button').tap();
       assert.ok(await page.locator('#map-dialog').isVisible());assert.ok(await list.isHidden());
+      assert.match(await page.locator('#map-task').innerText(),/^14 · Fánastöngin/);
+      assert.match(await page.locator('#place-list [aria-current=location]').innerText(),/fánastöng/i);
       await page.locator('#map-dialog .close').tap();
       await page.waitForFunction(()=>document.activeElement?.id==='tasks-toggle');
       await page.keyboard.press('Space');
+      if(viewport.width===390){
+        for(const [id,label] of [['deer',/^13 · Hreindýrahliðið/],['bear',/^10 · Ísbjarnarbúningurinn/],['tree',/^1 · Jólatréð/],['snowballs',/^S · Snjóboltaforinginn/]]){
+          await list.locator('[data-task="'+id+'"] button').tap();
+          assert.match(await page.locator('#map-task').innerText(),label);
+          await page.locator('#map-dialog .close').tap();
+          await page.waitForFunction(()=>document.activeElement?.id==='tasks-toggle');
+          await page.keyboard.press('Space');
+        }
+        await page.evaluate(()=>{snowballQuest.askLeader();snowballQuest.update(2.3);renderTasks();});
+        await list.locator('[data-task="snowballs"] button').tap();
+        assert.match(await page.locator('#map-task').innerText(),/^K · Jólakötturinn/);
+        await page.evaluate(()=>{snowballQuest.askCat();drawMap('snowballs');});
+        assert.match(await page.locator('#map-task').innerText(),/^K · Jólakötturinn er að elta/);
+        await page.locator('#map-dialog .close').tap();
+        await page.waitForFunction(()=>document.activeElement?.id==='tasks-toggle');
+        await page.keyboard.press('Space');
+        await page.evaluate(()=>{snowballQuest.update(23);renderTasks();});
+      }
       await list.locator('[data-task="tree"] button').focus();
       await page.evaluate(()=>{nightEvents.fixTree();renderTasks();});
       assert.ok(await toggle.evaluate(el=>el===document.activeElement));
@@ -62,6 +82,15 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       await page.locator('#open-settings').tap();await page.locator('#restart').tap();
       assert.equal(await count.textContent(),'1');assert.ok(await list.isHidden());
       assert.match(await intro.innerText(),/Kamarinn/);
+      if(viewport.width===390){
+        await page.locator('#open-settings').tap();await page.locator('#quit').tap();
+        await page.locator('label[for="Raven"]').tap();await page.locator('#confirm').tap();
+        await page.evaluate(()=>{updateNightEvents(33);renderTasks();});
+        await page.locator('#open-map').tap();
+        assert.match(await page.locator('#map-task').innerText(),/^1 · Jólatréð.*14 · Fánastöngin/);
+        assert.equal(await page.locator('#place-list [aria-current]').count(),0);
+        await page.locator('#map-dialog .close').tap();
+      }
       assert.deepEqual(errors,[]);
       console.log('PASS '+viewport.width+'×'+viewport.height+': six simultaneous quests, five-second intro, compact count, scrollable details, map and reset.');
       await page.close();

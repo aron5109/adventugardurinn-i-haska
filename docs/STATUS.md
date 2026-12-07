@@ -10,6 +10,10 @@ Nýtt verkefni hefst eftir 12 sekúndur af vaktinni þegar garðurinn er opinn. 
 
 Prófað: 4/4 rökpróf; Gully og Raven í Chromium 131 með snertingu (390×844, með og án minnkaðrar hreyfingar); sex samtímis verkefni við 320×690, 390×844 og 690×320. Vafraprófið settist við samtalsstaði en lét köttinn ganga sjálfan. Raunverulegt símtæki var ekki prófað. [Sérprufa Snjóvaktarinnar](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/).
 
+## Verkefni á kortinu
+
+„Finna á korti“ auðkennir nú stað verkefnisins og sýnir viðeigandi lýsingu. Kort opnað beint sýnir öll virk verkefni. S merkir snjóboltaforingjann og K merkir Jólaköttinn, líka þegar hann er að elta foringjann. Prófað í Chromium á þremur skjástærðum, þar á meðal kortahnappa, almennan skýringartexta og fókuslyklaborð. Birt sérprufa og aðalútgáfa eru óbreytt.
+
 ## Lyklaborð í verkefnalistanum
 
 Örvar skruna nú verkefnalistanum í stað þess að hreyfa persónuna þegar aðgerð í listanum er í fókus. Lokun korts sem opnað var úr verkefni og brotthvarf virkrar línu færa fókus aftur á verkefnahnappinn. Escape lokar listanum og næsta Escape skilar fókus til leiksins. Staðfest með lyklaborði í Chromium í þremur skjástærðum. Aðalútgáfa og birt sérprufa óbreytt.

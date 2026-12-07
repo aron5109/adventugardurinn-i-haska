@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-07 · Markmið á korti
+
+- Tengdi kortahnappa við rétt verkefni, bætti skýringum við virkt jólatré og fána og aðgreindi Jólaköttinn frá foringjanum. Hélt fókushegðun verkefnahnappsins óbreyttri.
+
 ## 2026-12-07 · Lyklaborð í verkefnalista
 
 - Leyfði venjulegt örvaskrun og hnappastýringu í listanum og skilaði fókus á verkefnahnapp eftir kort eða þegar virk lína hverfur. Bætti prófi fyrir þetta við sex verkefna vafraprófið.

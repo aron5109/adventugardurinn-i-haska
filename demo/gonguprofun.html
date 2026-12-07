@@ -4560,7 +4560,7 @@ function renderTasks(){
   if(!taskIntro.hidden)$('#night-alert').hidden=true;
 }
 tasksToggle.addEventListener('click',()=>setTaskList(taskList.hidden));
-taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),true)));
+taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),btn.closest('[data-task]').dataset.task)));
 function openPhone() {
   if (snowballQuest.followCat||!active || kamar.inside || hotdogShop.inside || document.querySelector('dialog[open]') || toiletIncident.phase !== 'reported' || !toiletIncident.near(player)) return;
   openPanel($('#phone-dialog'));
@@ -5229,32 +5229,50 @@ function tick(time){
   camera.scale+=(targetScale-camera.scale)*ease;
   draw();drawSpeech();animationId=requestAnimationFrame(tick);
 }
-function drawMap(){
+function mapObjectives(){
+  const entries=[];
+  const place=(id,placeId,description,point=null)=>{
+    const fixed=PLACES.find(p=>p.id===placeId);
+    entries.push({id,placeId,point:point||fixed,description});
+  };
+  if(toiletIncident.phase!=='inactive')place('toilet',10,'10 · Kamarinn við svellið. Gakktu meðfram vinstri bakka svellsins að dyrunum.');
+  if(winterDeer.active)place('deer',13,winterDeer.gateBroken?'13 · Hreindýrahliðið. Lagaðu hliðið fyrst.':'13 · Hreindýrahliðið. Númer við laus dýr sýna þau sem á eftir að leiða heim.',deerGate);
+  if(['reported','performing','return'].includes(winterBear.phase))place('bear',10,
+    winterBear.phase==='performing'?'10 · Snaginn í kamrinum. Skilaðu búningnum hingað eftir vaktina.':'10 · Ísbjarnarbúningurinn. Snaginn er hægra megin inni í kamrinum.');
+  if(nightEvents.tree==='sparks'||nightEvents.tree==='fire')place('tree',1,nightEvents.tree==='fire'?'1 · Jólatréð. Slökktu eldinn.':'1 · Jólatréð. Slökktu á ljósunum.');
+  if(nightEvents.flag==='down'||nightEvents.flag==='hoisting')place('flag',14,'14 · Fánastöngin. Hífðu fánann upp.');
+  if(snowballQuest.active){
+    const cat=snowballQuest.phase==='cat'||snowballQuest.followCat;
+    const who=cat?yuleCat():snowLeader();
+    if(who)entries.push({id:'snowballs',placeId:cat?null:12,point:who,mark:cat?'K':'S',
+      description:cat?(snowballQuest.followCat?'K · Jólakötturinn er að elta foringjann.':'K · Jólakötturinn. Gakktu að honum og talaðu við hann.')
+        :'S · Snjóboltaforinginn við stað 12. Biddu krakkana að hætta.'});
+  }
+  return entries;
+}
+function drawMap(taskId=null){
   const canvas=$('#mini'),m=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
   const left=160,top=58,width=1570,height=1615;
   const pos=(x,y)=>[(x-left)*w/width,(y-top)*h/height];
+  const objectives=mapObjectives(),selected=objectives.find(o=>o.id===taskId);
   m.lineWidth=1;
   m.drawImage(images.ground,left,top,width,height,0,0,w,h);
   const offsets={1:[1,-13],2:[-17,-14],3:[-26,0],4:[-23,11],5:[-13,21],8:[13,10],9:[12,-8],15:[2,24]};
   for(const p of PLACES){
     const [x,y]=pos(p.x,p.y),[dx,dy]=offsets[p.id]||[0,0];
-    if(p.id===10&&toiletIncident.phase!=='inactive'){
-      m.strokeStyle=toiletIncident.phase==='complete'?'#a9e8b9':'#ffe2a0';m.lineWidth=3;
-      m.beginPath();m.arc(x,y,13,0,Math.PI*2);m.stroke();m.lineWidth=1;
-    }
-    if((p.id===1&&(nightEvents.tree==='sparks'||nightEvents.tree==='fire'))||(p.id===14&&(nightEvents.flag==='down'||nightEvents.flag==='hoisting'))){
-      m.strokeStyle=nightEvents.tree==='fire'&&p.id===1?'#ff8172':'#ffe2a0';m.lineWidth=3;
-      m.beginPath();m.arc(x,y,13,0,Math.PI*2);m.stroke();m.lineWidth=1;
-    }
     m.strokeStyle='#32465e';m.beginPath();m.moveTo(x,y);m.lineTo(x+dx,y+dy);m.stroke();
     m.fillStyle='#192e43';m.beginPath();m.arc(x+dx,y+dy,8,0,Math.PI*2);m.fill();
     m.fillStyle='#ffdb93';m.font='bold 10px sans-serif';m.textAlign='center';m.fillText(p.id,x+dx,y+dy+3.5);
   }
-  if(winterDeer.active){
-    const [gx,gy]=pos(deerGate.x,deerGate.y);WINTER_DEER.marker(m,gx,gy,'!');
-    if(!winterDeer.gateBroken)for(const d of winterDeer.deer.filter(o=>o.state==='loose')){const [x,y]=pos(d.x,d.y);WINTER_DEER.marker(m,x,y,String(d.i+1));}
+  if(winterDeer.active&&!winterDeer.gateBroken){
+    for(const d of winterDeer.deer.filter(o=>o.state==='loose'))WINTER_DEER.marker(m,...pos(d.x,d.y),String(d.i+1));
   }
-  if(snowballQuest.active){const who=snowballQuest.phase==='cat'||snowballQuest.followCat?yuleCat():snowLeader();if(who)WINTER_DEER.marker(m,...pos(who.x,who.y),'!');}
+  for(const o of (selected?[selected]:objectives)){
+    const [ox,oy]=pos(o.point.x,o.point.y);
+    m.strokeStyle=selected?'#ffe09a':'#fff1bc';m.lineWidth=selected?3:2;
+    m.beginPath();m.arc(ox,oy,selected?15:12,0,Math.PI*2);m.stroke();m.lineWidth=1;
+    if(o.mark)WINTER_DEER.marker(m,ox,oy,o.mark);
+  }
   const parked=winterTrailer.phase==='parked'&&winterTrailer.poses.find(o=>o.kind==='winter-tow-car');
   if(parked&&player.character==='raven'){
     const [cx,cy]=pos(parked.x,parked.y);
@@ -5268,19 +5286,27 @@ function drawMap(){
   }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
   $('#map-marker').textContent=characters[player.character].name+(hotdogShop.inside?' er inni á Pylsubarnum. Punkturinn sýnir innganginn.':kamar.inside?' er inni í útikamrinum. Punkturinn sýnir innganginn.':' er hér');
-  const bearRackTask=['reported','return'].includes(winterBear.phase);
-  $('#map-task').hidden=toiletIncident.phase==='inactive'&&!mapRaven&&!parked&&!winterDeer.active&&!bearRackTask&&!snowballQuest.active;
-  $('#map-task').textContent='Hringur: kamarinn, staður 10. Gakktu meðfram vinstri bakka svellsins á kortinu og að dyrum kamarsins.'+(mapRaven?' Blágrænn punktur: Raven.':'')+(parked&&player.character==='raven'?' Blágrænn ferningur: bíllinn og kerran.':'');
-  if(snowballQuest.active)$('#map-task').textContent+=snowballQuest.phase==='cat'?' ! sýnir Jólaköttinn.':' ! við stað 12 sýnir snjóboltaforingjann.';
-  if(bearRackTask)$('#map-task').textContent+=' Búningur ísbjarnarins hangir inni í kamrinum, stað 10.';
-  if(winterDeer.active)$('#map-task').textContent+=' ! á kortinu: hreindýrahliðið, staður 13. Númer sýna laus hreindýr eftir viðgerð.';
-  $('#place-list').children[12].classList.toggle('task-target',winterDeer.active);
-  $('#place-list').children[9].classList.toggle('task-target',toiletIncident.phase!=='inactive');
+  const legend=$('#map-task');
+  const shown=selected?[selected]:objectives;
+  const bits=shown.map(o=>o.description);
+  if(!selected||taskId==='toilet'){
+    if(mapRaven)bits.push('Blágrænn punktur: Raven.');
+    if(parked&&player.character==='raven')bits.push('Blágrænn ferningur: bíllinn og kerran.');
+  }
+  legend.textContent=bits.join(' ');
+  legend.hidden=!bits.length;
+  const visiblePlaces=new Set(shown.map(o=>o.placeId));
+  for(const [index,row] of Array.from($('#place-list').children).entries()){
+    const id=PLACES[index].id;
+    row.classList.toggle('task-target',visiblePlaces.has(id));
+    if(selected?.placeId===id)row.setAttribute('aria-current','location');
+    else row.removeAttribute('aria-current');
+  }
 }
 let returnToTasks=false;
-function openPanel(panel,fromTask=false){
-  returnToTasks=panel.id==='map-dialog'&&fromTask;
-  setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap();panel.showModal();
+function openPanel(panel,taskId=null){
+  returnToTasks=panel.id==='map-dialog'&&!!taskId;
+  setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap(taskId);panel.showModal();
 }
 $('#begin').addEventListener('click', showPicker);
 $('#back-to-title').addEventListener('click', () => {
@@ -5314,7 +5340,7 @@ incidentAction.addEventListener('click',()=>{
   if(toiletIncident.phase==='complete'&&!indoors){
     toiletIncident.reset(player.character);winterTrailer.reset(player.character);resetSpeech();renderIncidentUI();scene.focus();
   } else if(!indoors&&toiletIncident.phase==='reported'&&toiletIncident.near(player))openPhone();
-  else if(toiletIncident.phase!=='calling')openPanel($('#map-dialog'),true);
+  else if(toiletIncident.phase!=='calling')openPanel($('#map-dialog'),'toilet');
 });
 $('#call-raven').addEventListener('click',()=>{
   if(!active||!$('#phone-dialog').open||!toiletIncident.beginCall(player))return;
