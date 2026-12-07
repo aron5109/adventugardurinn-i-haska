@@ -1,5 +1,9 @@
 # Myndefni leiksins
 
+## Snjóvaktin
+
+Frumteikningar í [winter-snowball.js](../prototype/park/winter-snowball.js), [winter-roamers.js](../prototype/park/winter-roamers.js) og [winter-trailer.js](../prototype/park/winter-trailer.js) mynda aðskildar persónur, bíl og kerru við spilun. Raven notar áfram upprunalega gönguramma; símtalið endurnýtir mynd hans og fyrirliggjandi hreyfingu Gully. [Sýnishorn af spilun](qa/snjovaktin-2026-12-07/).
+
 ## Gully
 
 [Rammasafnið](GULLY-SPRITES.md) sýnir hvernig hver rammi lítur út og hvenær hann nýtist. Gully ber gleraugu, er með stutt brúnt hár og klæðist ólífugrænni úlpu með ljósum loðkraga. Kraginn, hárið og gleraugun þurfa að þekkjast í lítilli leikjafígúru.
