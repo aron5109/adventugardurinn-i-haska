@@ -4,10 +4,15 @@ const src=name=>fs.readFileSync(path.resolve(__dirname,'../prototype/park',name+
 const main=src('gardur');
 const collision=main.match(/function inside\(x,y,polygon\) \{[\s\S]*?\n\}\nfunction canWalk\(x,y\) \{[\s\S]*?\n\}/);
 assert.ok(collision,'load the actual production walk collision functions');
-const env={};
+// Canvas test double identifies prepared sprites by their pixel commands.
+const env={document:{createElement(){
+  const pixels=[];
+  return {pixels,getContext:()=>({fillRect(...coords){pixels.push([this.fillStyle,...coords]);}})};
+}}};
+env.window=env;
 vm.createContext(env);
 vm.runInContext([src('world'),src('camera'),src('hotdog'),src('night-characters'),
-  'const blocked = PLACES.filter(place=>place.foot);',collision[0],src('winter-roamers'),
+  'const blocked = PLACES.filter(place=>place.foot);',collision[0],src('winter-cat-art'),src('winter-mayor-art'),src('winter-roamers'),
   'Object.assign(globalThis,{createWinterRoamers, canWalk});'].join('\n'),env);
 const ravenRender=[];
 const game=env.createWinterRoamers({canWalk:env.canWalk,project:(x,y)=>[x,y],
@@ -72,7 +77,8 @@ console.log('✓ Mayor pacing can be reduced by a snowball without changing Grý
 function screenshotSignature(e,reducedMotion){
   const draws=[];
   const mock={save(){},restore(){},translate(){},scale(){},
-    fillRect(...args){draws.push([this.fillStyle,...args]);}};
+    fillRect(...args){draws.push([this.fillStyle,...args]);},
+    drawImage(img,...args){draws.push([img.pixels,...args]);}};
   game.draw(mock,e,{reducedMotion});
   return JSON.stringify(draws);
 }

@@ -2,7 +2,15 @@
 
 Uppfært: **7. desember 2026**.
 
-## Snjóvaktin: snjóboltar, lokaður garður og kerruerindi
+## Snjóvaktin: nýjar persónur og einnar mínútu bylur
+
+Bæjarstjórinn, Jólakötturinn og öll fjögur snjóboltabörnin voru endurteiknuð í pixelgrafík í fjórar áttir. Bæjarstjórinn hefur nýja göngu- og símastöðu; kötturinn gengur með hreyfanlegu skotti; hvert barn er með sinn búning, göngu og tvær kaststöður. Viðmiðunarmyndir eru ekki hluti af útgáfunni. Gully, Raven og Grýla eru óbreytt.
+
+**Snjóbylur: 1:00 af virkum leiktíma**, bæði í stillingaprófi og þegar bylurinn hefst eftir 4:30. Garðurinn opnar sjálfur aftur; valmyndir gera hlé á leiktíma. Snjóboltahögg hægir enn 25% í 70 sekúndur.
+
+[Persónublað](qa/snjovaktin-persosur-2026-12-07/personublod.png) · [Prufuslóð](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/) (sérbirting, ekki aðalslóð). Prófunarskipun: `node tools/check_winter_sprite_art.cjs`. Chromium 131 staðfesti 36 sprite-sýnishorn með hreinum gagnsæjum brúnum og mismunandi ramma, 1:00 í farsímastillingum, lok og enduropnun, sýnileika persóna á 1280 og 390 px og óbreytta 25%/70 sek. virkni snjóbolta. Raunverulegir símar og Safari voru ekki prófuð.
+
+## Fyrri Snjóvakt: snjóboltar, lokaður garður og kerruerindi
 
 Fjögur börn ganga og kasta hvert fyrir sig. Högg hægir á gönguhraða um 25% í 70 sekúndur af leiktíma. Raven labbar á miðsvæðinu þegar Gully er spiluð. Gully getur hringt í Raven í sýnilegum síma; Raven kemur þá með bíl og tengda kerru, mokar við kantinn og ekur á brott. Með Raven sem spilara má ganga að bílnum við suðurjaðarinn og hefja verkið með **E**. Bæjarstjórinn gengur við fánastöngina og notar símann. Grýla gengur víða um garðinn og nálægar hreyfanlegar persónur hörfa og snúa aftur. Jólakötturinn gengur án sérstaks atviks.
 

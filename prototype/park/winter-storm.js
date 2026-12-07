@@ -2,7 +2,7 @@
 
 // The venue closes to visitors, but the player is on the maintenance crew.
 const WINTER_STORM = (() => {
-  const duration = 120, scheduledAt = 270;
+  const duration = 60, scheduledAt = 270;
   function create(){
     let remaining = 0, scheduled = true;
     function start(){if(remaining>0)return false;remaining=duration;scheduled=false;return true;}

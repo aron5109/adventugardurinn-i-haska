@@ -190,15 +190,6 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     '..oggffgggffgfggooo','..oggeefggfgffggo','..oggfffgpmggggego','.oggggfgprmgffgego',
     '.ogfggfgrrmgfgggfo','ogggggfgpmgffgffggo','ogfgfgfogggggfffggo',
     'ooogfgooogfgggfggoo','...oooo.ooogffoooo'];
-  const M={o:'#1d2131',d:'#273246',a:'#344660',j:'#405773',b:'#59739a',
-    k:'#777581',h:'#a29288',u:'#9e6757',n:'#c98b70',s:'#e2b08d',e:'#f8d1a7',
-    f:'#e8ebed',t:'#a3274b',r:'#d35666',c:'#70cdd1',w:'#c4ebeb'};
-  const mayorBody=[
-    '......ooooo','.....ohhhhho','....ohhkhhhho','....ohkksnsho','....ohsssesno',
-    '....onsosseoo','....onseeesno','.....ossouno','......ossso','....ooboonoo',
-    '...oabjfdfjaoo','..oajbjftfajado','..oajajfrfajado','..oajaaftdajado',
-    '..oajaadjdaajdo','..oajajbdjaajdo','..oadjadjdabjdo','...odjadddabjdo',
-    '...odjaoadaaado','...oajaaadaado','....odjadado'];
   function rect(ctx,x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
   function bitmap(ctx,rows,palette,x,y) {
     for(let row=0;row<rows.length;row++){
@@ -224,43 +215,6 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     bitmap(ctx,['.oo','opo','oro','omo'],P,8,-32+bob);
     if(!reduced&&Math.floor(e.step/8)%11===9)rect(ctx,-5,-30+bob,2,1,P.o);
   }
-  function mayorArt(ctx,e,reduced) {
-    const phase=stride(e,reduced,3.4),a=[0,-2,0,1][phase],b=[0,1,0,-2][phase];
-    for(const [x,p] of [[-4,a],[1,b]]){
-      rect(ctx,x,-7+p,4,6,M.o);rect(ctx,x+1,-7+p,2,4,M.a);
-      rect(ctx,x-1,-2+p,6,2,M.o);rect(ctx,x,-2+p,3,1,M.k);
-    }
-    const bob=phase%2;
-    bitmap(ctx,mayorBody,M,-8,-27+bob);
-    if(e.phone) {
-      bitmap(ctx,['..oo','..oco','..owo','.ouo','.onso','oanjo','oajdo','.odo'],M,4,-22+bob);
-      if(!reduced&&Math.floor(clock*3)%5>2)rect(ctx,6,-19+bob,2,1,M.e);
-    }else{
-      const swing=phase===1?-2:phase===3?2:0;
-      bitmap(ctx,['.oo','.ado','.ado','.ado','.nso','..oo'],M,4,-11+swing+bob);
-    }
-  }
-  function catArt(ctx,e,reduced) {
-    const phase=stride(e,reduced,3),high=phase%2;
-    const outline='#151724',base='#252838',light='#3c4055',rim='#535976';
-    const tail=Number(!reduced&&Math.floor(clock*4)%2===1);
-    rect(ctx,-16,-16-tail,3,3,outline);rect(ctx,-16,-15-tail,4,3,light);
-    rect(ctx,-15,-14-tail,3,5+tail,outline);rect(ctx,-14,-13-tail,2,4+tail,base);
-    rect(ctx,-13,-10,5,3,outline);rect(ctx,-13,-10,4,1,light);
-    for(const [x,f] of [[-9,phase],[-5,(phase+2)%4],[5,(phase+2)%4],[9,phase]]){
-      const shift=[0,-2,-1,1][f];
-      rect(ctx,x,-6+shift,3,6,outline);rect(ctx,x+1,-6+shift,1,4,light);
-      rect(ctx,x,-1+shift,4,1,outline);
-    }
-    rect(ctx,-11,-11+high,22,7,outline);rect(ctx,-10,-10+high,21,5,base);
-    rect(ctx,-9,-12+high,14,3,light);rect(ctx,-6,-12+high,9,1,rim);
-    rect(ctx,5,-15+high,8,8,outline);rect(ctx,6,-15+high,7,7,base);
-    rect(ctx,5,-17+high,3,5,outline);rect(ctx,11,-18+high,3,6,outline);
-    rect(ctx,6,-16+high,1,2,'#926e78');rect(ctx,12,-17+high,1,2,'#926e78');
-    rect(ctx,13,-12+high,2,4,outline);rect(ctx,11,-9+high,3,1,rim);
-    rect(ctx,7,-13+high,2,1,'#eed57d');rect(ctx,11,-13+high,2,1,'#eed57d');
-    rect(ctx,13,-10+high,1,1,'#cf919a');rect(ctx,14,-9+high,2,1,rim);
-  }
   function draw(ctx,e,{scale=1,elevation=1,reducedMotion=false,shadow,viewport}={}){
     const [x,y]=project(e.x,e.y);
     if(viewport&&(x<-54*scale||x>viewport.width+54*scale||y<-12*scale||y>viewport.height+54*scale))return;
@@ -269,15 +223,18 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       const k=scale*(.8+.2*elevation);
       if(shadow)shadow(x,y,(e.id==='mayor'?6:11)*k,Math.max(1,2.6*k),.26);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));
-      const facingLeft=e.id==='cat'?project(e.x+e.dx*3,e.y+e.dy*3)[0]<x:e.facing==='left';
-      ctx.scale(facingLeft?-k:k,k);
+      ctx.scale(e.id==='gryla'&&e.facing==='left'?-k:k,k);
       if(e.id==='gryla')gryArt(ctx,e,reducedMotion);
-      else if(e.id==='cat')catArt(ctx,e,reducedMotion);
-      else mayorArt(ctx,e,reducedMotion);
+      else if(e.id==='cat'){
+        const phase=!reducedMotion&&e.moving?Math.floor(e.step/1.75)%8:-1;
+        globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase);
+      }else{
+        globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,reducedMotion,3.4),e.phone);
+      }
       ctx.restore();
     }
     if(e.scared){
-      const z=(e.id==='raven'?30:31)*scale;
+      const z=(e.id==='cat'?39:e.id==='raven'?30:31)*scale;
       ctx.save();
       rect(ctx,x-4*scale,y-z-7*scale,8*scale,8*scale,'#303043');
       rect(ctx,x-3*scale,y-z-6*scale,6*scale,6*scale,'#ffc979');

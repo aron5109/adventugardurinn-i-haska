@@ -1,5 +1,10 @@
 # Breytingaskrá
 
+## 7. desember 2026 · Snjóvaktin, endurteikning
+
+- Endurteiknaði bæjarstjórann, Jólaköttinn og fjögur snjóboltabörn í fjórar áttir.
+- Snjóbylur varir nú eina virka mínútu í stað tveggja.
+
 ## 7. desember 2026 · Snjóvaktin
 
 - Fjögur börn kasta raunverulegum snjóboltum, Raven ekur með kerru og Gully sér símann þegar hún hringir.

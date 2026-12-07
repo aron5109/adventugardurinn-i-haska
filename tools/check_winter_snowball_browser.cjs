@@ -36,9 +36,9 @@ async function main(){
         const image=ctx.getImageData(0,0,scene.width,scene.height).data;
         return winterSnowball.kids.every(k=>{
           const [cx,cy]=project(k.x,k.y);
-          const rgb=k.coat.slice(1).match(/../g).map(s=>parseInt(s,16));
-          for(let y=Math.max(0,cy-32);y<Math.min(scene.height,cy);y++){
-            for(let x=Math.max(0,cx-14);x<Math.min(scene.width,cx+14);x++){
+          const rgb=[[148,63,89],[46,100,109],[151,98,53],[86,74,129]][Number(k.id.slice(-1))-1];
+          for(let y=Math.max(0,Math.floor(cy)-38);y<Math.min(scene.height,cy);y++){
+            for(let x=Math.max(0,Math.floor(cx)-19);x<Math.min(scene.width,cx+14);x++){
               const i=4*(x+y*scene.width);
               if(image[i]===rgb[0]&&image[i+1]===rgb[1]&&image[i+2]===rgb[2])return true;
             }
