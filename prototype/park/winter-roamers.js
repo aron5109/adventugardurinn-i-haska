@@ -10,6 +10,8 @@ const WINTER_ROAMER_ROUTES = Object.freeze({
   cat: [[791,697],[849,749],[902,838],[965,917],[980,992],[957,1101],
     [909,1136],[858,1068],[815,976],[765,888],[754,790]],
   mayor: [[1496,1126],[1505,1076],[1545,1072],[1562,1107],[1542,1138],[1517,1147]],
+  'guest-a': [[858,1068],[909,1136],[957,1101],[958,1068]],
+  'guest-b': [[962,1050],[952,1111],[905,1138],[860,1090]],
   raven: [[885,795],[903,784],[911,804],[892,818],[871,803]]
 });
 
@@ -84,14 +86,16 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function actor(id,name,speed) {
     const stops=WINTER_ROAMER_ROUTES[id].map(ground).filter(Boolean);
     const home=stops[0]||{x:885,y:795};
-    return {kind:'winter-roamer',id,name,character:id==='raven'?'raven':null,...home,groundX:home.x,groundY:home.y,
+    return {kind:id.startsWith('guest-')?'winter-guest':'winter-roamer',id,name,character:id==='raven'?'raven':null,...home,groundX:home.x,groundY:home.y,
       stops,index:1,path:[],speed,dx:1,dy:0,facing:'down',moving:false,step:0,
       phone:false,scared:false,scareKey:id,catRestStart:-Infinity,nextCatRest:clock+7,restUntil:id==='raven'?clock+2.2:0};
   }
   function reset(){
     clock=0;showRaven=false;panics=new Map();
     actors={gryla:actor('gryla','Grýla',39),cat:actor('cat','Jólakötturinn',27),
-      mayor:actor('mayor','Bæjarstjórinn',18),raven:actor('raven','Raven',22)};
+      mayor:actor('mayor','Bæjarstjórinn',18),raven:actor('raven','Raven',22),
+      'guest-a':actor('guest-a','Gestur',18),'guest-b':actor('guest-b','Vegfarandi',16)};
+    guestsVisible=true;
   }
   function orient(e,dx,dy) {
     if(Math.hypot(dx,dy)<.0001)return;
@@ -169,7 +173,26 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     const value=pace(e);
     return Number.isFinite(value)?Math.min(1,Math.max(.1,value)):1;
   }
-  function update(dt,{player,inside=false,helperActive=false,pace}={}){
+  let guestsVisible=true;
+  function chase(e,target,dt){
+    if(!target){e.moving=false;return;}
+    const from={x:e.groundX,y:e.groundY};
+    if(!e.chaseGoal||Math.hypot(target.x-e.chaseGoal.x,target.y-e.chaseGoal.y)>7||clock>=e.replanAt){
+      e.chaseGoal={x:target.x,y:target.y};e.replanAt=clock+.4;
+      e.chasePath=detour(from,e.chaseGoal);
+    }
+    let budget=dt*76;
+    while(budget>0&&e.chasePath.length){
+      const p=e.chasePath[0],dx=p.x-e.groundX,dy=p.y-e.groundY,d=Math.hypot(dx,dy);
+      if(d<.01){e.chasePath.shift();continue;}
+      const amount=Math.min(d,budget);orient(e,dx/d*8,dy/d*8);
+      e.groundX+=dx/d*amount;e.groundY+=dy/d*amount;budget-=amount;
+      if(amount>=d)e.chasePath.shift();
+    }
+    e.x=e.groundX;e.y=e.groundY;const moved=Math.hypot(e.x-from.x,e.y-from.y);
+    e.moving=moved>.001;e.step+=moved;
+  }
+  function update(dt,{player,inside=false,helperActive=false,pace,visitorsClosed=false,catScene=false,catTarget=null}={}){
     if(!Number.isFinite(dt)||dt<0)return;
     clock+=dt;
     const visible=player?.character==='gully'&&!helperActive;
@@ -179,11 +202,14 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       actors.raven=actor('raven','Raven',22);
       panics.delete('raven');
     }
-    showRaven=visible;
+    showRaven=visible;guestsVisible=!visitorsClosed;
     for(const e of Object.values(actors)){
+      if(e.kind==='winter-guest'&&!guestsVisible)continue;
+      if(e.id==='cat'&&catScene){e.path=[];e.catRestStart=-Infinity;e.restUntil=0;chase(e,catTarget,dt);continue;}
+      if(e.id==='cat'&&e.chaseGoal){delete e.chaseGoal;delete e.chasePath;}
       if(e.id==='raven'&&!showRaven)continue;
       const beforeX=e.x,beforeY=e.y;
-      const [ox,oy]=e.id==='mayor'||(e.id==='raven'&&showRaven)?
+      const [ox,oy]=e.kind==='winter-guest'||e.id==='mayor'||(e.id==='raven'&&showRaven)?
         offset(e.groundX,e.groundY,e.scareKey):[0,0];
       e.scared=Math.abs(ox)+Math.abs(oy)>.05;
       const p=panics.get(e.scareKey),settling=p&&clock-p.start<scareDuration;
@@ -200,7 +226,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     }
   }
   function entities(){
-    return [actors.gryla,actors.cat,actors.mayor,...(showRaven?[actors.raven]:[])];
+    return [actors.gryla,actors.cat,actors.mayor,...(showRaven?[actors.raven]:[]),...(guestsVisible?[actors['guest-a'],actors['guest-b']]:[])];
   }
   function panicOffset(x,y,key=String(Math.round(x))+','+String(Math.round(y))){
     return offset(x,y,key);
@@ -391,6 +417,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
         const [pose,phase]=catPose(e,reducedMotion);
         globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase,pose);
       }else{
+        if(e.kind==='winter-guest')ctx.filter=e.id==='guest-a'?'sepia(.6) hue-rotate(106deg)':'sepia(.8) hue-rotate(327deg) saturate(1.7)';
         globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,3.4),e.phone);
       }
       ctx.restore();

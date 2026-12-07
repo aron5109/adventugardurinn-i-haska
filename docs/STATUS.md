@@ -4,6 +4,12 @@ Uppfært: **7. desember 2026**.
 
 Prófun á Snjóvaktinni: Kamar- og pylsubarprófin skilgreina nú óvirkt hreindýraatvik í sínu eigin prófunarumhverfi. Staðbundin rökpróf stóðust (8/8 og 11/11) ásamt mynd-, JavaScript- og HTML-athugunum. Hvorki leikjakóði né birt prufa breyttust.
 
+## Snjóboltar á gesti
+
+Nýtt verkefni hefst eftir 12 sekúndur af vaktinni þegar garðurinn er opinn. Krakkarnir kasta í gesti og vegfarendur við stað 12. Finndu merkta foringjann og biddu hópinn að hætta. Hann svarar með „Ha ha ha!“ í talbólu. Jólakötturinn er næst merktur á kortinu; talaðu við hann. Myndavélin fylgir kettinum eftir göngufærri leið að foringjanum. Snjóský og „GLÚPS!“ sýna kynginguna í teiknimyndastíl, án blóðs eða grafískra smáatriða. Myndavélin fer svo aftur á spilarann og hin börnin hætta að kasta. Hraðaáhrif fyrri snjóboltahögga eru óbreytt.
+
+Prófað: 4/4 rökpróf; Gully og Raven í Chromium 131 með snertingu (390×844, með og án minnkaðrar hreyfingar); sex samtímis verkefni við 320×690, 390×844 og 690×320. Vafraprófið settist við samtalsstaði en lét köttinn ganga sjálfan. Raunverulegt símtæki var ekki prófað. [Sérprufa Snjóvaktarinnar](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/).
+
 ## Verkefni taka minna pláss
 
 Nýtt verkefni birtist í fimm sekúndur af virkum leiktíma og fellur síðan saman í hnappinn **Verkefni**. Hnappurinn sýnir fjölda virkra verkefna; opnaðu hann til að sjá stöðu og kortahnappa fyrir kamar, ísbjörn, hreindýr, jólatré og fána. Snjóbylur er sér stutt stöðumerki. Kynning og opinn verkefnalisti birtast ekki samtímis.

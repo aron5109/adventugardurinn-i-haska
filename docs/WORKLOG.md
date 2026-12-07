@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-07 · Snjóboltar á gesti og Jólakötturinn
+
+- Bætti við gangandi gestum og sérverkefni með merktum foringja, hláturbólu, samtali við kött og myndavél sem fylgir honum. Atriðið notar bara snjóský og „GLÚPS!“; hin börnin hætta að kasta. Aðalútgáfa óbreytt.
+- Staðfesti röð, sjálfstæða leið kattarins, myndavél, lok og endurræsingu fyrir báðar persónur í símastærð. Samhliða verkefni prófuð í þremur skjástærðum.
+
 ## 2026-12-07 · Samanbrjótanleg verkefni
 
 - Skipti föstu kamarspjaldi og stafla tilkynninga út fyrir stutta kynningu og einn hnapp með fjölda. Aðgerðir, staða og kort eru áfram aðgengileg.

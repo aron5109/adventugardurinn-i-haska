@@ -74,7 +74,7 @@ const WINTER_SNOWBALL = (() => {
         flakes.push({x,y,z,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed,up:5+(i%4)*4,age:0});
       }
     }
-    function update(dt,{targets=[],onHit=()=>{},enabled=true,threat=null}={}) {
+    function update(dt,{targets=[],onHit=()=>{},enabled=true,throwing=true,hiddenKid=null,threat=null}={}) {
       if(!Number.isFinite(dt)||dt<=0)return;
       clock+=dt;
       for(const [id,until] of slowed)if(until<=clock)slowed.delete(id);
@@ -84,6 +84,11 @@ const WINTER_SNOWBALL = (() => {
       if(!enabled){
         balls.length=0;flakes.length=0;
         for(const k of kids){k.aim=null;k.readyAt=Infinity;k.nextThrow=Math.max(k.nextThrow,clock+.5);}
+        return;
+      }
+      if(!throwing){
+        balls.length=0;flakes.length=0;
+        for(const k of kids){k.aim=null;k.releaseUntil=0;if(k.id!==hiddenKid&&!scare(k,threat,dt))walk(k,dt);}
         return;
       }
       const people=targets.filter(valid);

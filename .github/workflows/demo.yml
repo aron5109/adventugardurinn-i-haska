@@ -17,6 +17,7 @@ on:
       - 'tools/build_shop_art.py'
       - 'tools/check_incident_logic.cjs'
       - 'tools/check_hotdog_logic.cjs'
+      - 'tools/check_snowball_quest_logic.cjs'
       - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
   pull_request:
@@ -34,6 +35,7 @@ on:
       - 'tools/build_shop_art.py'
       - 'tools/check_incident_logic.cjs'
       - 'tools/check_hotdog_logic.cjs'
+      - 'tools/check_snowball_quest_logic.cjs'
       - 'requirements-dev.txt'
       - '.github/workflows/demo.yml'
 
@@ -65,3 +67,6 @@ jobs:
         run: node tools/check_incident_logic.cjs
       - name: Staðfesta inngang og pylsukaup
         run: node tools/check_hotdog_logic.cjs
+
+      - name: Staðfesta snjóboltaverkefnið
+        run: node tools/check_snowball_quest_logic.cjs

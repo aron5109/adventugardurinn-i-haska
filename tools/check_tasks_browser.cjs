@@ -24,11 +24,11 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
       await page.locator('#open-settings').tap();await page.locator('#test-storm').tap();
       assert.equal(await count.textContent(),'3');
       // Advance the independent scheduled events, not the park or quest clocks.
-      await page.evaluate(()=>{updateNightEvents(33);renderTasks();});
-      assert.equal(await count.textContent(),'5');assert.match(await intro.innerText(),/Jólatréð.*Fáninn/s);
+      await page.evaluate(()=>{updateNightEvents(33);snowballQuest.report();renderTasks();});
+      assert.equal(await count.textContent(),'6');assert.match(await intro.innerText(),/Jólatréð.*Fáninn/s);
       await toggle.tap();
       assert.ok(await intro.isHidden());assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-      assert.deepEqual(await list.locator('h2').allTextContents(),['Kamarinn við svellið','Hreindýrahliðið','Ísbjarnavaktin','Jólatréð','Fáninn']);
+      assert.deepEqual(await list.locator('h2:visible').allTextContents(),['Kamarinn við svellið','Hreindýrahliðið','Ísbjarnavaktin','Jólatréð','Snjóboltar á gesti','Fáninn']);
       const layout=await page.evaluate(()=>{
         const r=s=>document.querySelector(s).getBoundingClientRect(), list=document.querySelector('#task-list');
         const overlaps=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
@@ -38,17 +38,17 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
           railClear:!overlaps(r('#tasks-toggle'),r('.rail')),stormClear:!overlaps(r('#tasks-toggle'),r('#storm-banner'))};
       });
       assert.deepEqual(layout,{panelFits:true,scrolls:true,clear:true,railClear:true,stormClear:true});
-      await toggle.tap();assert.ok(await list.isHidden());assert.equal(await count.textContent(),'5');
+      await toggle.tap();assert.ok(await list.isHidden());assert.equal(await count.textContent(),'6');
       await toggle.tap();await page.locator('[data-task="flag"] button').tap();
       assert.ok(await page.locator('#map-dialog').isVisible());assert.ok(await list.isHidden());
       await page.locator('#map-dialog .close').tap();
       await page.evaluate(()=>{nightEvents.fixTree();renderTasks();});
-      assert.equal(await count.textContent(),'4');assert.ok(await intro.isHidden());
+      assert.equal(await count.textContent(),'5');assert.ok(await intro.isHidden());
       await page.locator('#open-settings').tap();await page.locator('#restart').tap();
       assert.equal(await count.textContent(),'1');assert.ok(await list.isHidden());
       assert.match(await intro.innerText(),/Kamarinn/);
       assert.deepEqual(errors,[]);
-      console.log('PASS '+viewport.width+'×'+viewport.height+': five simultaneous quests, five-second intro, compact count, scrollable details, map and reset.');
+      console.log('PASS '+viewport.width+'×'+viewport.height+': six simultaneous quests, five-second intro, compact count, scrollable details, map and reset.');
       await page.close();
     }
   }finally{await browser.close();}
