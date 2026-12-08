@@ -27,7 +27,7 @@ for(const {x,y,side} of S.speakers){
   assert(!inside(x,y,rink));
 }
 assert.equal(S.lightPoints(rink).length,8);
-assert(S.lightPoints(rink).every(line=>line.length===17&&line.every(([x,y,z])=>inside(x,y,rink)&&z>=0)));
+assert(S.lightPoints(rink).every(line=>line.length===17&&line.every(([x,y,z])=>inside(x,y,rink)&&z>=40)));
 assert.equal(S.flagColumns(0).length,25);
 assert.notDeepEqual(S.flagColumns(0),S.flagColumns(.55));
 assert.deepEqual(S.flagColumns(0,true),S.flagColumns(90,true));
@@ -73,8 +73,10 @@ const atlas='data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/par
       for(let i=0;i<rgba.length;i+=4){
         if(rgba[i+3]<=240)continue;
         lit++;const x=i/4%470+.5,y=Math.floor(i/4/470)+.5;
-        const signs=points.map(([ax,ay],j)=>{const [bx,by]=points[(j+1)%4];return (bx-ax)*(y-ay)-(by-ay)*(x-ax);});
-        if(!signs.every(v=>v>=0)&&!signs.every(v=>v<=0))bad++;
+
+        const underRink=(yProbe)=>points.every(([ax,ay],j)=>{const [bx,by]=points[(j+1)%4];return (bx-ax)*(yProbe-ay)-(by-ay)*(x-ax)<=0;});
+        const overRink=(yProbe)=>points.every(([ax,ay],j)=>{const [bx,by]=points[(j+1)%4];return (bx-ax)*(yProbe-ay)-(by-ay)*(x-ax)>=0;});
+        if(!Array.from({length:54},(_,i)=>i-1).some(h=>underRink(y+h)||overRink(y+h))&&x>Math.min(...points.map(p=>p[0]))+2&&x<Math.max(...points.map(p=>p[0]))-2)bad++;
       }
       return {down,hoisting,raised,frames:new Set(frames).size,strip:strip.toDataURL(),
         reduced:flag('raised',0,0,true).art===flag('raised',999,0,true).art,lit,bad};
@@ -82,13 +84,13 @@ const atlas='data:image/webp;base64,'+fs.readFileSync(path.join(root,'assets/par
     assert(result.down.mid>result.hoisting.mid&&result.hoisting.mid>result.raised.mid);
     assert(result.frames>=8);
     assert(result.reduced);
-    assert(result.lit>100&&result.bad===0,`Probed ${result.lit} solid pixels; ${result.bad} outside the rink.`);
+    assert(result.lit>100&&result.bad===0,`Probed ${result.lit} solid pixels; ${result.bad} outside the rink and raised wire envelope.`);
     if(process.argv.includes('--write-assets')){
       const dest=path.join(root,'assets/park/night/flag');fs.mkdirSync(dest,{recursive:true});
       for(const [name,data] of Object.entries({'flag-down.png':result.down.art,
         'flag-hoisting.png':result.hoisting.art,'flag-flutter-strip.png':result.strip}))
         fs.writeFileSync(path.join(dest,name),Buffer.from(data.split(',')[1],'base64'));
     }
-    console.log('Chromium: staðsetning flaggs, 10 hreyfirammar, minni hreyfing og ljós klippt við brún staðfest.');
+    console.log('Chromium: staðsetning flaggs, 10 hreyfirammar, minni hreyfing og upphækkuð ljós yfir svelli staðfest.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

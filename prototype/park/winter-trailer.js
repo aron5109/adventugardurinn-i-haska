@@ -2,7 +2,8 @@
 
 // © 2026 Aron Þór Guðmundsson. Service lane by the southern park boundary.
 const WINTER_TRAILER = (() => {
-  const workPosition = Object.freeze({ x: 1414, y: 1470 });
+  // Stable ground contact on the side of the trailer bed, not by the cab.
+  const workPosition = Object.freeze({ x: 1396, y: 1509 });
   const returnPoint = Object.freeze({ x: 1220, y: 1642 });
   const config = Object.freeze({
     park: Object.freeze({ x: 1290, y: 1608 }), workPosition, returnPoint,
@@ -56,6 +57,36 @@ const WINTER_TRAILER = (() => {
     const x=dx*Math.cos(theta)-dy*Math.sin(theta);
     const y=dx*Math.sin(theta)+dy*Math.cos(theta);
     return Math.abs(x)>Math.abs(y)?(x<0?'left':'right'):(y<0?'up':'down');
+  }
+  const cycleSeconds=1.6;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  function blend(a,b,t) {
+    return {x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z,b.z,t)};
+  }
+  function shovelPose(person,trailer,elapsed) {
+    if(!person||!trailer||trailer.kind!=='winter-tow-trailer'||!Number.isFinite(elapsed))return null;
+    const t=Math.max(0,elapsed)%cycleSeconds/cycleSeconds;
+    const target={x:trailer.x,y:trailer.y,z:7.5};
+    const {dx,dy}=pointing(person,target);
+    const at=(distance,z)=>({x:person.x+dx*distance,y:person.y+dy*distance,z});
+    const scoop=at(-9,2), lift=at(7,16), release=at(13,19), ready=at(4,10);
+    let blade, crouch=0, reach=0, airborne=null;
+    if(t<.28){
+      const u=t/.28; blade=blend(ready,scoop,u); crouch=u; reach=-u*.5;
+    } else if(t<.58){
+      const u=(t-.28)/.30; blade=blend(scoop,lift,u); crouch=1-u; reach=lerp(-.5,.65,u);
+    } else if(t<.68){
+      const u=(t-.58)/.10; blade=blend(lift,release,u); reach=lerp(.65,1,u);
+    } else {
+      const u=(t-.68)/.32; blade=blend(release,ready,u); reach=1-u;
+      const flight=(t-.68)/.23;
+      if(flight<=1) {
+        airborne=blend(release,target,flight);
+        airborne.z+=Math.sin(flight*Math.PI)*7;
+      }
+    }
+    return {blade,target,hand:at(2+reach*3,12-crouch*4),airborne,
+      facing:facing(dx,dy),crouch,reach,loaded:t>=.28&&t<.68};
   }
   function create({canWalk=()=>true}={}) {
     let character='gully', phase='parked', mode=null, distance=0, elapsed=0, walker=null;
@@ -129,6 +160,10 @@ const WINTER_TRAILER = (() => {
           if(walker.moving)break;
           elapsed=0;
           if(goingToWork) {
+            const bed=getPoses()[1];
+            const dir=pointing(workPosition,bed);
+            walker.facing=facing(dir.dx,dir.dy);
+            if(mode==='manual')setPlayer(player,walker);
             phase=mode==='manual'?'shovelling':workFinished?'walk_to_car':'staged';
             if(mode==='manual')result.push('Raven mokar í kerruna.');
           } else {
@@ -170,6 +205,7 @@ const WINTER_TRAILER = (() => {
       get locksPlayer(){return mode==='manual'&&phase!=='parked'&&phase!=='gone';},
       get playerHidden(){return mode==='manual'&&(phase==='approach'||phase==='depart');},
       get playerWorkPose(){return mode==='manual'&&phase==='shovelling'?{elapsed,progress:loading}:null;},
+      workPose(person,elapsed){return shovelPose(person,getPoses()[1],elapsed);},
       get helper(){return mode==='helper'&&['walk_to_work','staged','walk_to_car'].includes(phase)?walker:null;},
       get poses(){return getPoses();}
     };
@@ -243,24 +279,35 @@ const WINTER_TRAILER = (() => {
     ctx.restore();
   }
 
-  function drawShovel(ctx, person, {project,scale,elapsed}) {
-    const [x,y]=project(person.x,person.y);
-    const frames=[[8,-6],[13,-3],[12,-8],[5,-15],[-6,-15],[-1,-9]];
-    const [bx,by]=frames[Math.floor(elapsed*9)%frames.length];
-    const s=Math.max(.5,scale*.85);
+  // Gameplay motion: always show the scoop, throw and landing on both player paths.
+  function drawShovel(ctx, pose, {project,scale,reducedMotion=false}) {
+    if(!pose)return;
+    const at=p=>project(p.x,p.y,p.z);
+    const [hx,hy]=at(pose.hand), [bx,by]=at(pose.blade);
+    const s=Math.max(.6,scale);
     ctx.save();
-    ctx.translate(x,y);
-    ctx.scale(s,s);
     ctx.lineCap='square';
-    ctx.beginPath();ctx.moveTo(2,-11);ctx.lineTo(bx,by);
-    ctx.lineWidth=2;ctx.strokeStyle='#725040';ctx.stroke();
-    ctx.fillStyle='#48596a';ctx.fillRect(bx-2,by-1,5,4);
-    ctx.fillStyle='#b3c7cf';ctx.fillRect(bx-1,by-1,3,2);
-    if(by<-12){
-      ctx.fillStyle='#eef8fa';
-      ctx.fillRect(bx+2,by-4,2,2);ctx.fillRect(bx-2,by-5,1,1);ctx.fillRect(bx+6,by-2,1,1);
+    ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(bx,by);
+    ctx.lineWidth=Math.max(1.8,2.15*s);ctx.strokeStyle='#293246';ctx.stroke();
+    ctx.lineWidth=Math.max(1,1.2*s);ctx.strokeStyle='#bc8653';ctx.stroke();
+    const rect=(color,x,y,w,h)=>{
+      ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
+    };
+    rect('#263447',bx-3.1*s,by-1.2*s,6.3*s,4.3*s);
+    rect('#9ab8c8',bx-2.1*s,by-.7*s,4.3*s,2.2*s);
+    // Mitt over the handle keeps the shovel rooted to the worker.
+    rect('#263447',hx-1.7*s,hy-1.7*s,3.4*s,3.4*s);
+    rect('#d6aea1',hx-1.0*s,hy-1.0*s,2.0*s,2.0*s);
+    if(pose.loaded)rect('#f5fcff',bx-2*s,by-2.5*s,4*s,2*s);
+    if(pose.airborne){
+      const [sx,sy]=at(pose.airborne);
+      rect('#f5fcff',sx-1.8*s,sy-1.2*s,3.6*s,3*s);
+      if(!reducedMotion){
+        rect('#d9eff6',sx-3.2*s,sy+1*s,1.6*s,1.6*s);
+        rect('#d9eff6',sx+2.6*s,sy-2.2*s,1.4*s,1.4*s);
+      }
     }
     ctx.restore();
   }
-  return Object.freeze({create,draw,drawShovel,config});
+  return Object.freeze({create,draw,drawShovel,shovelPose,cycleSeconds,config});
 })();

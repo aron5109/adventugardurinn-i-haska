@@ -160,7 +160,8 @@ async function main() {
       };
     });
 
-    await check('Gully receives a silent, persistent objective and cannot call from the entrance', async () => {
+    await check('Gully receives a compact persistent objective and cannot call from the entrance', async () => {
+      await page.locator('#tasks-toggle').click();
       assert.ok(await page.locator('#incident-card').isVisible());
       assert.match(await page.locator('#incident-card').innerText(), /kamar/i);
       const before = await state(page);
@@ -171,6 +172,9 @@ async function main() {
       assert.ok(await page.locator('#map-dialog').getAttribute('open') !== null, 'Distant action should show the map');
       assert.match(await page.locator('#place-list').innerText(), /Útikamarinn/);
       await page.locator('#map-dialog .close').click();
+      await frames(page, 2);
+      await page.waitForFunction(()=>document.activeElement?.id==='tasks-toggle');
+      await page.keyboard.press('Escape');
       assert.equal((await state(page)).player.x, before.player.x);
     });
 
@@ -205,6 +209,7 @@ async function main() {
     });
 
     await check('Call locks movement briefly and repeated confirmation does not dispatch twice', async () => {
+      await page.locator('#tasks-toggle').click();
       await page.locator('#incident-action').click();
       await page.locator('#call-raven').click();
       assert.equal(await page.locator('#phone-dialog').getAttribute('open'), null);
@@ -260,6 +265,7 @@ async function main() {
     await check('Work completes after arrival and remains visible away from the toilet', async () => {
       await page.waitForFunction(() => toiletIncident.phase === 'complete', undefined, { timeout: 12000 });
       const completed = await state(page);
+      await page.locator('#tasks-toggle').click();
       assert.ok(Math.hypot(completed.player.x - target.x, completed.player.y - target.y) > 170);
       assert.ok(await page.locator('#incident-card').isVisible());
       assert.match(await page.locator('#incident-action').innerText(), /aftur|endur/i);
@@ -270,16 +276,17 @@ async function main() {
       assert.equal(await page.locator('#incident-card').innerText(), text);
     });
 
-    await check('Phone, cart and bucket animations reach the actual Canvas renderer', async () => {
+    await check('Phone animations reach the actual Canvas renderer', async () => {
       const drawn = await page.evaluate(() => [...window.__incidentDrawn]);
-      const animations = ['gully_phone_draw', 'gully_phone_talk', 'gully_phone_pocket',
-        'raven_cart_pull', 'raven_bucket_lift', 'raven_bucket_carry', 'raven_bucket_pour'];
+      // Raven uses the convoy and shovel renderer now. The dedicated
+      // check_winter_shovel_browser.cjs covers those canvas poses.
+      const animations = ['gully_phone_draw', 'gully_phone_talk', 'gully_phone_pocket'];
       for (const animation of animations) {
         for (let frame = 0; frame < 4; frame++) {
           assert.ok(drawn.includes(animation + frame), `Frame never drawn: ${animation}${frame}`);
         }
       }
-      return '28 phone/cart/bucket frames observed in real drawImage calls';
+      return '12 phone frames observed in real drawImage calls';
     });
 
     for (const viewport of viewports) {
@@ -328,12 +335,14 @@ async function main() {
       try {
         await startGully(touch);
         await touch.evaluate(() => { Object.assign(player, TOILET_TASK.target); renderIncidentUI(); });
+        await touch.locator('#tasks-toggle').tap();
         await touch.locator('#incident-action').tap();
         assert.ok(await touch.locator('#phone-dialog').getAttribute('open') !== null);
-        await assertLayout(touch);
+        assert.ok(await touch.locator('#task-list').isHidden());
         await screenshot(touch, 'phone-touch-mobile');
         await touch.locator('#phone-dialog .close').tap();
         assert.equal((await state(touch)).phase, 'reported');
+        await touch.locator('#tasks-toggle').tap();
         await touch.locator('#incident-action').tap(); await touch.locator('#call-raven').tap();
         assert.equal((await state(touch)).phase, 'calling');
         await touch.waitForFunction(() => toiletIncident.phase === 'enroute', undefined, { timeout: 6000 });

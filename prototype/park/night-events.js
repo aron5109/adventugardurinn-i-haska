@@ -5,14 +5,20 @@ const NIGHT_EVENTS = (() => {
     let elapsed, tree, faultTime, flag, lift;
     function reset(){elapsed=0;tree='normal';faultTime=0;flag='raised';lift=0;}
     reset();
-    function tick(dt) {
+    function tick(dt, request) {
       if(!Number.isFinite(dt)||dt<=0)return [];
       const before=elapsed, events=[];elapsed+=dt;
       if(before<timing.faultAt&&elapsed>=timing.faultAt){
-        tree='sparks';faultTime=timing.faultAt;events.push('tree-fault');
+        const start=()=>{tree='sparks';faultTime=request?elapsed:timing.faultAt;return true;};
+        if(request)request('tree',start);
+        else {start();events.push('tree-fault');}
       }
       if(tree==='sparks'&&elapsed-faultTime>=timing.fireAfter){tree='fire';events.push('tree-fire');}
-      if(before<timing.flagAt&&elapsed>=timing.flagAt){flag='down';events.push('flag-down');}
+      if(before<timing.flagAt&&elapsed>=timing.flagAt){
+        const start=()=>{flag='down';return true;};
+        if(request)request('flag',start);
+        else {start();events.push('flag-down');}
+      }
       if(flag==='hoisting'){
         lift=Math.min(1,lift+dt/timing.hoistDuration);
         if(lift>=1){flag='restored';events.push('flag-raised');}

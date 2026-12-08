@@ -21,7 +21,8 @@ function extractFunction(name) {
   }
   assert.fail(`Park function ${name} has no closing brace`);
 }
-const context = vm.createContext({});
+// The deer incident is idle in these independent park route checks.
+const context = vm.createContext({ winterDeer: null });
 vm.runInContext(read('prototype/park/world.js') + '\n' + read('prototype/park/camera.js') + '\n'
   + read('prototype/park/hotdog.js') + '\n' + read('prototype/park/night-characters.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
   + ['inside', 'canWalk'].map(extractFunction).join('\n'), context);
@@ -39,7 +40,7 @@ function check(name, task) {
   console.log('PASS ' + name);
 }
 function atCounter(energy = 20) {
-  shop.reset(); Object.assign(player, config.door, { energy });
+  shop.reset(); Object.assign(player, config.door, { character:'raven', energy });
   assert.equal(shop.enter(player), true);
   Object.assign(shop.position, config.room.counterTarget);
 }
@@ -165,14 +166,37 @@ check('Reset abandons pending food and restores a fresh shift', () => {
   }
 });
 
-check('Both characters use their own energy cap', () => {
-  for (const [character, cap] of [['gully', 60], ['raven', 80]]) {
-    atCounter(cap - 3); player.character = character;
-    assert.equal(shop.purchase(player, cap, 'all').ok, true);
-    const event = shop.update(2, player, cap);
-    assert.equal(event.restored, 3); assert.equal(player.energy, cap);
-    assert.equal(shop.wallet, 750);
+check('Raven’s food caps at 80; Gully’s refusal precedes energy and payment checks', () => {
+  atCounter(77); assert.equal(shop.purchase(player,80,'all').ok,true);
+  assert.equal(shop.update(2,player,80).restored,3);
+  assert.equal(player.energy,80); assert.equal(shop.wallet,750);
+  atCounter(60); player.character='gully';
+  for(const id of ['all','ketchup']){
+    const before=snapshot(), result=shop.purchase(player,60,id);
+    assert.equal(result.reason,'refused');
+    assert.equal(result.line,'Oj, ég vil frekar sykurpúða!');
+    assert.deepEqual(snapshot(),before);
   }
+});
+check('Coffee is priced, thirst-gated and produces a drink event without awarding energy', () => {
+  assert.ok(config.items.every(item=>Number.isSafeInteger(item.price)&&item.price>0));
+  for(const [character,cap] of [['gully',60],['raven',80]]){
+    atCounter(cap); player.character=character;
+    assert.equal(shop.purchase(player,cap,'coffee',7).reason,'not-thirsty');
+    assert.equal(shop.wallet,1500);
+    const drink=shop.purchase(player,cap,'coffee',70);
+    assert.equal(drink.kind,'coffee'); assert.equal(drink.paid,750);
+    assert.equal(shop.wallet,750); assert.equal(shop.consumingKind,'coffee');
+    const event=shop.update(config.eatingDuration,player,cap);
+    assert.equal(event.type,'drunk'); assert.equal(event.restored,0);
+    assert.equal(player.energy,cap); assert.equal(shop.consumingKind,null);
+  }
+});
+check('Shared wallet rejects invalid and excessive debits without changing its state', () => {
+  atCounter();
+  for(const bad of [0,-50,NaN,Infinity,12.5,'750',1501])assert.equal(shop.spend(bad),false);
+  assert.equal(shop.wallet,1500); assert.equal(shop.spend(1500),true);
+  assert.equal(shop.wallet,0); assert.equal(shop.spend(1),false);
 });
 
 console.log(JSON.stringify({ passed: results.length, failed: 0, results }, null, 2));

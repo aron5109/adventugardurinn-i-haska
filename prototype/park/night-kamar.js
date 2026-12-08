@@ -148,7 +148,7 @@ function buildNightKamarArt() {
   return art;
 }
 
-function drawNightKamar(ctx, scene, kamar, player, drawSprite) {
+function drawNightKamar(ctx, scene, kamar, player, drawSprite, costume=null) {
   const room = NIGHT_KAMAR.room;
   const scale = Math.max(.1, Math.min((scene.width-14)/room.width,(scene.height-76)/room.height));
   const left=(scene.width-room.width*scale)/2, top=(scene.height-room.height*scale)/2+8;
@@ -163,9 +163,11 @@ function drawNightKamar(ctx, scene, kamar, player, drawSprite) {
   ctx.imageSmoothingEnabled=false;
   if (!nightKamarArt) nightKamarArt=buildNightKamarArt();
   ctx.drawImage(nightKamarArt,Math.round(left),Math.round(top),Math.round(room.width*scale),Math.round(room.height*scale));
+  if(costume)WINTER_BEAR.drawRack(ctx,{x:left+WINTER_BEAR.rack.x*scale,y:top+WINTER_BEAR.rack.drawY*scale,height:26*scale,occupied:!costume.wearing});
   ctx.fillStyle='#302536'; ctx.beginPath();
   ctx.ellipse(px,py,width*.28,Math.max(1,width*.07),0,0,Math.PI*2); ctx.fill();
-  drawSprite(player.character+'_'+frame,px-width/2,py-height*352/384,width,height);
+  if(costume?.wearing)WINTER_BEAR.drawWear(ctx,{x:px,y:py,height:height*1.09,facing,moving,step:step*2.7,waving:false});
+  else drawSprite(player.character+'_'+frame,px-width/2,py-height*352/384,width,height);
   ctx.fillStyle='#fff0bd'; ctx.font='bold '+Math.max(8,Math.round(scale*3.4))+'px system-ui';
   ctx.textAlign='center'; ctx.fillText('ÚT',Math.round(left+room.exitX*scale),Math.round(top+room.height*scale+Math.max(9,scale*4.5)));
   ctx.restore();

@@ -87,7 +87,7 @@ async function runGully(browser){
     await page.locator('#call-overlay').waitFor({state:'visible'});
     await page.waitForFunction(()=>winterTrailer.phase==='approach'&&!winterTrailer.locksPlayer);
     await page.waitForFunction(()=>toiletIncident.phase==='working'&&winterTrailer.phase==='staged');
-    assert.deepEqual(await page.evaluate(()=>[winterTrailer.helper.x,winterTrailer.helper.y]),[1414,1470]);
+    assert.deepEqual(await page.evaluate(()=>[winterTrailer.helper.x,winterTrailer.helper.y]),await page.evaluate(()=>[WINTER_TRAILER.config.workPosition.x,WINTER_TRAILER.config.workPosition.y]));
     assert.equal(await page.evaluate(()=>winterRoamers.entities().some(p=>p.id==='raven')),false);
     await proof(page,'gully-raven-at-work-mobile');
     console.log('PASS Gully’s phone dispatches one Raven and convoy; mobile view continues without duplicate Raven');

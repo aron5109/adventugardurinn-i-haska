@@ -25,7 +25,7 @@ if(folder)fs.mkdirSync(folder,{recursive:true});
       assert.equal(!!checkRaven,character==='gully','idle Raven only on Gully shifts');
       if(checkRaven)assert.equal(checkRaven.character,'raven','Raven must select an actual character atlas');
       for(const [id,rgb] of [
-        ['gryla',[189,139,114]],['cat',[238,213,125]],['mayor',[211,86,102]]
+        ['gryla',[189,139,114]],['cat',[44,53,77]],['mayor',[52,68,93]]
       ]){
         await p.evaluate(id=>{
           const e=winterRoamers.entities().find(a=>a.id===id);
@@ -37,8 +37,8 @@ if(folder)fs.mkdirSync(folder,{recursive:true});
         await p.waitForFunction(({id,rgb})=>{
           const actor=winterRoamers.entities().find(a=>a.id===id),[cx,cy]=project(actor.x,actor.y);
           const image=ctx.getImageData(0,0,scene.width,scene.height).data;
-          for(let y=Math.max(0,cy-65);y<Math.min(scene.height,cy+3);y++)
-            for(let x=Math.max(0,cx-34);x<Math.min(scene.width,cx+34);x++){
+          for(let y=Math.max(0,Math.floor(cy)-65);y<Math.min(scene.height,cy+3);y++)
+            for(let x=Math.max(0,Math.floor(cx)-34);x<Math.min(scene.width,cx+34);x++){
               const i=4*(x+y*scene.width);
               if(image[i]===rgb[0]&&image[i+1]===rgb[1]&&image[i+2]===rgb[2])return true;
             }

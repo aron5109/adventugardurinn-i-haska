@@ -1,5 +1,16 @@
 # Breytingaskrá
 
+## 2026-12-07 · Jólakötturinn sest og snyrtir sig
+
+- Fjórar loppur með sýnilegum skrefum; skýr seta, loppusleikur og uppstaða.
+- Göngurammar persóna virka í farsímaprufunni þótt kerfið biðji um minni skrauthreyfingu.
+
+
+## 7. desember 2026 · Snjóvaktin, endurteikning
+
+- Endurteiknaði bæjarstjórann, Jólaköttinn og fjögur snjóboltabörn í fjórar áttir.
+- Snjóbylur varir nú eina virka mínútu í stað tveggja.
+
 ## 7. desember 2026 · Snjóvaktin
 
 - Fjögur börn kasta raunverulegum snjóboltum, Raven ekur með kerru og Gully sér símann þegar hún hringir.

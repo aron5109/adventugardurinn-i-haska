@@ -29,7 +29,7 @@ async function main(){
     pass('Gully spawns exactly one idle Raven in the middle of the park');
     await phone.locator('#open-settings').click();await phone.locator('#music-enabled').uncheck();
     await phone.locator('#test-storm').click();await phone.locator('#storm-banner').waitFor();
-    assert.match(await phone.locator('#storm-remaining').innerText(),/^2:00$/);
+    assert.match(await phone.locator('#storm-remaining').innerText(),/^1:00$/);
     await shot(phone,'snjobylur-farsimaskjar');
     await phone.locator('#open-settings').click();
     const before=await phone.evaluate(()=>winterStorm.remaining);
@@ -39,7 +39,7 @@ async function main(){
     await phone.evaluate(()=>{updateStorm(winterStorm.remaining-.08);});
     await phone.locator('#storm-banner').waitFor({state:'hidden'});
     assert.match(await phone.locator('#night-alert').innerText(),/opinn aftur/);
-    pass('mobile settings start a two-minute storm, pause it, and reopen');
+    pass('mobile settings start a one-minute storm, pause it, and reopen');
     await jump(phone,[1437,1468]);await phone.keyboard.press('e');
     await phone.locator('#phone-dialog').waitFor();await phone.locator('#call-raven').click();
     await phone.locator('#call-overlay').waitFor();

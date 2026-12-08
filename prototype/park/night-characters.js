@@ -332,13 +332,25 @@ const NIGHT_CHARACTERS = (() => {
       penPosts.push(Object.freeze({kind:'night-pen',x:(ax+bx)/2,y:(ay+by)/2,ax,ay,bx,by,gate:s===1&&j===3}));
     }
   }
-  function drawPenPart(ctx,part,project,scale=1) {
-    if(!part.gate) {
+  function drawPenPart(ctx,part,project,scale=1,gateState='idle') {
+    if(part.gate&&gateState!=='idle'&&gateState!=='done'){
+      const split=gateState==='broken'||gateState==='repairing';
+      for(const z of [4,9]){
+        const a=project(part.ax,part.ay,z), b=project(part.ax+(split?7:14),part.ay+(split?4:2),split?1:z);
+        stroke(ctx,split?'#705653':'#694c49',1.9*scale,[a,b]);
+        stroke(ctx,split?'#c29672':'#b39178',.65*scale,[[a[0],a[1]-.7*scale],[b[0],b[1]-.7*scale]]);
+      }
+    }
+    if(!part.gate||gateState==='done') {
       for(const z of [4,9]) {
         const a=project(part.ax,part.ay,z),b=project(part.bx,part.by,z);
         stroke(ctx,'#694c49',1.6*scale,[a,b]);
         stroke(ctx,'#a5846c',.65*scale,[[a[0],a[1]-scale*.55],[b[0],b[1]-scale*.55]]);
       }
+    }
+    if(part.gate&&gateState==='done'){
+      const latch=project(part.bx,part.by,8);
+      rect(ctx,'#f3c275',latch[0]-2*scale,latch[1]-scale,4*scale,2*scale);
     }
     const bottom=project(part.ax,part.ay),top=project(part.ax,part.ay,13);
     stroke(ctx,'#503c41',2.4*scale,[bottom,top]);
@@ -346,11 +358,11 @@ const NIGHT_CHARACTERS = (() => {
     rect(ctx,'#dfe9f1',top[0]-scale,top[1],2*scale,Math.max(1,scale*.9));
   }
   // Optional: add to canWalk() if the fence should keep foot traffic at the gate.
-  function blocksPen(x,y) {
+  function blocksPen(x,y,gateClosed=false) {
     if (!Number.isFinite(x)||!Number.isFinite(y)) return false;
     const radius=2.6;
     return penPosts.some(p=>{
-      if(p.gate) return Math.hypot(x-p.ax,y-p.ay)<radius;
+      if(p.gate&&!gateClosed) return Math.hypot(x-p.ax,y-p.ay)<radius;
       const dx=p.bx-p.ax,dy=p.by-p.ay;
       const t=Math.min(1,Math.max(0,((x-p.ax)*dx+(y-p.ay)*dy)/(dx*dx+dy*dy)));
       return Math.hypot(x-p.ax-t*dx,y-p.ay-t*dy)<radius;

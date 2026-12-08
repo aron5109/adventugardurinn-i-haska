@@ -47,11 +47,12 @@ const NIGHT_SCENERY = (() => {
       return Object.freeze({x:mx+nx*7,y:my+ny*7,kind:'night-rink-speaker',side:i});
     }));
   }
+  const rinkLightHeight=48, rinkLightSag=7;
   function lightPoints(rink) {
     const [a,b,c,d]=rink;
     return Array.from({length:8},(_,i)=>Array.from({length:17},(_,j)=>{
       const u=.11+j/16*.78,v=.11+i/7*.78;
-      return [...between(a,b,c,d,u,v),3.5-1.8*Math.sin(Math.PI*j/16)];
+      return [...between(a,b,c,d,u,v),rinkLightHeight-rinkLightSag*Math.sin(Math.PI*j/16)];
     }));
   }
   const rect=(ctx, color, x,y,w,h)=>{
@@ -73,24 +74,46 @@ const NIGHT_SCENERY = (() => {
     rect(ctx,'#bcdfcf',x+2*p,top+8*p,p,p);
     ctx.restore();
   }
-  function drawRink(ctx,rink,project,scale) {
-    const corners=rink.map(([x,y])=>project(x,y,0));
+  function drawRink(ctx,rink,project,scale,drawSkaters=()=>{},lightsOn=true) {
+    const corners=rink.map(([x,y])=>project(x,y));
     const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
-    if(ctx.canvas&&(Math.max(...xs)<0||Math.min(...xs)>ctx.canvas.width||Math.max(...ys)<0||Math.min(...ys)>ctx.canvas.height))return;
-    ctx.save();
-    // The board polygon is also a screen-space stencil: at any zoom and pitch,
-    // both elevated cables and ground reflections stay inside the physical rink.
-    ctx.beginPath();corners.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));ctx.closePath();ctx.clip();
-    const strands=rink===RINK?rinkLights:lightPoints(rink);
-    const p=Math.max(.8,scale*.78);
-    for(const [lineIndex,line] of strands.entries()){
-      const lights=line.map(([x,y,z])=>project(x,y,z));
-      ctx.beginPath();lights.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
-      ctx.strokeStyle='#655b77';ctx.lineWidth=Math.max(.65,.7*scale);ctx.stroke();
-      for(const [i,[x,y]] of lights.entries()){
-        const [gx,gy]=project(line[i][0],line[i][1]);
+    if(ctx.canvas&&(Math.max(...xs)<0||Math.min(...xs)>ctx.canvas.width||Math.max(...ys)<0||Math.min(...ys)-64*scale>ctx.canvas.height))return;
+    const strands=rink===RINK?rinkLights:lightPoints(rink), p=Math.max(.8,scale*.78);
+    // Only reflections are clipped to the ice. Bodies and upper wires can rise
+    // beyond that screen-space polygon while staying over the rink in world space.
+    if(lightsOn){
+      ctx.save();
+      ctx.beginPath();corners.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));ctx.closePath();ctx.clip();
+      for(const line of strands)for(const [x,y] of line){
+        const [gx,gy]=project(x,y);
         rect(ctx,'rgba(155,125,228,.21)',gx-p*1.65,gy-p,3.3*p,2*p);
-        rect(ctx,'rgba(251,190,117,.38)',x-p*1.4,y-p*1.4,2.8*p,2.8*p);
+      }
+      ctx.restore();
+    }
+    drawSkaters();
+    // Anchor the suspended lights at low-contrast posts along both rails.
+    ctx.save();
+    const [a,b,c,d]=rink;
+    for(const end of [[a,d],[b,c]]){
+      const start=point(...end,.11),finish=point(...end,.89);
+      const [x,y]=project(...start,rinkLightHeight+2),[X,Y]=project(...finish,rinkLightHeight+2);
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle='#4e6478';ctx.lineWidth=Math.max(.7,.58*scale);ctx.stroke();
+    }
+    for(const [lineIndex,line] of strands.entries()){
+      const v=.11+lineIndex/(strands.length-1)*.78;
+      const ends=[between(a,b,c,d,0,v),between(a,b,c,d,1,v)];
+      const top=ends.map(([x,y])=>project(x,y,rinkLightHeight+2));
+      if([0,3,strands.length-1].includes(lineIndex))for(const [i,[x,y]] of ends.entries()){
+        const [gx,gy]=project(x,y),[tx,ty]=top[i];
+        ctx.fillStyle='#4a667b';ctx.fillRect(Math.round(tx-p*.72),Math.round(ty),Math.max(1,Math.round(p*1.44)),Math.max(1,gy-ty));
+        rect(ctx,'#839cb2',tx-p*.4,ty+1,p*.4,gy-ty-2);
+        rect(ctx,'#d5e5ec',gx-p,gy-p,2*p,p);
+      }
+      const lights=line.map(([x,y,z])=>project(x,y,z));
+      ctx.beginPath();[top[0],...lights,top[1]].forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
+      ctx.strokeStyle='#655b77';ctx.lineWidth=Math.max(.65,.62*scale);ctx.stroke();
+      if(lightsOn)for(const [i,[x,y]] of lights.entries()){
+        rect(ctx,'rgba(251,190,117,.38)',x-p*1.32,y-p*1.32,2.64*p,2.64*p);
         rect(ctx,(i+lineIndex)%4===1?'#fff5ce':'#ffe395',x-p*.52,y-p*.58,p*1.13,p*1.25);
       }
     }

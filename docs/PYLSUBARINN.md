@@ -1,6 +1,6 @@
 # Pylsubarinn — innra göngusvæði og matarpása
 
-Pylsubarinn er gagnvirk bygging á stað 16. Gully og Raven geta farið inn, gengið að borðinu, keypt pylsu og haldið út á aðalsvæðið aftur.
+Pylsubarinn er gagnvirk bygging á stað 16. Gullý og Raven geta farið inn, gengið að borðinu og farið út aftur. Raven kaupir pylsu; Gullý hafnar henni og vill frekar sykurpúða. Bæði geta keypt kaffi.
 
 ## Það sem spilarinn sér
 
@@ -48,4 +48,8 @@ Staða og reglur: `prototype/park/hotdog.js`. Teikning og tenging við viðmót:
 
 ## Útlit í birtum leik
 
-[Byggingin og inngangurinn](qa/hotdog-2026-12-03/exterior.png) · [Innra rýmið](qa/hotdog-2026-12-03/interior.png) · [Matseðillinn](qa/hotdog-2026-12-03/menu.png) · [Gully borðar](qa/hotdog-2026-12-03/eating.png). Þessar skjámyndir voru teknar á raunverulegri GitHub Pages-vefslóð eftir birtingu.
+[Byggingin og inngangurinn](qa/hotdog-2026-12-03/exterior.png) · [Innra rýmið](qa/hotdog-2026-12-03/interior.png) · [Matseðillinn](qa/hotdog-2026-12-03/menu.png) · [Eldri prufa: borðað inni](qa/hotdog-2026-12-03/eating.png). Þessar skjámyndir voru teknar á raunverulegri GitHub Pages-vefslóð eftir birtingu.
+
+## Nýjasta sérprufan
+
+Kaffi kostar 750 kr. eins og pylsa og minnkar þorsta en gefur ekki orku eins og matur. Kakókofinn notar sama veski. Afgreiðslumanneskjan kveður með talblöðru við borðið. Nýrri vafrapróf: `tools/check_coffee_browser.cjs` og `tools/check_cashier_browser.cjs`. Skjámyndir að ofan eru úr eldri útgáfu.

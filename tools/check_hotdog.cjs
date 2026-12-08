@@ -67,6 +67,7 @@ async function start(page) {
   page.on('pageerror', error => runtimeErrors.push(error.message));
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.locator('#begin').click();
+  await page.locator('label[for=Raven]').click();
   await page.locator('#confirm').click();
   await page.waitForFunction(() => active && images.ground && typeof hotdogShop !== 'undefined');
   await page.locator('#open-settings').click();
@@ -279,13 +280,13 @@ async function main() {
     });
     if (!arrived) await setupCounter(page, 55);
 
-    await check('Gully walks to the counter; cancelling costs nothing', async () => {
+    await check('Raven walks to the counter; cancelling costs nothing', async () => {
       const parked = (await state(page)).player;
       await walkTo(page, config.room.counterTarget, true);
       assert.ok(await page.evaluate(() => hotdogShop.nearCounter()));
       await page.keyboard.press('e');
       assert.ok(await page.locator('#shop-dialog').getAttribute('open') !== null);
-      assert.match(await page.locator('#shop-dialog').innerText(), /Má bjóða þér pylsu\?/);
+      assert.match(await page.locator('#shop-dialog').innerText(), /Má bjóða þér pylsu eða kaffi\?/);
       const before = await state(page);
       await frames(page, 20);
       const paused = await state(page);
@@ -297,12 +298,13 @@ async function main() {
       assert.deepEqual([after.player.x, after.player.y], [parked.x, parked.y], 'Indoor walking changed park coordinates');
     });
 
-    await check('Both menu choices show 750 kr and the first purchase starts eating exactly once', async () => {
+    await check('Both hot dogs and coffee show 750 kr and the first purchase starts eating exactly once', async () => {
       await page.keyboard.press('e');
       const text = await page.locator('#shop-dialog').innerText();
       assert.match(text, /Pylsa með öllu/); assert.match(text, /Pylsa með tómatsósu/);
-      assert.equal(await page.locator('input[name="hotdog"]').count(), 2);
-      assert.ok((text.match(/750\s*kr\./g) || []).length >= 2, 'Both choices need a visible price');
+      assert.match(text, /Kaffi/);
+      assert.equal(await page.locator('input[name="hotdog"]').count(),3);
+      assert.ok((text.match(/750\s*kr\./g) || []).length >=3,'Every choice needs a visible price');
       await screenshot(page, 'menu-desktop');
       const before = await state(page);
       await page.locator('#buy-hotdog').click();
@@ -346,16 +348,16 @@ async function main() {
       }
     });
 
-    await check('Eating restores capped energy and cannot award or charge twice', async () => {
+    await check('Eating restores energy and cannot award or charge twice', async () => {
       await page.waitForFunction(() => !hotdogShop.eating);
       const completed = await state(page);
       assert.equal(completed.wallet, config.startingCash - config.price);
-      assert.equal(completed.player.energy, completed.player.maxEnergy);
+      assert.ok(completed.player.energy>0&&completed.player.energy<=completed.player.maxEnergy);
       await page.locator('#buy-hotdog').dispatchEvent('click');
       await frames(page, 18);
       const after = await state(page);
       assert.equal(after.wallet, completed.wallet); assert.equal(after.eating, false);
-      assert.equal(after.player.energy, after.player.maxEnergy);
+      assert.ok(after.player.energy>=completed.player.energy&&after.player.energy-completed.player.energy<=.95,'Rest may recover energy, never another hotdog award');
     });
 
     await check('Walking out restores a valid park position without immediate reentry', async () => {
@@ -412,6 +414,7 @@ async function main() {
 
     await check('An ongoing Raven errand continues inside and survives walking out', async () => {
       await page.evaluate(() => {
+        player.character='gully';
         toiletIncident.reset('gully');
         toiletIncident.beginCall({ ...TOILET_TASK.target, character: 'gully' });
         toiletIncident.update(TOILET_TASK.callDuration);
@@ -428,6 +431,7 @@ async function main() {
       await page.waitForFunction(() => !hotdogShop.inside);
       assert.ok(await page.evaluate(() => toiletIncident.npc === window.__shopRaven));
       assert.notEqual((await state(page)).phase, 'reported');
+      await page.evaluate(()=>{player.character='raven';toiletIncident.reset('raven');updateVitals();});
     });
 
     for (const viewport of viewports) {
@@ -482,13 +486,14 @@ async function main() {
       assert.equal(after.inside, false); assert.equal(after.eating, false);
       assert.equal(after.wallet, config.startingCash);
       assert.deepEqual([after.player.x, after.player.y], [826, 716]);
-      assert.equal(after.phase, 'reported'); assert.equal(after.npc, null);
+      assert.equal(after.phase, 'inactive'); assert.equal(after.npc, null);
       await frames(page, 24);
       assert.equal((await state(page)).eating, false);
-      assert.equal((await state(page)).player.energy, after.player.maxEnergy);
+      const idleEnergy=(await state(page)).player.energy;
+      assert.ok(idleEnergy>=after.player.energy&&idleEnergy-after.player.energy<=1.25,'No meal reward after reset; only normal idle recovery');
     });
 
-    await check('Changing to Raven resets the shop and caps his energy at 80', async () => {
+    await check('Restarting as Raven resets the shop and caps his energy at 80', async () => {
       await setupCounter(page);
       await page.locator('#open-settings').click(); await page.locator('#quit').click();
       await page.locator('label[for="Raven"]').click(); await page.locator('#confirm').click();

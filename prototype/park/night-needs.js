@@ -24,5 +24,29 @@ const NIGHT_NEEDS = (() => {
     }
     return null;
   }
-  return {initial, tick, satisfy, drink};
+  const names=['hunger','thirst','stress'];
+  const readout=Object.freeze({
+    hunger:{label:'Hungur',warning:'Fáðu þér eitthvað að borða.',critical:'þarf að borða!',pace:.95},
+    thirst:{label:'Þorsti',warning:'Fáðu þér eitthvað að drekka.',critical:'þarf að drekka!',pace:.92},
+    stress:{label:'Stress',warning:'Taktu þér smá pásu.',critical:'þarf að ná ró!',pace:.98}
+  });
+  function createFeedback(){
+    const levels={hunger:0,thirst:0,stress:0};
+    const reset=()=>{for(const id of names)levels[id]=0;};
+    function update(model){
+      const entered=[];
+      for(const id of names){
+        const value=model[id], previous=levels[id];
+        // Hysteresis: do not repeat warnings when a value oscillates near a threshold.
+        const level=value>=100||(previous===2&&value>=97)?2:value>=90||(previous>0&&value>=86)?1:0;
+        levels[id]=level;
+        if(level>previous)entered.push({id,level});
+      }
+      return entered;
+    }
+    const critical=()=>names.filter(id=>levels[id]===2);
+    const pace=()=>Math.max(.88,critical().reduce((value,id)=>value*readout[id].pace,1));
+    return {levels,reset,update,critical,pace};
+  }
+  return {initial, tick, satisfy, drink,createFeedback,readout,names};
 })();

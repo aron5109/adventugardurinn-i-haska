@@ -18,8 +18,9 @@ const HOTDOG_SHOP = Object.freeze({
     exitTarget: Object.freeze({ x: 50, y: 70 })
   }),
   items: Object.freeze([
-    Object.freeze({ id: 'all', name: 'Pylsa með öllu' }),
-    Object.freeze({ id: 'ketchup', name: 'Pylsa með tómatsósu' })
+    Object.freeze({ id: 'all', name: 'Pylsa með öllu', kind: 'hotdog', price: 750 }),
+    Object.freeze({ id: 'ketchup', name: 'Pylsa með tómatsósu', kind: 'hotdog', price: 750 }),
+    Object.freeze({ id: 'coffee', name: 'Kaffi', kind: 'coffee', price: 750 })
   ])
 });
 
@@ -103,32 +104,46 @@ function createHotdogShop({ canWalk, rotation = 170 * Math.PI / 180 }) {
     if (distance) receipt = '';
     return distance;
   }
-  function purchase(player, maxEnergy, itemId) {
+  function spend(amount) {
+    if (!Number.isSafeInteger(amount) || amount<=0 || amount>wallet) return false;
+    wallet -= amount;
+    return true;
+  }
+  function quote(player, maxEnergy, itemId, thirst=Infinity) {
     const item = HOTDOG_SHOP.items.find(item => item.id === itemId);
     if (!inside || !nearCounter() || eating || !item) return { ok: false, reason: 'unavailable' };
-    if (player.energy >= maxEnergy) return { ok: false, reason: 'full' };
-    if (wallet < HOTDOG_SHOP.price) return { ok: false, reason: 'funds' };
-    wallet -= HOTDOG_SHOP.price;
+    if (item.kind==='hotdog' && player.character==='gully') return { ok: false, reason: 'refused', line: 'Oj, ég vil frekar sykurpúða!' };
+    if (item.kind==='hotdog' && player.energy >= maxEnergy) return { ok: false, reason: 'full' };
+    if (item.kind==='coffee' && thirst < 8) return { ok: false, reason: 'not-thirsty' };
+    if (wallet < item.price) return { ok: false, reason: 'funds' };
+    return { ok: true, item };
+  }
+  function purchase(player, maxEnergy, itemId, thirst) {
+    const check=quote(player,maxEnergy,itemId,thirst);
+    if (!check.ok) return check;
+    const {item}=check;
+    if(!spend(item.price)) return { ok: false, reason: 'funds' };
     pendingItem = item; eating = true; eatingElapsed = 0; receipt = '';
     position.moving = false; position.facing = 'down';
-    return { ok: true, item: item.name, paid: HOTDOG_SHOP.price };
+    return { ok: true, item: item.name, kind: item.kind, paid: item.price };
   }
   function update(dt, player, maxEnergy) {
     if (!eating || !Number.isFinite(dt) || dt <= 0) return null;
     eatingElapsed = Math.min(HOTDOG_SHOP.eatingDuration, eatingElapsed + dt);
     if (eatingElapsed < HOTDOG_SHOP.eatingDuration) return null;
-    const before = player.energy;
-    player.energy = Math.min(maxEnergy, player.energy + HOTDOG_SHOP.energy);
-    const restored = player.energy - before, item = pendingItem.name;
+    const {name:item,kind}=pendingItem, before=player.energy;
+    if(kind==='hotdog')player.energy=Math.min(maxEnergy,player.energy+HOTDOG_SHOP.energy);
+    const restored=player.energy-before;
     eating = false; pendingItem = null;
-    receipt = 'Vel verði þér! Orka +' + Math.round(restored) + '.';
-    return { type: 'eaten', restored, item };
+    receipt=kind==='coffee'?'Kaffið er búið. Þorstinn minnkaði.':'Vel verði þér! Orka +'+Math.round(restored)+'.';
+    return { type: kind==='coffee'?'drunk':'eaten', kind, restored, item };
   }
   return {
     get inside() { return inside; }, get wallet() { return wallet; },
     get eating() { return eating; }, get eatingElapsed() { return eatingElapsed; },
+    get consumingKind() { return pendingItem?.kind||null; },
     get receipt() { return receipt; }, get position() { return position; },
     returnPoint, reset, nearDoor, enter, checkEntrance, canStand,
-    nearCounter, nearExit, exit, move, purchase, update
+    nearCounter, nearExit, exit, move, spend, quote, purchase, update
   };
 }

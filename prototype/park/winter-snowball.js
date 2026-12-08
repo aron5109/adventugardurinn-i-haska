@@ -7,7 +7,6 @@ const WINTER_SNOWBALL = (() => {
   const BALL_SPEED = 98;
   const THROW_RANGE = 76;
   const BODY_RADIUS = 5.5;
-  const OUTLINE = '#283550';
   const KIDS = [
     {id:'snow-child-1', x:887,y:1052, coat:'#ad435a', bright:'#e4747f', shade:'#79364e', hat:'#7a3e86', scarf:'#f2ce65', pants:'#30445e', skin:'#f1b78a', hair:'#664333', route:[[0,0],[8,1],[10,10],[-2,11]], first:1.25, speed:11.4, rest:3.7},
     {id:'snow-child-2', x:925,y:1053, coat:'#337d88', bright:'#68b1b3', shade:'#295966', hat:'#b44f55', scarf:'#f7b985', pants:'#364059', skin:'#cc8a67', hair:'#543229', route:[[0,0],[5,-9],[13,-3],[9,10]], first:2.65, speed:10.6, rest:4.6},
@@ -75,7 +74,7 @@ const WINTER_SNOWBALL = (() => {
         flakes.push({x,y,z,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed,up:5+(i%4)*4,age:0});
       }
     }
-    function update(dt,{targets=[],onHit=()=>{},enabled=true,threat=null}={}) {
+    function update(dt,{targets=[],onHit=()=>{},enabled=true,throwing=true,hiddenKid=null,threat=null}={}) {
       if(!Number.isFinite(dt)||dt<=0)return;
       clock+=dt;
       for(const [id,until] of slowed)if(until<=clock)slowed.delete(id);
@@ -85,6 +84,11 @@ const WINTER_SNOWBALL = (() => {
       if(!enabled){
         balls.length=0;flakes.length=0;
         for(const k of kids){k.aim=null;k.readyAt=Infinity;k.nextThrow=Math.max(k.nextThrow,clock+.5);}
+        return;
+      }
+      if(!throwing){
+        balls.length=0;flakes.length=0;
+        for(const k of kids){k.aim=null;k.releaseUntil=0;if(k.id!==hiddenKid&&!scare(k,threat,dt))walk(k,dt);}
         return;
       }
       const people=targets.filter(valid);
@@ -155,45 +159,21 @@ const WINTER_SNOWBALL = (() => {
     function remaining(target) {return target ? Math.max(0,(slowed.get(key(target))||0)-clock) : 0;}
     function pace(target) {return remaining(target)>0?PACE:1;}
 
-    function drawKid(ctx,k,{project,scale,reducedMotion=false}) {
+    function drawKid(ctx,k,{project,scale}) {
       const [sx,sy]=project(k.x,k.y);
       if(ctx.canvas && (sx<-40||sx>ctx.canvas.width+40||sy<-30||sy>ctx.canvas.height+45))return;
       const aim=k.aim!==null, release=clock<k.releaseUntil, flinch=reactions.has(k.id);
-      const lean=(project(k.x+k.dx*6,k.y+k.dy*6)[0]>=sx?1:-1)*(flinch?-1:1);
-      const step=!reducedMotion&&clock>=k.waitingUntil&&!aim&&!release?Math.floor(k.step/1.45)%4:0;
-      const bob=step===1||step===3?-1:0;
-      const unit=Math.max(.65,scale*.87), round=Math.round;
-      const box=(color,x,y,w,h)=>{
-        const left=round(sx+(lean>0?x:-x-w)*unit), right=round(sx+(lean>0?x+w:-x)*unit);
-        const top=round(sy+y*unit), bottom=round(sy+(y+h)*unit);
-        ctx.fillStyle=color;ctx.fillRect(left,top,Math.max(1,right-left),Math.max(1,bottom-top));
-      };
+      const [toX,toY]=project(k.x+k.dx*6,k.y+k.dy*6);
+      const dx=toX-sx, dy=toY-sy;
+      const facing=Math.abs(dx)>Math.abs(dy)?(dx>0?'E':'W'):(dy<0?'N':'S');
+      const moving=clock>=k.waitingUntil&&!aim&&!release;
+      const step=moving?Math.floor(k.step/.95)%8:0;
+      const progress=aim?1-(k.readyAt-clock)/WINDUP:release?1-(k.releaseUntil-clock)/RELEASE_POSE:-1;
+      const unit=Math.max(.65,scale*.87);
       ctx.save();
-      ctx.fillStyle='rgba(40,61,101,.20)';ctx.beginPath();ctx.ellipse(sx,sy,5.5*unit,1.55*unit,0,0,Math.PI*2);ctx.fill();
-      // Boots, with offset footsteps; trousers and hem.
-      const trail=step===1?1:step===3?-1:0;
-      box(k.pants,-4,-6,3,5-trail);box('#324362',1,-6,3,5+trail);
-      box(OUTLINE,-5,-2-trail,4,2);box('#3a4560',1,-2+trail,5,2);
-      // Arm movement telegraphs a throw from cocked elbow to a full reach.
-      box(OUTLINE,-7,-13+bob,4,7);box(k.shade,-6,-12+bob,3,5);
-      if(aim){
-        box(OUTLINE,3,-15,5,6);box(k.bright,4,-14,3,4);
-        box(OUTLINE,5,-19,4,5);box(k.shade,6,-18,2,4);
-        box('#ddf4fc',7,-20,3,2);box('#faffff',8,-20,2,1);
-      } else if(release){
-        box(OUTLINE,4,-13,8,3);box(k.bright,5,-12,5,2);box(k.scarf,10,-12,2,2);
-      } else {
-        box(OUTLINE,3,-12+bob,3,7);box(k.bright,4,-11+bob,2,4);box(k.scarf,4,-7+bob,2,2);
-      }
-      box(OUTLINE,-5,-14+bob,10,10);
-      box(k.coat,-4,-13+bob,8,8);box(k.bright,-4,-12+bob,2,6);box(k.shade,3,-12+bob,1,7);
-      box(k.shade,-4,-7+bob,8,2);box('#f2e5b6',.5,-10+bob,1,1);
-      box(OUTLINE,-4,-21+bob,8,8);
-      box(k.skin,-3,-19+bob,6,5);box(k.hair,-3,-19+bob,1,5);
-      box('#49344a',2,-17+bob,1,1);box('#ffceb5',3,-16+bob,1,1);
-      box(k.scarf,-4,-15+bob,8,2);box(k.scarf,-4,-13+bob,2,3);
-      box(k.hat,-4,-22+bob,8,4);box(k.bright,-3,-23+bob,5,1);
-      box(k.scarf,-1,-25+bob,2,2);box(k.shade,2,-22+bob,2,1);
+      ctx.fillStyle='rgba(40,61,101,.20)';ctx.beginPath();
+      ctx.ellipse(sx,sy,5.5*unit,1.55*unit,0,0,Math.PI*2);ctx.fill();
+      globalThis.WinterChildrenArt.draw(ctx,Math.round(sx),Math.round(sy),k,step,aim,release,scale*.86,facing,flinch,progress,moving);
       ctx.restore();
     }
     function drawEffects(ctx,{project,scale,reducedMotion=false}) {

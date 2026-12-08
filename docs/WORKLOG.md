@@ -1,5 +1,94 @@
 # Framvinduskrá
 
+## 2026-12-08 · Moksturshljóð og jólatréseldur
+
+- Hljóð Arons fyrir skófluna er klippt að hreyfingu Ravens í kerrunni og heyrist aðeins nálægt verkinu. Eldhljóðið er jafnað í samskeytum, 5,000 sekúndur nákvæmlega og spilar aðeins nálægt brennandi jólatrénu.
+
+## 2026-12-08 · Gestir og hljóðbrellur
+
+- Bætti við sjö ólíkum göngugestum með sérleiðum og stuttum talbólum. Endurteiknaði barnið og skreytta tréð við stað 11.
+- Setti inn afhent eldingarhljóð og sírenu sem spilar við komu og brottför lögreglubíls. Símtal bæjarstjórans notar nýjan hringitón. Hljóðbrellur hafa eigin rofa.
+
+## 2026-12-08 · Skautasvellið
+
+- Teiknaði þrjá ólíka skautara með hreyfingu í átta áttir. Upphengd ljós liggja fyrir ofan þá; endurkast liggur á ísnum undir þeim.
+
+## 2026-12-08 · Fokið jólaskraut og rólegri byrjun
+
+- Sérteiknaði barn og skreytt tré við stað 11. Rauð stjarna fýkur, er sótt og sett aftur.
+- Bætti við beinu verkefnavali á spjöldunum, seinkaði sjálfvirkum verkefnum nema Grýlu og lét nýja vakt fara um persónuval.
+- Endurteiknaði bæði börnin við eldinn, lögregluþjóninn og lögreglubílinn.
+
+## 2026-12-08 · Pylsubarinn, frestir og sigur
+
+- Bætti við kaffi og persónubundnu matarvali, hreyfingu og kveðju í afgreiðslunni og falinni senu sem færist út fyrir Pylsubarinn.
+- Verkefnin hafa sjálfstæða fresti. Grýluverkefnið fær 15 mínútur og lok þess vinna leikinn; önnur fá 5 mínútur. Frestir halda áfram yfir framhaldsskref og standa í stað á korti og í stillingum.
+
+## 2026-12-08 · Bil milli sjálfvirkra verkefna
+
+- Setti 35 virkar sekúndur að lágmarki milli nýrra verkefna. Fyrsta nálgun að hreindýrahliðinu er tekin með í biðröðina og handvirku prófin virka áfram. Prófaði sex verkefni, bið á vakt, endurræsingu og símtal.
+
+## 2026-12-08 · Símaskjár í báðar áttir
+
+- Samræmdi tengilið, úthringingu í Raven og innhringingu bæjarstjórans við einn símastíl. Hélt gildi þess að hætta við, að kalla aðeins einu sinni eftir kerrunni og að opna fánaverkefnið eftir símtalið.
+
+## 2026-12-08 · Talblöðrur annarra persóna
+
+- Gully og Raven skiptast á að ganga um miðsvæðið og tala þegar hinn karakterinn er valinn. Bætti við þremur setningum bæjarstjórans við fánastöngina; símtal hans er óbreytt. Talblöðrur víkja fyrir setningu spilarans og símtölum.
+
+## 2026-12-07 · Snjór, fánasímtal og farsímahreyfingar
+
+- Ræsti veðuratvikið við fyrstu nálgun að hreindýrum í stað fösts tíma. Hélt stillingaprófinu. Snjótaumar færast í báðum hreyfistillingum og eldingin teiknast í átt að hliðinu eða í stefnumiða á brún skjás.
+- Setti inn símtal frá bæjarstjóra áður en fánaverkefnið opnast. Teiknaði nýja gesti, lagaði stefnuhrökt á ská hjá Grýlu og Jólakettinum og hélt upprunalegu sviðshreyfingum á minni hraða.
+- Bætti við leiðarpílu fyrir valið verkefni. Prófið skiptir um verkefni og staðfestir píluna á leikskjánum og að hún hverfi eftir skil.
+- Bætti við vafraprófum fyrir hreyfingu, fánasímtal, nálgun, gesti og stefnuskipti. Prófað í Chromium/símastærð; ekki á símtæki. Aðalútgáfa óbreytt.
+
+## 2026-12-07 · Markmið á korti
+
+- Tengdi kortahnappa við rétt verkefni, bætti skýringum við virkt jólatré og fána og aðgreindi Jólaköttinn frá foringjanum. Hélt fókushegðun verkefnahnappsins óbreyttri.
+
+## 2026-12-07 · Lyklaborð í verkefnalista
+
+- Leyfði venjulegt örvaskrun og hnappastýringu í listanum og skilaði fókus á verkefnahnapp eftir kort eða þegar virk lína hverfur. Bætti prófi fyrir þetta við sex verkefna vafraprófið.
+
+## 2026-12-07 · Snjóboltar á gesti og Jólakötturinn
+
+- Bætti við gangandi gestum og sérverkefni með merktum foringja, hláturbólu, samtali við kött og myndavél sem fylgir honum. Atriðið notar bara snjóský og „GLÚPS!“; hin börnin hætta að kasta. Aðalútgáfa óbreytt.
+- Staðfesti röð, sjálfstæða leið kattarins, myndavél, lok og endurræsingu fyrir báðar persónur í símastærð. Samhliða verkefni prófuð í þremur skjástærðum.
+
+## 2026-12-07 · Samanbrjótanleg verkefni
+
+- Skipti föstu kamarspjaldi og stafla tilkynninga út fyrir stutta kynningu og einn hnapp með fjölda. Aðgerðir, staða og kort eru áfram aðgengileg.
+- Snertipróf með fimm samtímis verkefnum stóðust í þremur skjástærðum, án þess að opinn listi skarist við göngustýringu.
+
+## 2026-12-07 · Endurpróf á kamri og pylsubar
+
+- Bætti óvirku `winterDeer` við tvö einangruð rökpróf sem nota gönguhindranir garðsins. Bæði höfðu stöðvast með `ReferenceError` eftir viðbót hreindýrahliðsins.
+- Keyrði bæði rökprófin (8/8 og 11/11), myndpróf, JavaScript-athuganir og samræmispróf HTML. Engin breyting á leikjakóða eða birtingu.
+
+## 2026-12-07 · Bylur, elding og læsing hreindýrahliðs
+
+- Styrkti bláa stormbirtu og snjótauma á litlum skjá. Bætti við ljósu eldingartákni og stefnu að hliðinu ef höggið er utan skjás, án flass yfir allan skjáinn.
+- Verki lýkur þegar hliðið hefur verið lokað að utan eftir að öll þrjú dýrin eru komin inn. Lokað hlið er sýnilegt og stöðvar göngu í gegnum opið.
+
+## 2026-12-07 · Ísbjarnavaktin
+
+- Teiknaði ísbjarnarbúning með rauðri slaufu eftir viðmiði. Geymdi búninginn á snaga í kamrinum; ljósmyndin sjálf er ekki í geymslunni.
+- Bætti við atviki, veifi, viðbrögðum, 180 sekúndna útivakt og skilum. Prófaði bæði Gullý og Raven með snertiskjá í Chromium. Raðaði saman tilkynningum svo textinn skarist ekki í lóðréttri eða láréttri símastærð.
+
+## 2026-12-07 · Hreindýrahlið og lagfæringar í farsíma
+
+- Bætti við eldingu, flótta, viðgerð og endurheimt þriggja hreindýra. Kortið sýnir lausu dýrin eftir viðgerð.
+- Færði vinnustað Raven að kerrunni, lét snjóinn falla í botninn og hélt skófluhreyfingu með minnkaðri skrauthreyfingu.
+- Endurteiknaði Grýlu og snjóboltabörnin og lagaði stefnu og símastöðu bæjarstjórans. Spilareglum snjóbolta var ekki breytt.
+
+## 2026-12-07 · Loppuskref og setustopp
+
+- Bjó til setu, uppstöðu og sjálfstæða framloppu/höfuðhreyfingu fyrir Jólaköttinn. Kötturinn gengur síðan áfram frá sama stað. Samsvarandi fjögur sjónarhorn og engin breyting á atvikum.
+- Aðskildi nauðsynleg gönguskref frá skrauthreyfingum svo persónurnar fljóti ekki með kerfisstillinguna „minni hreyfing“.
+- Endurbyggði sjálfstætt HTML. Bætti við Chromium-snertiprófi fyrir báðar stillingar og myndblaði. Sérprufuslóðin tekur við af fyrri persónuprufu; aðalútgáfan er óbreytt.
+
+
 Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta skref eru alltaf í [STATUS.md](STATUS.md).
 
 ## 3. desember 2026 — áfangi 1: staða og afhending
@@ -175,3 +264,35 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Bíll, tengd kerra, mokstur og brottför með kerru; sýnilegt símtal frá Gully og aðgerð fyrir spilanlegan Raven. Snjóbylur með niðurtalningu, prófunarhnappi og sjálfvirkri opnun.
 - Sjá [spilaleiðbeiningar](SNJOVAKTIN.md) og [prófunarstöðu](STATUS.md). Þrír upprunalegu jólasveinar, hreindýr og eldhreyfing varðveitt.
 - Spilanleg sérprufa birt og staðfest bætisnákvæm. Aðalútgáfan er óbreytt; prufuslóð og tæknileg próf eru í STATUS.
+
+## 7. desember 2026 — endurteiknuð Snjóvakt
+
+- Skipti út teikningum bæjarstjóra, Jólakattar og fjögurra snjóboltabarna. Sérstaða hverrar persónu sést í [persónublaði](qa/snjovaktin-persosur-2026-12-07/personublod.png). Varðveitti gönguleiðir, símahegðun og snjóboltakerfið.
+- Stytti snjóbyl úr tveimur mínútum í eina (60 sekúndur af leiktíma); uppfærði niðurtalningu, prufuhnapp og próf. Eldri tveggja mínútna prufa og aðalútgáfa eru ekki skrifaðar yfir.
+
+
+## 8. desember 2026 · Snjókarl og slökkvitæki
+
+- Frumteiknað snjókarlsmyndlag og aðskilið gulrótarlag, staðsetning lesin af tveimur ljósastaurum í viðmiðunarmynd. Tvö gagnvirk skref, kortaleiðsögn og stillingapróf.
+- Slökkvitæki teiknað við Baksturskofann og í notkun. Varðveitti slökkvun jólatrésljósa fyrir íkveikju, bætti við úðasenu þegar eldur kviknar og falinni víxlverkun.
+- Vafrapróf ná yfir lyklaborð og snertingu, nýja vakt, slökkvun og 35 sekúndna bið milli nýrra verkefna.
+
+- Aðgreindi T-merki slökkvitækisins frá S-merki snjóboltaforingjans. Samtímapróf staðfestir bæði merki og skýringar í kortinu.
+
+## 8. desember 2026 · Leiðsögn og tilkynningar
+
+- Setti bil milli leiðarpílunnar og markmyndarinnar, fel hana alveg við markið og varðveiti merkjasýningu á skjábrún. Valið verkefni sker sig úr og tölvulistinn stækkar með verkefnum. Færði veðurtilkynningar efst fyrir miðju.
+
+
+## 8. desember 2026 · Aðgerðir, endurskil og eldstæði
+
+- Stækkaði aðgerðahnappa og færði þá nær persónunni. Bætti við skilum á slökkvitæki og verkefninu „Stöðva Grýlu“ án þess að segja leikmanni lausnina.
+- Tvö aðskilin börn, sykurpúðaprik og lifandi logar við eldstæðið, án breytinga á snjóboltabörnum.
+
+- Orka byrjar í 70%, hvíld gefur hægari endurheimt en matur skilar meiri orku. Viðvaranir við 90% og 100% og lækkað stress við lok verkefnis eru prófuð fyrir báðar persónur.
+
+
+## 8. desember 2026 · Kaup og verkefnafrestir
+
+- Tengdi kakó og sykurpúða við sameiginlegt veski. Persónusértæk höfnun skuldfærir ekki veskið. Kaffi bætt við matseðil, afgreiðslumaður hreyfður og kveðja við borðið.
+- Vísbending við kæli og falin víxlverkun með myndavél fyrir utan vagninn og upprunalegu lögreglumyndefni. Fimm mínútna niðurtalning fyrir hvert verkefni og sameiginlegur lokaskjár sem leyfir nýja vakt.

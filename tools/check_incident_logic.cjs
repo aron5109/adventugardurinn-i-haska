@@ -23,7 +23,8 @@ function extractFunction(name) {
 }
 // Extract only these pure functions; UI code may follow them in the main file.
 const collision = ['inside', 'canWalk'].map(extractFunction).join('\n');
-const context = vm.createContext({});
+// The deer incident is idle in these independent park route checks.
+const context = vm.createContext({ winterDeer: null });
 vm.runInContext(read('prototype/park/world.js') + '\n' + read('prototype/park/camera.js') + '\n'
   + read('prototype/park/hotdog.js') + '\n' + read('prototype/park/night-characters.js') + '\nconst blocked = PLACES.filter(place => place.foot);\n'
   + collision + '\n' + read('prototype/park/incident.js'), context);
