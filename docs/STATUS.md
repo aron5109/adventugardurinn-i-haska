@@ -8,6 +8,14 @@ Uppfært: **8. desember 2026**.
 - Slökkvitækið er við hægri enda Baksturskofans. **T** á kortinu er tækið; **S** er snjóboltaforinginn. Ef jólatréð brennur leiðir verkefnið fyrst að tækinu og svo til baka. Ef aðeins neistar er enn hægt að slökkva á ljósunum án tækisins. Rauður brúsi, svartur stútur og sýnileg úðabuna. Falinn eiginleiki viðbættur sem endist út vaktina.
 - Vafrapróf fyrir Gullý með lyklaborði og Raven með snertingu og minnkaðri hreyfingu (390×844). Sýndarsími, ekki raunverulegt tæki. `tools/check_snowman_browser.cjs`, `tools/check_extinguisher_browser.cjs`. Aðalútgáfan óbreytt.
 
+## Leiðarpíla og sýnileiki verkefna
+
+- Pílan heldur auðu bili frá mynd þess sem hún bendir á og birtist helst fyrir neðan það. Ef þar er ekki pláss velur hún hreina hlið eða felur sig; jaðarleiðsögn virkar áfram. Hún hverfur þegar leikmaður er alveg kominn að markinu.
+- Valið verkefni er merkt með gullramma og heiti undir Verkefni. Listinn þarf ekki innra skrun á venjulegum tölvuskjá; á lægri tölvuskjám geta verkefnin verið í tveimur dálkum. Minni skjáir halda þjöppuðum lista með skruni eftir þörfum.
+- Veðurtilkynningar, þar á meðal þegar garðurinn opnar aftur, birtast efst fyrir miðju yfir leiksvæðinu, aðskildar frá verkefnalistanum.
+
+Prófað í Chromium á tveimur tölvustærðum og þremur snertiskjástærðum, þar á meðal 690×320 með veðurtilkynningu og öðrum skilaboðum samtímis. Leiðarpílupróf fara yfir fleiri en eitt aðdráttarstig og mark við skjábrún. Raunverulegur sími var ekki prófaður. `tools/check_task_ui_browser.cjs`, `tools/check_task_guide_browser.cjs`.
+
 ## Hraði nýrra verkefna
 
 Sjálfvirk verkefni hefjast með minnst **35 sekúndna millibili af virkum leiktíma**. Þegar fleiri verða tilbúin bíða þau. Fyrsta nálgun að hreindýrunum kveikir enn á óveðursatvikinu en bíður ef síðasta verkefni er nýhafið. Fánaverkefnið tekur frá tíma fyrir símtalið áður en 35 sekúndna bilið að næsta verkefni hefst. Framhaldsskref yfirstandandi verkefnis, til dæmis neistar sem verða að eldi, eru ekki ný verkefni. Prófunarhnappar í stillingum ræsa atvik beint. Prófun: `node tools/check_task_pace_browser.cjs`.

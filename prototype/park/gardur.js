@@ -264,7 +264,8 @@ function renderIncidentUI() {
   else incidentAction.removeAttribute('aria-keyshortcuts');
 }
 const tasksToggle=$('#tasks-toggle'), taskList=$('#task-list'), taskIntro=$('#task-intro');
-const taskRows=[...taskList.querySelectorAll('[data-task]')];
+const taskRows=[...taskList.querySelectorAll('.quest-row[data-task]')];
+const trackedTaskLabel=$('#tracked-task-label');
 const taskNames={toilet:'Kamarinn við svellið',deer:'Hreindýrahliðið',bear:'Ísbjarnavaktin',tree:'Jólatréð',flag:'Fáninn',snowballs:'Snjóboltar á gesti',snowman:'Nef snjókarlsins'};
 const taskCopy={toilet:'Kamarinn er að fyllast. Farðu að stað 10 og hringdu í Raven.',
   deer:'Elding í hliðið! Lagaðu það á stað 13 áður en þú leiðir hreindýrin heim.',
@@ -277,6 +278,12 @@ let activeTasks=new Set(), introUntil=0, trackedTask=null;
 function setTrackedTask(id){
   if(trackedTask===id)return;
   trackedTask=id;
+  trackedTaskLabel.hidden=!id;
+  trackedTaskLabel.textContent=id?'Valið verkefni: '+taskNames[id]:'';
+  for(const row of [incidentCard,...taskRows]){
+    if(row.dataset.task===id)row.setAttribute('aria-current','true');
+    else row.removeAttribute('aria-current');
+  }
   $('#task-guide-status').textContent=id?'Leiðsögn virk: '+taskNames[id]+'.':'Leiðsögn lokið.';
 }
 function setTaskList(open){
@@ -321,7 +328,7 @@ function renderTasks(){
   }
   taskIntro.hidden=!taskList.hidden||clock>=introUntil||!ids.size;
   // Never stack a duplicate status toast on a task introduction.
-  if(!taskIntro.hidden)$('#night-alert').hidden=true;
+  if(!taskIntro.hidden&&$('#night-alert').dataset.kind!=='weather')$('#night-alert').hidden=true;
 }
 tasksToggle.addEventListener('click',()=>setTaskList(taskList.hidden));
 taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),btn.closest('[data-task]').dataset.task)));
@@ -387,7 +394,7 @@ function updateStorm(dt,paced=false){
   if(!paced&&approaching&&startNaturalStorm())return;
   if(winterStorm.update(dt)){
     $('#test-storm').disabled=false;
-    announceNight('Bylnum slotaði. Garðurinn er opinn aftur!');
+    announceNight('Bylnum slotaði. Garðurinn er opinn aftur!','weather');
   }
   renderStorm();
 }
@@ -497,8 +504,9 @@ function renderNightActions(){
     btn.disabled=!!o.disabled;
   });
 }
-function announceNight(message){
+function announceNight(message,kind='general'){
   const alert=$('#night-alert');
+  alert.dataset.kind=kind;
   alert.textContent=message;nightAlertUntil=clock+6;
   alert.hidden=hotdogShop.inside||kamar.inside;
 }
@@ -1214,17 +1222,40 @@ function taskGuide(){
     const distance=d=>Math.hypot(d.x-player.x,d.y-player.y);
     point=winterDeer.deer.filter(d=>d.state==='loose').sort((a,b)=>distance(a)-distance(b))[0]||point;
   }
-  const [x,y]=project(point.x,point.y);
+  if(Math.hypot(point.x-player.x,point.y-player.y)<=14)return null;
+  const [x,y]=project(point.x,point.y), scale=camera.scale;
   const top=scene.height<480?72:104,bottom=Math.max(top+20,scene.height-(scene.height<480?66:130));
   const left=26,right=scene.width-26;
-  if(x>=left&&x<=right&&y>=top&&y<=bottom){
-    const offset=Math.min(54,Math.max(22,28*camera.scale));
-    const above=y-top>=offset||bottom-y<offset;
-    return {x,y:above?Math.max(top,y-offset):y+offset,angle:above?Math.PI/2:-Math.PI/2,id:trackedTask,edge:false};
+  if(right<=left||bottom>=scene.height-14)return null;
+  // The full arrow, including its stroke, stays outside the rendered footprint.
+  const frame=point.art&&SPRITES[point.art];
+  const snow=point===snowman,carrot=point===fallenCarrot,tool=point===extinguisherStand;
+  const halfWidth=(frame?point.h*frame[2]/frame[3]/2+6:snow?18:carrot?6:tool?12:37)*scale;
+  const height=(frame?point.h*camera.elevation+10:snow?38:carrot?6:tool?24:55)*scale;
+  const foot=(carrot?2:5)*scale;
+  const gap=16+Math.min(34,Math.max(12,13*scale));
+  const box={left:x-halfWidth,right:x+halfWidth,top:y-height,bottom:y+foot};
+  const fits=(px,py)=>px>=left&&px<=right&&py>=top&&py<=bottom;
+  const clear=(px,py)=>px<=box.left-gap||px>=box.right+gap||py<=box.top-gap||py>=box.bottom+gap;
+  const edge=x<0||x>scene.width||y<0||y>scene.height;
+  const toward=(px,py)=>{
+    const [tx,ty]=edge?[x,y]:[x,y-Math.min(8*scale,height/2)];
+    return {x:px,y:py,angle:Math.atan2(ty-py,tx-px),id:trackedTask,edge};
+  };
+  if(edge){
+    const cx=(left+right)/2,cy=(top+bottom)/2,dx=x-cx,dy=y-cy;
+    const step=Math.min((right-cx)/Math.max(.001,Math.abs(dx)),(bottom-cy)/Math.max(.001,Math.abs(dy)));
+    const px=cx+dx*step,py=cy+dy*step;
+    if(clear(px,py))return toward(px,py);
   }
-  const cx=(left+right)/2,cy=(top+bottom)/2,dx=x-cx,dy=y-cy;
-  const step=Math.min((right-cx)/Math.max(.001,Math.abs(dx)),(bottom-cy)/Math.max(.001,Math.abs(dy)));
-  return {x:cx+dx*step,y:cy+dy*step,angle:Math.atan2(dy,dx),id:trackedTask,edge:true};
+  // Prefer a marker below the object, as in the reference. Use the side or
+  // top only when needed; if there is no clear room, don't cover the target.
+  const limit=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const mx=limit(x,left,right), my=limit(y-height*.36,top,bottom);
+  for(const [px,py] of [[mx,box.bottom+gap],[box.left-gap,my],[box.right+gap,my],[mx,box.top-gap]]){
+    if(fits(px,py)&&clear(px,py))return toward(px,py);
+  }
+  return null;
 }
 function drawTaskGuide(){
   const guide=taskGuide();

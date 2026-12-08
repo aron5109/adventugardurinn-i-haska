@@ -61,14 +61,18 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
       <button id="shop-action" type="button">Ganga inn · E</button>
     </section>
     <aside id="winter-hud" aria-label="Vetrarviðburðir">
+      <div id="park-notices">
+          <p id="storm-banner" hidden><strong role="status">Snjóbylur · garður lokaður</strong> <span id="storm-remaining">1:00</span></p>
+          <p id="night-alert" role="status" aria-live="polite" hidden></p>
+      </div>
       <div id="winter-notices">
         <div class="task-toolbar">
-          <p id="storm-banner" hidden><strong role="status">Snjóbylur · garður lokaður</strong> <span id="storm-remaining">1:00</span></p>
           <button id="tasks-toggle" type="button" aria-expanded="false" aria-controls="task-list" hidden>Verkefni <span id="tasks-count">0</span></button>
         </div>
+        <p id="tracked-task-label" hidden></p>
         <div id="task-intro" role="status" hidden><strong id="task-intro-title"></strong><p id="task-intro-copy"></p></div>
         <section id="task-list" aria-label="Verkefni" hidden>
-          <section id="incident-card" class="incident" aria-labelledby="incident-title" hidden>
+          <section id="incident-card" class="incident" data-task="toilet" aria-labelledby="incident-title" hidden>
             <div class="incident-copy">
               <p class="eyebrow" id="incident-stage">Verkefni · staður 10</p>
               <h2 id="incident-title">Kamarinn við svellið</h2>
@@ -84,7 +88,6 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
           <section class="quest-row" data-task="flag" hidden><h2>Fáninn</h2><p id="flag-task"></p><button type="button" data-task-map>Finna á korti · 14</button></section>
         </section>
         <p id="task-guide-status" class="sr" role="status"></p>
-        <p id="night-alert" role="status" aria-live="polite" hidden></p>
       </div>
       <section id="call-overlay" class="phone-shell" aria-label="Sími Gully" hidden>
         <div class="phone-top" aria-hidden="true"><span>◐</span><span class="call-camera"></span><i class="phone-battery"></i></div>

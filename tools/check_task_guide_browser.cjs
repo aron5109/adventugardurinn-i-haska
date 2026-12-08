@@ -29,15 +29,44 @@ const input=process.argv[2]||'demo/gonguprofun.html';
    assert.ok(golden>=20,'guide appears on the actual play canvas');
    await p.evaluate(()=>{
     const target=PLACES.find(o=>o.id===14);
-    Object.assign(player,{x:target.x,y:target.y});camera.x=player.x;camera.y=player.y;
+    Object.assign(player,{x:target.x+22,y:target.y});camera.x=target.x;camera.y=target.y;
     renderNightActions();
    });
-   assert.equal(await p.evaluate(()=>taskGuide().edge),false,'marker moves above the destination when visible');
+   const visible=await p.evaluate(()=>{
+    const o=PLACES.find(o=>o.id===14),frame=SPRITES[o.art];
+    return {g:taskGuide(),feet:project(o.x,o.y),half:o.h*frame[2]/frame[3]*camera.scale/2,height:o.h*camera.scale*camera.elevation};
+   });
+   assert.equal(visible.g.edge,false,'visible destination still has a nearby arrow');
+   const [fx,fy]=visible.feet,g=visible.g;
+   if(viewport.height>480)assert.ok(g.y>fy+17,'portrait prefers a marker below the sprite');
+   assert.ok(g.x+16<fx-visible.half||g.x-16>fx+visible.half||g.y+16<fy-visible.height||g.y-16>fy,'arrow can move to the side in landscape but must stay clear');
+   await p.evaluate(()=>{
+    const target=PLACES.find(o=>o.id===14);
+    Object.assign(player,{x:target.x,y:target.y});renderNightActions();
+   });
+   assert.equal(await p.evaluate(()=>taskGuide()),null,'hide the arrow at the interaction point');
    await p.getByRole('button',{name:'Hífa fánann · F'}).tap();
    await p.waitForFunction(()=>nightEvents.flag==='restored'&&taskGuide()===null);
    assert.match(await p.locator('#task-guide-status').textContent(),/lokið/);
+   const samples=await p.evaluate(()=>{
+    cancelAnimationFrame(animationId);
+    startSnowman();snowmanPhase='carried';renderTasks();setTrackedTask('snowman');
+    Object.assign(player,{x:snowman.x+35,y:snowman.y});
+    const result=[];
+    for(const scale of [1.0,1.7,3.3])for(const dx of [-160,-65,0,65,160])for(const dy of [-190,-80,0,80,190]){
+     Object.assign(camera,{x:snowman.x+dx,y:snowman.y+dy,scale});
+     const [x,y]=project(snowman.x,snowman.y),g=taskGuide();
+     if(g)result.push({g,x,y,scale});
+    }
+    return result;
+   });
+   assert.ok(samples.length>25&&samples.some(x=>x.g.edge)&&samples.some(x=>!x.g.edge));
+   for(const {g,x,y,scale} of samples){
+    const radius=15;
+    assert.ok(g.x+radius<x-17*scale||g.x-radius>x+17*scale||g.y+radius<y-36*scale||g.y-radius>y+3*scale,'full arrow stays clear of the snowman sprite and its feet');
+   }
    await p.close();
-   console.log('PASS '+viewport.width+'px: selects, redirects, marks destination and clears guidance');
+   console.log('PASS '+viewport.width+'px: redirects, clears nearby and keeps the arrow outside the sprite across zoom and at screen edges');
   }
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

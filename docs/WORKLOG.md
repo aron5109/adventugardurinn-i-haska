@@ -254,3 +254,7 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Vafrapróf ná yfir lyklaborð og snertingu, nýja vakt, slökkvun og 35 sekúndna bið milli nýrra verkefna.
 
 - Aðgreindi T-merki slökkvitækisins frá S-merki snjóboltaforingjans. Samtímapróf staðfestir bæði merki og skýringar í kortinu.
+
+## 8. desember 2026 · Leiðsögn og tilkynningar
+
+- Setti bil milli leiðarpílunnar og markmyndarinnar, fel hana alveg við markið og varðveiti merkjasýningu á skjábrún. Valið verkefni sker sig úr og tölvulistinn stækkar með verkefnum. Færði veðurtilkynningar efst fyrir miðju.
