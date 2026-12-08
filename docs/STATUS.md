@@ -8,6 +8,13 @@ Uppfært: **8. desember 2026**.
 - Slökkvitækið er við hægri enda Baksturskofans. **T** á kortinu er tækið; **S** er snjóboltaforinginn. Ef jólatréð brennur leiðir verkefnið fyrst að tækinu og svo til baka. Ef aðeins neistar er enn hægt að slökkva á ljósunum án tækisins. Rauður brúsi, svartur stútur og sýnileg úðabuna. Falinn eiginleiki viðbættur sem endist út vaktina.
 - Vafrapróf fyrir Gullý með lyklaborði og Raven með snertingu og minnkaðri hreyfingu (390×844). Sýndarsími, ekki raunverulegt tæki. `tools/check_snowman_browser.cjs`, `tools/check_extinguisher_browser.cjs`. Aðalútgáfan óbreytt.
 
+## Pylsubarinn, Kakókofinn og verkefnafrestir
+
+- Gullý hafnar pylsu og vill sykurpúða; Raven hafnar sykurpúðum og vill pylsu. Höfnun skuldfærir ekki veskið. Kakó og sykurpúðar kosta 750 kr. í Kakókofanum. Kaffi á Pylsubarnum kostar 750 kr. og minnkar þorsta.
+- Afgreiðslumanneskjan á Pylsubarnum hreyfist örlítið og segir „Góðan daginn! Get ég aðstoðað?“ þegar komið er að borðinu. Kælirinn glitrar öðru hverju og hefur val um að hætta við. Falið myndavélaratriði notar lögreglumann og bíl teiknaðan í pixlum. Það er ekki sýnt sem verkefni.
+- Grýluverkefnið hefur 15 mínútna frest og er sigurskilyrði vaktarinnar. Lokaáfanginn deilir sama fresti og verkefnið. Önnur virk verkefni hafa 5 mínútna frest hvert. Niðurtalning notar virkan leiktíma og heldur áfram yfir framhaldsskref. Kort og stillingar gera hlé. Ef frestur rennur út tapast vaktin og nafnið á verkefninu birtist á lokaskjá.
+- Vafrapróf: `tools/check_coffee_browser.cjs`, `tools/check_cocoa_hut_browser.cjs`, `tools/check_cashier_browser.cjs`, `tools/check_soda_secret_browser.cjs` og `tools/check_task_deadlines_browser.cjs` og `tools/check_extinguisher_browser.cjs` fyrir sigur og endurræsingu. Aðalútgáfan óbreytt.
+
 ## Stærri aðgerðir, skil á tæki og eldstæðið
 
 - Aðgerðahnappar eru stærri, með skýrari birtuskilum og miðjaðir nálægt persónunni, í stað þess að birtast við efri skjábrún. Tveir valkostir, eins og kakó og sykurpúðar, geta birst hlið við hlið.

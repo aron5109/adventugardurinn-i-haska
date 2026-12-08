@@ -17,7 +17,7 @@ try{
    cancelAnimationFrame(animationId);resetPosition();
    const initial=player.energy;updateMotion(10);const rest=player.energy-initial;
    const beforeFood=player.energy;
-   if(player.character==='gully')consumeNight('marshmallows');
+   if(player.character==='gully'){const hut=PLACES.find(o=>o.id===3);Object.assign(player,{x:hut.x,y:hut.y});consumeNight('marshmallows');}
    const food=player.energy-beforeFood;
    needs.stress=80;snowmanPhase='done';renderTasks();
    const solved=needs.stress;renderTasks();const repeated=needs.stress;

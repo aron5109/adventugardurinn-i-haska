@@ -29,7 +29,7 @@ try{
   assert.ok(b.top>=55&&b.bottom<=b.feet-18&&b.bottom>=height*.35,'buttons sit in the central band above the character');
   assert.ok(b.btn.every(o=>o.height>=48&&o.font>=16));
   await action(p.getByRole('button',{name:'Taka slökkvitæki · F',exact:true}));
-  await stage('kiosk');await p.getByRole('button',{name:'Fá sykurpúða',exact:true}).waitFor();
+  await stage('kiosk');await p.getByRole('button',{name:'Fá sykurpúða · 750 kr.',exact:true}).waitFor();
   b=await bounds();
   assert.equal(b.btn.length,2,'both choices fit together');
   assert.ok(b.btn.every(o=>o.height>=48&&o.font>=16));

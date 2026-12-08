@@ -317,3 +317,27 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 .vital[data-need-level="critical"]{--fill:#ff9a8f}
 .vital[data-need-level="warning"] .need-indicator{display:inline-block;background:#553b1c;color:#fff0c7}
 .vital[data-need-level="critical"] .need-indicator{display:inline-block;background:#621e2c;color:#fff0ee}
+
+/* Optional game-ending interlude; native modal keeps the game controls inert. */
+#game-loss{width:min(430px,92vw);box-sizing:border-box;text-align:center;padding:clamp(18px,4vw,30px);border-color:#d5b585}
+#game-loss::backdrop{background:#081528cf}
+#game-loss p{font-size:1.06rem;line-height:1.45;margin:12px auto 20px;color:#e2edf5}
+#game-loss button{min-height:48px;padding:8px 20px}
+#game-loss-jail{display:block;width:clamp(60px,22vw,96px);margin:0 auto 14px}
+#game-loss [hidden]{display:none}
+
+/* Active-time deadline on each quest, plus nearest one in the folded toolbar. */
+.quest-timer,#next-task-timer{font:750 .72rem/1.2 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap;color:#eaf5ff;background:#2a415b;border:1px solid #70879e;border-radius:4px;padding:1px 5px}
+.quest-timer{display:inline-block;margin-top:3px}
+#next-task-timer{display:inline-block;margin-inline-start:5px;vertical-align:1px}
+.quest-timer[hidden],#next-task-timer[hidden]{display:none}
+.quest-timer[data-deadline-level="warning"],#next-task-timer[data-deadline-level="warning"]{color:#fff0bb;background:#594229;border-color:#b49867}
+.quest-timer[data-deadline-level="critical"],#next-task-timer[data-deadline-level="critical"]{color:#ffe6e2;background:#643038;border-color:#e79f97}
+@media(max-width:420px){#next-task-timer{font-size:.66rem;padding-inline:3px}}
+/* Film plays on the existing park canvas, not in a dialog. */
+#play[data-cinema] #hud{visibility:hidden;pointer-events:none}
+#police-caption{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));z-index:8;margin:0;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;padding:10px 15px;border:1px solid #97b9d7;border-radius:7px;background:#14283e;color:#fff3d8;font-weight:700;text-align:center;font-size:clamp(.91rem,1.8vw,1.13rem)}
+#police-caption[hidden]{display:none}
+
+#game-loss[data-outcome="win"] { border-color:#dec284; }
+#game-loss[data-outcome="win"] h2 { color:#ffdf9a; }

@@ -67,7 +67,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
       </div>
       <div id="winter-notices">
         <div class="task-toolbar">
-          <button id="tasks-toggle" type="button" aria-expanded="false" aria-controls="task-list" hidden>Verkefni <span id="tasks-count">0</span></button>
+          <button id="tasks-toggle" type="button" aria-expanded="false" aria-controls="task-list" hidden>Verkefni <span id="tasks-count">0</span><span id="next-task-timer" hidden></span></button>
         </div>
         <p id="tracked-task-label" hidden></p>
         <div id="task-intro" role="status" hidden><strong id="task-intro-title"></strong><p id="task-intro-copy"></p></div>
@@ -149,17 +149,62 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
   </dialog>
   <dialog id="shop-dialog" aria-labelledby="shop-menu-title" aria-describedby="shop-greeting shop-help">
     <header><div><p class="eyebrow">Heitt og gott</p><h2 id="shop-menu-title">Pylsubarinn</h2></div></header>
-    <p id="shop-greeting">„Má bjóða þér pylsu?“</p>
+    <p id="shop-greeting">„Má bjóða þér pylsu eða kaffi?“</p>
     <form id="shop-menu">
-      <fieldset class="hotdog-options"><legend>Veldu pylsu</legend>
-        <label><input type="radio" name="hotdog" value="all" checked><span>Pylsa með öllu</span><strong>750 kr.</strong></label>
-        <label><input type="radio" name="hotdog" value="ketchup"><span>Pylsa með tómatsósu</span><strong>750 kr.</strong></label>
-      </fieldset>
-      <p id="shop-help">Pylsan gefur allt að 25 í orku.</p>
+      <fieldset id="shop-options" class="hotdog-options"><legend>Veldu á matseðli</legend></fieldset>
+      <p id="shop-help">Pylsur minnka hungur og gefa allt að 25 í orku. Kaffi minnkar þorsta.</p>
       <p class="shop-menu-balance">Veski: <strong id="shop-balance">1.500 kr.</strong></p>
       <p id="shop-purchase-status" role="status" aria-live="polite"></p>
       <div class="shop-menu-actions"><button id="buy-hotdog" type="submit">Kaupa pylsu</button><button class="close" type="button">Hætta við</button></div>
     </form>
+  </dialog>
+    <div id="police-art" aria-hidden="true" hidden>
+      <svg id="police-car-art" width="104" height="48" viewBox="0 0 104 48" shape-rendering="crispEdges">
+        <!-- Snow-road shadow, SUV body and separated wheel arches. -->
+        <path fill="#1b293c" d="M5 38h95v7H5z"/>
+        <path fill="#172238" d="M2 26h5v-4h11v-5h5V9h5V7h56v2h5v7h5v7h5v4h3v13H89v4H75v-4H31v4H15v-4H2z"/>
+        <path fill="#f1efeb" d="M5 26h15v-5h6v-8h4v-3h53v3h5v7h5v7h5v9H5z"/>
+        <path fill="#b5c4d1" d="M5 33h93v5H5zm86-13h2v7h-2z"/>
+        <path fill="#263d56" d="M30 13h16v11H22v-3h4v-6h4zm19 0h16v11H49zm19 0h14v2h4v9H68z"/>
+        <path fill="#6d96af" d="M32 14h12v2H31v2h-3v2h-4v2h-2v-1h4v-6h6zm19 0h12v2H51zm19 0h11v2H70z"/>
+        <path fill="#96b3c4" d="M42 16h2v3h-2zm20 0h2v3h-2zm20 0h2v3h-2z"/>
+        <!-- Icelandic-style diagonal yellow/blue livery and service shield. -->
+        <path fill="#195899" d="M5 29h31v7H5zm34 5h37l11-11h9v7L87 39H39z"/>
+        <path fill="#e9bb3c" d="M69 34h7l11-11h5L81 34h-4l-3 4h-8zm12 4h7l8-8h2v6l-3 2z"/>
+        <path fill="#2364a2" d="M53 25h7v5l-3 3-4-3z"/><path fill="#edbb4d" d="M55 26h3v3l-1 2-2-2z"/>
+        <path fill="#7b93a7" d="M45 24h1v10h-1zm20 0h1v10h-1zM46 26h4v1h-4zm21 0h4v1h-4z"/>
+        <path fill="#fff2a3" d="M6 26h12v3H6z"/><path fill="#d55657" d="M95 25h3v5h-3z"/>
+        <path fill="#182238" d="M18 32h10v2h3v8h-3v3H18v-3h-3v-8h3zm58 0h10v2h3v8h-3v3H76v-3h-3v-8h3z"/>
+        <path fill="#7890a1" d="M20 35h6v7h-6zm58 0h6v7h-6z"/><path fill="#ccd3d4" d="M22 36h2v4h-2zm58 0h2v4h-2z"/>
+        <path fill="#213e6a" d="M44 5h23v3H44zm3-4h17v5H47z"/>
+        <path fill="#39a4e3" d="M48 2h5v3h-5zm10 0h5v3h-5z"/><path fill="#b4f2ff" d="M50 2h2v2h-2zm10 0h2v2h-2z"/>
+      </svg>
+      <svg id="police-officer-art" width="35" height="54" viewBox="0 0 35 54" shape-rendering="crispEdges">
+        <path fill="#26354a" d="M4 51h28v3H4z"/>
+        <path fill="#111b2a" d="M10 34h16v12h3v6H19v-7h-3v7H6v-6h4z"/>
+        <path fill="#3b4b61" d="M12 36h5v9h-3v5H9v-3h3zm7 0h5v10h2v4h-5v-5h-2z"/>
+        <path fill="#151f2f" d="M13 15h9v3h5v4h4v13h-5v3H9v-3H4V22h4v-4h5z"/>
+        <path fill="#374a60" d="M5 24h5v9H5zm21 0h4v9h-4z"/>
+        <path fill="#bce155" d="M11 18h13v3h2v15H9V21h2z"/>
+        <path fill="#e2f583" d="M12 20h4v7h-4zm8 0h3v7h-3z"/>
+        <path fill="#8ca746" d="M10 31h15v4H10z"/><path fill="#182739" d="M17 21h2v15h-2z"/>
+        <path fill="#1f3d64" d="M10 27h15v4H10z"/><path fill="#e1edec" d="M10 27h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm-10 2h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h1v2h-1z"/>
+        <path fill="#15243a" d="M12 8h12v8h-2v2h-9v-2h-2z"/><path fill="#ce9972" d="M13 9h10v6h-2v2h-7v-2h-1z"/>
+        <path fill="#f0b68b" d="M13 10h10v3H13z"/><path fill="#3a2c32" d="M15 12h1v1h-1zm5 0h1v1h-1z"/>
+        <path fill="#131e33" d="M10 4h3V2h10v2h3v6H10z"/><path fill="#384e6b" d="M13 4h10v2H13z"/>
+        <path fill="#beccda" d="M12 7h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/><path fill="#142337" d="M10 9h17v2H10z"/>
+      </svg>
+    </div>
+  <p id="police-caption" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  <dialog id="game-loss" aria-labelledby="game-loss-title" aria-describedby="game-loss-text">
+    <svg id="game-loss-jail" viewBox="0 0 48 35" shape-rendering="crispEdges" aria-hidden="true" hidden>
+      <path fill="#577089" d="M2 1h44v33H2z"/><path fill="#1c2f44" d="M5 4h38v27H5z"/>
+      <path fill="#a0b5c8" d="M12 4h3v27h-3zm10 0h3v27h-3zm10 0h3v27h-3zM5 7h38v3H5zm0 18h38v3H5z"/>
+      <path fill="#d4a85c" d="M21 15h7v7h-7z"/><path fill="#46384a" d="M24 17h2v3h-2z"/>
+    </svg>
+    <h2 id="game-loss-title" tabindex="-1">Leiknum er lokið</h2>
+    <p id="game-loss-text"></p>
+    <button id="game-loss-restart" type="button">Byrja nýja vakt</button>
   </dialog>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">

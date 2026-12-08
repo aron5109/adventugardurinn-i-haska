@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-08 · Pylsubarinn, frestir og sigur
+
+- Bætti við kaffi og persónubundnu matarvali, hreyfingu og kveðju í afgreiðslunni og falinni senu sem færist út fyrir Pylsubarinn.
+- Verkefnin hafa sjálfstæða fresti. Grýluverkefnið fær 15 mínútur og lok þess vinna leikinn; önnur fá 5 mínútur. Frestir halda áfram yfir framhaldsskref og standa í stað á korti og í stillingum.
+
 ## 2026-12-08 · Bil milli sjálfvirkra verkefna
 
 - Setti 35 virkar sekúndur að lágmarki milli nýrra verkefna. Fyrsta nálgun að hreindýrahliðinu er tekin með í biðröðina og handvirku prófin virka áfram. Prófaði sex verkefni, bið á vakt, endurræsingu og símtal.
@@ -266,3 +271,9 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Tvö aðskilin börn, sykurpúðaprik og lifandi logar við eldstæðið, án breytinga á snjóboltabörnum.
 
 - Orka byrjar í 70%, hvíld gefur hægari endurheimt en matur skilar meiri orku. Viðvaranir við 90% og 100% og lækkað stress við lok verkefnis eru prófuð fyrir báðar persónur.
+
+
+## 8. desember 2026 · Kaup og verkefnafrestir
+
+- Tengdi kakó og sykurpúða við sameiginlegt veski. Persónusértæk höfnun skuldfærir ekki veskið. Kaffi bætt við matseðil, afgreiðslumaður hreyfður og kveðja við borðið.
+- Vísbending við kæli og falin víxlverkun með myndavél fyrir utan vagninn og upprunalegu lögreglumyndefni. Fimm mínútna niðurtalning fyrir hvert verkefni og sameiginlegur lokaskjár sem leyfir nýja vakt.

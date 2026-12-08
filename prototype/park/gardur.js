@@ -138,7 +138,7 @@ let treeSprayElapsed=null, sprayTarget=null, hasExtinguisher=false, extinguisher
 const extinguisherStand={x:628,y:501,kind:'extinguisher-stand'};
 const canReachExtinguisher=()=>Math.hypot(player.x-extinguisherStand.x,player.y-extinguisherStand.y)<=24;
 const grylaQuestText='Grýla skelfir gestina. Finndu leið til að stöðva hana.';
-let grylaReported=false;
+let grylaReported=false, grylaResolved=false;
 const roamingGryla=()=>winterRoamers.entities().find(e=>e.id==='gryla');
 const grylaTaskActive=()=>grylaReported&&!roamingGryla()?.frozen;
 function reportGryla(){
@@ -314,11 +314,53 @@ const taskCopy={toilet:'Kamarinn er að fyllast. Farðu að stað 10 og hringdu 
   flag:'Bæjarstjórinn bað þig að hífa fánann upp. Farðu á stað 14.'};
 let activeTasks=new Set(), introUntil=0, trackedTask=null;
 const rewardedTasks=new Set();
+const taskMinutes=id=>id==='gryla'||id==='returnTool'?15:5;
+const deadlineEpsilon=1e-7;
+const taskDeadlines=new Map();
+const taskTimers=new Map([incidentCard,...taskRows].map(row=>{
+  const timer=document.createElement('span');
+  timer.className='quest-timer';
+  timer.hidden=true;
+  row.querySelector('h2').after(timer);
+  return [row.dataset.task,timer];
+}));
+const nextTaskTimer=$('#next-task-timer');
+function nextTaskDeadline(){
+  return Math.min(Infinity,...taskDeadlines.values());
+}
+function taskTimeLabel(remaining){
+  const whole=Math.max(0,Math.ceil(remaining-deadlineEpsilon));
+  return Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0');
+}
+function renderTaskDeadline(el,deadline,collapsed=false){
+  const shown=Number.isFinite(deadline);
+  el.hidden=!shown;
+  if(!shown)return;
+  const remaining=deadline-clock, text=(collapsed?'Næst ':'')+taskTimeLabel(remaining);
+  if(el.textContent!==text)el.textContent=text;
+  const severity=remaining<=15?'critical':remaining<=60?'warning':'';
+  if((el.dataset.deadlineLevel||'')!==severity)el.dataset.deadlineLevel=severity;
+}
+function updateTaskDeadlines(ids){
+  // The hidden-tool return is a phase of Grýla's quest when that quest was already underway.
+  const grylaDue=taskDeadlines.get('gryla');
+  if(ids.has('returnTool')&&!taskDeadlines.has('returnTool')&&Number.isFinite(grylaDue))
+    taskDeadlines.set('returnTool',grylaDue);
+  for(const id of taskDeadlines.keys())if(!ids.has(id))taskDeadlines.delete(id);
+  for(const id of ids)if(!taskDeadlines.has(id))taskDeadlines.set(id,clock+taskMinutes(id)*60);
+  for(const [id,timer] of taskTimers)renderTaskDeadline(timer,taskDeadlines.get(id));
+  renderTaskDeadline(nextTaskTimer,nextTaskDeadline(),true);
+  let first=null;
+  for(const [id,deadline] of taskDeadlines){
+    if(clock>=deadline-deadlineEpsilon&&(!first||deadline<first[1]))first=[id,deadline];
+  }
+  return first?.[0]||null;
+}
 function awardResolvedTasks(){
   const resolved={
     toilet:toiletIncident.phase==='complete',deer:winterDeer.phase==='done',bear:winterBear.phase==='done',
     tree:nightEvents.tree==='fixed'&&extinguisherReturn!=='tree',flag:nightEvents.flag==='restored',
-    snowballs:snowballQuest.phase==='done',snowman:snowmanPhase==='done',gryla:!!roamingGryla()?.frozen
+    snowballs:snowballQuest.phase==='done',snowman:snowmanPhase==='done',gryla:grylaResolved
   };
   let changed=false;
   for(const [id,done] of Object.entries(resolved)){
@@ -347,7 +389,6 @@ function setTaskList(open){
   else if(taskList.contains(document.activeElement)&&!tasksToggle.hidden)tasksToggle.focus();
 }
 function renderTasks(){
-  awardResolvedTasks();
   const flag=nightEvents.flag, tree=nightEvents.tree, phase=toiletIncident.phase;
   const ids=new Set();
   if(!['inactive','complete'].includes(phase))ids.add('toilet');
@@ -359,6 +400,13 @@ function renderTasks(){
   if(extinguisherReturn==='gryla')ids.add('returnTool');
   if(grylaTaskActive())ids.add('gryla');
   if(flagBriefed()&&(flag==='down'||flag==='hoisting'))ids.add('flag');
+  const expired=updateTaskDeadlines(ids);
+  awardResolvedTasks();
+  if(expired&&active){
+    const name=expired==='returnTool'?taskNames.gryla:taskNames[expired];
+    loseGame({title:'Tíminn er útrunninn',message:'Þú náðir ekki að klára „'+name+'“ á '+taskMinutes(expired)+' mínútum.'});
+    return;
+  }
   let removedFocusedTask=false;
   for(const row of taskRows){
     const show=ids.has(row.dataset.task);
@@ -395,6 +443,10 @@ function renderTasks(){
   taskIntro.hidden=!taskList.hidden||clock>=introUntil||!ids.size;
   // Never stack a duplicate status toast on a task introduction.
   if(!taskIntro.hidden&&$('#night-alert').dataset.kind!=='weather')$('#night-alert').hidden=true;
+  if(grylaResolved&&active){
+    finishGame({title:'Þú vannst!',message:characters[player.character].name+' stöðvaði Grýlu og bjargaði Aðventugarðinum.',won:true});
+    return;
+  }
 }
 tasksToggle.addEventListener('click',()=>setTaskList(taskList.hidden));
 taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),btn.closest('[data-task]').dataset.task)));
@@ -512,6 +564,151 @@ function positionNightActions(){
   if(actionLine!==line){actionLine=line;localActions.style.setProperty('--action-line',line);}
 }
 const closeToPlace=(id,radius)=>{const p=PLACES.find(place=>place.id===id);return Math.hypot(player.x-p.x,player.y-p.y)<=radius;};
+// An optional discovery, never an assigned task or a shop menu item.
+const sodaFridge=Object.freeze({x:80,y:43,radius:9});
+let sodaState='sealed', sodaCinema=null;
+const lossDialog=$('#game-loss'), lossTitle=$('#game-loss-title'), lossText=$('#game-loss-text');
+const lossJail=$('#game-loss-jail'), lossRestart=$('#game-loss-restart');
+const policeCaption=$('#police-caption');
+const policeSprites={};
+for(const kind of ['car','officer']){
+  const svg=$('#police-'+kind+'-art').cloneNode(true);
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const bitmap=new Image();
+  bitmap.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  policeSprites[kind]=bitmap;
+}
+function stopSodaCinema(){
+  sodaCinema=null;
+  delete $('#play').dataset.cinema;
+  $('#hud').inert=false;
+  policeCaption.hidden=true;
+}
+function resetSodaSecret(){
+  sodaState='sealed';stopSodaCinema();
+  if(lossDialog.open)lossDialog.close();
+}
+function loseGame(details){
+  return finishGame(typeof details==='string'?{message:details}:details);
+}
+function finishGame({title='Leiknum er lokið',message,jail=false,won=false}){
+  if(!active||lossDialog.open)return false;
+  clearMovement();setTaskList(false);
+  const otherDialog=document.querySelector('dialog[open]');
+  if(otherDialog)otherDialog.close();
+  stopSodaCinema();
+  lossJail.toggleAttribute('hidden',!jail);
+  lossDialog.dataset.outcome=won?'win':'loss';
+  lossTitle.textContent=title;lossText.textContent=message;
+  lossDialog.showModal();
+  active=false;cancelAnimationFrame(animationId);
+  stageChoir.update({paused:true});syncMusic();
+  lossRestart.focus({preventScroll:true});
+  return true;
+}
+function beginSodaCinema(){
+  if(!active||sodaCinema||sodaState!=='open'||!nearSodaFridge())return false;
+  sodaState='stolen';
+  sodaCinema={elapsed:0,phase:null};
+  clearMovement();setTaskList(false);
+  $('#play').dataset.cinema='police';$('#hud').inert=true;
+  policeCaption.textContent='Lögreglubíll nálgast Pylsubarinn.';
+  policeCaption.hidden=false;policeCaption.focus({preventScroll:true});
+  stageChoir.update({paused:true});
+  return true;
+}
+const policeLerp=(a,b,t)=>a+(b-a)*t;
+function drawSodaCinema(dt){
+  if(!document.hidden)sodaCinema.elapsed+=dt;
+  const t=sodaCinema.elapsed;
+  const phase=t<1.45?'arrive':t<3?'approach':t<4.8?'escort':t<5.35?'board':t<7.2?'depart':'finish';
+  if(phase!==sodaCinema.phase){
+    sodaCinema.phase=phase;
+    policeCaption.dataset.phase=phase;
+    const captions={approach:'Lögregluþjónn gengur að Pylsubarnum.',escort:'Lögregluþjónn fylgir '+characters[player.character].name+' út í bíl.',board:'Þau fara inn í bílinn.',depart:'Lögreglubíllinn ekur af stað.'};
+    if(captions[phase])policeCaption.textContent=captions[phase];
+  }
+
+  // Frame the real cart on the existing map, independent of the player's zoom.
+  const door=HOTDOG_SHOP.door, narrow=scene.width<430;
+  const scale=Math.min(1.68,Math.max(.96,scene.width/335));
+  const shift=(narrow?scene.width*.13:scene.width*.15)/scale;
+  const depthShift=22;
+  Object.assign(camera,{x:door.x+shift*rotationCos+depthShift*rotationSin,y:door.y-shift*rotationSin+depthShift*rotationCos,scale});
+  const [ox,oy]=project(0,0);
+  ctx.fillStyle='#98b2cd';ctx.fillRect(0,0,scene.width,scene.height);
+  ctx.save();ctx.transform(rotationCos*scale,rotationSin*camera.pitch*scale,-rotationSin*scale,rotationCos*camera.pitch*scale,ox,oy);
+  ctx.drawImage(images.ground,0,0,WORLD.width,WORLD.height);ctx.restore();
+  // Match the regular landscape; put cinematic actors in front of the cart.
+  for(const o of scenery){
+    if(Math.hypot(o.x-door.x,o.y-door.y)>310)continue;
+    if(o.kind==='arch')drawArch(o);
+    else if(o.kind==='night-rink-speaker')NIGHT_SCENERY.drawSpeaker(ctx,o,project,scale,camera.elevation);
+    else if(o.kind==='night-pen')NIGHT_CHARACTERS.drawPenPart(ctx,o,project,scale,winterDeer.phase);
+    else drawObject(o);
+  }
+
+  const [doorX,doorY]=project(door.x,door.y);
+  const width=Math.round(91*scale),height=Math.round(width*48/104);
+  const parkX=scene.width*(narrow?.72:.66), carY=doorY+36*scale;
+  const ease=f=>f*f*(3-2*f), frac=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+  const arrival=ease(frac(0,1.45)), departure=ease(frac(5.35,7.2));
+  const carX=phase==='depart'||phase==='finish'?policeLerp(parkX,-width,departure):policeLerp(scene.width+width,parkX,arrival);
+  const left=Math.round(carX-width/2), top=Math.round(carY-height);
+  const car=policeSprites.car, officer=policeSprites.officer;
+  if(car.complete&&car.naturalWidth)ctx.drawImage(car,left,top,width,height);
+  if(motionOK&&Math.floor(t*4)%2===0){
+    // Two soft, localized blue pulses per second; no full-screen flash.
+    const x=left+Math.floor(width*.54), y=top+Math.floor(height*.07);
+    ctx.fillStyle='#49beff38';ctx.fillRect(x-7*scale,y-4*scale,14*scale,9*scale);
+    ctx.fillStyle='#70d4ff';ctx.fillRect(x-7*scale,y,3*scale,2*scale);ctx.fillRect(x+4*scale,y,3*scale,2*scale);
+  }
+
+  const officerDoorX=doorX+10*scale, officerDoorY=doorY+8*scale;
+  const boardX=parkX-width*.11,boardY=carY+3*scale;
+  if(['approach','escort','board'].includes(phase)){
+    const walk=phase==='approach'?frac(1.45,3):1-frac(3,4.8);
+    const oxp=policeLerp(boardX,officerDoorX,walk),oyp=policeLerp(boardY,officerDoorY,walk);
+    const walking=phase!=='board', capAlpha=phase==='board'?1-frac(5.03,5.30):1;
+    const h=Math.round(34*scale), w=Math.round(h*35/54);
+    const step=motionOK&&walking?Math.sin(t*24)*.85*scale:0;
+    shadow(oxp,oyp,w*.45,Math.max(2,h*.065),.23*capAlpha);
+    ctx.save();ctx.globalAlpha=capAlpha;
+    if(officer.complete&&officer.naturalWidth)ctx.drawImage(officer,Math.round(oxp-w/2),Math.round(oyp-h+step),w,h);
+    ctx.restore();
+  }
+  if(phase==='escort'||phase==='board'){
+    const progress=frac(3,4.94), playerX=policeLerp(doorX-7*scale,boardX+20*scale,progress);
+    const playerY=policeLerp(doorY+2*scale,boardY+2*scale,progress);
+    const h=Math.round(36*scale),w=Math.round(h*2/3), frame=phase==='escort'&&motionOK?Math.floor(t*8)%4:1;
+    const boarding=frac(4.92,5.16);
+    if(boarding<1){
+      shadow(playerX,playerY,w*.38,Math.max(2,h*.067),.23*(1-boarding));
+      ctx.save();ctx.globalAlpha=1-boarding;
+      drawSprite(player.character+'_walk_right'+frame,Math.round(playerX-w/2),Math.round(playerY-h*352/384),w,h);
+      ctx.restore();
+    }
+  }
+
+  if(phase==='finish'){
+    loseGame({message:characters[player.character].name+' endaði í fangelsi fyrir að stela gosi.',jail:true});
+  }
+}
+lossDialog.addEventListener('cancel',event=>event.preventDefault());
+lossRestart.addEventListener('click',()=>{
+  active=true;lastTime=0;resetPosition();syncMusic();scene.focus({preventScroll:true});
+  animationId=requestAnimationFrame(tick);
+});
+function nearSodaFridge(){
+  const p=hotdogShop.position;
+  return hotdogShop.inside&&!hotdogShop.eating&&Math.hypot(p.x-sodaFridge.x,p.y-sodaFridge.y)<=sodaFridge.radius;
+}
+function sodaChoice(){
+  if(!nearSodaFridge())return null;
+  if(sodaState==='sealed')return {id:'open-fridge',text:'Opna goskælinn · F',run:()=>{if(nearSodaFridge()&&sodaState==='sealed')sodaState='open';}};
+  if(sodaState==='open')return {id:'take-soda',text:'Stela gosi · F',run:()=>{beginSodaCinema();}};
+  return null;
+}
 let nightChoices=[];
 function renderNightActions(){
   const options=[];
@@ -535,6 +732,7 @@ function renderNightActions(){
     if(!winterTrailer.locksPlayer&&canReachExtinguisher()){
       if(hasExtinguisher&&extinguisherReturn)options.unshift({id:'return-extinguisher',text:'Skila slökkvitækinu · F',run:()=>{
         if(!hasExtinguisher||!extinguisherReturn||!canReachExtinguisher())return;
+        grylaResolved=extinguisherReturn==='gryla';
         hasExtinguisher=false;extinguisherReturn=null;
         announceNight('Slökkvitækið er aftur komið á sinn stað.');
         renderTasks();
@@ -578,12 +776,18 @@ function renderNightActions(){
   else if(!hotdogShop.inside&&kamar.nearDoor(player)&&toiletIncident.phase!=='calling'){
     options.push({id:'kamar',text:'Fara inn í kamar · K',run:interactKamar});
   }
-  if(!kamar.inside&&((!hotdogShop.inside&&closeToPlace(3,22)) || (hotdogShop.inside&&hotdogShop.nearCounter()&&!hotdogShop.eating))){
-    const drink=NIGHT_NEEDS.drink[player.character];
-    options.push({id:'drink', text:'Fá '+drink, disabled:needs.thirst<8, run:()=>consumeNight('drink')});
-    if(!hotdogShop.inside&&player.character==='gully')options.push({id:'snack',text:'Fá sykurpúða',disabled:needs.hunger<8,run:()=>consumeNight('marshmallows')});
+  if(canBuyAtCocoaHut()){
+    options.push({id:'drink',text:'Fá heitt kakó · '+money(cocoaHutPrice),disabled:needs.thirst<8,run:()=>consumeNight('drink')});
+    options.push({id:'snack',text:'Fá sykurpúða · '+money(cocoaHutPrice),disabled:player.character==='gully'&&needs.hunger<8,run:()=>consumeNight('marshmallows')});
   }
   if(kamar.inside||hotdogShop.inside||clock>=nightAlertUntil)$('#night-alert').hidden=true;
+  const soda=sodaChoice();
+  if(soda){
+    if(soda.id==='take-soda')options.unshift(soda,{id:'close-fridge',text:'Loka kælinum',run:()=>{
+      if(nearSodaFridge()&&sodaState==='open')sodaState='sealed';
+    }});
+    else options.unshift(soda);
+  }
   if(snowballQuest.followCat)options.length=0;
   nightChoices=options;
   $('#night-actions').hidden=!options.length;
@@ -654,18 +858,31 @@ function interactKamar(){
   scene.setAttribute('aria-label',kamar.inside?'Inni í útikamrinum. Útgangurinn er neðst.':'Göngusvæði '+characters[player.character].name+'.');
   renderIncidentUI();renderNightActions();updateLocation();renderBearTask();return true;
 }
+const cocoaHutPrice=750;
+function canBuyAtCocoaHut(){
+  return !kamar.inside&&!hotdogShop.inside&&!winterTrailer.locksPlayer&&!snowballQuest.followCat&&closeToPlace(3,22);
+}
 function consumeNight(kind){
-  const served=NIGHT_NEEDS.satisfy(needs,kind,player.character);
-  if(!served)return false;
+  if(!canBuyAtCocoaHut()||!['drink','marshmallows'].includes(kind))return false;
+  if(kind==='marshmallows'&&player.character==='raven'){
+    sayLine('Oj, ég vil frekar pylsu!');
+    return false;
+  }
+  if((kind==='drink'?needs.thirst:needs.hunger)<8)return false;
+  if(!hotdogShop.spend(cocoaHutPrice)){
+    sayLine('Ekki nóg í veskinu. Ég á '+money(hotdogShop.wallet)+'.');
+    return false;
+  }
+  NIGHT_NEEDS.satisfy(needs,kind,player.character);
   if(kind==='marshmallows')player.energy=Math.min(characters[player.character].maxEnergy,player.energy+8);
   updateVitals();renderNightActions();
-  sayLine(kind==='drink'?'Þetta var gott! Þorstinn minnkaði.':'Sykurpúðar! Hungrið minnkaði.');
+  sayLine(kind==='drink'?'Heitt kakó! Þorstinn minnkaði.':'Sykurpúðar! Hungrið minnkaði.');
   return true;
 }
 nightButtons.forEach((btn,i)=>btn.addEventListener('click',()=>{
   if(!active||document.hidden||document.querySelector('dialog[open]'))return;
   const option=nightChoices[i];
-  if(option&&!option.disabled){option.run();scene.focus();}
+  if(option&&!option.disabled){option.run();if(!sodaCinema)scene.focus();}
 }));
 
 function money(value){return String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' kr.';}
@@ -683,16 +900,16 @@ function renderShopUI() {
     $('#shop-description').textContent='Gakktu inn um upplýstu dyrnar.';
     shopAction.textContent='Ganga inn · E';
   }else if(hotdogShop.eating){
-    $('#shop-description').textContent=characters[player.character].name+' borðar pylsuna …';
+    $('#shop-description').textContent=characters[player.character].name+(hotdogShop.consumingKind==='coffee'?' drekkur kaffið …':' borðar pylsuna …');
     shopAction.textContent='Verði þér að góðu!';shopAction.disabled=true;
   }else if(counter){
-    $('#shop-description').textContent=hotdogShop.receipt||'Starfsmaður: „Má bjóða þér pylsu?“';
-    shopAction.textContent='Kaupa pylsu · E';
+    $('#shop-description').textContent=hotdogShop.receipt||'Starfsmaður: „Má bjóða þér pylsu eða kaffi?“';
+    shopAction.textContent='Skoða matseðil · E';
   }else if(exit){
     $('#shop-description').textContent='Gakktu út um dyrnar til að halda áfram í garðinum.';
     shopAction.textContent='Ganga út · E';
   }else{
-    $('#shop-description').textContent=hotdogShop.receipt||'Gakktu að afgreiðsluborðinu til að kaupa pylsu.';
+    $('#shop-description').textContent=hotdogShop.receipt||'Gakktu að afgreiðsluborðinu til að kaupa pylsu eða kaffi.';
     shopAction.hidden=true;
   }
 }
@@ -711,12 +928,25 @@ function leaveShop(){
   renderShopUI();renderIncidentUI();updateLocation();
   return true;
 }
+function buildShopMenu(){
+  const list=$('#shop-options');
+  for(const [i,item] of HOTDOG_SHOP.items.entries()){
+    const label=document.createElement('label'),choice=document.createElement('input'),
+      name=document.createElement('span'),cost=document.createElement('strong');
+    choice.type='radio';choice.name='hotdog';choice.value=item.id;choice.defaultChecked=i===0;
+    name.textContent=item.name;cost.textContent=money(item.price);label.append(choice,name,cost);list.append(label);
+  }
+  list.addEventListener('change',updateShopMenu);
+}
 function updateShopMenu(){
-  const full=player.energy>=characters[player.character].maxEnergy;
-  const funds=hotdogShop.wallet>=HOTDOG_SHOP.price;
-  $('#buy-hotdog').disabled=full||!funds||hotdogShop.eating;
+  const choice=$('#shop-menu input:checked');
+  const result=hotdogShop.quote(player,characters[player.character].maxEnergy,choice?.value,needs.thirst);
+  const buy=$('#buy-hotdog'),coffee=choice?.value==='coffee';
+  buy.textContent=coffee?'Kaupa kaffi':'Kaupa pylsu';
+  buy.disabled=!result.ok&&result.reason!=='refused';
   $('#shop-balance').textContent=money(hotdogShop.wallet);
-  $('#shop-purchase-status').textContent=full?'Orkan er full. Komdu aftur þegar þig vantar orku.':!funds?'Það eru ekki nægir peningar í veskinu.':'';
+  $('#shop-purchase-status').textContent=result.reason==='full'?'Orkan er full. Komdu aftur þegar þig vantar orku.'
+    :result.reason==='not-thirsty'?'Þú ert ekki þyrst.':result.reason==='funds'?'Það eru ekki nægir peningar í veskinu.':'';
 }
 function openShopMenu(){
   if(!active||!hotdogShop.inside||!hotdogShop.nearCounter()||hotdogShop.eating||document.querySelector('dialog[open]'))return false;
@@ -750,10 +980,91 @@ function drawShopExterior(){
     ctx.restore();
   }
 }
+const cashierGreeting='Góðan daginn! Get ég aðstoðað?';
+let cashierVisitClock=-1,cashierNear=false,cashierGreetingsUntil=-1;
+let cashierArtCanvas;
+function drawCashierMotion(left,top,width,height){
+  if(!motionOK)return;
+  // Use the real painted clerk, feathering only the surrounding background and
+  // keeping the counter fixed. The original illustration remains the base frame.
+  const sx=344,sy=143,sw=86,sh=91;
+  cashierArtCanvas??=document.createElement('canvas');
+  if(cashierArtCanvas.width!==sw||cashierArtCanvas.height!==sh){
+    cashierArtCanvas.width=sw;cashierArtCanvas.height=sh;
+  }
+  const art=cashierArtCanvas.getContext('2d');
+  const nod=cashierNear&&clock<cashierGreetingsUntil?Math.max(0,1-(clock-(cashierGreetingsUntil-4.6))*1.7):0;
+  const dx=Math.sin(clock*1.85)*.72,dy=Math.sin(clock*2.17)*.83+Math.sin(nod*Math.PI)*1.2;
+  art.clearRect(0,0,sw,sh);
+  art.drawImage(images.shopInterior,sx-3,sy-3,sw+6,sh+6,dx-3,dy-3,sw+6,sh+6);
+  const blink=(clock+1.73)%4.35;
+  if(blink<.16){
+    art.save();art.translate(dx-sx,dy-sy);
+    // Close the eyes over the existing highlights, leaving brows and nose intact.
+    for(const [x,y] of [[386.1,187.3],[400.4,187.4]]){
+      const skin=art.createLinearGradient(0,y-3,0,y+3);
+      skin.addColorStop(0,'#c78357');skin.addColorStop(1,'#efaf7a');
+      art.fillStyle=skin;art.beginPath();art.ellipse(x,y,2.7,3.8,0,0,Math.PI*2);art.fill();
+      art.strokeStyle='#62402b';art.lineWidth=1.3;
+      art.beginPath();art.moveTo(x-2.05,y+.1);art.quadraticCurveTo(x,y+1.45,x+2.05,y-.15);art.stroke();
+    }
+    art.restore();
+  }
+  art.globalCompositeOperation='destination-in';
+  for(const [ex,ey,near,far] of [[sw,0,.055,.945],[0,sh,.08,.935]]){
+    const fade=art.createLinearGradient(0,0,ex,ey);
+    fade.addColorStop(0,'transparent');fade.addColorStop(near,'black');
+    fade.addColorStop(far,'black');fade.addColorStop(1,'transparent');
+    art.fillStyle=fade;art.fillRect(0,0,sw,sh);
+  }
+  art.globalCompositeOperation='source-over';
+  ctx.drawImage(cashierArtCanvas,left+sx*width/800,top+sy*height/600,sw*width/800,sh*height/600);
+}
+function updateCashierGreeting(){
+  if(!hotdogShop.inside||clock<cashierVisitClock){
+    cashierNear=false;cashierGreetingsUntil=-1;
+  }
+  cashierVisitClock=clock;
+  if(!hotdogShop.inside)return;
+  const near=hotdogShop.nearCounter();
+  if(near&&!cashierNear&&!hotdogShop.eating)cashierGreetingsUntil=clock+4.6;
+  if(!near)cashierGreetingsUntil=-1;
+  cashierNear=near;
+}
 function drawShopInterior(){
   const {scale,left,top}=shopLayout();
   ctx.fillStyle='#172333';ctx.fillRect(0,0,scene.width,scene.height);
-  ctx.drawImage(images.shopInterior,Math.round(left),Math.round(top),Math.round(100*scale),Math.round(75*scale));
+  const paintedLeft=Math.round(left),paintedTop=Math.round(top),paintedWidth=Math.round(100*scale),paintedHeight=Math.round(75*scale);
+  ctx.drawImage(images.shopInterior,paintedLeft,paintedTop,paintedWidth,paintedHeight);
+  drawCashierMotion(paintedLeft,paintedTop,paintedWidth,paintedHeight);
+  const glint=clock%7.5-1.1;
+  if(sodaState==='sealed'&&glint>=0&&glint<.52){
+    // A brief reflected sparkle at the handle; not an objective or hint text.
+    const [gx,gy]=shopProject(76.0,27.6), size=Math.max(2,Math.round(scale*.53));
+    ctx.save();ctx.globalAlpha=motionOK?.30+.65*Math.sin(Math.PI*glint/.52):.48;
+    ctx.fillStyle='#c4ecff';ctx.fillRect(Math.round(gx)-size,Math.round(gy),size*2+1,1);
+    ctx.fillRect(Math.round(gx),Math.round(gy)-size,1,size*2+1);
+    ctx.fillStyle='#fff7d5';ctx.fillRect(Math.round(gx)-1,Math.round(gy)-1,3,3);ctx.restore();
+  }
+  if(sodaState==='open'){
+    // The open door overlays the baked glass and swings to the right.
+    ctx.save();ctx.translate(paintedLeft,paintedTop);ctx.scale(paintedWidth/100,paintedHeight/75);
+    ctx.fillStyle='#2d2635';ctx.fillRect(75.7,16.1,8.2,18.9);
+    ctx.fillStyle='#394658';ctx.fillRect(76.25,16.8,7.05,17.6);
+    ctx.fillStyle='#8facbd';ctx.fillRect(76.45,17,6.65,.45);
+    for(const [y,colors] of [[21,['#e75e41','#f0b64d','#71a167']],[27,['#718db5','#c45438','#dbaa5a']],[33,['#d6a654','#d96036','#75a075']]]){
+      ctx.fillStyle='#acb7b4';ctx.fillRect(76.3,y,7,.42);
+      for(let i=0;i<3;i++){
+        const x=76.8+2*i;ctx.fillStyle=colors[i];ctx.fillRect(x,y-2.8,1.25,2.7);
+        ctx.fillStyle='#f8dcab';ctx.fillRect(x+.22,y-2.92,.8,.22);
+        ctx.fillStyle='#ffedc0';ctx.fillRect(x+.1,y-1.75,1.05,.44);
+      }
+    }
+    ctx.fillStyle='#30303a';ctx.beginPath();ctx.moveTo(84,16.1);ctx.lineTo(89,18.3);ctx.lineTo(89,36.2);ctx.lineTo(84,35);ctx.fill();
+    ctx.fillStyle='#88a5b5';ctx.beginPath();ctx.moveTo(84.5,17.1);ctx.lineTo(88.4,18.8);ctx.lineTo(88.4,35.2);ctx.lineTo(84.5,34.35);ctx.fill();
+    ctx.fillStyle='#c5d7dc';ctx.fillRect(87.75,25,.4,3.4);
+    ctx.restore();
+  }
   // Keep the destination readable at every viewport; menu choices are real DOM text.
   const [ex,ey]=shopProject(50,70);
   ctx.save();ctx.fillStyle='#fff0bd';ctx.font='bold '+Math.max(8,Math.round(scale*2.8))+'px system-ui';ctx.textAlign='center';ctx.fillText('ÚT',ex,ey);ctx.restore();
@@ -762,7 +1073,7 @@ function drawShopInterior(){
   const pose=position.moving?Math.floor(position.step/.8)%4:1;
   const frame=position.facing==='down'&&!position.moving?'idle0':'walk_'+position.facing+pose;
   shadow(x,y,w*.25,Math.max(1,w*.065),.27);
-  const bob=hotdogShop.eating?Math.sin(hotdogShop.eatingElapsed*14)*.35*scale:0;
+  const bob=hotdogShop.eating&&motionOK?Math.sin(hotdogShop.eatingElapsed*14)*.35*scale:0;
   if(winterBear.wearing)WINTER_BEAR.drawWear(ctx,{x,y,height:h*1.08,facing:position.facing,moving:position.moving,step:position.step*2.7,waving:false});
   else drawSprite(player.character+'_'+frame,x-w/2,y-h*352/384+bob,w,h);
   if(hotdogShop.eating){
@@ -774,12 +1085,21 @@ function drawShopInterior(){
     // A short sleeve and hand raise the food to the mouth; each bite shortens it.
     ctx.fillStyle=player.character==='gully'?'#727242':'#353239';
     ctx.fillRect(Math.round(x+w*.18),Math.round(y-h*.49),pixel*2,Math.max(pixel,Math.round(h*.11)));
-    ctx.fillStyle='#e3b383';ctx.fillRect(fx+foodWidth-2,fy+pixel,pixel*2,pixel*2);
-    ctx.fillStyle='#65412b';ctx.fillRect(fx-1,fy-1,foodWidth+2,pixel*3+2);
-    ctx.fillStyle='#eac887';ctx.fillRect(fx,fy,foodWidth,pixel*3);
-    ctx.fillStyle='#b75732';ctx.fillRect(fx,fy+pixel,foodWidth,pixel);
-    ctx.fillStyle='#f1d46b';ctx.fillRect(fx+pixel,fy+pixel,Math.max(1,foodWidth-pixel*2),1);
-    if(progress>.35){ctx.fillStyle='#eac887';ctx.fillRect(fx-2,fy+pixel*4+Math.round((progress%.3)*8),1,1);}
+    if(hotdogShop.consumingKind==='coffee'){
+      ctx.fillStyle='#e3b383';ctx.fillRect(fx+pixel*3,fy+pixel*3,pixel*3,pixel*2);
+      ctx.fillStyle='#48363a';ctx.fillRect(fx-1,fy-1,pixel*5+2,pixel*5+1);
+      ctx.fillStyle='#f6e5be';ctx.fillRect(fx,fy,pixel*5,pixel);ctx.fillRect(fx+pixel,fy+pixel,pixel*3,pixel*4);
+      ctx.fillStyle='#a55a39';ctx.fillRect(fx+pixel,fy+pixel*2,pixel*3,pixel);
+      ctx.fillStyle='#704435';ctx.fillRect(fx+pixel,fy,pixel*3,1);
+      ctx.fillStyle='#fff0d7';ctx.fillRect(fx+pixel*2,fy-pixel*3,1,pixel*2);
+    }else{
+      ctx.fillStyle='#e3b383';ctx.fillRect(fx+foodWidth-2,fy+pixel,pixel*2,pixel*2);
+      ctx.fillStyle='#65412b';ctx.fillRect(fx-1,fy-1,foodWidth+2,pixel*3+2);
+      ctx.fillStyle='#eac887';ctx.fillRect(fx,fy,foodWidth,pixel*3);
+      ctx.fillStyle='#b75732';ctx.fillRect(fx,fy+pixel,foodWidth,pixel);
+      ctx.fillStyle='#f1d46b';ctx.fillRect(fx+pixel,fy+pixel,Math.max(1,foodWidth-pixel*2),1);
+      if(progress>.35){ctx.fillStyle='#eac887';ctx.fillRect(fx-2,fy+pixel*4+Math.round((progress%.3)*8),1,1);}
+    }
     ctx.fillStyle='#3b4c40';ctx.fillRect(x-12,y+4,24,3);
     ctx.fillStyle='#b7df91';ctx.fillRect(x-12,y+4,24*progress,3);
   }
@@ -827,7 +1147,13 @@ function updateMayorSpeech(){
   nextMayorSpeech=mayorSpeechUntil+24+Math.random()*12;
 }
 function drawSpeech(){
+ updateCashierGreeting();
  if(hotdogShop.eating)return;
+ if(hotdogShop.inside&&cashierNear&&clock<cashierGreetingsUntil){
+   const [px,py]=shopProject(48.7,19.3);
+   drawCharacterSpeech('cashier',cashierGreeting,px,py,0);
+   return;
+ }
  if(clock>=nextSpeech&&toiletIncident.phase!=='calling')randomSpeech();
  if(speech&&clock<speechUntil){
    const [px,py]=hotdogShop.inside?shopProject(hotdogShop.position.x,hotdogShop.position.y):project(player.x,player.y);
@@ -857,12 +1183,13 @@ function drawCharacterSpeech(character,text,px,py,h){
  }
  ctx.fillStyle='#fff6e3';ctx.strokeStyle='#42372c';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x+w-5,y);ctx.lineTo(x+w-5,y+5);ctx.lineTo(x+w,y+5);ctx.lineTo(x+w,y+bh-5);ctx.lineTo(x+w-5,y+bh-5);ctx.lineTo(x+w-5,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))+7,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px)),y+bh+9);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))-7,y+bh);ctx.lineTo(x+5,y+bh);ctx.lineTo(x+5,y+bh-5);ctx.lineTo(x,y+bh-5);ctx.lineTo(x,y+5);ctx.lineTo(x+5,y+5);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=character==='gully'?'#8a5b12':character==='mayor'?'#563d76':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(character==='mayor'?'Bæjarstjórinn':characters[character].name,x+10,y+15);
+ ctx.fillStyle=character==='gully'?'#8a5b12':character==='mayor'?'#563d76':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(character==='mayor'?'Bæjarstjórinn':character==='cashier'?'Starfsmaður':characters[character].name,x+10,y+15);
  ctx.font='600 14px system-ui, sans-serif';ctx.fillStyle='#30271e';lines.forEach((t,i)=>ctx.fillText(t,x+10,y+33+i*19));ctx.restore();
 }
 
 function resetPosition() {
-  hotdogShop.reset();kamar.reset();treeSprayElapsed=null;sprayTarget=null;hasExtinguisher=false;extinguisherReturn=null;grylaReported=false;
+  resetSodaSecret();
+  hotdogShop.reset();kamar.reset();treeSprayElapsed=null;sprayTarget=null;hasExtinguisher=false;extinguisherReturn=null;grylaReported=false;grylaResolved=false;
   delete $('#play').dataset.room;
   if($('#shop-dialog').open)$('#shop-dialog').close();
   resetSpeech();
@@ -870,7 +1197,7 @@ function resetPosition() {
   vaktStartsAt=clock;winterStorm.reset();winterDeer.reset();renderDeerTask();winterBear.reset();bearWaveFrom=-10;bearWaveGuests=[];renderBearTask();winterSnowball.reset();snowballQuest.reset();winterTrailer.reset(player.character);winterRoamers.reset();flagCallElapsed=null;$('#test-storm').disabled=false;renderStorm();renderCallOverlay();
   snowmanPhase='waiting';$('#test-snowman').disabled=false;
   player.energy = startingEnergy(player.character);
-  rewardedTasks.clear();
+  rewardedTasks.clear();taskDeadlines.clear();
   needs=NIGHT_NEEDS.initial();resetNeedFeedback();nightEvents.reset();nightAlertUntil=0;activeTasks=new Set();introUntil=0;if(trackedTask)setTrackedTask(null);setTaskList(false);
   updateVitals();
   Object.assign(player,WORLD.spawn,{facing:'up',step:0,moving:false});
@@ -1261,8 +1588,11 @@ function tick(time){
   if (!music.paused && !music.seeking && music.currentTime >= loopEnd) {
     music.currentTime = loopStart + (music.currentTime - loopEnd) % (loopEnd - loopStart);
   }
-  const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
+  let dt=lastTime?Math.min((time-lastTime)/1000,.05):0;lastTime=time;
+  if(sodaCinema){drawSodaCinema(dt);if(active)animationId=requestAnimationFrame(tick);return;}
   if(!document.hidden&&!document.querySelector('dialog[open]')){
+    // Let simulation resolve a quest on the exact boundary, never after it.
+    dt=Math.min(dt,Math.max(0,nextTaskDeadline()-clock));
     clock+=dt;updateMotion(dt);updateTreeSpray(dt);updateIncident(dt);updateTaskStarts(dt);
     for(const notice of winterTrailer.update(dt,{player,helperProgress:toiletIncident.phase==='working'?toiletIncident.elapsed/TOILET_TASK.workDuration:null}))announceNight(notice);
     const indoors=kamar.inside||hotdogShop.inside;
@@ -1288,10 +1618,12 @@ function tick(time){
       onHit:(target,fresh)=>{if(target===player&&fresh)announceNight('Snjóbolti hitti! 25% hægari í 70 sekúndur.');}
     });
     const meal=hotdogShop.update(dt,player,characters[player.character].maxEnergy);
-    if(meal){NIGHT_NEEDS.satisfy(needs,'hotdog',player.character);sayLine('Orka +'+Math.round(meal.restored)+'. Hungrið minnkaði.');}
+    if(meal?.kind==='coffee'){NIGHT_NEEDS.satisfy(needs,'drink',player.character);sayLine('Kaffið var gott! Þorstinn minnkaði.');}
+    else if(meal){NIGHT_NEEDS.satisfy(needs,'hotdog',player.character);sayLine('Orka +'+Math.round(meal.restored)+'. Hungrið minnkaði.');}
     const trouble=Number(['calling','enroute','working'].includes(toiletIncident.phase))+nightEvents.pressure;
     NIGHT_NEEDS.tick(needs,dt,{moving:player.moving,trouble,byFire:!kamar.inside&&!hotdogShop.inside&&!player.moving&&closeToPlace(15,29)});
     updateVitals();updateLocation();renderShopUI();renderNightActions();renderTasks();
+    if(!active)return;
   }
   const choirLevel=stageChoir.update({time:clock,distance:hotdogShop.inside||kamar.inside||winterStorm.active?Infinity:Math.hypot(player.x-807,player.y-552),
     enabled:musicEnabled.checked,paused:document.hidden||!!document.querySelector('dialog[open]')});
@@ -1300,7 +1632,7 @@ function tick(time){
   const follow=snowballQuest.followCat?yuleCat()||player:player;
   camera.x+=(follow.x-camera.x)*ease;camera.y+=(follow.y-camera.y)*ease;
   camera.scale+=(targetScale-camera.scale)*ease;
-  positionNightActions();draw();drawSpeech();animationId=requestAnimationFrame(tick);
+  if(active){positionNightActions();draw();drawSpeech();animationId=requestAnimationFrame(tick);}
 }
 function mapObjectives(){
   const entries=[];
@@ -1486,16 +1818,22 @@ $('#call-raven').addEventListener('click',()=>{
   renderIncidentUI();renderCallOverlay();scene.focus();
 });
 shopAction.addEventListener('click',interactShop);
+buildShopMenu();
 $('#shop-menu').addEventListener('submit',event=>{
   event.preventDefault();
   if(!active||!$('#shop-dialog').open||!hotdogShop.inside)return;
   const choice=$('#shop-menu input:checked');
-  const result=hotdogShop.purchase(player,characters[player.character].maxEnergy,choice?choice.value:'');
+  const result=hotdogShop.purchase(player,characters[player.character].maxEnergy,choice?.value,needs.thirst);
+  if(result.reason==='refused'){
+    $('#shop-dialog').close();clearMovement();sayLine(result.line);renderShopUI();scene.focus();
+    return;
+  }
   if(!result.ok){updateShopMenu();return;}
   $('#shop-dialog').close();clearMovement();speech='';speechUntil=clock;nextSpeech=clock+8;
   renderShopUI();scene.focus();
 });
 for(const dialog of document.querySelectorAll('dialog')){
+  if(dialog===lossDialog)continue; // This outcome cannot be dismissed without a restart.
   dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{
     clearMovement();
@@ -1546,7 +1884,7 @@ for(const button of document.querySelectorAll('[data-dir]')){
 }
 function normalize(key){return key.length===1?key.toLowerCase():key;}
 window.addEventListener('keydown',e=>{
-  if(!active||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(!active||sodaCinema||e.ctrlKey||e.metaKey||e.altKey)return;
   const key=normalize(e.key),panel=document.querySelector('dialog[open]');
   if(panel){if(key==='m'&&panel.id==='map-dialog'&&!e.repeat){e.preventDefault();panel.close();}return;}
   const taskFocus=e.target===tasksToggle||taskList.contains(e.target instanceof Node?e.target:null);

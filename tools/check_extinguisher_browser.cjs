@@ -93,7 +93,11 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    assert.deepEqual(await p.evaluate(()=>[extinguisherReturn,activeTasks.has('gryla'),activeTasks.has('returnTool'),mapObjectives().find(e=>e.id==='returnTool').point===extinguisherStand]),['gryla',false,true,true]);
    await stand();await click(p.getByRole('button',{name:'Skila slökkvitækinu · F',exact:true}));
    assert.deepEqual(await p.evaluate(()=>[hasExtinguisher,extinguisherReturn,activeTasks.has('returnTool'),!!roamingGryla().frozen]),[false,null,false,true]);
-   await p.evaluate(()=>resetPosition());
+   assert.equal(await p.locator('#game-loss').getAttribute('data-outcome'),'win');
+   assert.equal(await p.locator('#game-loss-title').textContent(),'Þú vannst!');
+   assert.equal(await p.evaluate(()=>active),false);
+   await click(p.getByRole('button',{name:'Byrja nýja vakt'}));
+   assert.equal(await p.evaluate(()=>active&&!grylaResolved),true);
    assert.deepEqual(await p.evaluate(()=>[grylaReported,extinguisherReturn,activeTasks.has('returnTool')]),[false,null,false]);
    assert.deepEqual(await p.evaluate(()=>[hasExtinguisher,!!winterRoamers.entities().find(e=>e.id==='gryla').frozen]),[false,false]);
    assert.deepEqual(errors,[]);
