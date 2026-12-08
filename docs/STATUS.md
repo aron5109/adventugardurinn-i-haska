@@ -2,6 +2,12 @@
 
 Uppfært: **8. desember 2026**.
 
+## Snjókarl og slökkvitæki
+
+- Snjókarlinn stendur á punktinum sem var merktur með rauðum krossi, við stígamótin milli ljósastaura. Brúnn hattur, gulur trefill, greinar og kol. Gulrótin birtist við hlið hans þegar verkefnið hefst. Báðar persónur geta tekið hana upp og sett aftur á. Kortið og leiðarpílan færa markið frá gulrótinni til snjókarlsins. **Stillingar → Prófa snjókarlsatvik** ræsir prófun beint.
+- Slökkvitækið er við hægri enda Baksturskofans. Ef jólatréð brennur leiðir verkefnið fyrst að tækinu og svo til baka. Ef aðeins neistar er enn hægt að slökkva á ljósunum án tækisins. Rauður brúsi, svartur stútur og sýnileg úðabuna. Falinn eiginleiki viðbættur sem endist út vaktina.
+- Vafrapróf fyrir Gullý með lyklaborði og Raven með snertingu og minnkaðri hreyfingu (390×844). Sýndarsími, ekki raunverulegt tæki. `tools/check_snowman_browser.cjs`, `tools/check_extinguisher_browser.cjs`. Aðalútgáfan óbreytt.
+
 ## Hraði nýrra verkefna
 
 Sjálfvirk verkefni hefjast með minnst **35 sekúndna millibili af virkum leiktíma**. Þegar fleiri verða tilbúin bíða þau. Fyrsta nálgun að hreindýrunum kveikir enn á óveðursatvikinu en bíður ef síðasta verkefni er nýhafið. Fánaverkefnið tekur frá tíma fyrir símtalið áður en 35 sekúndna bilið að næsta verkefni hefst. Framhaldsskref yfirstandandi verkefnis, til dæmis neistar sem verða að eldi, eru ekki ný verkefni. Prófunarhnappar í stillingum ræsa atvik beint. Prófun: `node tools/check_task_pace_browser.cjs`.

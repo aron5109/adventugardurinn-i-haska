@@ -245,3 +245,10 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 
 - Skipti út teikningum bæjarstjóra, Jólakattar og fjögurra snjóboltabarna. Sérstaða hverrar persónu sést í [persónublaði](qa/snjovaktin-persosur-2026-12-07/personublod.png). Varðveitti gönguleiðir, símahegðun og snjóboltakerfið.
 - Stytti snjóbyl úr tveimur mínútum í eina (60 sekúndur af leiktíma); uppfærði niðurtalningu, prufuhnapp og próf. Eldri tveggja mínútna prufa og aðalútgáfa eru ekki skrifaðar yfir.
+
+
+## 8. desember 2026 · Snjókarl og slökkvitæki
+
+- Frumteiknað snjókarlsmyndlag og aðskilið gulrótarlag, staðsetning lesin af tveimur ljósastaurum í viðmiðunarmynd. Tvö gagnvirk skref, kortaleiðsögn og stillingapróf.
+- Slökkvitæki teiknað við Baksturskofann og í notkun. Varðveitti slökkvun jólatrésljósa fyrir íkveikju, bætti við úðasenu þegar eldur kviknar og falinni víxlverkun.
+- Vafrapróf ná yfir lyklaborð og snertingu, nýja vakt, slökkvun og 35 sekúndna bið milli nýrra verkefna.

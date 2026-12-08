@@ -143,7 +143,9 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
     if(direction)orient(e,...direction);
   }
   function offset(x,y,key) {
-    const danger=actors.gryla,dx=x-danger.x,dy=y-danger.y,d=Math.hypot(dx,dy);
+    const danger=actors.gryla;
+    if(danger.frozen)return [0,0];
+    const dx=x-danger.x,dy=y-danger.y,d=Math.hypot(dx,dy);
     let p=panics.get(key);
     if(p&&d>relaxDistance&&clock-p.start>=scareDuration){
       panics.delete(key);p=null;
@@ -199,7 +201,7 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
     }
     guestsVisible=!visitorsClosed;
     for(const e of Object.values(actors)){
-      if(e.kind==='winter-guest'&&!guestsVisible)continue;
+      if(e.frozen||e.kind==='winter-guest'&&!guestsVisible)continue;
       if(e.id==='cat'&&catScene){e.path=[];e.catRestStart=-Infinity;e.restUntil=0;chase(e,catTarget,dt);continue;}
       if(e.id==='cat'&&e.chaseGoal){delete e.chaseGoal;delete e.chasePath;}
       const beforeX=e.x,beforeY=e.y;
@@ -218,6 +220,12 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
         orient(e,player.x-e.x,player.y-e.y);
       e.phone=e.id==='mayor'&&(mayorCalling||!e.scared&&(clock+3)%13<9);
     }
+  }
+  function freezeGryla(){
+    const e=actors.gryla;
+    if(e.frozen)return false;
+    e.frozen=true;e.moving=false;e.scared=false;panics.clear();
+    return true;
   }
   function entities(){
     return [actors.gryla,actors.cat,actors.mayor,...(patrolId?[actors[patrolId]]:[]),...(guestsVisible?[actors['guest-a'],actors['guest-b']]:[])];
@@ -528,7 +536,17 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
       if(shadow)shadow(x,y,(e.id==='mayor'||e.kind==='winter-guest'?6:11)*k,Math.max(1,2.6*k),.26);
       ctx.save();ctx.translate(Math.round(x),Math.round(y));
       ctx.scale(e.id==='gryla'&&e.facing==='left'?-k:k,k);
-      if(e.id==='gryla')gryArt(ctx,e,reducedMotion);
+      if(e.id==='gryla'){
+        if(e.frozen)ctx.filter='grayscale(.8) sepia(.22) hue-rotate(164deg) saturate(1.65) brightness(1.28)';
+        gryArt(ctx,e,reducedMotion||e.frozen);
+        if(e.frozen){
+          ctx.filter='none';
+          [[-10,-34],[-3,-24],[7,-17],[11,-8],[-10,-7]].forEach(([x,y])=>{
+            rect(ctx,x-1,y-1,5,3,'#6085ad');rect(ctx,x,y-2,2,5,'#c4eaff');
+            rect(ctx,x-1,y,5,1,'#ebfaff');
+          });
+        }
+      }
       else if(e.id==='cat'){
         const [pose,phase]=catPose(e,reducedMotion);
         globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase,pose);
@@ -547,5 +565,5 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
     }
   }
   reset();
-  return {reset,update,entities,panicOffset,draw,patrol:()=>actors[patrolId]||null};
+  return {reset,update,entities,panicOffset,draw,freezeGryla,patrol:()=>actors[patrolId]||null};
 }

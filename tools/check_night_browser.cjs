@@ -67,10 +67,13 @@ async function main(){
     pass('the nearby player can cut tree lights before ignition');
     await page.evaluate(()=>{resetPosition();updateNightEvents(51);});
     await stageAt(page,1);
-    await page.locator('#night-primary').filter({hasText:'Slökkva eld'}).waitFor();
+    await page.locator('#night-primary').filter({hasText:'Sækja slökkvitæki'}).waitFor();
     await snap(page,'tree-fire');
-    await page.locator('#night-primary').click();
-    assert.equal(await page.evaluate(()=>nightEvents.tree),'fixed');
+    await page.evaluate(()=>{player.x=extinguisherStand.x;player.y=extinguisherStand.y;renderNightActions();});
+    await page.getByRole('button',{name:'Taka slökkvitæki · F',exact:true}).click();
+    await stageAt(page,1);
+    await page.getByRole('button',{name:'Nota slökkvitæki · F',exact:true}).click();
+    await page.waitForFunction(()=>nightEvents.tree==='fixed');
     pass('unattended electrical fault progresses to a separately extinguishable fire');
     await stageAt(page,14);
     await page.locator('#night-primary').filter({hasText:'Hífa fánann'}).waitFor();
