@@ -7,6 +7,7 @@ const target=process.argv[2]||'demo/gonguprofun.html';
  try{
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  p.setDefaultTimeout(7000);
   await p.goto(/^https?:/.test(target)?target:pathToFileURL(path.resolve(target)).href);
   await p.locator('#begin').tap();await p.locator('#confirm').tap();
   await p.locator('#open-settings').tap();
@@ -18,11 +19,12 @@ const target=process.argv[2]||'demo/gonguprofun.html';
    cancelAnimationFrame(animationId);
    resetPosition();
    const start=clock,origin={x:player.x,y:player.y};
-   const at={toilet:0};let brief=null,sparks=null,snowballEffect=false;
-   for(let i=1;i<=800;i++){
+   const at={};let brief=null,sparks=null,snowballEffect=false;
+   for(let i=1;i<=1436;i++){
     clock=start+i/4;
     if(i===20)Object.assign(player,{x:deerGate.x+16,y:deerGate.y});
     if(i===22)Object.assign(player,origin);
+    if(mayorCalling())flagCallElapsed=Math.min(flagCallDuration,flagCallElapsed+.25);
     updateTaskStarts(.25);renderTasks();
     for(const id of introducedTasks)if(!(id in at))at[id]=i/4;
     if(nightEvents.tree==='sparks')sparks??=i/4;
@@ -31,15 +33,23 @@ const target=process.argv[2]||'demo/gonguprofun.html';
    }
    return {at,brief,sparks,snowballEffect};
   });
-  assert.deepEqual(report.at,{toilet:0,deer:35,tree:70,snowballs:105,flag:140,bear:179.5});
-  assert.equal(report.brief,144.5);assert.equal(report.sparks,70);assert.equal(report.snowballEffect,true);
+  assert.equal(report.at.toilet,60);
+  assert.equal(report.at.deer,95);
+  assert.ok(report.at.tree>=77&&report.at.snowballs>=72&&report.at.flag>=92&&report.at.bear>=140);
+  assert.equal(report.at.gryla,195,'the one-minute delay does not apply to Grýla');
+  assert.ok(report.at.snowman>=270, JSON.stringify(report));
+  const ordered=Object.values(report.at).sort((a,b)=>a-b);
+  assert.ok(ordered.slice(1).every((v,i)=>v-ordered[i]>=35));
+  assert.equal(report.sparks,report.at.tree);
+  assert.ok(report.brief>report.at.flag);
+  assert.equal(report.snowballEffect,true);
   await p.locator('#open-settings').tap();
   await p.locator('#restart').tap();
-  assert.deepEqual(await p.evaluate(()=>[...introducedTasks]),['toilet']);
+  assert.deepEqual(await p.evaluate(()=>[...introducedTasks]),[]);
   assert.equal(await p.evaluate(()=>taskQueue.size),0);
   await p.locator('#open-settings').tap();await p.locator('#test-storm').tap();
   assert.ok(await p.evaluate(()=>winterStorm.active&&introducedTasks.has('deer')));
   assert.deepEqual(errors,[]);
-  console.log('PASS: 35 active seconds across all six quests, early reindeer approach queued, fresh tree fuse, flag briefing reserved, restart and manual testing preserved.');
+  console.log('PASS: 60-second buffer except Grýla, 35-second spacing, fresh tree fuse, flag briefing, restart and manual testing.');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

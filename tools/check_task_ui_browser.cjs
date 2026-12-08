@@ -15,7 +15,7 @@ const url=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).href;
    winterStorm.start();strikeDeerGate();renderStorm();renderDeerTask();renderTasks();
   });
   await p.locator('#tasks-toggle').click();
-  await p.locator('[data-task=flag] button').click();
+  await p.locator('[data-task=flag] [data-task-map]').click();
   await p.locator('#map-dialog .close').click();
   assert.match(await p.locator('#tracked-task-label').textContent(),/^Valið verkefni: Fáninn$/);
   await p.locator('#tasks-toggle').click();

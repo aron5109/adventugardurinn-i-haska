@@ -71,7 +71,7 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
      const queued=taskQueue.has('gryla'),notActive=!grylaTaskActive();
      for(const key of [...taskQueue.keys()])if(key!=='gryla')taskQueue.delete(key);
      clock=tasksHeldUntil;releaseNextTask();renderTasks();
-     const entry=mapObjectives().find(e=>e.id==='gryla');
+     const entry=mapObjectives().find(e=>e.id==='gryla');setTrackedTask('gryla');
      return {queued,notActive,visible:activeTasks.has('gryla'),text:entry.description,movingTarget:entry.point===roamingGryla(),row:document.querySelector('[data-task="gryla"]').textContent};
    });
    assert.deepEqual([briefing.queued,briefing.notActive,briefing.visible,briefing.movingTarget],[true,true,true,true]);
@@ -91,12 +91,15 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    });
    assert.deepEqual(frozen,{still:true,panic:[0,0]});
    assert.deepEqual(await p.evaluate(()=>[extinguisherReturn,activeTasks.has('gryla'),activeTasks.has('returnTool'),mapObjectives().find(e=>e.id==='returnTool').point===extinguisherStand]),['gryla',false,true,true]);
+   assert.equal(await p.evaluate(()=>trackedTask),'returnTool');
    await stand();await click(p.getByRole('button',{name:'Skila slökkvitækinu · F',exact:true}));
    assert.deepEqual(await p.evaluate(()=>[hasExtinguisher,extinguisherReturn,activeTasks.has('returnTool'),!!roamingGryla().frozen]),[false,null,false,true]);
    assert.equal(await p.locator('#game-loss').getAttribute('data-outcome'),'win');
    assert.equal(await p.locator('#game-loss-title').textContent(),'Þú vannst!');
    assert.equal(await p.evaluate(()=>active),false);
    await click(p.getByRole('button',{name:'Byrja nýja vakt'}));
+   assert.ok(await p.locator('#character-screen').isVisible());
+   await click(p.locator('#confirm'));
    assert.equal(await p.evaluate(()=>active&&!grylaResolved),true);
    assert.deepEqual(await p.evaluate(()=>[grylaReported,extinguisherReturn,activeTasks.has('returnTool')]),[false,null,false]);
    assert.deepEqual(await p.evaluate(()=>[hasExtinguisher,!!winterRoamers.entities().find(e=>e.id==='gryla').frozen]),[false,false]);

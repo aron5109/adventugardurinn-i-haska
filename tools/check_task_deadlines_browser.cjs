@@ -9,6 +9,8 @@ const url=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).href;
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(5000);
   await p.goto(url);await p.locator('#begin').tap();await p.locator('#confirm').tap();
+  assert.equal(await p.evaluate(()=>taskDeadlines.size),0);
+  await p.evaluate(()=>{toiletIncident.reset('gully');renderIncidentUI();renderTasks();});
   assert.equal(await p.locator('#next-task-timer').textContent(),'Næst 5:00');
   for(const [id,dialog] of [['open-settings','settings'],['open-map','map-dialog']]){
     await p.locator('#'+id).tap();
@@ -61,10 +63,14 @@ const url=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).href;
   await p.waitForTimeout(250);
   assert.equal(await p.evaluate(()=>clock),still);
   await p.getByRole('button',{name:/Byrja (aftur|nýja vakt)/i}).tap();
+  assert.ok(await p.locator('#character-screen').isVisible());
+  assert.equal(await p.evaluate(()=>active),false);
+  await p.locator('#confirm').tap();
   assert.equal(await p.evaluate(()=>active),true);
   assert.equal(await p.evaluate(()=>taskDeadlines.has('returnTool')),false);
-  assert.equal(await p.locator('#next-task-timer').textContent(),'Næst 5:00');
+  assert.equal(await p.evaluate(()=>taskDeadlines.size),0);
   const ordinary=await p.evaluate(()=>{
+    toiletIncident.reset('gully');renderIncidentUI();renderTasks();
     const due=taskDeadlines.get('toilet');clock=due;renderTasks();
     return [active,lossDialog.dataset.outcome,lossText.textContent];
   });

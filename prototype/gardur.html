@@ -86,6 +86,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
           <section class="quest-row" data-task="gryla" hidden><h2>Stöðva Grýlu</h2><p>Grýla skelfir gestina. Finndu leið til að stöðva hana.</p><button type="button" data-task-map>Finna á korti</button></section>
           <section class="quest-row" data-task="returnTool" hidden><h2>Slökkvitækið</h2><p>Skilaðu slökkvitækinu við Baksturskofann (2).</p><button type="button" data-task-map>Finna á korti · 2</button></section>
           <section class="quest-row" data-task="snowman" hidden><h2>Nef snjókarlsins</h2><p id="snowman-task"></p><button type="button" data-task-map>Finna á korti</button></section>
+          <section class="quest-row" data-task="craft" hidden><h2>Fokið jólaskraut</h2><p id="craft-task"></p><button type="button" data-task-map>Finna á korti</button></section>
           <section class="quest-row" data-task="snowballs" hidden><h2>Snjóboltar á gesti</h2><p id="snowballs-task"></p><button type="button" data-task-map>Finna á korti</button></section>
           <section class="quest-row" data-task="flag" hidden><h2>Fáninn</h2><p id="flag-task"></p><button type="button" data-task-map>Finna á korti · 14</button></section>
         </section>
@@ -160,39 +161,79 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
   </dialog>
     <div id="police-art" aria-hidden="true" hidden>
       <svg id="police-car-art" width="104" height="48" viewBox="0 0 104 48" shape-rendering="crispEdges">
-        <!-- Snow-road shadow, SUV body and separated wheel arches. -->
-        <path fill="#1b293c" d="M5 38h95v7H5z"/>
-        <path fill="#172238" d="M2 26h5v-4h11v-5h5V9h5V7h56v2h5v7h5v7h5v4h3v13H89v4H75v-4H31v4H15v-4H2z"/>
-        <path fill="#f1efeb" d="M5 26h15v-5h6v-8h4v-3h53v3h5v7h5v7h5v9H5z"/>
-        <path fill="#b5c4d1" d="M5 33h93v5H5zm86-13h2v7h-2z"/>
-        <path fill="#263d56" d="M30 13h16v11H22v-3h4v-6h4zm19 0h16v11H49zm19 0h14v2h4v9H68z"/>
-        <path fill="#6d96af" d="M32 14h12v2H31v2h-3v2h-4v2h-2v-1h4v-6h6zm19 0h12v2H51zm19 0h11v2H70z"/>
-        <path fill="#96b3c4" d="M42 16h2v3h-2zm20 0h2v3h-2zm20 0h2v3h-2z"/>
-        <!-- Icelandic-style diagonal yellow/blue livery and service shield. -->
-        <path fill="#195899" d="M5 29h31v7H5zm34 5h37l11-11h9v7L87 39H39z"/>
-        <path fill="#e9bb3c" d="M69 34h7l11-11h5L81 34h-4l-3 4h-8zm12 4h7l8-8h2v6l-3 2z"/>
-        <path fill="#2364a2" d="M53 25h7v5l-3 3-4-3z"/><path fill="#edbb4d" d="M55 26h3v3l-1 2-2-2z"/>
-        <path fill="#7b93a7" d="M45 24h1v10h-1zm20 0h1v10h-1zM46 26h4v1h-4zm21 0h4v1h-4z"/>
-        <path fill="#fff2a3" d="M6 26h12v3H6z"/><path fill="#d55657" d="M95 25h3v5h-3z"/>
-        <path fill="#182238" d="M18 32h10v2h3v8h-3v3H18v-3h-3v-8h3zm58 0h10v2h3v8h-3v3H76v-3h-3v-8h3z"/>
-        <path fill="#7890a1" d="M20 35h6v7h-6zm58 0h6v7h-6z"/><path fill="#ccd3d4" d="M22 36h2v4h-2zm58 0h2v4h-2z"/>
-        <path fill="#213e6a" d="M44 5h23v3H44zm3-4h17v5H47z"/>
-        <path fill="#39a4e3" d="M48 2h5v3h-5zm10 0h5v3h-5z"/><path fill="#b4f2ff" d="M50 2h2v2h-2zm10 0h2v2h-2z"/>
+        <path fill="#253445" opacity=".48" d="M6 41H97v4H91v1H14v-1H6z"/>
+        <!-- Full-size Icelandic white response SUV, shown from low front three-quarter. -->
+        <path fill="#15212f" d="M1 26h3v-3h6l7-4 9-10 6-3 11-1 36 1 9 3 5 10 4 2 3 5v8l2 2v5H89v3H75v-3H28v3H15v-3L5 39l-4-3z"/>
+        <path fill="#d1d7d7" d="M3 27h5v-3h6l6-4 10-10 6-2 8-1 32 1 10 3 5 10 5 2 3 4v11l-12 2H23L7 37l-4-2z"/>
+        <path fill="#ffffff" d="m19 21 11-11 7-2 9-1 29 1 10 3 2 2-10-2-33-1-10 2-6 8-9 4-12 3H4v-1l10-3z"/>
+        <path fill="#aab9c5" d="m18 29 9-6 1 8-6 5L6 34v-3z"/>
+        <path fill="#f7f8f4" d="m28 22 8-5 53 2 3 5 4 2-2 7-8 3H28z"/>
+        <path fill="#9caab5" d="M24 35h73v4H24z"/>
+        <path fill="#475669" d="m5 35 14 2 6-2 1 3-7 3-13-3-3-1z"/>
+        <path fill="#202c40" d="m8 29 12-1 2 1-4 3-13 1v-2z"/>
+        <path fill="#67798a" d="M8 30h10v1H8zm1 2h7v1H9z"/>
+        <path fill="#ffd890" d="m4 27 5-1 2 2-4 2H4z"/>
+        <path fill="#fff7bf" d="m12 26 8-3 4 1-6 4h-5z"/>
+        <path fill="#8ca7b4" d="m13 28 5-2 3-1v1l-4 3h-4z"/>
+        <!-- Sloped windscreen, reflections, pillars, quarter window and mirror. -->
+        <path fill="#384e62" d="m22 21 9-10 6-2 6 2-8 10-8 3z"/>
+        <path fill="#859eab" d="m24 19 8-8 5-1 2 1-9 9-5 1z"/>
+        <path fill="#658393" d="m29 20 8-9 5 1-8 9-4 2z"/>
+        <path fill="#22394d" d="m41 12 39 1 6 3 3 6H36z"/>
+        <path fill="#45647d" d="m42 13 14 1v7H38zm17 1h11v7H59zm14 0h7l5 3 2 4H73z"/>
+        <path fill="#718fa1" d="m42 14 13 1v1H44l-3 3h-2zm18 1h9v1h-7l-2 2zm14 0h6l4 2h-4l-2-1h-4z"/>
+        <path fill="#a6b4bb" d="M35 21h53v1H35z"/>
+        <path fill="#202e3c" d="M31 21h5v4h-4v-1h-2z"/>
+        <path fill="#879fae" d="M31 21h4v2h-4z"/>
+        <!-- Blue sill stripe, yellow reflector slash, and blue/yellow municipal-style door shield. -->
+        <path fill="#195d8e" d="M28 34h36l12-10h13L78 35l-12 3H28z"/>
+        <path fill="#2c87b1" d="M32 34h22v1H32zm35-2 9-8h3l-9 8z"/>
+        <path fill="#cc9b31" d="m56 35 6-1 13-10h4L65 36h-5zM76 37l14-13h5l-2 4-6 7-6 2z"/>
+        <path fill="#f7d659" d="m62 34 13-10h3L65 34zm16 1 12-11h3L81 35z"/>
+        <path fill="#71838e" d="M56 22h1v10h-1zm14 0h1v6h-1zm-22 2h5v1h-5zm13 0h5v1h-5z"/>
+        <path fill="#426a94" d="M43 24h7v4l-3 3-4-3z"/>
+        <path fill="#eac24e" d="M45 25h3v3l-1 1-2-1z"/>
+        <path fill="#af5260" d="M96 23h2v2h1v6h-3z"/>
+        <path fill="#ee8b83" d="M96 24h1v4h-1z"/>
+        <!-- Separate tread, sidewall, alloy rim and wheel arch highlights. -->
+        <path fill="#495867" d="M17 32h4v-2h6v2h4v2h-3v2H18zm57 0h3v-2h9v2h3v4h-2v-2H76v2h-3z"/>
+        <path fill="#17202c" d="M18 34h3v-2h6v2h3v7h-2v3h-8v-2h-3v-6h1zm57 0h3v-2h8v2h3v7h-2v3h-9v-2h-3v-6h1z"/>
+        <path fill="#333f50" d="M21 34h5v2h2v4h-2v2h-5v-2h-2v-4h2zm58 0h6v2h2v4h-2v2h-6v-2h-2v-4h2z"/>
+        <path fill="#87949c" d="M21 36h5v4h-5zm58 0h6v4h-6z"/>
+        <path fill="#c7cbd1" d="M22 36h2v1h2v1h-2v2h-1v-2h-2v-1h1zm59 0h2v1h2v1h-2v2h-1v-2h-2v-1h1z"/>
+        <path fill="#314a64" d="M44 5h22v3H44zm4-4h15v5H48z"/>
+        <path fill="#3087c9" d="M48 2h6v3h-6zm10 0h5v3h-5z"/>
+        <path fill="#97e4f9" d="M49 2h4v1h-4zm10 0h3v1h-3z"/>
+        <path fill="#617790" d="M54 2h4v3h-4z"/>
       </svg>
       <svg id="police-officer-art" width="35" height="54" viewBox="0 0 35 54" shape-rendering="crispEdges">
-        <path fill="#26354a" d="M4 51h28v3H4z"/>
-        <path fill="#111b2a" d="M10 34h16v12h3v6H19v-7h-3v7H6v-6h4z"/>
-        <path fill="#3b4b61" d="M12 36h5v9h-3v5H9v-3h3zm7 0h5v10h2v4h-5v-5h-2z"/>
-        <path fill="#151f2f" d="M13 15h9v3h5v4h4v13h-5v3H9v-3H4V22h4v-4h5z"/>
-        <path fill="#374a60" d="M5 24h5v9H5zm21 0h4v9h-4z"/>
-        <path fill="#bce155" d="M11 18h13v3h2v15H9V21h2z"/>
-        <path fill="#e2f583" d="M12 20h4v7h-4zm8 0h3v7h-3z"/>
-        <path fill="#8ca746" d="M10 31h15v4H10z"/><path fill="#182739" d="M17 21h2v15h-2z"/>
-        <path fill="#1f3d64" d="M10 27h15v4H10z"/><path fill="#e1edec" d="M10 27h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm-10 2h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h1v2h-1z"/>
-        <path fill="#15243a" d="M12 8h12v8h-2v2h-9v-2h-2z"/><path fill="#ce9972" d="M13 9h10v6h-2v2h-7v-2h-1z"/>
-        <path fill="#f0b68b" d="M13 10h10v3H13z"/><path fill="#3a2c32" d="M15 12h1v1h-1zm5 0h1v1h-1z"/>
-        <path fill="#131e33" d="M10 4h3V2h10v2h3v6H10z"/><path fill="#384e6b" d="M13 4h10v2H13z"/>
-        <path fill="#beccda" d="M12 7h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/><path fill="#142337" d="M10 9h17v2H10z"/>
+        <path fill="#1d2b3a" opacity=".55" d="M5 50h23v2h3v1H4v-1h1z"/>
+        <!-- Poses on a neutral stride; layered uniform, gloves and lined field boots. -->
+        <path fill="#191c27" d="M11 32h13v4h2v8h2v3h2v4h-2v1H19v-2h-1v-6h-2v4h-1v4H6v-1H4v-3h2v-2h2v-7h1v-4h2z"/>
+        <path fill="#2e3547" d="M12 35h6v4h-2v6h-2v3H9v-4h1v-6h2zm7 1h4v3h2v6h2v3h-5v-2h-2v-4h-1z"/>
+        <path fill="#4a5364" d="M11 38h3v5h-2v3h-2v-3zm10 2h2v5h2v2h-3v-2h-1z"/>
+        <path fill="#111824" d="M7 47h7v3h-1v2H5v-2h2zm14 0h6v1h2v3h-9v-2h1z"/>
+        <path fill="#66646b" d="M7 48h4v1H6v1H5v-1h2zm15 0h5v1h-5z"/>
+        <path fill="#191e29" d="M12 16h9v2h5v2h2v3h2v5h1v5h-3v2h-3v-2h-1v4H10v-2H8v1H5v-3H3v-4h2v-6h2v-3h4z"/>
+        <path fill="#394152" d="M8 22h3v8H8v2H6v-6h1v-3h1zm16-1h2v3h2v5h1v3h-3v-3h-1v-5h-1z"/>
+        <path fill="#5d6470" d="M8 23h2v2H8zm18 1h2v1h-2z"/>
+        <path fill="#121924" d="M6 31h3v2h1v2H6zm20 0h3v1h1v2h-4z"/>
+        <path fill="#8c9b3d" d="M11 18h4v2h4v-2h4l2 4v14h-2v1H11v-1H9V24z"/>
+        <path fill="#bfdb52" d="M12 18h3v4h2v5h-6v-4zm8 1h3v3h1v5h-6v-5h2zm-9 12h12v4H11z"/>
+        <path fill="#e4ed8e" d="M12 20h2v6h-2zm8 0h2v5h-2z"/>
+        <path fill="#233a53" d="M10 27h14v4H10zm6-6h2v15h-2z"/>
+        <path fill="#d8ddd7" d="M10 27h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm-10 2h2v2h-2zm8 0h2v2h-2z"/>
+        <path fill="#233748" d="M20 22h3v3h-3z"/><path fill="#7999a8" d="M21 22h2v1h-2z"/>
+        <path fill="#473436" d="M13 8h11v4h2v2h-2v2h-2v3h-6v-1h-3v-2h-2v-5h2z"/>
+        <path fill="#b77961" d="M13 10h11v3h1v1h-2v2h-2v2h-5v-1h-3v-2h-1v-3h1z"/>
+        <path fill="#e4a37b" d="M15 10h8v3h1v1h-2v2h-4v1h-3v-2h-1v-3h1z"/>
+        <path fill="#744840" d="M14 13h1v2h-1zm7 2h2v1h-2z"/>
+        <path fill="#2d2732" d="M17 12h1v1h-1zm4 0h1v1h-1z"/>
+        <path fill="#171e2c" d="M10 5h2V3h3V2h8v1h3v2h1v4h2v2h-4v1h-5v-1H9V7h1z"/>
+        <path fill="#3b4658" d="M13 5h2V4h9v1h2v2H11V6h2z"/>
+        <path fill="#aeb7b7" d="M11 7h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+        <path fill="#626f7e" d="M13 8h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2zm4 0h2v1h-2z"/>
+        <path fill="#294154" d="M22 10h5v1h-5z"/>
       </svg>
     </div>
   <p id="police-caption" role="status" aria-live="polite" tabindex="-1" hidden></p>
@@ -213,6 +254,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <label for="fire-motion">Hreyfing í eldlogum <input type="checkbox" id="fire-motion"></label>
     <label for="deer-motion">Hreyfing hreindýra <input type="checkbox" id="deer-motion"></label>
     <button id="test-storm" type="button">Prófa snjóbyl (1 mín.)</button>
+    <button id="test-craft" type="button">Prófa fokið jólaskraut</button>
     <button id="test-snowman" type="button">Prófa snjókarlsatvik</button>
     <button id="test-bear" type="button">Prófa ísbjarnaratvik</button>
     <p>Snjóbylur lokar garðinum fyrir gestum í eina mínútu af leiktíma. Starfsfólk getur gengið og sinnt viðhaldi á meðan. Leiktíminn stöðvast í opnum valmyndum.</p>
@@ -227,5 +269,5 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <p class="credit">© 2026 Aron Þór Guðmundsson</p>
   </dialog>
 </main>
-<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/campfire-art.js"></script><script src="park/gardur.js"></script>
+<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/campfire-art.js"></script><script src="park/craft-art.js"></script><script src="park/gardur.js"></script>
 </body></html>

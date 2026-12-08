@@ -42,10 +42,11 @@ try{
   if(!touch){
    const timing=await page.evaluate(()=>{
     cancelAnimationFrame(animationId);
-    const start=clock;const started={toilet:0};
-    for(let i=1;i<=1200;i++){
+    const start=clock;const started={};
+    for(let i=1;i<=1440;i++){
      clock=start+i*.25;
-     updateTaskStarts(.25);
+     if(mayorCalling())flagCallElapsed=Math.min(flagCallDuration,flagCallElapsed+.25);
+    updateTaskStarts(.25);
      for(const id of introducedTasks)if(!(id in started))started[id]=i*.25;
     }
     return Object.values(started).sort((a,b)=>a-b).map((t,i,a)=>i?t-a[i-1]:t).concat(snowmanPhase);

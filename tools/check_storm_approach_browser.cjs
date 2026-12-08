@@ -25,8 +25,15 @@ const target=process.argv[2]||'demo/gonguprofun.html';
   const box=await p.locator('.pad [data-dir="left"]').boundingBox();
   const cdp=await p.context().newCDPSession(p);
   await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
-  await p.waitForFunction(()=>winterStorm.active);
+  await p.waitForFunction(()=>taskQueue.has('deer'));
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  assert.deepEqual(await p.evaluate(()=>{
+    const ready=taskQueue.get('deer').ready;let hi=clock+61,lo=clock;cancelAnimationFrame(animationId);
+    if(ready())return [false,false];
+    while(hi-lo>.001){clock=(hi+lo)/2;if(ready())hi=clock;else lo=clock;}
+    clock=lo;releaseNextTask();const waited=!winterStorm.active;
+    clock=hi;releaseNextTask();return [waited,winterStorm.active];
+  }),[true,true]);
   assert.equal(await p.evaluate(()=>winterDeer.phase),'broken');
   assert.equal(await p.locator('#storm-remaining').textContent(),'1:00');
   await p.evaluate(()=>updateStorm(60));
@@ -38,6 +45,6 @@ const target=process.argv[2]||'demo/gonguprofun.html';
   await p.locator('#open-settings').tap();await p.locator('#test-storm').tap();
   assert.equal(await p.locator('#storm-remaining').textContent(),'1:00');
   assert.equal(await p.evaluate(()=>winterDeer.phase),'broken');
-  console.log('PASS mobile touch: walk into the reindeer approach to start the storm; no repeat, manual test still works.');
+  console.log('PASS mobile touch: walk into the reindeer approach to queue one minute before the storm; no repeat, manual test still works.');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

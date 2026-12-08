@@ -2,6 +2,14 @@
 
 Uppfært: **8. desember 2026**.
 
+## Fokið jólaskraut og verkefnaval
+
+- Við **stað 11** standa sérteiknað barn og lítið jólatré. Ein rauð stjarna fýkur í snjóinn. Bæði Gullý og Raven geta sótt hana og hengt aftur á tréð; kort og píla skipta um áfangastað án þess að teljarinn byrji aftur. Atvikið má ræsa strax í stillingum.
+- Smellur á heiti eða meginmál verkefnis velur það og felur listann. „Finna á korti“ opnar kortið. Valin leiðsögn helst þegar Grýluverkefnið færist yfir í lokaáfangann.
+- Almenn sjálfvirk verkefni koma mínútu síðar; 35 sekúndna lágmarksbil gildir enn. Grýla er undanþegin aukamínútunni og fær forgang. Hreindýra- og skrautverkefnin bíða mínútu frá fyrstu nálgun. Verkefnafrestir og prófunarhnappar eru óbreyttir.
+- „Byrja nýja vakt“ á lokaskjánum opnar persónuval. Ný vakt hefst ekki fyrr en persóna er staðfest.
+- Endurteiknaði bæði börnin við eldinn, lögregluþjóninn og lögreglubílinn. Eldur, hreyfing við að rista og blikkandi ljós í akstri haldast inni.
+
 ## Snjókarl og slökkvitæki
 
 - Snjókarlinn stendur á punktinum sem var merktur með rauðum krossi, við stígamótin milli ljósastaura. Brúnn hattur, gulur trefill, greinar og kol. Gulrótin birtist við hlið hans þegar verkefnið hefst. Báðar persónur geta tekið hana upp og sett aftur á. Kortið og leiðarpílan færa markið frá gulrótinni til snjókarlsins. **Stillingar → Prófa snjókarlsatvik** ræsir prófun beint.

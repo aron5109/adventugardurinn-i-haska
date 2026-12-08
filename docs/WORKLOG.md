@@ -1,5 +1,11 @@
 # Framvinduskrá
 
+## 2026-12-08 · Fokið jólaskraut og rólegri byrjun
+
+- Sérteiknaði barn og skreytt tré við stað 11. Rauð stjarna fýkur, er sótt og sett aftur.
+- Bætti við beinu verkefnavali á spjöldunum, seinkaði sjálfvirkum verkefnum nema Grýlu og lét nýja vakt fara um persónuval.
+- Endurteiknaði bæði börnin við eldinn, lögregluþjóninn og lögreglubílinn.
+
 ## 2026-12-08 · Pylsubarinn, frestir og sigur
 
 - Bætti við kaffi og persónubundnu matarvali, hreyfingu og kveðju í afgreiðslunni og falinni senu sem færist út fyrir Pylsubarinn.

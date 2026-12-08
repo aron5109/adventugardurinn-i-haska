@@ -21,7 +21,7 @@ const baseScale = 1.42;
 let targetScale = baseScale * zoomInput.valueAsNumber / 100;
 const camera = {x:player.x, y:player.y, pitch:groundPitch, scale:targetScale, elevation:spriteElevation};
 const keys = new Set(), touches = new Map(), prints = [];
-const scenery = [...PLACES.filter(place=>place.art&&place.id!==12&&place.id!==13), ...SCENERY, ...ARCHES, ...NIGHT_CHARACTERS.penParts, ...NIGHT_SCENERY.trees, ...NIGHT_SCENERY.speakers];
+const scenery = [...PLACES.filter(place=>place.art&&place.id!==11&&place.id!==12&&place.id!==13), ...SCENERY, ...ARCHES, ...NIGHT_CHARACTERS.penParts, ...NIGHT_SCENERY.trees, ...NIGHT_SCENERY.speakers];
 const blocked = PLACES.filter(place=>place.foot);
 const directions = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
 let animationId;
@@ -141,6 +141,7 @@ const grylaQuestText='Grýla skelfir gestina. Finndu leið til að stöðva hana
 let grylaReported=false, grylaResolved=false;
 const roamingGryla=()=>winterRoamers.entities().find(e=>e.id==='gryla');
 const grylaTaskActive=()=>grylaReported&&!roamingGryla()?.frozen;
+const canStartGryla=()=>!winterStorm.active&&!kamar.inside&&!hotdogShop.inside&&!winterTrailer.locksPlayer;
 function reportGryla(){
   if(grylaReported||roamingGryla()?.frozen)return false;
   grylaReported=true;
@@ -165,6 +166,7 @@ function updateTreeSpray(dt){
   if(target?.id==='gryla'){
     if(winterRoamers.freezeGryla()){
       extinguisherReturn='gryla';
+      if(trackedTask==='gryla')setTrackedTask('returnTool');
       announceNight('Grýla fraus! Skilaðu slökkvitækinu við Baksturskofann.');
     }
   }else if(nightEvents.fixTree()==='fire'){
@@ -173,7 +175,7 @@ function updateTreeSpray(dt){
   }
 }
 // A quest can become eligible before it starts. Spacing uses active game time.
-const minimumTaskGap=35;
+const minimumTaskGap=35, taskLeadIn=60, grylaAt=195;
 const taskQueue=new Map(), introducedTasks=new Set();
 let tasksHeldUntil=-Infinity;
 function recordTaskStart(id,extra=0){
@@ -185,7 +187,12 @@ function queueTask(id,run,ready=()=>true,extra=0){
 }
 function releaseNextTask(){
   if(clock+1e-7<tasksHeldUntil)return;
-  for(const [id,task] of taskQueue){
+  const gryla=taskQueue.get('gryla');
+  const elapsed=clock-vaktStartsAt;
+  // Keep the original Grýla slot rather than filling it with a delayed quest.
+  if(elapsed>grylaAt-minimumTaskGap&&elapsed<grylaAt&&!introducedTasks.has('gryla')&&canStartGryla())return;
+  const queue=gryla?.ready()?[['gryla',gryla],...Array.from(taskQueue).filter(([id])=>id!=='gryla')]:taskQueue;
+  for(const [id,task] of queue){
     if(!task.ready())continue;
     taskQueue.delete(id);
     if(task.run()){
@@ -263,6 +270,33 @@ function snowmanAction(){
   }
   renderTasks();
 }
+const craftTree={...PLACES.find(p=>p.id===11),art:null,kind:'craft-tree'};
+const craftChild={kind:'craft-child',x:craftTree.x+32,y:craftTree.y-15};
+const craftOrnament={kind:'craft-ornament',x:craftTree.x+52,y:craftTree.y+27};
+const craftFlight=1.35;
+let craftPhase='waiting',craftStarted=0;
+const craftHasOrnament=()=>craftPhase==='waiting'||craftPhase==='done';
+const craftActive=()=>!craftHasOrnament();
+const craftObjective=()=>craftPhase==='carried'?craftTree:craftOrnament;
+const craftReach=()=>craftPhase==='carried'?20:15;
+const craftNearGoal=()=>Math.hypot(player.x-craftObjective().x,player.y-craftObjective().y)<=craftReach();
+function startCraft(){
+  if(craftPhase!=='waiting')return false;
+  craftPhase='wind';craftStarted=clock;
+  $('#test-craft').disabled=true;
+  return true;
+}
+function craftAction(){
+  if(!['lost','carried'].includes(craftPhase)||!craftNearGoal())return;
+  if(craftPhase==='lost'){
+    craftPhase='carried';
+    announceNight('Jólaskrautið er fundið. Settu það aftur á litla tréð.');
+  }else{
+    craftPhase='done';
+    announceNight('Jólaskrautið er aftur komið á tréð!');
+  }
+  renderTasks();
+}
 const winterSnowball = WINTER_SNOWBALL.create({canWalk});
 const snowballQuest=SNOWBALL_QUEST.create();
 const snowLeader=()=>winterSnowball.kids.find(k=>k.id===snowballQuest.target);
@@ -292,7 +326,7 @@ function renderIncidentUI() {
     complete: ['Verkefni lokið', 'Kamarinn er klár!', 'Raven: „' + dialogue.raven.events[4] + '“ Gestirnir geta notað kamarinn aftur.', 'Endurtaka verkefnið']
   }[phase];
   $('#incident-stage').textContent = copy[0];
-  $('#incident-title').textContent = copy[1];
+  $('#incident-title .select-task').textContent = copy[1];
   $('#incident-description').textContent = copy[2];
   incidentAction.textContent = copy[3];
   incidentAction.disabled = phase === 'calling' || (phase==='complete'&&indoors);
@@ -302,13 +336,14 @@ function renderIncidentUI() {
 const tasksToggle=$('#tasks-toggle'), taskList=$('#task-list'), taskIntro=$('#task-intro');
 const taskRows=[...taskList.querySelectorAll('.quest-row[data-task]')];
 const trackedTaskLabel=$('#tracked-task-label');
-const taskNames={toilet:'Kamarinn við svellið',deer:'Hreindýrahliðið',bear:'Ísbjarnavaktin',tree:'Jólatréð',gryla:'Stöðva Grýlu',returnTool:'Slökkvitækið',flag:'Fáninn',snowballs:'Snjóboltar á gesti',snowman:'Nef snjókarlsins'};
+const taskNames={toilet:'Kamarinn við svellið',deer:'Hreindýrahliðið',bear:'Ísbjarnavaktin',tree:'Jólatréð',gryla:'Stöðva Grýlu',returnTool:'Slökkvitækið',flag:'Fáninn',snowballs:'Snjóboltar á gesti',snowman:'Nef snjókarlsins',craft:'Fokið jólaskraut'};
 const taskCopy={toilet:'Kamarinn er að fyllast. Farðu að stað 10 og hringdu í Raven.',
   deer:'Elding í hliðið! Lagaðu það á stað 13 áður en þú leiðir hreindýrin heim.',
   bear:'Ísbjörninn mætti ekki. Sæktu búninginn á stað 10.',
   tree:'Það neistar í jólatrénu. Athugaðu ljósin á stað 1.',
   snowballs:'Krakkar kasta í gesti. Finndu foringjann við stað 12.',
   snowman:'Gulrótin datt af snjókarlinum. Taktu hana upp og settu nefið aftur á.',
+  craft:'Eitt skrautið fauk af litla jólatrénu. Finndu það og hengdu það aftur á tréð.',
   gryla:grylaQuestText,
   returnTool:'Skilaðu slökkvitækinu á sinn stað við Baksturskofann (2).',
   flag:'Bæjarstjórinn bað þig að hífa fánann upp. Farðu á stað 14.'};
@@ -360,7 +395,7 @@ function awardResolvedTasks(){
   const resolved={
     toilet:toiletIncident.phase==='complete',deer:winterDeer.phase==='done',bear:winterBear.phase==='done',
     tree:nightEvents.tree==='fixed'&&extinguisherReturn!=='tree',flag:nightEvents.flag==='restored',
-    snowballs:snowballQuest.phase==='done',snowman:snowmanPhase==='done',gryla:grylaResolved
+    snowballs:snowballQuest.phase==='done',snowman:snowmanPhase==='done',craft:craftPhase==='done',gryla:grylaResolved
   };
   let changed=false;
   for(const [id,done] of Object.entries(resolved)){
@@ -395,6 +430,7 @@ function renderTasks(){
   if(winterDeer.active)ids.add('deer');
   if(snowballQuest.active)ids.add('snowballs');
   if(snowmanActive())ids.add('snowman');
+  if(craftActive())ids.add('craft');
   if(['reported','performing','return'].includes(winterBear.phase))ids.add('bear');
   if(tree==='sparks'||tree==='fire'||extinguisherReturn==='tree')ids.add('tree');
   if(extinguisherReturn==='gryla')ids.add('returnTool');
@@ -416,6 +452,7 @@ function renderTasks(){
   const msg=(sel,value)=>{const el=$(sel);if(el.textContent!==value)el.textContent=value;};
   if(ids.has('snowballs'))msg('#snowballs-task',snowballQuest.phase==='leader'?'Finndu foringjann við stað 12 og biddu krakkana að hætta.':snowballQuest.laughing?'Krakkarnir hlæja.':'cat'===snowballQuest.phase?'Finndu Jólaköttinn. Hann er merktur á kortinu.':'Myndavélin fylgir Jólakettinum.');
   if(ids.has('snowman'))msg('#snowman-task',snowmanPhase==='lost'?'Gulrótin liggur í snjónum hjá snjókarlinum.':'Gulrótin er fundin. Settu nefið aftur á snjókarlinn.');
+  if(ids.has('craft'))msg('#craft-task',craftPhase==='wind'?'Vindhviða feykti skrautinu af trénu!':craftPhase==='lost'?'Taktu upp rauðu stjörnuna í snjónum.':'Hengdu skrautið aftur á litla tréð við stað 11.');
   if(ids.has('tree')){
     const message=extinguisherReturn==='tree'?'Eldurinn er slökktur. Skilaðu slökkvitækinu við Baksturskofann (2).'
       :tree==='fire'?(extinguisherReturn?'Skilaðu slökkvitækinu við Baksturskofann (2) áður en þú notar það aftur.'
@@ -449,6 +486,18 @@ function renderTasks(){
   }
 }
 tasksToggle.addEventListener('click',()=>setTaskList(taskList.hidden));
+for(const row of [incidentCard,...taskRows]){
+  const heading=row.querySelector('h2');
+  const select=document.createElement('button');
+  select.type='button';select.className='select-task';select.textContent=heading.textContent;
+  heading.replaceChildren(select);
+  row.addEventListener('click',event=>{
+    // The map/incident buttons keep their own action. The rest of the card tracks it directly.
+    if(event.target.closest('button:not(.select-task)')||!activeTasks.has(row.dataset.task))return;
+    clearMovement();setTrackedTask(row.dataset.task);setTaskList(false);
+    scene.focus({preventScroll:true});draw();
+  });
+}
 taskList.querySelectorAll('[data-task-map]').forEach(btn=>btn.addEventListener('click',()=>openPanel($('#map-dialog'),btn.closest('[data-task]').dataset.task)));
 function openPhone() {
   if (mayorCalling()||snowballQuest.followCat||!active || kamar.inside || hotdogShop.inside || document.querySelector('dialog[open]') || toiletIncident.phase !== 'reported' || !toiletIncident.near(player)) return;
@@ -508,7 +557,10 @@ function startNaturalStorm(){
 function updateStorm(dt,paced=false){
   const approaching=!kamar.inside&&!hotdogShop.inside&&!winterTrailer.playerHidden&&
     WINTER_STORM.nearPen(player,NIGHT_CHARACTERS.bounds);
-  if(paced&&approaching)queueTask('deer',startNaturalStorm,()=>!kamar.inside&&!hotdogShop.inside&&!winterTrailer.playerHidden);
+  if(paced&&approaching){
+    const readyAt=clock+taskLeadIn;
+    queueTask('deer',startNaturalStorm,()=>clock+1e-7>=readyAt&&!kamar.inside&&!hotdogShop.inside&&!winterTrailer.playerHidden);
+  }
   if(!paced&&approaching&&startNaturalStorm())return;
   if(winterStorm.update(dt)){
     $('#test-storm').disabled=false;
@@ -696,8 +748,10 @@ function drawSodaCinema(dt){
 }
 lossDialog.addEventListener('cancel',event=>event.preventDefault());
 lossRestart.addEventListener('click',()=>{
-  active=true;lastTime=0;resetPosition();syncMusic();scene.focus({preventScroll:true});
-  animationId=requestAnimationFrame(tick);
+  if(!lossDialog.open)return;
+  lossDialog.close();
+  scene.hidden=true;$('#hud').hidden=true;
+  music.currentTime=0;showPicker();
 });
 function nearSodaFridge(){
   const p=hotdogShop.position;
@@ -715,6 +769,9 @@ function renderNightActions(){
   const questCanSpeak=!winterStorm.active&&!snowballQuest.followCat&&!winterTrailer.locksPlayer&&!kamar.inside&&!hotdogShop.inside&&toiletIncident.phase!=='calling';
   if(questCanSpeak&&snowmanActive()&&Math.hypot(player.x-snowmanObjective().x,player.y-snowmanObjective().y)<=14){
     options.push({id:'snowman',text:snowmanPhase==='lost'?'Tína upp gulrótina · F':'Setja nefið aftur á · F',run:snowmanAction});
+  }
+  if(questCanSpeak&&['lost','carried'].includes(craftPhase)&&craftNearGoal()){
+    options.push({id:'craft',text:craftPhase==='lost'?'Taka upp jólaskrautið · F':'Hengja skrautið aftur á tréð · F',run:craftAction});
   }
   const questPerson=snowballQuest.phase==='leader'?snowLeader():snowballQuest.phase==='cat'?yuleCat():null;
   if(questCanSpeak&&questPerson&&Math.hypot(player.x-questPerson.x,player.y-questPerson.y)<=32){
@@ -810,10 +867,11 @@ function canStartMayorCall(){
 }
 function updateNightEvents(dt,paced=false){
   const request=paced?(id,start)=>{
-    if(id==='tree')queueTask(id,()=>{start();announceNight('Neistar í jólatrénu! Farðu að stað 1.');return true;});
+    const eligible=()=>clock+1e-7>=vaktStartsAt+taskLeadIn+NIGHT_EVENTS.timing[id==='tree'?'faultAt':'flagAt'];
+    if(id==='tree')queueTask(id,()=>{start();announceNight('Neistar í jólatrénu! Farðu að stað 1.');return true;},eligible);
     else queueTask(id,()=>{
       start();flagCallElapsed=0;renderCallOverlay();return true;
-    },canStartMayorCall,flagCallDuration);
+    },()=>eligible()&&canStartMayorCall(),flagCallDuration);
   }:null;
   for(const event of nightEvents.tick(dt,request)){
     if(event==='tree-fault')announceNight('Neistar í jólatrénu! Farðu að stað 1.');
@@ -830,15 +888,22 @@ function updateNightEvents(dt,paced=false){
 function updateTaskStarts(dt){
   updateStorm(dt,true);
   const elapsed=clock-vaktStartsAt;
-  if(elapsed>=12)queueTask('snowballs',()=>{snowballQuest.report();return true;},()=>!winterStorm.active);
+  if(elapsed>=taskLeadIn&&player.character==='gully'&&toiletIncident.phase==='inactive')
+    queueTask('toilet',()=>{toiletIncident.reset(player.character);renderIncidentUI();return true;},()=>!kamar.inside&&!hotdogShop.inside);
+  if(elapsed>=taskLeadIn+12)queueTask('snowballs',()=>{snowballQuest.report();return true;},()=>!winterStorm.active);
   updateNightEvents(dt,true);
-  if(elapsed>=WINTER_BEAR.scheduledAt&&winterBear.phase==='waiting')queueTask('bear',()=>{
+  if(elapsed>=taskLeadIn+WINTER_BEAR.scheduledAt&&winterBear.phase==='waiting')queueTask('bear',()=>{
     const notice=winterBear.report();
     if(!notice)return false;
     announceNight(notice);renderBearTask();return true;
   });
-  if(elapsed>=195&&!grylaReported&&!roamingGryla()?.frozen)queueTask('gryla',reportGryla,()=>!winterStorm.active&&!kamar.inside&&!hotdogShop.inside&&!winterTrailer.locksPlayer);
-  if(elapsed>=210&&snowmanPhase==='waiting')queueTask('snowman',startSnowman,()=>!winterStorm.active&&!kamar.inside&&!hotdogShop.inside&&!winterTrailer.locksPlayer);
+  if(elapsed>=grylaAt&&!grylaReported&&!roamingGryla()?.frozen)queueTask('gryla',reportGryla,canStartGryla);
+  if(elapsed>=taskLeadIn+210&&snowmanPhase==='waiting')queueTask('snowman',startSnowman,()=>!winterStorm.active&&!kamar.inside&&!hotdogShop.inside&&!winterTrailer.locksPlayer);
+  if(craftPhase==='waiting'&&!kamar.inside&&!hotdogShop.inside&&closeToPlace(11,76)){
+    const readyAt=clock+taskLeadIn;
+    queueTask('craft',startCraft,()=>clock+1e-7>=readyAt&&canStartGryla()&&closeToPlace(11,96));
+  }
+  if(craftPhase==='wind'&&clock-craftStarted>=craftFlight)craftPhase='lost';
   // Do not launch a fresh task over the active call or the cat cutscene.
   if(!mayorCalling()&&toiletIncident.phase!=='calling'&&!snowballQuest.followCat)releaseNextTask();
 }
@@ -1193,9 +1258,10 @@ function resetPosition() {
   delete $('#play').dataset.room;
   if($('#shop-dialog').open)$('#shop-dialog').close();
   resetSpeech();
-  toiletIncident.reset(player.character);resetTaskPace();
+  toiletIncident.reset('raven');resetTaskPace(); // No incident is active at the start of a fresh shift.
   vaktStartsAt=clock;winterStorm.reset();winterDeer.reset();renderDeerTask();winterBear.reset();bearWaveFrom=-10;bearWaveGuests=[];renderBearTask();winterSnowball.reset();snowballQuest.reset();winterTrailer.reset(player.character);winterRoamers.reset();flagCallElapsed=null;$('#test-storm').disabled=false;renderStorm();renderCallOverlay();
   snowmanPhase='waiting';$('#test-snowman').disabled=false;
+  craftPhase='waiting';craftStarted=0;$('#test-craft').disabled=false;
   player.energy = startingEnergy(player.character);
   rewardedTasks.clear();taskDeadlines.clear();
   needs=NIGHT_NEEDS.initial();resetNeedFeedback();nightEvents.reset();nightAlertUntil=0;activeTasks=new Set();introUntil=0;if(trackedTask)setTrackedTask(null);setTaskList(false);
@@ -1505,10 +1571,18 @@ function draw() {
   const shovelBody=playerWork?player:toiletIncident.phase==='working'&&winterTrailer.phase==='staged'?helper:null;
   const shovelWork=shovelBody?winterTrailer.workPose(shovelBody,playerWork?.elapsed??toiletIncident.elapsed):null;
   const kids=winterStorm.active&&!snowballQuest.followCat?[]:winterSnowball.kids.filter(k=>!snowballQuest.hideTarget||k.id!==snowballQuest.target);
-  const front=[...scenery,...(!hasExtinguisher?[extinguisherStand]:[]),snowman,...(snowmanPhase==='lost'?[fallenCarrot]:[]),...kids,...(winterDeer.phase==='idle'?NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked):winterDeer.deer),
+  const front=[...scenery,...(!hasExtinguisher?[extinguisherStand]:[]),snowman,craftTree,craftChild,...(craftPhase==='lost'?[craftOrnament]:[]),...(snowmanPhase==='lost'?[fallenCarrot]:[]),...kids,...(winterDeer.phase==='idle'?NIGHT_CHARACTERS.reindeer(clock,!deerMotion.checked):winterDeer.deer),
     ...winterRoamers.entities(),...winterTrailer.poses,player,...(helper?[helper]:[])].sort((a,b)=>depth(a.x-b.x,a.y-b.y));
   for(const o of front){if(o===player)drawPlayer(shovelBody===player?shovelWork:null);else if(o===helper)drawHelper(o,shovelWork);else if(o.kind==='arch')drawArch(o);
     else if(o.kind==='winter-roamer'||o.kind==='winter-guest')winterRoamers.draw(ctx,o,{scale:camera.scale,elevation:camera.elevation,reducedMotion:!motionOK,shadow,viewport:scene});
+    else if(o===craftTree||o===craftChild||o===craftOrnament){
+      const [x,y]=project(o.x,o.y);
+      if(x>-90&&x<scene.width+90&&y>-20&&y<scene.height+90){
+        if(o===craftTree)drawCraftTree(ctx,x,y,c,craftHasOrnament(),clock,!motionOK);
+        else if(o===craftChild)drawCraftChild(ctx,x,y,c,clock,!motionOK);
+        else drawCraftOrnament(ctx,x,y-3*c,c);
+      }
+    }
     else if(o.kind==='snowman'||o.kind==='snowman-carrot'){
       const [x,y]=project(o.x,o.y);
       if(x>-80&&x<scene.width+80&&y>-20&&y<scene.height+90){
@@ -1526,6 +1600,17 @@ function draw() {
       if(x>-55&&x<scene.width+55&&y>-20&&y<scene.height+75)
         NIGHT_CHARACTERS.drawReindeer(ctx,o,{x,y,scale:camera.scale,flip:project(o.x+o.dx*4,o.y+o.dy*4)[0]<x});
     }else drawObject(o);}
+  if(craftPhase==='wind'){
+    const t=Math.min(1,Math.max(0,(clock-craftStarted)/craftFlight));
+    const [x,y]=project(craftTree.x,craftTree.y),[lx,ly]=project(craftOrnament.x,craftOrnament.y);
+    const fromX=x+2*c,fromY=y-24*c;
+    const ox=fromX+(lx-fromX)*t,oy=fromY+(ly-3*c-fromY)*t-(motionOK?12:4)*Math.sin(t*Math.PI)*c;
+    if(motionOK){
+      ctx.fillStyle='#e8f3fa';ctx.fillRect(Math.round(ox-16*c),Math.round(oy+2*c),9*c,c);
+      ctx.fillRect(Math.round(ox-26*c),Math.round(oy-3*c),6*c,c);
+    }
+    drawCraftOrnament(ctx,ox,oy,(.85+.15*t)*c);
+  }
   drawExtinguisher();
   if(shovelWork)WINTER_TRAILER.drawShovel(ctx,shovelWork,{project,scale:camera.scale,reducedMotion:!motionOK});
   if(!winterStorm.active)winterSnowball.drawEffects(ctx,{project,scale:camera.scale,reducedMotion:!motionOK});
@@ -1661,6 +1746,8 @@ function mapObjectives(){
   }
   if(snowmanActive())entries.push({id:'snowman',placeId:null,point:snowmanObjective(),mark:'N',
     description:snowmanPhase==='lost'?'N · Taktu upp gulrótina hjá snjókarlinum.':'N · Settu gulrótina aftur á snjókarlinn.'});
+  if(craftActive())entries.push({id:'craft',placeId:craftPhase==='carried'?11:null,point:craftObjective(),mark:craftPhase==='carried'?null:'J',
+    description:craftPhase==='carried'?'J · Hengdu skrautið aftur á litla tréð (staður 11).':'J · Taktu upp fokna jólaskrautið.'});
   return entries;
 }
 function taskGuide(){
@@ -1673,14 +1760,14 @@ function taskGuide(){
     const distance=d=>Math.hypot(d.x-player.x,d.y-player.y);
     point=winterDeer.deer.filter(d=>d.state==='loose').sort((a,b)=>distance(a)-distance(b))[0]||point;
   }
-  if(Math.hypot(point.x-player.x,point.y-player.y)<=14)return null;
+  if(Math.hypot(point.x-player.x,point.y-player.y)<=(trackedTask==='craft'?craftReach():14))return null;
   const [x,y]=project(point.x,point.y), scale=camera.scale;
   const top=scene.height<480?72:104,bottom=Math.max(top+20,scene.height-(scene.height<480?66:130));
   const left=26,right=scene.width-26;
   if(right<=left||bottom>=scene.height-14)return null;
   // The full arrow, including its stroke, stays outside the rendered footprint.
   const frame=point.art&&SPRITES[point.art];
-  const snow=point===snowman,carrot=point===fallenCarrot,tool=point===extinguisherStand;
+  const snow=point===snowman,carrot=point===fallenCarrot||point===craftOrnament,tool=point===extinguisherStand;
   const halfWidth=(frame?point.h*frame[2]/frame[3]/2+6:snow?18:carrot?6:tool?12:37)*scale;
   const height=(frame?point.h*camera.elevation+10:snow?38:carrot?6:tool?24:55)*scale;
   const foot=(carrot?2:5)*scale;
@@ -1776,7 +1863,7 @@ let returnToTasks=false;
 function openPanel(panel,taskId=null){
   returnToTasks=panel.id==='map-dialog'&&!!taskId;
   if(returnToTasks&&activeTasks.has(taskId))setTrackedTask(taskId);
-  setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap(taskId);panel.showModal();
+  setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap(taskId||trackedTask);panel.showModal();
 }
 $('#begin').addEventListener('click', showPicker);
 $('#back-to-title').addEventListener('click', () => {
@@ -1863,6 +1950,10 @@ $('#test-bear').addEventListener('click',()=>{
 $('#test-snowman').addEventListener('click',()=>{
   if(!active||!$('#settings').open||!startSnowman())return;
   recordTaskStart('snowman');$('#settings').close();renderNightActions();renderTasks();
+});
+$('#test-craft').addEventListener('click',()=>{
+  if(!active||!$('#settings').open||!startCraft())return;
+  recordTaskStart('craft');$('#settings').close();renderNightActions();renderTasks();
 });
 $('#restart').addEventListener('click',()=>{resetPosition();$('#settings').close();});
 $('#quit').addEventListener('click', () => {
