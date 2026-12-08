@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-08 · Nýtt leikskólaskraut
+
+- Nýr pixlakóði frá Aroni teiknar barnið og átta skrautmuni við stað 11; barnið réttir höndina upp að trénu. Rauða stjarnan er áfram laus hlutur í sama verkefni.
+- Staðfest í sjálfstæðu prufunni: Gullý með lyklaborði og Raven með snertingu (390×844, minni hreyfing) velja verkefnið, sækja stjörnuna og hengja hana aftur upp. Frestur og tímasetning óbreytt. Ekki prófað á raunverulegum síma.
+
 ## 2026-12-08 · Hlutföll gesta og slökkvitækishljóð
 
 - Minnkaði og endurteiknaði skautara og sjö göngugesti miðað við Gullý í sama aðdrætti. Göngugestirnir halda sig við stóra jólatréð og jólakofana.
