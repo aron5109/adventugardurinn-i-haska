@@ -309,5 +309,5 @@ const WINTER_TRAILER = (() => {
     }
     ctx.restore();
   }
-  return Object.freeze({create,draw,drawShovel,shovelPose,config});
+  return Object.freeze({create,draw,drawShovel,shovelPose,cycleSeconds,config});
 })();

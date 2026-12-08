@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-08 · Moksturshljóð og jólatréseldur
+
+- Hljóð Arons fyrir skófluna er klippt að hreyfingu Ravens í kerrunni og heyrist aðeins nálægt verkinu. Eldhljóðið er jafnað í samskeytum, 5,000 sekúndur nákvæmlega og spilar aðeins nálægt brennandi jólatrénu.
+
 ## 2026-12-08 · Gestir og hljóðbrellur
 
 - Bætti við sjö ólíkum göngugestum með sérleiðum og stuttum talbólum. Endurteiknaði barnið og skreytta tréð við stað 11.

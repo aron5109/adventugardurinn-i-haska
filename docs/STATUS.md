@@ -4,6 +4,8 @@ Uppfært: **8. desember 2026**.
 
 ## Gestir og hljóðbrellur
 
+- Moksturshljóð fer af stað einu sinni í hverri skófluhreyfingu þegar Raven mokar í kerruna. Það heyrist nálægt verkinu, hvort sem Raven er spilaður eða kallaður til aðstoðar. Eldhljóð við jólatréð er fimm sekúndna samfelld lykkja og stöðvast við slökkvun.
+
 - Sjö sérteiknaðir gestir ganga ólíkar leiðir: þrjú börn, tveir fullorðnir, unglingur og eldri gestur. Fimm geta sagt stuttar setningar, ein talblaðra í einu þegar ekkert símtal eða verkefnaspjald truflar.
 - Barnið og tréð við stað 11 eru endurteiknuð, með sérstöku handgerðu skrauti. Rauða stjarnan er áfram laus hlutur í sama verkefni.
 - Hljóð Arons fyrir eldinguna spilar við höggið á hliðið; sírenan spilar við komu og brottför bílsins og hringitónninn við innhringingu bæjarstjórans. Stillingin „Hljóðbrellur“ stýrir þeim án þess að slökkva á tónlist.

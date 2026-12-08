@@ -22,14 +22,18 @@ async function examine(browser,character,reducedMotion){
       const point=key==='raven'?WINTER_TRAILER.config.park:TOILET_TASK.target;
       if(!canWalk(point.x,point.y))throw Error('Test site must be walkable');
       Object.assign(player,point);Object.assign(camera,point);
+      if(key==='gully')toiletIncident.reset('gully');
       renderNightActions();renderIncidentUI();
     },character);
     if(character==='raven')await page.getByRole('button',{name:'Færa kerruna · E'}).tap();
     else{
+      await page.locator('#tasks-toggle').tap();
       await page.locator('#incident-action').tap();
       await page.locator('#call-raven').tap();
     }
+    await page.waitForFunction(()=>parkEffects.get('shovel').buffer&&effectsContext.state==='running');
     const rv=await page.evaluate((key)=>{
+      cancelAnimationFrame(animationId);
       const ready=()=>key==='raven'?winterTrailer.phase==='shovelling':
         winterTrailer.phase==='staged'&&toiletIncident.phase==='working';
       function advance(dt){
@@ -45,7 +49,8 @@ async function examine(browser,character,reducedMotion){
       // Normal focus: Raven when controlled; still Gully when she calls the helper.
       Object.assign(camera,{x:player.x,y:player.y});
       const begin={x:who.x,y:who.y}, poses=[], artwork=[];
-      const fill=ctx.fillRect;
+      const fill=ctx.fillRect,realSfx=playParkEffect, sounds=[];
+      playParkEffect=(name,gain)=>{if(name==='shovel')sounds.push({elapsed:shovelWorkState().elapsed,gain});realSfx(name,gain);};
       let paint=[];
       ctx.fillRect=function(x,y,w,h){
         if(['#9ab8c8','#f5fcff'].includes(this.fillStyle))paint.push([this.fillStyle,x,y,w,h]);
@@ -53,14 +58,14 @@ async function examine(browser,character,reducedMotion){
       };
       try{
         for(let i=0;i<35;i++){
-          advance(.055);
+          advance(.055);updateShovelEffect();
           paint=[];draw();
           const time=key==='raven'?winterTrailer.playerWorkPose.elapsed:toiletIncident.elapsed;
           const pose=winterTrailer.workPose(who,time);
           poses.push(pose);artwork.push(paint);
         }
-      }finally{ctx.fillRect=fill;}
-      return {reduced:!motionOK,begin,end:{x:who.x,y:who.y},car,bed,poses,artwork,width:scene.width,height:scene.height};
+      }finally{ctx.fillRect=fill;playParkEffect=realSfx;}
+      return {reduced:!motionOK,begin,end:{x:who.x,y:who.y},car,bed,poses,artwork,sounds,playing:!!parkEffects.get('shovel').playing,width:scene.width,height:scene.height};
     },character);
     assert.equal(rv.reduced,reducedMotion==='reduce');
     assert.deepEqual(rv.begin,rv.end,'Raven plants his feet while shovelling');
@@ -76,6 +81,14 @@ async function examine(browser,character,reducedMotion){
     assert.ok(shovelCoordinates.every(p=>p[1]>0&&p[1]<rv.width&&p[2]>0&&p[2]<rv.height),'Shovel stays on the mobile canvas');
     const snowCoordinates=rv.artwork.flat().filter(p=>p[0]==='#f5fcff');
     assert.ok(new Set(snowCoordinates.map(p=>p.slice(1,3).join(','))).size>=6,'Mobile canvas painted moving snow');
+    assert.equal(rv.sounds.length,2,'one sample per shovel stroke');
+    for(let i=0;i<rv.sounds.length;i++){
+      assert.ok(rv.sounds[i].elapsed>=i*1.6+.16&&rv.sounds[i].elapsed<i*1.6+.31);
+      assert.ok(rv.sounds[i].gain>0&&rv.sounds[i].gain<=.64);
+    }
+    assert.equal(rv.playing,true,'audio is decoded and actually started');
+    await page.locator('#open-settings').tap();
+    assert.equal(await page.evaluate(()=>parkEffects.get('shovel').playing),null,'paused work stops the sample');
     assert.deepEqual(errors,[]);
     console.log('PASS '+character+' / '+reducedMotion+' (390×844 simulated touch): grounded shovel, snow lands in trailer');
   }finally{await page.close();}
