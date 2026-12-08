@@ -83,6 +83,8 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
           <section class="quest-row" data-task="deer" hidden><h2>Hreindýrahliðið</h2><p id="deer-task"></p><button type="button" data-task-map>Finna á korti · 13</button></section>
           <section class="quest-row" data-task="bear" hidden><h2>Ísbjarnavaktin</h2><p id="bear-task"></p><button type="button" data-task-map>Finna á korti · 10</button></section>
           <section class="quest-row" data-task="tree" hidden><h2>Jólatréð</h2><p id="tree-task"></p><button type="button" data-task-map>Finna á korti · 1</button></section>
+          <section class="quest-row" data-task="gryla" hidden><h2>Stöðva Grýlu</h2><p>Grýla skelfir gestina. Finndu leið til að stöðva hana.</p><button type="button" data-task-map>Finna á korti</button></section>
+          <section class="quest-row" data-task="returnTool" hidden><h2>Slökkvitækið</h2><p>Skilaðu slökkvitækinu við Baksturskofann (2).</p><button type="button" data-task-map>Finna á korti · 2</button></section>
           <section class="quest-row" data-task="snowman" hidden><h2>Nef snjókarlsins</h2><p id="snowman-task"></p><button type="button" data-task-map>Finna á korti</button></section>
           <section class="quest-row" data-task="snowballs" hidden><h2>Snjóboltar á gesti</h2><p id="snowballs-task"></p><button type="button" data-task-map>Finna á korti</button></section>
           <section class="quest-row" data-task="flag" hidden><h2>Fáninn</h2><p id="flag-task"></p><button type="button" data-task-map>Finna á korti · 14</button></section>
@@ -103,6 +105,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
       <button id="night-primary" type="button" hidden></button>
       <button id="night-secondary" type="button" hidden></button>
     </section>
+    <p id="need-notice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <div class="bottom-tools">
       <section class="profile" aria-label="Staða persónu">
         <figure class="profile-figure">
@@ -115,15 +118,15 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
             <meter id="energy" min="0" max="100" value="100"></meter>
           </div>
           <div class="vital hunger">
-            <label for="hunger">Hungur</label><span aria-hidden="true">0%</span>
+            <label for="hunger">Hungur<small class="need-indicator" aria-hidden="true"></small></label><span aria-hidden="true">0%</span>
             <meter id="hunger" min="0" max="100" value="0" aria-valuetext="0%"></meter>
           </div>
           <div class="vital thirst">
-            <label for="thirst">Þorsti</label><span aria-hidden="true">0%</span>
+            <label for="thirst">Þorsti<small class="need-indicator" aria-hidden="true"></small></label><span aria-hidden="true">0%</span>
             <meter id="thirst" min="0" max="100" value="0" aria-valuetext="0%"></meter>
           </div>
           <div class="vital stress">
-            <label for="stress">Stress</label><span aria-hidden="true">0%</span>
+            <label for="stress">Stress<small class="need-indicator" aria-hidden="true"></small></label><span aria-hidden="true">0%</span>
             <meter id="stress" min="0" max="100" value="0" aria-valuetext="0%"></meter>
           </div>
         </div>
@@ -179,5 +182,5 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <p class="credit">© 2026 Aron Þór Guðmundsson</p>
   </dialog>
 </main>
-<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/gardur.js"></script>
+<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/campfire-art.js"></script><script src="park/gardur.js"></script>
 </body></html>

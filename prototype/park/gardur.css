@@ -175,14 +175,37 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
   .vital { font-size: .75rem; }
 }
 
-#night-actions{position:absolute;z-index:4;left:50%;top:max(64px,calc(env(safe-area-inset-top) + 56px));transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;width:max-content;max-width:85vw}
-#night-actions[hidden]{display:none}
-#night-actions button{font-size:.82rem;min-height:38px;padding:7px 11px;box-shadow:0 2px 7px #0008}
-#night-actions button[hidden]{display:none}
+/* Put interactions in the player's line of sight, not against the top HUD. */
+#night-actions{
+  position:absolute;z-index:4;left:50%;
+  top:clamp(132px,var(--action-line,48%),calc(100% - 170px));
+  transform:translate(-50%,-100%);display:flex;align-items:stretch;justify-content:center;
+  gap:10px;width:max-content;max-width:min(630px,calc(100% - 28px));
+}
+#night-actions[hidden],#night-actions button[hidden]{display:none}
+#night-actions button{
+  flex:1 1 auto;min-width:0;min-height:56px;padding:9px 19px;
+  font-size:clamp(1rem,1.2vw,1.14rem);line-height:1.2;font-weight:750;
+  background:#13283e;color:#fff6e4;border:2px solid #688097;border-radius:8px;
+  box-shadow:0 3px 9px #07172a80;text-align:center;text-wrap:balance;
+}
+#night-actions #night-primary{border-color:#f0d496}
+#night-actions button:disabled{opacity:.72}
+#night-actions button:focus-visible{outline:3px solid white;outline-offset:3px}
+#play:has(#task-list:not([hidden])) #night-actions{visibility:hidden}
 .credit{color:#d8dce1;font-size:.78rem}
-#play[data-room="shop"] #night-actions{top:auto;bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px))}
-@media(max-width:520px){#night-actions{top:auto;bottom:max(170px,calc(env(safe-area-inset-bottom) + 158px))}#night-actions button{font-size:.74rem}}
-@media(max-height:480px) and (orientation:landscape){#night-actions{top:57px;bottom:auto}#play[data-room="shop"] #night-actions{bottom:auto;top:57px}}
+#play[data-room="shop"] #night-actions{
+  top:auto;bottom:max(112px,calc(env(safe-area-inset-bottom) + 104px));transform:translateX(-50%);
+}
+@media(max-width:520px){
+  #night-actions{gap:7px;max-width:calc(100% - 20px)}
+  #night-actions button{min-height:50px;padding:8px 12px;font-size:1rem}
+}
+@media(max-height:480px) and (orientation:landscape){
+  #night-actions{top:clamp(118px,var(--action-line,48%),calc(100% - 120px));max-width:calc(100% - 150px)}
+  #night-actions button{min-height:48px;padding:7px 13px}
+  #play[data-room="shop"] #night-actions{top:clamp(118px,48%,calc(100% - 100px));bottom:auto;transform:translate(-50%,-100%)}
+}
 
 #winter-hud{position:absolute;inset:0;pointer-events:none;z-index:3}
 #winter-notices{position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 54px));right:max(14px,env(safe-area-inset-right));width:min(300px,calc(100% - 28px));display:grid;justify-items:end;gap:5px}
@@ -222,15 +245,12 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 }
 @media(max-width:520px){#park-notices{top:max(55px,calc(env(safe-area-inset-top) + 47px))}}
 @media(min-width:521px) and (min-height:481px){
-  #play:not([data-room="shop"]):has(#park-notices > :not([hidden])) #night-actions{margin-top:48px}
-  #play:not([data-room="shop"]):has(#storm-banner:not([hidden])):has(#night-alert:not([hidden])) #night-actions{margin-top:82px}
 }
 @media(max-height:480px) and (orientation:landscape){
   #park-notices{display:flex;align-items:flex-start;justify-content:center;width:min(420px,calc(100% - 28px))}
   #winter-hud:has(#park-notices > :not([hidden])) #winter-notices{margin-top:48px}
   #winter-notices:has(#task-list:not([hidden])) #tracked-task-label{display:none}
   #winter-hud:has(#park-notices > :not([hidden])) #task-list{max-height:max(38px,min(28svh,calc(100svh - 267px)))}
-  #play:not([data-room="shop"]):has(#park-notices > :not([hidden])) #night-actions{margin-top:48px}
 }
 /* A shared handset silhouette for outgoing and incoming game calls. */
 #phone-dialog.phone-shell,.phone-shell{
@@ -282,3 +302,18 @@ dialog{width:min(750px,94vw);max-height:90svh;overflow:auto;background:#14273c;c
 #call-raven{grid-template-columns:36px 1fr;column-gap:12px;align-items:center}
 #call-raven img{grid-row:span 2}
 #call-raven span{grid-column:2}
+
+/* Separate character needs from the task and weather banners. */
+#need-notice{position:absolute;z-index:5;left:50%;top:65%;transform:translate(-50%,-50%);
+  pointer-events:none;max-width:min(82vw,570px);width:max-content;margin:0;padding:.48rem .9rem;
+  border:1px solid #e5b467;border-radius:9px;background:#382916f5;color:#fff0ca;
+  text-align:center;font-size:clamp(.82rem,2.4vw,1.1rem);font-weight:750;box-shadow:0 3px 10px #09131e60}
+#need-notice[hidden]{display:none}
+#need-notice[data-level="critical"]{background:#4a2029f7;border:2px solid #ffbcb1;color:#fff0ee;
+  font-size:clamp(.93rem,3vw,1.4rem);padding:.52rem 1rem}
+.need-indicator{display:none;margin-inline-start:.33rem;padding:.08em .28em;border-radius:.25rem;
+  font-size:.59rem;font-weight:800;line-height:1.05;vertical-align:middle}
+.vital[data-need-level="warning"]{--fill:#ffd184}
+.vital[data-need-level="critical"]{--fill:#ff9a8f}
+.vital[data-need-level="warning"] .need-indicator{display:inline-block;background:#553b1c;color:#fff0c7}
+.vital[data-need-level="critical"] .need-indicator{display:inline-block;background:#621e2c;color:#fff0ee}

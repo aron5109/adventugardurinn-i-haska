@@ -43,7 +43,7 @@ try{
    const timing=await page.evaluate(()=>{
     cancelAnimationFrame(animationId);
     const start=clock;const started={toilet:0};
-    for(let i=1;i<=960;i++){
+    for(let i=1;i<=1200;i++){
      clock=start+i*.25;
      updateTaskStarts(.25);
      for(const id of introducedTasks)if(!(id in started))started[id]=i*.25;

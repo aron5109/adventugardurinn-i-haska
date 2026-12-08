@@ -8,6 +8,14 @@ Uppfært: **8. desember 2026**.
 - Slökkvitækið er við hægri enda Baksturskofans. **T** á kortinu er tækið; **S** er snjóboltaforinginn. Ef jólatréð brennur leiðir verkefnið fyrst að tækinu og svo til baka. Ef aðeins neistar er enn hægt að slökkva á ljósunum án tækisins. Rauður brúsi, svartur stútur og sýnileg úðabuna. Falinn eiginleiki viðbættur sem endist út vaktina.
 - Vafrapróf fyrir Gullý með lyklaborði og Raven með snertingu og minnkaðri hreyfingu (390×844). Sýndarsími, ekki raunverulegt tæki. `tools/check_snowman_browser.cjs`, `tools/check_extinguisher_browser.cjs`. Aðalútgáfan óbreytt.
 
+## Stærri aðgerðir, skil á tæki og eldstæðið
+
+- Aðgerðahnappar eru stærri, með skýrari birtuskilum og miðjaðir nálægt persónunni, í stað þess að birtast við efri skjábrún. Tveir valkostir, eins og kakó og sykurpúðar, geta birst hlið við hlið.
+- Eftir notkun þarf að skila slökkvitækinu á sama stað við Baksturskofann. Jólatrésverkefnið helst opið eftir slökkvun og leiðsögn færist aftur að kofanum. „Stöðva Grýlu“ er nýtt verkefni sem gefur ekki upp lausnina.
+- Börnin við eldstæðið hafa hvort sitt útlit og smávægilega hreyfingu við að rista sykurpúða. Logarnir hreyfast áfram á lægri hraða í stillingu fyrir minni hreyfingu.
+- Gullý og Raven byrja með 70% orku: 42/60 og 56/80. Hvíld bætir við 0,28 orkustigum á sekúndu. Sykurpúðar bæta við 8 orkustigum; pylsa heldur sínum fyrri orkuáhrifum. Hungur, þorsti og stress gefa viðvörun frá 90% og stærri, nafngreinda viðvörun við 100%. Við hámark koma fram ólík viðbrögð án þess að stýring tapist. Leyst verkefni lækkar stress um 25 prósentustig, þó aldrei niður fyrir núll.
+- Prófun: `tools/check_context_actions_browser.cjs` á tölvu, farsíma og láréttum snertiskjá; `tools/check_extinguisher_browser.cjs` með lyklaborði og snertingu fyrir báðar persónur. Aðalslóðin óbreytt.
+
 ## Leiðarpíla og sýnileiki verkefna
 
 - Pílan heldur auðu bili frá mynd þess sem hún bendir á og birtist helst fyrir neðan það. Ef þar er ekki pláss velur hún hreina hlið eða felur sig; jaðarleiðsögn virkar áfram. Hún hverfur þegar leikmaður er alveg kominn að markinu.

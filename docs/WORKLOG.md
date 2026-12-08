@@ -258,3 +258,11 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 ## 8. desember 2026 · Leiðsögn og tilkynningar
 
 - Setti bil milli leiðarpílunnar og markmyndarinnar, fel hana alveg við markið og varðveiti merkjasýningu á skjábrún. Valið verkefni sker sig úr og tölvulistinn stækkar með verkefnum. Færði veðurtilkynningar efst fyrir miðju.
+
+
+## 8. desember 2026 · Aðgerðir, endurskil og eldstæði
+
+- Stækkaði aðgerðahnappa og færði þá nær persónunni. Bætti við skilum á slökkvitæki og verkefninu „Stöðva Grýlu“ án þess að segja leikmanni lausnina.
+- Tvö aðskilin börn, sykurpúðaprik og lifandi logar við eldstæðið, án breytinga á snjóboltabörnum.
+
+- Orka byrjar í 70%, hvíld gefur hægari endurheimt en matur skilar meiri orku. Viðvaranir við 90% og 100% og lækkað stress við lok verkefnis eru prófuð fyrir báðar persónur.
