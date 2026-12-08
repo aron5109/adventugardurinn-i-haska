@@ -1189,8 +1189,8 @@ function mapObjectives(){
   if(winterDeer.active)place('deer',13,winterDeer.gateBroken?'13 · Hreindýrahliðið. Lagaðu hliðið fyrst.':'13 · Hreindýrahliðið. Númer við laus dýr sýna þau sem á eftir að leiða heim.',deerGate);
   if(['reported','performing','return'].includes(winterBear.phase))place('bear',10,
     winterBear.phase==='performing'?'10 · Snaginn í kamrinum. Skilaðu búningnum hingað eftir vaktina.':'10 · Ísbjarnarbúningurinn. Snaginn er hægra megin inni í kamrinum.');
-  if(nightEvents.tree==='fire'&&!hasExtinguisher)entries.push({id:'tree',placeId:2,point:extinguisherStand,mark:'S',
-    description:'2 · Sæktu slökkvitækið við enda Baksturskofans.'});
+  if(nightEvents.tree==='fire'&&!hasExtinguisher)entries.push({id:'tree',placeId:2,point:extinguisherStand,mark:'T',
+    description:'T · Slökkvitæki við hægri enda Baksturskofans (staður 2).'});
   else if(nightEvents.tree==='sparks'||nightEvents.tree==='fire')place('tree',1,nightEvents.tree==='fire'?'1 · Jólatréð. Notaðu slökkvitækið.':'1 · Jólatréð. Slökktu á ljósunum.');
   if(flagBriefed()&&(nightEvents.flag==='down'||nightEvents.flag==='hoisting'))place('flag',14,'14 · Fánastöngin. Hífðu fánann upp.');
   if(snowballQuest.active){

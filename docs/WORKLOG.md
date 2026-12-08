@@ -252,3 +252,5 @@ Stuttar færslur eftir hvern afmarkaðan áfanga. Núverandi staða og næsta sk
 - Frumteiknað snjókarlsmyndlag og aðskilið gulrótarlag, staðsetning lesin af tveimur ljósastaurum í viðmiðunarmynd. Tvö gagnvirk skref, kortaleiðsögn og stillingapróf.
 - Slökkvitæki teiknað við Baksturskofann og í notkun. Varðveitti slökkvun jólatrésljósa fyrir íkveikju, bætti við úðasenu þegar eldur kviknar og falinni víxlverkun.
 - Vafrapróf ná yfir lyklaborð og snertingu, nýja vakt, slökkvun og 35 sekúndna bið milli nýrra verkefna.
+
+- Aðgreindi T-merki slökkvitækisins frá S-merki snjóboltaforingjans. Samtímapróf staðfestir bæði merki og skýringar í kortinu.

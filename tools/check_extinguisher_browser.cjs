@@ -29,6 +29,16 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    await prepare(65);
    assert.equal(await p.evaluate(()=>canWalk(extinguisherStand.x,extinguisherStand.y)),true);
    assert.equal(await p.evaluate(()=>mapObjectives().find(e=>e.id==='tree').point===extinguisherStand),true);
+   const both=await p.evaluate(()=>{
+     snowballQuest.report();
+     const objectives=mapObjectives();
+     drawMap();
+     const legend=document.querySelector('#map-task').textContent;
+     return {marks:objectives.filter(e=>['tree','snowballs'].includes(e.id)).map(e=>[e.id,e.mark]),legend};
+   });
+   assert.deepEqual(both.marks,[['tree','T'],['snowballs','S']]);
+   assert.match(both.legend,/T · Slökkvitæki/);
+   assert.match(both.legend,/S · Snjóboltaforinginn/);
    assert.equal(await p.evaluate(()=>beginTreeSpray()),false);
    await p.evaluate(()=>{
      Object.assign(player,{x:extinguisherStand.x,y:extinguisherStand.y});
