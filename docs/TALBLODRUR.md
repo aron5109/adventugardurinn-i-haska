@@ -37,6 +37,10 @@ Talblaðran er teiknuð á sama Canvas og persónan, með stölluðum kanti í 1
 
 Festipunkturinn notar sömu vörpun staðsetningar og persónan. Blaðran fylgir því göngu og breytingum á aðdrætti. Leturstærðin er föst í hnitum Canvas svo textinn minnki ekki með persónunni þegar dregið er frá. Breiddin er að hámarki 220 Canvas-pixlar og textinn skiptist á línur eftir mældri breidd. Staðsetning er færð inn frá köntum teikniflatarins þegar þörf er á.
 
+## Óvalda persónan og bæjarstjórinn
+
+Í Snjóvaktinni gengur óvalda aðalpersónan um miðsvæðið og fær eigin talblöðrur þegar hún er í sýn. Bæjarstjórinn segir við fánastöngina: „Það vantar fleiri fána hérna“, „Stærsti fáninn“ og „Bær tækifæranna“. Símtalið sem opnar fánaverkefnið er aðskilið. Almennar talblöðrur gestapersóna birtast ekki yfir setningu spilarans eða þegar símtal stendur yfir.
+
 ## Setningar tengdar kamarerindinu
 
 Fimm setningar úr óbreyttum listunum tengjast nú raunverulegri framvindu `rink_toilet` þegar Gully er valin. Svör Raven eru merkt honum á erindisspjaldinu; talblöðrurnar fylgja Gully.

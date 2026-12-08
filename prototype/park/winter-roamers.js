@@ -12,10 +12,12 @@ const WINTER_ROAMER_ROUTES = Object.freeze({
   mayor: [[1496,1126],[1505,1076],[1545,1072],[1562,1107],[1542,1138],[1517,1147]],
   'guest-a': [[858,1068],[909,1136],[957,1101],[958,1068]],
   'guest-b': [[962,1050],[952,1111],[905,1138],[860,1090]],
-  raven: [[885,795],[903,784],[911,804],[892,818],[871,803]]
+  raven: [[885,795],[903,784],[911,804],[892,818],[871,803]],
+  gully: [[879,801],[868,783],[889,780],[903,798],[894,819]]
 });
 
-function createWinterRoamers({canWalk, project, drawRaven}) {
+function createWinterRoamers({canWalk, project, drawPatrol}) {
+  const patrolNames={raven:"Raven",gully:"Gully"},patrolSpeed={raven:22,gully:16};
   const scareDistance=61, relaxDistance=83, scareDuration=3.2;
   const catPause=.45+1.2+2.4+.75+.45;
   function catPose(e,reduced){
@@ -28,7 +30,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     if(t<4.05)return ['groom',Math.floor((t-1.65)/.15)%8];
     return ['rise',Math.min(2,Math.floor((t-4.8)/.15))];
   }
-  let actors={}, panics=new Map(), clock=0, showRaven=false;
+  let actors={}, panics=new Map(), clock=0, patrolId=null;
   function clearLine(ax,ay,bx,by){
     const checks=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/2));
     for(let i=0;i<=checks;i++)
@@ -86,14 +88,14 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function actor(id,name,speed) {
     const stops=WINTER_ROAMER_ROUTES[id].map(ground).filter(Boolean);
     const home=stops[0]||{x:885,y:795};
-    return {kind:id.startsWith('guest-')?'winter-guest':'winter-roamer',id,name,character:id==='raven'?'raven':null,...home,groundX:home.x,groundY:home.y,
+    return {kind:id.startsWith('guest-')?'winter-guest':'winter-roamer',id,name,character:patrolNames[id]?id:null,...home,groundX:home.x,groundY:home.y,
       stops,index:1,path:[],speed,dx:1,dy:0,facing:'down',moving:false,step:0,
-      phone:false,scared:false,scareKey:id,catRestStart:-Infinity,nextCatRest:clock+7,restUntil:id==='raven'?clock+2.2:0};
+      phone:false,scared:false,scareKey:id,catRestStart:-Infinity,nextCatRest:clock+7,restUntil:patrolNames[id]?clock+2.2:0};
   }
   function reset(){
-    clock=0;showRaven=false;panics=new Map();
+    clock=0;patrolId=null;panics=new Map();
     actors={gryla:actor('gryla','Grýla',39),cat:actor('cat','Jólakötturinn',27),
-      mayor:actor('mayor','Bæjarstjórinn',18),raven:actor('raven','Raven',22),
+      mayor:actor('mayor','Bæjarstjórinn',18),
       'guest-a':actor('guest-a','Gestur',18),'guest-b':actor('guest-b','Vegfarandi',16)};
     guestsVisible=true;
   }
@@ -132,7 +134,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
           e.catRestStart=clock;e.restUntil=clock+catPause;e.nextCatRest=e.restUntil+13;
           break;
         }
-        if(e.id==='raven'&&!e.path.length){
+        if(e.character&&!e.path.length){
           e.restUntil=clock+1.05+(e.index%3)*.3;
           break;
         }
@@ -188,38 +190,37 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function update(dt,{player,inside=false,helperActive=false,pace,visitorsClosed=false,catScene=false,catTarget=null,mayorCalling=false}={}){
     if(!Number.isFinite(dt)||dt<0)return;
     clock+=dt;
-    const visible=player?.character==='gully'&&!helperActive;
-    if(visible&&!showRaven){
-      // The active errand has its own Raven pose. Restart the off-duty loop at
-      // the familiar rally point if he switches back from his work assignment.
-      actors.raven=actor('raven','Raven',22);
-      panics.delete('raven');
+    const next=player?.character==='gully'?(helperActive?null:'raven'):player?.character==='raven'?'gully':null;
+    if(next!==patrolId){
+      // Raven's active errand has its own rendered actor, not a second patrol.
+      if(patrolId){delete actors[patrolId];panics.delete(patrolId);}
+      patrolId=next;
+      if(next)actors[next]=actor(next,patrolNames[next],patrolSpeed[next]);
     }
-    showRaven=visible;guestsVisible=!visitorsClosed;
+    guestsVisible=!visitorsClosed;
     for(const e of Object.values(actors)){
       if(e.kind==='winter-guest'&&!guestsVisible)continue;
       if(e.id==='cat'&&catScene){e.path=[];e.catRestStart=-Infinity;e.restUntil=0;chase(e,catTarget,dt);continue;}
       if(e.id==='cat'&&e.chaseGoal){delete e.chaseGoal;delete e.chasePath;}
-      if(e.id==='raven'&&!showRaven)continue;
       const beforeX=e.x,beforeY=e.y;
-      const [ox,oy]=e.kind==='winter-guest'||e.id==='mayor'||(e.id==='raven'&&showRaven)?
+      const [ox,oy]=e.kind==='winter-guest'||e.id==='mayor'||e.character?
         offset(e.groundX,e.groundY,e.scareKey):[0,0];
       e.scared=Math.abs(ox)+Math.abs(oy)>.05;
       const p=panics.get(e.scareKey),settling=p&&clock-p.start<scareDuration;
-      if(e.id==='raven'&&settling)
+      if(e.character&&settling)
         e.restUntil=Math.max(e.restUntil,p.start+scareDuration+.45);
       if(!settling&&e.speed&&clock>=e.restUntil)advance(e,dt*e.speed*paceFor(e,pace));
       e.x=e.groundX+ox;e.y=e.groundY+oy;
       const moved=Math.hypot(e.x-beforeX,e.y-beforeY);
       e.moving=moved>.001;e.step+=moved;
       if(e.scared||settling)orient(e,(e.x-beforeX)*20,(e.y-beforeY)*20);
-      if(e.id==='raven'&&!e.moving&&!inside&&player&&Math.hypot(player.x-e.x,player.y-e.y)<50)
+      if(e.character&&!e.moving&&!inside&&player&&Math.hypot(player.x-e.x,player.y-e.y)<50)
         orient(e,player.x-e.x,player.y-e.y);
       e.phone=e.id==='mayor'&&(mayorCalling||!e.scared&&(clock+3)%13<9);
     }
   }
   function entities(){
-    return [actors.gryla,actors.cat,actors.mayor,...(showRaven?[actors.raven]:[]),...(guestsVisible?[actors['guest-a'],actors['guest-b']]:[])];
+    return [actors.gryla,actors.cat,actors.mayor,...(patrolId?[actors[patrolId]]:[]),...(guestsVisible?[actors['guest-a'],actors['guest-b']]:[])];
   }
   function panicOffset(x,y,key=String(Math.round(x))+','+String(Math.round(y))){
     return offset(x,y,key);
@@ -521,7 +522,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
   function draw(ctx,e,{scale=1,elevation=1,reducedMotion=false,shadow,viewport}={}){
     const [x,y]=project(e.x,e.y);
     if(viewport&&(x<-54*scale||x>viewport.width+54*scale||y<-12*scale||y>viewport.height+54*scale))return;
-    if(e.id==='raven'){if(drawRaven)drawRaven(e,{reducedMotion:false});}
+    if(e.character){if(drawPatrol)drawPatrol(e);}
     else {
       const k=scale*(.8+.2*elevation);
       if(shadow)shadow(x,y,(e.id==='mayor'||e.kind==='winter-guest'?6:11)*k,Math.max(1,2.6*k),.26);
@@ -536,7 +537,7 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
       ctx.restore();
     }
     if(e.scared){
-      const z=(e.id==='cat'?39:e.id==='raven'?30:31)*scale;
+      const z=(e.id==='cat'?39:e.character?30:31)*scale;
       ctx.save();
       rect(ctx,x-4*scale,y-z-7*scale,8*scale,8*scale,'#303043');
       rect(ctx,x-3*scale,y-z-6*scale,6*scale,6*scale,'#ffc979');
@@ -546,5 +547,5 @@ function createWinterRoamers({canWalk, project, drawRaven}) {
     }
   }
   reset();
-  return {reset,update,entities,panicOffset,draw};
+  return {reset,update,entities,panicOffset,draw,patrol:()=>actors[patrolId]||null};
 }

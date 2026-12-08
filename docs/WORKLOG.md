@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-08 · Talblöðrur annarra persóna
+
+- Gully og Raven skiptast á að ganga um miðsvæðið og tala þegar hinn karakterinn er valinn. Bætti við þremur setningum bæjarstjórans við fánastöngina; símtal hans er óbreytt. Talblöðrur víkja fyrir setningu spilarans og símtölum.
+
 ## 2026-12-07 · Snjór, fánasímtal og farsímahreyfingar
 
 - Ræsti veðuratvikið við fyrstu nálgun að hreindýrum í stað fösts tíma. Hélt stillingaprófinu. Snjótaumar færast í báðum hreyfistillingum og eldingin teiknast í átt að hliðinu eða í stefnumiða á brún skjás.

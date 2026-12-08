@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const src=name=>fs.readFileSync(path.resolve(__dirname,'../prototype/park',name+'.js'),'utf8');
 const main=src('gardur');
-const collision=main.match(/function inside\(x,y,polygon\) \{[\s\S]*?\n\}\nfunction canWalk\(x,y\) \{[\s\S]*?\n\}/);
+const collision=main.match(/function inside\(x,y,polygon\) \{[\s\S]*?\n\}\nlet winterDeer=null;\nfunction canWalk\(x,y\) \{[\s\S]*?\n\}/);
 assert.ok(collision,'load the actual production walk collision functions');
 // Canvas test double identifies prepared sprites by their pixel commands.
 const env={document:{createElement(){
@@ -16,18 +16,30 @@ vm.runInContext([src('world'),src('camera'),src('hotdog'),src('night-characters'
   'Object.assign(globalThis,{createWinterRoamers, canWalk});'].join('\n'),env);
 const ravenRender=[];
 const game=env.createWinterRoamers({canWalk:env.canWalk,project:(x,y)=>[x,y],
-  drawRaven:(e,opts)=>ravenRender.push([e.id,opts.reducedMotion])});
+  drawPatrol:e=>ravenRender.push(e.id)});
 const gully={character:'gully',x:829,y:718}, raven={...gully,character:'raven'};
 const names=()=>Array.from(game.entities(),a=>a.id), roamer=id=>game.entities().find(a=>a.id===id);
 const initial=[885,795];
 game.update(0,{player:gully});
-assert.deepEqual(names(),['gryla','cat','mayor','raven']);
+assert.equal(game.patrol().id,'raven');
+assert.equal(names().filter(id=>id==='raven'||id==='gully').length,1);
 assert.deepEqual([roamer('raven').x,roamer('raven').y],initial);
 game.update(0,{player:gully,helperActive:true});
 assert.ok(!names().includes('raven'),'no second Raven when already helping');
 game.update(0,{player:raven});
 assert.ok(!names().includes('raven'),'no NPC copy when Raven is the player');
-console.log('✓ Live Raven only appears for Gully, near the center and not duplicated');
+assert.equal(game.patrol().id,'gully');
+const gullyStart=[game.patrol().x,game.patrol().y];
+let traveled=false;
+for(let i=0;i<90;i++){
+  game.update(.1,{player:raven});const p=game.patrol();
+  assert.ok(env.canWalk(p.x,p.y));
+  if(Math.hypot(p.x-gullyStart[0],p.y-gullyStart[1])>10)traveled=true;
+}
+assert.ok(traveled,'Gully patrols the central area on Raven shifts');
+screenshotSignature(game.patrol(),true);
+assert.equal(ravenRender.at(-1),'gully');
+console.log('✓ Both patrol around the center only when not controlled');
 
 game.reset();
 let sawFlee=false,sawReturn=false,resumedPatrol=false,movedGrylaDuringFlee=false,phoneTime=0;
@@ -90,5 +102,5 @@ for(const id of ['gryla','cat','mayor']){
   assert.ok(screenshotSignature(p,true)!==screenshotSignature(q,true),id+' walking must not glide under reduced motion');
 }
 screenshotSignature(roamer('raven'),true);
-assert.deepEqual(ravenRender.at(-1),['raven',false]);
+assert.equal(ravenRender.at(-1),'raven');
 console.log('✓ Every original sprite draws, animates with and without reduced decorative motion');

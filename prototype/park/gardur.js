@@ -138,7 +138,7 @@ let bearWaveFrom=-10,bearWaveGuests=[];
 const bearVenues=[3,8,12,15].map(id=>PLACES.find(p=>p.id===id));
 function nearbyBearGuests(){
   return [...winterSnowball.kids.filter(k=>!snowballQuest.hideTarget||k.id!==snowballQuest.target),
-    ...winterRoamers.entities().filter(e=>e.kind==='winter-guest'||e.id==='mayor'||e.id==='raven')]
+    ...winterRoamers.entities().filter(e=>e.kind==='winter-guest'||e.id==='mayor'||e.character)]
     .filter(e=>!e.scared&&Math.hypot(e.x-player.x,e.y-player.y)<58);
 }
 function renderBearTask(){
@@ -159,7 +159,7 @@ const snowballQuest=SNOWBALL_QUEST.create();
 const snowLeader=()=>winterSnowball.kids.find(k=>k.id===snowballQuest.target);
 const yuleCat=()=>winterRoamers.entities().find(o=>o.id==='cat');
 const winterTrailer = WINTER_TRAILER.create({canWalk});
-const winterRoamers = createWinterRoamers({canWalk,project,drawRaven:drawPerson});
+const winterRoamers = createWinterRoamers({canWalk,project,drawPatrol:drawPerson});
 const incidentCard = $('#incident-card'), incidentAction = $('#incident-action');
 let incidentUIKey = '';
 
@@ -561,7 +561,31 @@ function drawShopInterior(){
 
 const dialogue = {"gully":{"idle":["Þetta verður nú ljómandi hjá okkur.","Gaman að sjá svona líf hérna.","Hvar lagði ég nú hanskana?","Ég átti einhvers staðar heitt kakó.","Það er nú ansi notalegt hérna.","Þetta reddast. Ég er með límband.","Aðeins að anda. Svo áfram!","Ætli ég nái einum kakósopa?","Ég ætti að telja skrefin mín.","Mikið eru þessi ljós nú falleg.","Mikið væri nú gott að setjast aðeins.","Jæja, tökum einn hring í viðbót."],"events":["Já, ég kem! Hvar ertu?","Haldið í húfurnar!","Ó, ekki þessi sería líka.","Æ, grípið þetta áður en það fer lengra!","Ég þarf eiginlega að vera tvær.","Svona! Nú er þetta jólalegt.","Við náum þessu. Bara aðeins áfram!","Okkur tókst það! Hver vill kakó?"]},"raven":{"idle":["Þetta er létt.","Ég er með þetta.","Hvar eru pylsurnar?","Það vantar aðeins meiri bassa í þetta jólalag.","Ég væri til í einn tvöfaldan espresso.","Engin pressa.","Þetta er bara góð upphitun.","Ég er eiginlega of svalur fyrir þennan kulda.","Einn með öllu, takk.","Góður fílingur hérna.","Ég vinn best undir pressu.","Spurning um að setja upp sólhlífðargleraugun.","Kaffi fyrst. Svo heimsyfirráð.","Þetta er minn heimavöllur.","Ég er í mínu elementi.","Jólasveinninn mætti taka sér mig til fyrirmyndar.","Pylsa væri ekki vitlaus núna.","Smooth.","Easy peasy.","Það er ákveðinn stíll yfir þessu.","Hver er DJ hérna?","Kaffi er lykillinn að árangri.","Bara business as usual.","Living the dream.","Ekki amalegt að vera ég."],"events":["Challenge accepted.","Ekki í minni vakt.","Raven speaking.","Bring it on.","Like a boss.","Smá gola.","Vantar eldsneyti á vélina.","Þetta er orðið pylsumál.","Kaffi. Svart. Strax.","Stay cool, Raven.","That's what I'm talking about.","Og þá erum við mættir aftur.","Full power, baby.","Let's finish this.","Einhver hissa?","Við tölum ekkert um þetta."]}};
 let speech='', speechUntil=0, nextSpeech=0, recentSpeech=[], testIndex=0;
-function resetSpeech(){speech='';speechUntil=0;nextSpeech=clock+3;recentSpeech=[];testIndex=0;}
+let patrolSpeech='', patrolSpeechUntil=0, nextPatrolSpeech=0, recentPatrolSpeech=[];
+const mayorLines=['Það vantar fleiri fána hérna','Stærsti fáninn','Bær tækifæranna'];
+let mayorSpeech='',mayorSpeechUntil=0,nextMayorSpeech=0,mayorLine=0;
+function resetSpeech(){speech='';speechUntil=0;nextSpeech=clock+3;recentSpeech=[];testIndex=0;
+  patrolSpeech='';patrolSpeechUntil=0;nextPatrolSpeech=clock+7;recentPatrolSpeech=[];
+  mayorSpeech='';mayorSpeechUntil=0;nextMayorSpeech=clock+9;mayorLine=0;
+}
+function visibleParkSpeaker(npc){
+  if(!npc||npc.scared||winterStorm.active||snowballQuest.followCat||mayorCalling()||toiletIncident.phase==='calling'||
+      kamar.inside||hotdogShop.inside||winterTrailer.playerHidden||!taskList.hidden)return null;
+  const [x,y]=project(npc.x,npc.y);
+  return x>=20&&x<=scene.width-20&&y>=72&&y<=scene.height-28?npc:null;
+}
+function patrolSpeaker(){return visibleParkSpeaker(winterRoamers.patrol());}
+function mayorSpeaker(){return visibleParkSpeaker(winterRoamers.entities().find(e=>e.id==='mayor'));}
+function updatePatrolSpeech(){
+  const npc=patrolSpeaker();
+  if(!npc||(speech&&clock<speechUntil)){patrolSpeech='';return;}
+  if(clock<nextPatrolSpeech||nextSpeech<=clock+3.2||(mayorSpeech&&clock<mayorSpeechUntil))return;
+  const pool=dialogue[npc.character].idle.filter(line=>!recentPatrolSpeech.includes(line));
+  patrolSpeech=pool[Math.floor(Math.random()*pool.length)];
+  recentPatrolSpeech.push(patrolSpeech);if(recentPatrolSpeech.length>5)recentPatrolSpeech.shift();
+  patrolSpeechUntil=clock+3.2;
+  nextPatrolSpeech=patrolSpeechUntil+22+Math.random()*13;
+}
 function sayLine(line){speech=line;speechUntil=clock+Math.max(3,Math.min(5,line.length/12));nextSpeech=speechUntil+25+Math.random()*20;}
 function randomSpeech(){
  const lines=dialogue[player.character].idle;
@@ -569,15 +593,32 @@ function randomSpeech(){
  const line=pool[Math.floor(Math.random()*pool.length)];
  recentSpeech.push(line);if(recentSpeech.length>5)recentSpeech.shift();sayLine(line);
 }
+function updateMayorSpeech(){
+  if(!mayorSpeaker()||(speech&&clock<speechUntil)){mayorSpeech='';return;}
+  if(clock<nextMayorSpeech||nextSpeech<=clock+3.2||(patrolSpeech&&clock<patrolSpeechUntil))return;
+  mayorSpeech=mayorLines[mayorLine++%mayorLines.length];
+  mayorSpeechUntil=clock+3.2;
+  nextMayorSpeech=mayorSpeechUntil+24+Math.random()*12;
+}
 function drawSpeech(){
  if(hotdogShop.eating)return;
  if(clock>=nextSpeech&&toiletIncident.phase!=='calling')randomSpeech();
- if(!speech||clock>=speechUntil)return;
- const [px,py]=hotdogShop.inside?shopProject(hotdogShop.position.x,hotdogShop.position.y):project(player.x,player.y);
- const h=hotdogShop.inside?HOTDOG_SHOP.room.characterHeight*shopLayout().scale:27*camera.scale*(.8+.2*camera.elevation);
+ if(speech&&clock<speechUntil){
+   const [px,py]=hotdogShop.inside?shopProject(hotdogShop.position.x,hotdogShop.position.y):project(player.x,player.y);
+   const h=hotdogShop.inside?HOTDOG_SHOP.room.characterHeight*shopLayout().scale:27*camera.scale*(.8+.2*camera.elevation);
+   drawCharacterSpeech(player.character,speech,px,py,h);
+ }else if(patrolSpeech&&clock<patrolSpeechUntil){
+   const npc=patrolSpeaker();
+   if(npc)drawCharacterSpeech(npc.character,patrolSpeech,...project(npc.x,npc.y),27*camera.scale*(.8+.2*camera.elevation));
+ }else if(mayorSpeech&&clock<mayorSpeechUntil){
+   const mayor=mayorSpeaker();
+   if(mayor)drawCharacterSpeech('mayor',mayorSpeech,...project(mayor.x,mayor.y),27*camera.scale*(.8+.2*camera.elevation));
+ }
+}
+function drawCharacterSpeech(character,text,px,py,h){
  ctx.save();ctx.font='600 14px system-ui, sans-serif';
  const maxWidth=Math.min(220,scene.width-28), lines=[];let line='';
- for(const word of speech.split(' ')){const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>maxWidth-20){lines.push(line);line=word;}else line=candidate;}if(line)lines.push(line);
+ for(const word of text.split(' ')){const candidate=line?line+' '+word:word;if(line&&ctx.measureText(candidate).width>maxWidth-20){lines.push(line);line=word;}else line=candidate;}if(line)lines.push(line);
  const w=Math.min(maxWidth,Math.max(110,...lines.map(t=>ctx.measureText(t).width+20)));
  const bh=lines.length*19+29,x=Math.max(5,Math.min(scene.width-w-5,px-w/2));
  let y=Math.max(5,py-h-16-bh);
@@ -590,7 +631,7 @@ function drawSpeech(){
  }
  ctx.fillStyle='#fff6e3';ctx.strokeStyle='#42372c';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x+w-5,y);ctx.lineTo(x+w-5,y+5);ctx.lineTo(x+w,y+5);ctx.lineTo(x+w,y+bh-5);ctx.lineTo(x+w-5,y+bh-5);ctx.lineTo(x+w-5,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))+7,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px)),y+bh+9);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))-7,y+bh);ctx.lineTo(x+5,y+bh);ctx.lineTo(x+5,y+bh-5);ctx.lineTo(x,y+bh-5);ctx.lineTo(x,y+5);ctx.lineTo(x+5,y+5);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=player.character==='gully'?'#8a5b12':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(characters[player.character].name,x+10,y+15);
+ ctx.fillStyle=character==='gully'?'#8a5b12':character==='mayor'?'#563d76':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(character==='mayor'?'Bæjarstjórinn':characters[character].name,x+10,y+15);
  ctx.font='600 14px system-ui, sans-serif';ctx.fillStyle='#30271e';lines.forEach((t,i)=>ctx.fillText(t,x+10,y+33+i*19));ctx.restore();
 }
 
@@ -910,6 +951,7 @@ function tick(time){
     winterRoamers.update(dt,{player,inside:indoors,helperActive:!['parked','gone'].includes(winterTrailer.phase),
       visitorsClosed:winterStorm.active,pace:winterSnowball.pace,catScene:snowballQuest.followCat,
       catTarget:snowballQuest.phase==='pursuit'?snowLeader():null,mayorCalling:mayorCalling()});
+    updatePatrolSpeech();updateMayorSpeech();
     for(const event of snowballQuest.update(dt,{cat:yuleCat(),kids:winterSnowball.kids})){
       if(event==='seek-cat')announceNight('„Ha ha ha!“ Krakkarnir halda áfram. Talaðu við Jólaköttinn.');
       if(event==='retry')announceNight('Jólakötturinn missti af foringjanum. Þú getur talað við köttinn aftur.');
@@ -919,7 +961,7 @@ function tick(time){
     winterSnowball.update(dt,{enabled:!winterStorm.active&&!snowballQuest.followCat,throwing:!snowballQuest.stopThrowing,
        hiddenKid:snowballQuest.hideTarget?snowballQuest.target:null,
       threat:wanderers.find(o=>o.id==='gryla'),
-      targets:[...wanderers.filter(o=>o.kind==='winter-guest'||['raven','mayor'].includes(o.id)),...(indoors||winterTrailer.playerHidden?[]:[player])],
+      targets:[...wanderers.filter(o=>o.kind==='winter-guest'||o.id==='mayor'||o.character),...(indoors||winterTrailer.playerHidden?[]:[player])],
       onHit:(target,fresh)=>{if(target===player&&fresh)announceNight('Snjóbolti hitti! 25% hægari í 70 sekúndur.');}
     });
     const meal=hotdogShop.update(dt,player,characters[player.character].maxEnergy);
@@ -1019,9 +1061,10 @@ function drawMap(taskId=null){
     m.fillStyle='#15344a';m.fillRect(cx-5,cy-4,10,8);
     m.fillStyle='#95dcd0';m.fillRect(cx-4,cy-3,8,6);
   }
-  const mapRaven=winterTrailer.helper||winterRoamers.entities().find(o=>o.id==='raven')||(player.character==='gully'&&winterTrailer.poses.find(o=>o.kind==='winter-tow-car'&&o.driving));
-  if(mapRaven){
-    const [rx,ry]=pos(mapRaven.x,mapRaven.y);
+  const patrol=winterRoamers.patrol();
+  const mapPartner=winterTrailer.helper||patrol||(player.character==='gully'&&winterTrailer.poses.find(o=>o.kind==='winter-tow-car'&&o.driving));
+  if(mapPartner){
+    const [rx,ry]=pos(mapPartner.x,mapPartner.y);
     m.fillStyle='#6ce4df';m.strokeStyle='#14273c';m.lineWidth=2;m.beginPath();m.arc(rx,ry,5,0,Math.PI*2);m.fill();m.stroke();
   }
   const [x,y]=pos(player.x,player.y);m.fillStyle='#cf3942';m.strokeStyle='white';m.lineWidth=2;m.beginPath();m.arc(x,y,5.5,0,Math.PI*2);m.fill();m.stroke();
@@ -1030,7 +1073,7 @@ function drawMap(taskId=null){
   const shown=selected?[selected]:objectives;
   const bits=shown.map(o=>o.description);
   if(!selected||taskId==='toilet'){
-    if(mapRaven)bits.push('Blágrænn punktur: Raven.');
+    if(mapPartner)bits.push('Blágrænn punktur: '+(patrol?.name||'Raven')+'.');
     if(parked&&player.character==='raven')bits.push('Blágrænn ferningur: bíllinn og kerran.');
   }
   legend.textContent=bits.join(' ');

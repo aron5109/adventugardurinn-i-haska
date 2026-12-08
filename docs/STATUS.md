@@ -1,6 +1,13 @@
 # Núverandi staða
 
-Uppfært: **7. desember 2026**.
+Uppfært: **8. desember 2026**.
+
+## Persónur á miðsvæðinu og við fánastöngina
+
+- Þegar Gully er valin gengur Raven um miðsvæðið; þegar Raven er valinn gengur Gully þar. Óvalda persónan notar sínar eigin setningar og sama teiknaða talblöðrustíl. Hún er merkt á korti. Aktív kerruaðstoð Ravens kemur í stað venjulegs gönguhrings hans.
+- Bæjarstjórinn segir „Það vantar fleiri fána hérna“, „Stærsti fáninn“ og „Bær tækifæranna“ þegar hann sést við fánastöngina. Atvikssímtalið um fallna fánann er óbreytt. Aðeins ein almenn talblaðra er sýnd í einu.
+
+[Snjóvaktin](https://aron5109.github.io/adventugardurinn-i-haska/profun/snjovaktin-persosur/) · `tools/check_patrol_speech_browser.cjs` · `tools/check_mayor_speech_browser.cjs`. Aðalútgáfan er ekki hluti af uppfærslunni.
 
 ## Farsímahreyfing og fyrstu heimsóknir
 
