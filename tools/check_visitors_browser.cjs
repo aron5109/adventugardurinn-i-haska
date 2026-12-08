@@ -18,6 +18,7 @@ const input=process.argv[2]||'demo/gonguprofun.html';
       for(const o of list())if(o.moving)moved.set(o.visitorId,moved.get(o.visitorId)+.2);
     }
     const walkable=sample.every(o=>canWalk(o.x,o.y));
+    const tree=PLACES.find(p=>p.id===1),nearTree=sample.every(o=>o.stops.every(stop=>Math.hypot(stop.x-tree.x,stop.y-tree.y)<132)&&Math.hypot(o.x-tree.x,o.y-tree.y)<150);
     winterRoamers.update(.05,{player,visitorsClosed:true});const hid=list().length===0;
     winterRoamers.update(.05,{player,visitorsClosed:false});
     const guest=list().find(o=>o.visitorId===0&&!o.scared)||list().find(o=>o.visitorId===2&&!o.scared);
@@ -27,10 +28,10 @@ const input=process.argv[2]||'demo/gonguprofun.html';
     draw();drawSpeech();
     // Opening the list suppresses the bubble instead of letting it compete with controls.
     setTaskList(true);updateVisitorSpeech();setTaskList(false);
-    return {count:list().length,walkable,hid,moved:[...moved.values()],line,chosen:chosen?.visitorId,bubbleCleared:visitorBubble===null};
+    return {count:list().length,walkable,nearTree,hid,moved:[...moved.values()],line,chosen:chosen?.visitorId,bubbleCleared:visitorBubble===null};
    });
    assert.equal(result.count,7);
-   assert.ok(result.walkable&&result.hid&&result.bubbleCleared);
+   assert.ok(result.walkable&&result.nearTree&&result.hid&&result.bubbleCleared);
    assert.ok(result.moved.every(t=>t>45),JSON.stringify(result));
    assert.equal(typeof result.line,'string');
    assert.ok([0,2,3,5,6].includes(result.chosen));

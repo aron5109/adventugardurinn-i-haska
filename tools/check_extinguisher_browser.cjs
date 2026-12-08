@@ -16,6 +16,7 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    await click(p.locator('#begin'));
    if(character==='raven')await click(p.locator('label[for=Raven]'));
    await click(p.locator('#confirm'));
+   await p.waitForFunction(()=>parkEffects.get('extinguisher').buffer&&effectsContext.state==='running');
    const prepare=seconds=>p.evaluate(seconds=>{
      const tree=PLACES.find(o=>o.id===1);
      Object.assign(player,{x:tree.x+20,y:tree.y,step:0,moving:false});
@@ -39,7 +40,7 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    assert.deepEqual(both.marks,[['tree','T'],['snowballs','S']]);
    assert.match(both.legend,/T · Slökkvitæki/);
    assert.match(both.legend,/S · Snjóboltaforinginn/);
-   assert.equal(await p.evaluate(()=>beginTreeSpray()),false);
+   assert.deepEqual(await p.evaluate(()=>[beginTreeSpray(),parkEffects.get('extinguisher').playing]),[false,null]);
    await p.evaluate(()=>{
      Object.assign(player,{x:extinguisherStand.x,y:extinguisherStand.y});
      Object.assign(camera,{x:player.x,y:player.y});renderNightActions();
@@ -51,7 +52,9 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
    const fire=p.getByRole('button',{name:'Nota slökkvitæki · F',exact:true});
    if(touch)await fire.tap();else await p.keyboard.press('f');
    assert.deepEqual(await p.evaluate(()=>[nightEvents.tree,treeSprayElapsed!==null,player.moving]),['fire',true,false]);
+   assert.deepEqual(await p.evaluate(()=>[!!parkEffects.get('extinguisher').playing,parkEffects.get('extinguisher').buffer.duration]),[true,.85]);
    await p.waitForFunction(()=>nightEvents.tree==='fixed');
+   assert.equal(await p.evaluate(()=>parkEffects.get('extinguisher').playing),null);
    assert.equal(await p.evaluate(()=>treeSprayElapsed),null);
    assert.match(await p.locator('#night-alert').textContent(),/^Eldurinn er slökktur/);
    const afterFire=await p.evaluate(()=>{
@@ -83,7 +86,9 @@ const target=/^https?:/.test(input)?input:pathToFileURL(path.resolve(input)).hre
      Object.assign(player,{x:gry.x+18,y:gry.y});Object.assign(camera,{x:player.x,y:player.y});renderNightActions();
    });
    await click(p.getByRole('button',{name:'Reyna að stöðva Grýlu · F',exact:true}));
+   assert.ok(await p.evaluate(()=>!!parkEffects.get('extinguisher').playing));
    await p.waitForFunction(()=>winterRoamers.entities().find(e=>e.id==='gryla').frozen);
+   assert.equal(await p.evaluate(()=>parkEffects.get('extinguisher').playing),null);
    const frozen=await p.evaluate(()=>{
      const gry=winterRoamers.entities().find(e=>e.id==='gryla'),x=gry.x,y=gry.y;
      for(let i=0;i<20;i++)winterRoamers.update(.05,{player});

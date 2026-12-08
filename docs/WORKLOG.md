@@ -1,5 +1,10 @@
 # Framvinduskrá
 
+## 2026-12-08 · Hlutföll gesta og slökkvitækishljóð
+
+- Minnkaði og endurteiknaði skautara og sjö göngugesti miðað við Gullý í sama aðdrætti. Göngugestirnir halda sig við stóra jólatréð og jólakofana.
+- Samstillti slökkvitækishljóðið við 0,85 sekúndna úða við jólatréð eða Grýlu.
+
 ## 2026-12-08 · Moksturshljóð og jólatréseldur
 
 - Hljóð Arons fyrir skófluna er klippt að hreyfingu Ravens í kerrunni og heyrist aðeins nálægt verkinu. Eldhljóðið er jafnað í samskeytum, 5,000 sekúndur nákvæmlega og spilar aðeins nálægt brennandi jólatrénu.
