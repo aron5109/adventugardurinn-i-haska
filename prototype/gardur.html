@@ -85,12 +85,14 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
         <p id="task-guide-status" class="sr" role="status"></p>
         <p id="night-alert" role="status" aria-live="polite" hidden></p>
       </div>
-      <section id="call-overlay" aria-label="Sími Gully" hidden>
-        <div class="call-camera" aria-hidden="true"></div>
+      <section id="call-overlay" class="phone-shell" aria-label="Sími Gully" hidden>
+        <div class="phone-top" aria-hidden="true"><span>◐</span><span class="call-camera"></span><i class="phone-battery"></i></div>
+        <p id="call-direction" class="phone-kicker">Úthringing</p>
         <img src="../assets/menu/raven.webp" alt="" width="40" height="40">
-        <div id="call-mayor-icon" aria-hidden="true" hidden>☎</div>
-        <div role="status"><strong id="call-name">Raven</strong><span id="call-phase">Hringir …</span></div>
+        <div id="call-mayor-icon" aria-hidden="true" hidden>B</div>
+        <div class="call-copy" role="status"><strong id="call-name">Raven</strong><span id="call-phase">Hringir …</span></div>
         <progress id="call-progress" max="3.6" value="0" aria-label="Framvinda símtals"></progress>
+        <div class="phone-home" aria-hidden="true"></div>
       </section>
     </aside>
     <section id="night-actions" aria-label="Aðgerðir á staðnum" hidden>
@@ -129,11 +131,14 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <div class="pad" role="group" aria-label="Göngustýring"><button data-dir="up" aria-label="Ganga upp">▲</button><button data-dir="left" aria-label="Ganga til vinstri">◀</button><button data-dir="down" aria-label="Ganga niður">▼</button><button data-dir="right" aria-label="Ganga til hægri">▶</button></div>
   </div>
   <dialog id="map-dialog"><header><div><p class="eyebrow">Aðventugarðurinn</p><h2>Garðkort</h2></div><button class="close">Loka</button></header><div class="map-layout"><canvas id="mini" width="440" height="416" aria-label="Kort með staðsetningu persónunnar og númerum staðanna"></canvas><ol id="place-list"></ol></div><p class="map-key"><b></b> <span id="map-marker"></span></p><p id="map-task" hidden></p></dialog>
-  <dialog id="phone-dialog" aria-labelledby="phone-title" aria-describedby="phone-help">
-    <header><div><p class="eyebrow">Sími Gully</p><h2 id="phone-title">Hringja eftir aðstoð</h2></div><button class="close" type="button">Hætta við</button></header>
-    <p id="phone-help">Kamarinn við svellið er að fyllast. Raven kemur með kerruna og sér um verkið.</p>
+  <dialog id="phone-dialog" class="phone-shell" aria-labelledby="phone-title" aria-describedby="phone-help">
+    <div class="phone-top" aria-hidden="true"><span>◐</span><span class="call-camera"></span><i class="phone-battery"></i></div>
+    <p class="phone-kicker">Sími Gully · tengiliður</p>
+    <h2 id="phone-title">Hringja eftir aðstoð</h2>
+    <p id="phone-help">Raven kemur með kerruna og sér um kamarinn við svellið.</p>
     <button id="call-raven" type="button"><img src="../assets/menu/raven.webp" alt="" width="40" height="40"><strong>Raven</strong><span>Hringja í Raven</span></button>
-    <p class="phone-note">Þú getur haldið áfram að ganga þegar símtalinu lýkur.</p>
+    <button class="close phone-cancel" type="button">Hætta við</button>
+    <div class="phone-home" aria-hidden="true"></div>
   </dialog>
   <dialog id="shop-dialog" aria-labelledby="shop-menu-title" aria-describedby="shop-greeting shop-help">
     <header><div><p class="eyebrow">Heitt og gott</p><h2 id="shop-menu-title">Pylsubarinn</h2></div></header>

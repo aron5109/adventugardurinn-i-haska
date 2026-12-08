@@ -2,6 +2,10 @@
 
 Uppfært: **8. desember 2026**.
 
+## Símaskjár í Snjóvaktinni
+
+Gully opnar símann við kamarinn, velur Raven og sér úthringinguna á sama símalaga skjá. Þegar fáninn fellur birtist innhringing frá bæjarstjóranum í síma þeirrar persónu sem spiluð er. Beiðni hans birtist á skjánum áður en fánaverkefnið opnast. Innhringingin svarast sjálfkrafa eins og áður og grípur ekki snertistýringuna. Prófun: `node tools/check_phone_ui_browser.cjs`. Aðalslóð leiksins er óbreytt.
+
 ## Persónur á miðsvæðinu og við fánastöngina
 
 - Þegar Gully er valin gengur Raven um miðsvæðið; þegar Raven er valinn gengur Gully þar. Óvalda persónan notar sínar eigin setningar og sama teiknaða talblöðrustíl. Hún er merkt á korti. Aktív kerruaðstoð Ravens kemur í stað venjulegs gönguhrings hans.

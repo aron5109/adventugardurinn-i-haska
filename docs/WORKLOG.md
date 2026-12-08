@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-08 · Símaskjár í báðar áttir
+
+- Samræmdi tengilið, úthringingu í Raven og innhringingu bæjarstjórans við einn símastíl. Hélt gildi þess að hætta við, að kalla aðeins einu sinni eftir kerrunni og að opna fánaverkefnið eftir símtalið.
+
 ## 2026-12-08 · Talblöðrur annarra persóna
 
 - Gully og Raven skiptast á að ganga um miðsvæðið og tala þegar hinn karakterinn er valinn. Bætti við þremur setningum bæjarstjórans við fánastöngina; símtal hans er óbreytt. Talblöðrur víkja fyrir setningu spilarans og símtölum.

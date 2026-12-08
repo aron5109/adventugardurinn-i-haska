@@ -279,6 +279,11 @@ function renderCallOverlay(){
   if($('#call-name').textContent!==name)$('#call-name').textContent=name;
   if(overlay.getAttribute('aria-label')!==phone)overlay.setAttribute('aria-label',phone);
   const elapsed=incoming?flagCallElapsed:toiletIncident.elapsed;
+  const ringing=elapsed<(incoming?flagCallRing:TOILET_TASK.phoneDrawDuration);
+  const direction=incoming?(ringing?'Símtal berst':'Símtal í gangi'):'Úthringing · Gully';
+  const directionLabel=$('#call-direction');
+  if(directionLabel.textContent!==direction)directionLabel.textContent=direction;
+  if(overlay.dataset.ringing!==String(ringing))overlay.dataset.ringing=String(ringing);
   const label=incoming?(elapsed<flagCallRing?'Hringir í '+characters[player.character].name+' …':
     '„Fáninn er dottinn niður! Geturðu híft hann upp?“'):
     elapsed<TOILET_TASK.phoneDrawDuration?'Hringir …':
