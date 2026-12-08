@@ -7,7 +7,7 @@ const target=process.argv[2]||'demo/gonguprofun.html';
  try{
   const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await p.goto(/^https?:/.test(target)?target:pathToFileURL(path.resolve(target)).href);
-  await p.locator('#begin').tap();await p.locator('#confirm').tap();
+  await p.locator('#begin').tap();await p.locator('label[for=Raven]').tap();await p.locator('#confirm').tap();
   const far=await p.evaluate(()=>{
    const started=vaktStartsAt;vaktStartsAt=clock-600;updateStorm(.05);vaktStartsAt=started;
    return winterStorm.active;

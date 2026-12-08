@@ -11,7 +11,7 @@ const url=/^(file|https?):/.test(input)?input:pathToFileURL(path.resolve(input))
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(url);await page.locator('#begin').tap();await page.locator('label[for="'+character+'"]').tap();await page.locator('#confirm').tap();
    await page.evaluate(()=>{
-     vaktStartsAt=clock-12.1;
+     vaktStartsAt=clock-12.1;tasksHeldUntil=clock; // Isolate this quest; global pacing has its own test.
      window.snowSpeech=[];const original=ctx.fillText;
      ctx.fillText=function(text,...rest){if(text==='Ha ha ha!'||text==='GLÚPS!')window.snowSpeech.push(text);return original.call(this,text,...rest);};
    });

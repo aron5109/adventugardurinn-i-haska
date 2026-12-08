@@ -1,5 +1,9 @@
 # Framvinduskrá
 
+## 2026-12-08 · Bil milli sjálfvirkra verkefna
+
+- Setti 35 virkar sekúndur að lágmarki milli nýrra verkefna. Fyrsta nálgun að hreindýrahliðinu er tekin með í biðröðina og handvirku prófin virka áfram. Prófaði sex verkefni, bið á vakt, endurræsingu og símtal.
+
 ## 2026-12-08 · Símaskjár í báðar áttir
 
 - Samræmdi tengilið, úthringingu í Raven og innhringingu bæjarstjórans við einn símastíl. Hélt gildi þess að hætta við, að kalla aðeins einu sinni eftir kerrunni og að opna fánaverkefnið eftir símtalið.

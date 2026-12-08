@@ -2,6 +2,10 @@
 
 Uppfært: **8. desember 2026**.
 
+## Hraði nýrra verkefna
+
+Sjálfvirk verkefni hefjast með minnst **35 sekúndna millibili af virkum leiktíma**. Þegar fleiri verða tilbúin bíða þau. Fyrsta nálgun að hreindýrunum kveikir enn á óveðursatvikinu en bíður ef síðasta verkefni er nýhafið. Fánaverkefnið tekur frá tíma fyrir símtalið áður en 35 sekúndna bilið að næsta verkefni hefst. Framhaldsskref yfirstandandi verkefnis, til dæmis neistar sem verða að eldi, eru ekki ný verkefni. Prófunarhnappar í stillingum ræsa atvik beint. Prófun: `node tools/check_task_pace_browser.cjs`.
+
 ## Símaskjár í Snjóvaktinni
 
 Gully opnar símann við kamarinn, velur Raven og sér úthringinguna á sama símalaga skjá. Þegar fáninn fellur birtist innhringing frá bæjarstjóranum í síma þeirrar persónu sem spiluð er. Beiðni hans birtist á skjánum áður en fánaverkefnið opnast. Innhringingin svarast sjálfkrafa eins og áður og grípur ekki snertistýringuna. Prófun: `node tools/check_phone_ui_browser.cjs`. Aðalslóð leiksins er óbreytt.
