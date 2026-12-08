@@ -13,7 +13,14 @@ const WINTER_ROAMER_ROUTES = Object.freeze({
   'guest-a': [[858,1068],[909,1136],[957,1101],[958,1068]],
   'guest-b': [[962,1050],[952,1111],[905,1138],[860,1090]],
   raven: [[885,795],[903,784],[911,804],[892,818],[871,803]],
-  gully: [[879,801],[868,783],[889,780],[903,798],[894,819]]
+  gully: [[879,801],[868,783],[889,780],[903,798],[894,819]],
+  'guest-park-0': [[850,725],[805,750],[748,789],[705,843],[758,851],[832,810]],
+  'guest-park-1': [[683,885],[714,924],[741,968],[799,997],[829,956],[778,926]],
+  'guest-park-2': [[1042,1060],[1035,1153],[1074,1203],[1147,1199],[1165,1130],[1115,1064]],
+  'guest-park-3': [[744,659],[691,637],[606,610],[581,565],[654,490],[747,526],[783,606]],
+  'guest-park-4': [[1270,1180],[1338,1238],[1309,1320],[1247,1393],[1168,1380],[1171,1290]],
+  'guest-park-5': [[868,654],[884,600],[858,534],[790,457],[802,391],[866,392],[902,485],[895,597]],
+  'guest-park-6': [[1512,1187],[1574,1180],[1622,1218],[1610,1283],[1530,1270],[1502,1217]]
 });
 
 function createWinterRoamers({canWalk, project, drawPatrol}) {
@@ -92,11 +99,16 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
       stops,index:1,path:[],speed,dx:1,dy:0,facing:'down',moving:false,step:0,
       phone:false,scared:false,scareKey:id,catRestStart:-Infinity,nextCatRest:clock+7,restUntil:patrolNames[id]?clock+2.2:0};
   }
+  const parkGuestSpeeds=[26,19,22,20,23,29,14];
   function reset(){
     clock=0;patrolId=null;panics=new Map();
     actors={gryla:actor('gryla','Grýla',39),cat:actor('cat','Jólakötturinn',27),
       mayor:actor('mayor','Bæjarstjórinn',18),
       'guest-a':actor('guest-a','Gestur',18),'guest-b':actor('guest-b','Vegfarandi',16)};
+    for(const [i,speed] of parkGuestSpeeds.entries()){
+      const id='guest-park-'+i;
+      actors[id]=Object.assign(actor(id,'Gestur',speed),{visitorId:i});
+    }
     guestsVisible=true;
   }
   function orient(e,dx,dy) {
@@ -228,7 +240,7 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
     return true;
   }
   function entities(){
-    return [actors.gryla,actors.cat,actors.mayor,...(patrolId?[actors[patrolId]]:[]),...(guestsVisible?[actors['guest-a'],actors['guest-b']]:[])];
+    return [actors.gryla,actors.cat,actors.mayor,...(patrolId?[actors[patrolId]]:[]),...(guestsVisible?Object.values(actors).filter(e=>e.kind==='winter-guest'):[])];
   }
   function panicOffset(x,y,key=String(Math.round(x))+','+String(Math.round(y))){
     return offset(x,y,key);
@@ -550,6 +562,9 @@ function createWinterRoamers({canWalk, project, drawPatrol}) {
       else if(e.id==='cat'){
         const [pose,phase]=catPose(e,reducedMotion);
         globalThis.WinterCatArt.draw(ctx,0,0,e.facing,phase,pose);
+      }else if(Number.isInteger(e.visitorId)){
+        const headings={left:Math.PI,right:0,up:-Math.PI/2,down:Math.PI/2};
+        drawVisitorArt(ctx,0,0,1,e.visitorId,headings[e.facing],e.moving?e.step*.26:0);
       }else if(e.kind==='winter-guest')drawGuest(ctx,e);
       else globalThis.WinterMayorArt.draw(ctx,0,0,e.facing,stride(e,3.4),e.phone);
       ctx.restore();

@@ -30,6 +30,44 @@ const images = {};
 const music = $('#walk-music');
 const stageChoir=NIGHT_CHARACTERS.createStageChoir();
 const musicEnabled = $('#music-enabled');
+const effectsEnabled=$('#effects-enabled');
+const parkEffects=new Map(Array.from(document.querySelectorAll('audio[data-park-effect]'),el=>[el.dataset.parkEffect,{el}]));
+let effectsContext=null;
+function unlockParkEffects(){
+  if(!effectsEnabled.checked)return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  try{
+    if(!effectsContext)effectsContext=new AudioContextClass();
+    effectsContext.resume().catch(()=>{});
+    for(const item of parkEffects.values()){
+      if(!item.load)item.load=fetch(item.el.src).then(response=>response.arrayBuffer())
+        .then(bytes=>effectsContext.decodeAudioData(bytes)).then(buffer=>{item.buffer=buffer;}).catch(()=>{});
+    }
+  }catch{}
+}
+function stopParkEffect(name){
+  const item=parkEffects.get(name);
+  if(!item)return;
+  if(item.playing){item.playing.stop();item.playing=null;}
+  item.el.pause();
+}
+function stopParkEffects(){for(const name of parkEffects.keys())stopParkEffect(name);}
+function playParkEffect(name,volume=.67){
+  if(!effectsEnabled.checked||document.hidden)return;
+  const item=parkEffects.get(name);
+  if(!item)return;
+  if(item.playing){item.playing.stop();item.playing=null;}
+  if(item.buffer&&effectsContext?.state==='running'){
+    const node=effectsContext.createBufferSource(),gain=effectsContext.createGain();
+    gain.gain.value=volume;node.buffer=item.buffer;node.connect(gain).connect(effectsContext.destination);
+    item.playing=node;node.onended=()=>{node.disconnect();gain.disconnect();if(item.playing===node)item.playing=null;};node.start();
+  }else{
+    item.el.pause();item.el.volume=volume;item.el.currentTime=0;item.el.play().catch(()=>{});
+  }
+}
+effectsEnabled.addEventListener('change',()=>{if(effectsEnabled.checked)unlockParkEffects();else stopParkEffects();});
+
 const loopStart = 45.38, loopEnd = 67.68;
 let waitingForGesture = false;
 music.volume = .4;
@@ -207,7 +245,8 @@ function resetTaskPace(){
 }
 let nightAlertUntil=0;
 // The flag can be down before the call; the job unlocks after the briefing.
-const flagCallDuration=4.5,flagCallRing=.75;
+const flagCallDuration=6.5,flagCallRing=2.86;
+let incomingRingActive=false;
 let flagCallElapsed=null;
 const mayorCalling=()=>flagCallElapsed!==null&&flagCallElapsed<flagCallDuration;
 const flagBriefed=()=>flagCallElapsed===flagCallDuration;
@@ -216,7 +255,10 @@ const winterStorm = WINTER_STORM.create();
 const deerGate=NIGHT_CHARACTERS.penParts.find(p=>p.gate);
 winterDeer=WINTER_DEER.create({animals:NIGHT_CHARACTERS.reindeer,gate:deerGate,canWalk});
 function strikeDeerGate(){
-  if(winterDeer.start(clock,!deerMotion.checked))announceNight('Elding í hreindýrahliðið! Farðu á stað 13 og lagaðu hliðið.');
+  if(winterDeer.start(clock,!deerMotion.checked)){
+    playParkEffect('lightning');
+    announceNight('Elding í hreindýrahliðið! Farðu á stað 13 og lagaðu hliðið.');
+  }
 }
 function renderDeerTask(){
   const panel=$('#deer-task'), shown=winterDeer.active;
@@ -520,6 +562,12 @@ function updateIncident(dt) {
 }
 function renderCallOverlay(){
   const overlay=$('#call-overlay'), incoming=mayorCalling(), calling=incoming||toiletIncident.phase==='calling';
+  const willRing=incoming&&flagCallElapsed<flagCallRing;
+  if(willRing!==incomingRingActive){
+    incomingRingActive=willRing;
+    if(willRing)playParkEffect('mayor-ring',.55);
+    else stopParkEffect('mayor-ring');
+  }
   if (overlay.hidden===calling) overlay.hidden=!calling;
   if (!calling) return;
   if(incoming)overlay.dataset.incoming='mayor';else delete overlay.dataset.incoming;
@@ -631,7 +679,7 @@ for(const kind of ['car','officer']){
   policeSprites[kind]=bitmap;
 }
 function stopSodaCinema(){
-  sodaCinema=null;
+  stopParkEffect('siren');sodaCinema=null;
   delete $('#play').dataset.cinema;
   $('#hud').inert=false;
   policeCaption.hidden=true;
@@ -677,6 +725,9 @@ function drawSodaCinema(dt){
   if(phase!==sodaCinema.phase){
     sodaCinema.phase=phase;
     policeCaption.dataset.phase=phase;
+    if(phase==='arrive')playParkEffect('siren',.56);
+    else if(phase==='depart')playParkEffect('siren',.43);
+    else if(phase==='approach'||phase==='finish')stopParkEffect('siren');
     const captions={approach:'Lögregluþjónn gengur að Pylsubarnum.',escort:'Lögregluþjónn fylgir '+characters[player.character].name+' út í bíl.',board:'Þau fara inn í bílinn.',depart:'Lögreglubíllinn ekur af stað.'};
     if(captions[phase])policeCaption.textContent=captions[phase];
   }
@@ -1175,9 +1226,30 @@ let speech='', speechUntil=0, nextSpeech=0, recentSpeech=[], testIndex=0;
 let patrolSpeech='', patrolSpeechUntil=0, nextPatrolSpeech=0, recentPatrolSpeech=[];
 const mayorLines=['Það vantar fleiri fána hérna','Stærsti fáninn','Bær tækifæranna'];
 let mayorSpeech='',mayorSpeechUntil=0,nextMayorSpeech=0,mayorLine=0;
+const visitorLines={
+  0:['Jólin eru að koma!','Sástu öll ljósin?'],
+  2:['Þetta er frábær garður!','Ég vil einn hring í viðbót!'],
+  3:['Hvað það er huggulegt hérna.','Mikið eru ljósin falleg í snjónum.'],
+  5:['Reykjanesbær er bestur!','Eigum við að ná okkur í kakó?'],
+  6:['Það er svo jólalegt hérna.','Sjáðu hvað garðurinn er fallegur.']
+};
+let visitorBubble=null,nextVisitorSpeech=0,recentVisitorLines=[];
+function updateVisitorSpeech(){
+  const protectedSpeech=(speech&&clock<speechUntil)||(patrolSpeech&&clock<patrolSpeechUntil)||(mayorSpeech&&clock<mayorSpeechUntil);
+  if(visitorBubble&&(clock>=visitorBubble.until||protectedSpeech||!visibleParkSpeaker(visitorBubble.guest)))visitorBubble=null;
+  if(visitorBubble||protectedSpeech||clock<nextVisitorSpeech||nextSpeech<=clock+2.8)return;
+  if(document.querySelector('dialog[open]')||!taskIntro.hidden||mayorCalling())return;
+  const eligible=winterRoamers.entities().filter(e=>visitorLines[e.visitorId]&&visibleParkSpeaker(e)&&Math.hypot(e.x-player.x,e.y-player.y)<145);
+  const choices=eligible.flatMap(guest=>visitorLines[guest.visitorId].filter(line=>!recentVisitorLines.includes(line)).map(line=>({guest,line})));
+  if(!choices.length){nextVisitorSpeech=clock+1.2;return;}
+  visitorBubble={...choices[Math.floor(Math.random()*choices.length)],until:clock+3.15};
+  recentVisitorLines.push(visitorBubble.line);if(recentVisitorLines.length>4)recentVisitorLines.shift();
+  nextVisitorSpeech=visitorBubble.until+10+Math.random()*11;
+}
 function resetSpeech(){speech='';speechUntil=0;nextSpeech=clock+3;recentSpeech=[];testIndex=0;
   patrolSpeech='';patrolSpeechUntil=0;nextPatrolSpeech=clock+7;recentPatrolSpeech=[];
   mayorSpeech='';mayorSpeechUntil=0;nextMayorSpeech=clock+9;mayorLine=0;
+  visitorBubble=null;nextVisitorSpeech=clock+6;recentVisitorLines=[];
 }
 function visibleParkSpeaker(npc){
   if(!npc||npc.scared||winterStorm.active||snowballQuest.followCat||mayorCalling()||toiletIncident.phase==='calling'||
@@ -1230,6 +1302,9 @@ function drawSpeech(){
  }else if(mayorSpeech&&clock<mayorSpeechUntil){
    const mayor=mayorSpeaker();
    if(mayor)drawCharacterSpeech('mayor',mayorSpeech,...project(mayor.x,mayor.y),27*camera.scale*(.8+.2*camera.elevation));
+ }else if(visitorBubble&&clock<visitorBubble.until&&!document.querySelector('dialog[open]')){
+   const guest=visibleParkSpeaker(visitorBubble.guest);
+   if(guest)drawCharacterSpeech('visitor',visitorBubble.line,...project(guest.x,guest.y),(guest.visitorId<=2?25:34)*camera.scale);
  }
 }
 function drawCharacterSpeech(character,text,px,py,h){
@@ -1248,12 +1323,12 @@ function drawCharacterSpeech(character,text,px,py,h){
  }
  ctx.fillStyle='#fff6e3';ctx.strokeStyle='#42372c';ctx.lineWidth=2;
  ctx.beginPath();ctx.moveTo(x+5,y);ctx.lineTo(x+w-5,y);ctx.lineTo(x+w-5,y+5);ctx.lineTo(x+w,y+5);ctx.lineTo(x+w,y+bh-5);ctx.lineTo(x+w-5,y+bh-5);ctx.lineTo(x+w-5,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))+7,y+bh);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px)),y+bh+9);ctx.lineTo(Math.max(x+18,Math.min(x+w-18,px))-7,y+bh);ctx.lineTo(x+5,y+bh);ctx.lineTo(x+5,y+bh-5);ctx.lineTo(x,y+bh-5);ctx.lineTo(x,y+5);ctx.lineTo(x+5,y+5);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=character==='gully'?'#8a5b12':character==='mayor'?'#563d76':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(character==='mayor'?'Bæjarstjórinn':character==='cashier'?'Starfsmaður':characters[character].name,x+10,y+15);
+ ctx.fillStyle=character==='gully'?'#8a5b12':character==='mayor'?'#563d76':'#176577';ctx.font='bold 11px system-ui';ctx.fillText(character==='mayor'?'Bæjarstjórinn':character==='cashier'?'Starfsmaður':character==='visitor'?'Gestur':characters[character].name,x+10,y+15);
  ctx.font='600 14px system-ui, sans-serif';ctx.fillStyle='#30271e';lines.forEach((t,i)=>ctx.fillText(t,x+10,y+33+i*19));ctx.restore();
 }
 
 function resetPosition() {
-  resetSodaSecret();
+  stopParkEffects();resetSodaSecret();
   hotdogShop.reset();kamar.reset();treeSprayElapsed=null;sprayTarget=null;hasExtinguisher=false;extinguisherReturn=null;grylaReported=false;grylaResolved=false;
   delete $('#play').dataset.room;
   if($('#shop-dialog').open)$('#shop-dialog').close();
@@ -1290,6 +1365,7 @@ function start(key) {
   $('#mini').setAttribute('aria-label', 'Kort með stöðu ' + name + ' og númerum staðanna');
   scene.setAttribute('aria-label', 'Göngusvæði ' + name + '. Notaðu örvar, WASD eða snertistýringuna.');
   active = true;
+  unlockParkEffects();
   if(musicEnabled.checked)stageChoir.unlock();
   titleScreen.hidden = true;
   characterScreen.hidden = true;
@@ -1551,6 +1627,37 @@ function drawArch(o) {
   }
   ctx.restore();
 }
+// The adult and child share an easy circuit; the third skater takes a wider,
+// faster lane. Fractions are measured inside the slanted rink, not the screen.
+const rinkLanes=Object.freeze([
+  {id:'adult',u:.215,v:.31,angle:-.4,speed:.38,gait:4.4},
+  {id:'child',u:.245,v:.35,angle:-.94,speed:.38,gait:5.4},
+  {id:'teen',u:.37,v:.43,angle:2.3,speed:.55,gait:6.1}
+]);
+function rinkSkaters(time,reduced=false){
+  const [a,b,c,d]=RINK;
+  function at(lane,t){
+    const u=.5+lane.u*Math.cos(t), v=.5+lane.v*Math.sin(t);
+    return a.map((z,k)=>(1-v)*((1-u)*z+u*b[k])+v*((1-u)*d[k]+u*c[k]));
+  }
+  const duration=Math.max(0,time)*(reduced?.56:1);
+  return rinkLanes.map(lane=>{
+    const t=duration*lane.speed+lane.angle,[x,y]=at(lane,t),[nx,ny]=at(lane,t+.015);
+    const dx=nx-x,dy=ny-y;
+    return {id:lane.id,x,y,heading:Math.atan2(depth(dx,dy)*camera.pitch,dx*rotationCos-dy*rotationSin),phase:duration*lane.gait};
+  });
+}
+function drawRinkSkaters(){
+  if(winterStorm.active)return;
+  const c=camera.scale;
+  const skaters=rinkSkaters(clock-vaktStartsAt,!motionOK).sort((a,b)=>depth(a.x-b.x,a.y-b.y));
+  for(const o of skaters){
+    const [x,y]=project(o.x,o.y);
+    if(x < -44*c||x > scene.width+44*c||y < -15*c||y > scene.height+48*c)continue;
+    shadow(x,y,8*c,2.2*c,.22);
+    drawSkaterArt(ctx,x,y,c,o.id,o.heading,o.phase);
+  }
+}
 function draw() {
   if(kamar.inside){drawNightKamar(ctx,scene,kamar,player,drawSprite,winterBear);return;}
   if(hotdogShop.inside){drawShopInterior();return;}
@@ -1565,7 +1672,7 @@ function draw() {
     const [x,y]=project(f.x,f.y);
     ctx.fillStyle='rgba(78,108,150,'+(.38*(1-(clock-f.at)/7))+')';ctx.fillRect(x,y,2*c,1.7*c);
   }
-  NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale);
+  NIGHT_SCENERY.drawRink(ctx,RINK,project,camera.scale,drawRinkSkaters);
   const helper=winterTrailer.helper;
   const playerWork=winterTrailer.playerWorkPose;
   const shovelBody=playerWork?player:toiletIncident.phase==='working'&&winterTrailer.phase==='staged'?helper:null;
@@ -1689,7 +1796,7 @@ function tick(time){
     winterRoamers.update(dt,{player,inside:indoors,helperActive:!['parked','gone'].includes(winterTrailer.phase),
       visitorsClosed:winterStorm.active,pace:winterSnowball.pace,catScene:snowballQuest.followCat,
       catTarget:snowballQuest.phase==='pursuit'?snowLeader():null,mayorCalling:mayorCalling()});
-    updatePatrolSpeech();updateMayorSpeech();
+    updatePatrolSpeech();updateMayorSpeech();updateVisitorSpeech();
     for(const event of snowballQuest.update(dt,{cat:yuleCat(),kids:winterSnowball.kids})){
       if(event==='seek-cat')announceNight('„Ha ha ha!“ Krakkarnir halda áfram. Talaðu við Jólaköttinn.');
       if(event==='retry')announceNight('Jólakötturinn missti af foringjanum. Þú getur talað við köttinn aftur.');
@@ -1936,6 +2043,7 @@ zoomInput.addEventListener('input',()=>{
 });
 $('#test-storm').addEventListener('click',()=>{
   if(!active||!$('#settings').open||!winterStorm.start())return;
+  unlockParkEffects();
   $('#test-storm').disabled=true;
   recordTaskStart('deer');$('#settings').close();
   renderStorm();
@@ -1996,7 +2104,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>keys.delete(normalize(e.key)));
 window.addEventListener('blur',clearMovement);
-document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;if(document.hidden)stageChoir.update({paused:true});syncMusic();});
+document.addEventListener('visibilitychange',()=>{clearMovement();lastTime=0;if(document.hidden){stageChoir.update({paused:true});stopParkEffects();}syncMusic();});
 const params = new URLSearchParams(location.search);
 const legacyGully = params.get('gully') === '1';
 if (legacyGully || params.get('screen') === 'selection') showPicker();

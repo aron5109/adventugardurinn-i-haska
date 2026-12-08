@@ -1,5 +1,14 @@
 # Framvinduskrá
 
+## 2026-12-08 · Gestir og hljóðbrellur
+
+- Bætti við sjö ólíkum göngugestum með sérleiðum og stuttum talbólum. Endurteiknaði barnið og skreytta tréð við stað 11.
+- Setti inn afhent eldingarhljóð og sírenu sem spilar við komu og brottför lögreglubíls. Símtal bæjarstjórans notar nýjan hringitón. Hljóðbrellur hafa eigin rofa.
+
+## 2026-12-08 · Skautasvellið
+
+- Teiknaði þrjá ólíka skautara með hreyfingu í átta áttir. Upphengd ljós liggja fyrir ofan þá; endurkast liggur á ísnum undir þeim.
+
 ## 2026-12-08 · Fokið jólaskraut og rólegri byrjun
 
 - Sérteiknaði barn og skreytt tré við stað 11. Rauð stjarna fýkur, er sótt og sett aftur.

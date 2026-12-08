@@ -2,6 +2,9 @@
 <html lang="is"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101e32"><title>Aðventugarðurinn í háska</title><link rel="stylesheet" href="park/gardur.css"><link rel="stylesheet" href="menu.css"></head>
 <body>
 <main id="play">
+  <audio data-park-effect="lightning" src="../assets/audio/sfx/winter-gate-lightning.mp3" preload="none"></audio>
+  <audio data-park-effect="siren" src="../assets/audio/sfx/police-siren.mp3" preload="none"></audio>
+  <audio data-park-effect="mayor-ring" src="../assets/audio/sfx/mayor-ringtone.mp3" preload="none"></audio>
   <audio id="walk-music" src="../assets/audio/music/icelandic-christmas-park.mp3" preload="none"></audio>
   <canvas id="scene" hidden tabindex="-1" aria-label="Göngusvæði. Notaðu örvar, WASD eða snertistýringuna.">Vafrinn þarf stuðning við Canvas til að sýna leikinn.</canvas>
   <section id="title-screen" aria-labelledby="game-name">
@@ -250,6 +253,7 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
   <dialog id="settings"><header><h2>Stillingar</h2><button class="close">Loka</button></header>
     <label for="zoom">Aðdráttur <output id="zoom-value" for="zoom">150%</output></label><input type="range" id="zoom" min="70" max="160" step="10" value="150">
     <label for="music-enabled">Tónlist <input type="checkbox" id="music-enabled" checked></label>
+    <label for="effects-enabled">Hljóðbrellur <input type="checkbox" id="effects-enabled" checked></label>
     <p id="music-status" role="status" hidden></p>
     <label for="fire-motion">Hreyfing í eldlogum <input type="checkbox" id="fire-motion"></label>
     <label for="deer-motion">Hreyfing hreindýra <input type="checkbox" id="deer-motion"></label>
@@ -269,5 +273,5 @@ Elskar pylsur og kaffi.</span></span></label></div></div></fieldset>
     <p class="credit">© 2026 Aron Þór Guðmundsson</p>
   </dialog>
 </main>
-<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/campfire-art.js"></script><script src="park/craft-art.js"></script><script src="park/gardur.js"></script>
+<script src="park/world.js"></script><script src="park/atlas.js"></script><script src="park/incident-atlas.js"></script><script src="park/camera.js"></script><script src="park/incident.js"></script><script src="park/hotdog.js"></script><script src="park/night-kamar.js"></script><script src="park/night-needs.js"></script><script src="park/night-characters.js"></script><script src="park/night-events.js"></script><script src="park/night-tree.js"></script><script src="park/night-scenery.js"></script><script src="park/stage-motion.js"></script><script src="park/winter-mayor-art.js"></script><script src="park/winter-cat-art.js"></script><script src="park/winter-children-art.js"></script><script src="park/winter-snowball.js"></script><script src="park/snowball-quest.js"></script><script src="park/winter-storm.js"></script><script src="park/winter-deer.js"></script><script src="park/winter-bear.js"></script><script src="park/winter-trailer.js"></script><script src="park/winter-roamers.js"></script><script src="park/snowman-art.js"></script><script src="park/campfire-art.js"></script><script src="park/craft-art.js"></script><script src="park/skater-art.js"></script><script src="park/visitor-art.js"></script><script src="park/gardur.js"></script>
 </body></html>

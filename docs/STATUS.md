@@ -2,6 +2,16 @@
 
 Uppfært: **8. desember 2026**.
 
+## Gestir og hljóðbrellur
+
+- Sjö sérteiknaðir gestir ganga ólíkar leiðir: þrjú börn, tveir fullorðnir, unglingur og eldri gestur. Fimm geta sagt stuttar setningar, ein talblaðra í einu þegar ekkert símtal eða verkefnaspjald truflar.
+- Barnið og tréð við stað 11 eru endurteiknuð, með sérstöku handgerðu skrauti. Rauða stjarnan er áfram laus hlutur í sama verkefni.
+- Hljóð Arons fyrir eldinguna spilar við höggið á hliðið; sírenan spilar við komu og brottför bílsins og hringitónninn við innhringingu bæjarstjórans. Stillingin „Hljóðbrellur“ stýrir þeim án þess að slökkva á tónlist.
+
+## Skautasvellið
+
+- Þrír sérteiknaðir skautarar renna eftir þremur brautum á svellinu. Hreyfing helst sýnileg á minni hreyfingu. Endurkast er undir skauturunum; ljósaperur og upphengdir þræðir teiknast í hærra lagi.
+
 ## Fokið jólaskraut og verkefnaval
 
 - Við **stað 11** standa sérteiknað barn og lítið jólatré. Ein rauð stjarna fýkur í snjóinn. Bæði Gullý og Raven geta sótt hana og hengt aftur á tréð; kort og píla skipta um áfangastað án þess að teljarinn byrji aftur. Atvikið má ræsa strax í stillingum.
