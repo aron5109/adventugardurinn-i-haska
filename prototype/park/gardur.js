@@ -31,7 +31,7 @@ const music = $('#walk-music');
 const stageChoir=NIGHT_CHARACTERS.createStageChoir();
 const musicEnabled = $('#music-enabled');
 const effectsEnabled=$('#effects-enabled');
-const parkEffects=new Map(Array.from(document.querySelectorAll('audio[data-park-effect]'),el=>[el.dataset.parkEffect,{el}]));
+const parkEffects=new Map(Array.from(document.querySelectorAll('audio[data-park-effect]'),el=>[el.dataset.parkEffect,{el,playing:null}]));
 let effectsContext=null;
 function unlockParkEffects(){
   if(!effectsEnabled.checked)return;
@@ -208,7 +208,7 @@ function beginTreeSpray(target=null){
   if(!hasExtinguisher||extinguisherReturn||treeSprayElapsed!==null||kamar.inside||hotdogShop.inside)return false;
   if(target?!nearGryla(target):nightEvents.tree!=='fire'||!closeToPlace(1,31))return false;
   sprayTarget=target||PLACES.find(p=>p.id===1);
-  treeSprayElapsed=0;clearMovement();player.moving=false;
+  treeSprayElapsed=0;clearMovement();player.moving=false;playParkEffect('extinguisher',.72);
   const [x,y]=project(player.x,player.y),[tx,ty]=project(sprayTarget.x,sprayTarget.y);
   player.facing=Math.abs(tx-x)>Math.abs(ty-y)*.6?(tx<x?'left':'right'):(ty<y?'up':'down');
   return true;
@@ -217,7 +217,7 @@ function updateTreeSpray(dt){
   if(treeSprayElapsed===null)return;
   treeSprayElapsed+=dt;
   if(treeSprayElapsed<treeSprayDuration)return;
-  treeSprayElapsed=null;
+  stopParkEffect('extinguisher');treeSprayElapsed=null;
   const target=sprayTarget;sprayTarget=null;
   if(target?.id==='gryla'){
     if(winterRoamers.freezeGryla()){
@@ -1322,7 +1322,7 @@ function drawSpeech(){
    if(mayor)drawCharacterSpeech('mayor',mayorSpeech,...project(mayor.x,mayor.y),27*camera.scale*(.8+.2*camera.elevation));
  }else if(visitorBubble&&clock<visitorBubble.until&&!document.querySelector('dialog[open]')){
    const guest=visibleParkSpeaker(visitorBubble.guest);
-   if(guest)drawCharacterSpeech('visitor',visitorBubble.line,...project(guest.x,guest.y),(guest.visitorId<=2?25:34)*camera.scale);
+   if(guest)drawCharacterSpeech('visitor',visitorBubble.line,...project(guest.x,guest.y),(guest.visitorId<=2?20:27)*camera.scale);
  }
 }
 function drawCharacterSpeech(character,text,px,py,h){
@@ -2012,7 +2012,7 @@ function drawMap(taskId=null){
 }
 let returnToTasks=false;
 function openPanel(panel,taskId=null){
-  stopParkEffect('shovel');stopParkEffect('tree-fire');
+  stopParkEffect('shovel');stopParkEffect('tree-fire');stopParkEffect('extinguisher');
   returnToTasks=panel.id==='map-dialog'&&!!taskId;
   if(returnToTasks&&activeTasks.has(taskId))setTrackedTask(taskId);
   setTaskList(false);clearMovement();if(panel.id==='map-dialog')drawMap(taskId||trackedTask);panel.showModal();

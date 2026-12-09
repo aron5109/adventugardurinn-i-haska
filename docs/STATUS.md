@@ -4,15 +4,15 @@ Uppfært: **8. desember 2026**.
 
 ## Gestir og hljóðbrellur
 
-- Moksturshljóð fer af stað einu sinni í hverri skófluhreyfingu þegar Raven mokar í kerruna. Það heyrist nálægt verkinu, hvort sem Raven er spilaður eða kallaður til aðstoðar. Eldhljóð við jólatréð er fimm sekúndna samfelld lykkja og stöðvast við slökkvun.
+- Moksturshljóð fer af stað einu sinni í hverri skófluhreyfingu þegar Raven mokar í kerruna. Það heyrist nálægt verkinu, hvort sem Raven er spilaður eða kallaður til aðstoðar. Eldhljóð við jólatréð er fimm sekúndna samfelld lykkja og stöðvast við slökkvun. Úðahljóð slökkvitækisins byrjar með úðanum og passar við 0,85 sekúndna hreyfingu við tréð og Grýlu.
 
-- Sjö sérteiknaðir gestir ganga ólíkar leiðir: þrjú börn, tveir fullorðnir, unglingur og eldri gestur. Fimm geta sagt stuttar setningar, ein talblaðra í einu þegar ekkert símtal eða verkefnaspjald truflar.
-- Barnið og tréð við stað 11 eru endurteiknuð, með sérstöku handgerðu skrauti. Rauða stjarnan er áfram laus hlutur í sama verkefni.
+- Sjö endurteiknaðir gestir ganga stuttar leiðir umhverfis stóra jólatréð og jólakofana, í sömu stærðarhlutföllum og Gullý: þrjú börn, tveir fullorðnir, unglingur og eldri gestur. Fimm geta sagt stuttar setningar, ein talblaðra í einu þegar ekkert símtal eða verkefnaspjald truflar.
+- Nýr pixlakóði frá Aroni teiknar barnið og átta skrautmuni við stað 11; barnið réttir höndina upp að trénu. Rauða stjarnan er áfram laus hlutur í sama verkefni.
 - Hljóð Arons fyrir eldinguna spilar við höggið á hliðið; sírenan spilar við komu og brottför bílsins og hringitónninn við innhringingu bæjarstjórans. Stillingin „Hljóðbrellur“ stýrir þeim án þess að slökkva á tónlist.
 
 ## Skautasvellið
 
-- Þrír sérteiknaðir skautarar renna eftir þremur brautum á svellinu. Hreyfing helst sýnileg á minni hreyfingu. Endurkast er undir skauturunum; ljósaperur og upphengdir þræðir teiknast í hærra lagi.
+- Þrír endurteiknaðir skautarar, í stærðarhlutföllum Gullýjar, renna eftir þremur brautum á svellinu. Hreyfing helst sýnileg á minni hreyfingu. Endurkast er undir skauturunum; ljósaperur og upphengdir þræðir teiknast í hærra lagi.
 
 ## Fokið jólaskraut og verkefnaval
 
